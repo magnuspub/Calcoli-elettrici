@@ -10,7 +10,7 @@ Programma per il calcolo delle correnti di cortocircuito e per le verifiche che 
 
 1. Apri [`Calcoli_elettrici.html`](Calcoli_elettrici.html) e scaricalo con **Download raw file**.
 2. Fai doppio clic sul file: si apre nel browser (Chrome, Edge, Firefox o Safari recenti).
-3. Descrivi l'impianto nello **schema** a sinistra: con **+ Aggiungi** si inseriscono trasformatori, linee, interruttori, fusibili e motori; un clic su un oggetto apre la sua finestra, un clic su un punto aggiunge lì un cavo o un dispositivo. I risultati si aggiornano a ogni modifica.
+3. Descrivi l'impianto nello **schema** a sinistra: con **+ Aggiungi** si inseriscono trasformatori, linee, interruttori, fusibili, motori e quadri elettrici; un clic su un oggetto apre la sua finestra, un clic su un punto aggiunge lì un cavo o un dispositivo. I risultati si aggiornano a ogni modifica.
 4. Scegli il modulo dalle schede in alto; **Norme e formule** raccoglie le norme di riferimento e le formule usate.
 
 Il lavoro si salva con **Salva** in un file `.json` e si riapre con **Apri**. Il modulo aperto si esporta con **PDF** (la relazione) ed **Excel** (un foglio con le formule). Passando con il mouse su un nome compare la sua descrizione; **Descrizioni** mostra anche le spiegazioni estese.
@@ -24,7 +24,7 @@ Il lavoro si salva con **Salva** in un file `.json` e si riapre con **Apri**. Il
 | Coordinamento | Fusibili e interruttori sugli stessi grafici, con le verifiche di ogni dispositivo e della linea che protegge: portata, sovraccarico, guasto a fondo linea, caduta di tensione (CEI 64-8, CEI-UNEL 35024/1, 35026, 35023; per i cavi di media tensione CEI-UNEL 35027) |
 | Protezioni MT | Relè 50/51, 67, 51N, 67N, selettività e tarature richieste dal distributore; importazione delle tarature da progetti PCM600 (REF615) e da file NA016 |
 | Guasto a terra MT | Tensione totale di terra e sicurezza delle persone (CEI EN 50522) |
-| Verifica quadro | Tenuta al cortocircuito del quadro (IEC 61439) |
+| Verifica quadro | Caratteristiche minime di cortocircuito dei quadri messi nello schema (generale, sbarre principali e derivate) e verifica della tenuta con i dati di targa (CEI EN IEC 61439-1) |
 | Rischio da fulmine | Valutazione del rischio (CEI EN IEC 62305-2) |
 | Relazioni | Conversioni tra Icc, Icw, Ipk, I²t |
 

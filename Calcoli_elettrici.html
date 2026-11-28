@@ -189,6 +189,18 @@ input:disabled{opacity:.45}
 .mot-row .motpos{grid-column:1/-1}
 .mot-row{display:grid;grid-template-columns:1fr .6fr .6fr .62fr .6fr .55fr .45fr .75fr auto;gap:7px;align-items:end;border:1px solid var(--grid);border-radius:9px;padding:10px 10px 6px;margin-bottom:10px;background:var(--surface-2)}
 @media (max-width:760px){.mot-row{grid-template-columns:1fr 1fr}}
+/* quadri elettrici: la riga del quadro con i suoi riquadri (generale, sbarre principali, sbarre derivate) */
+.quad-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:7px;align-items:end;border:1px solid var(--grid);border-radius:9px;padding:10px 10px 6px;margin-bottom:10px;background:var(--surface-2)}
+.quad-row .qsub{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:end;border-top:1px dashed var(--grid);padding-top:6px}
+.quad-row .qsub>.subh{grid-column:1/-1;margin:0}
+.quad-row .qbtn{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.quad-row [hidden]{display:none!important}
+.quad-row>*,.quad-row .qsub>*{min-width:0}
+@media (max-width:760px){.quad-row,.quad-row .qsub{grid-template-columns:1fr 1fr}.quad-row>.del{grid-column:1/-1;justify-self:end}}
+.drawer .quad-row{grid-template-columns:repeat(3,minmax(0,1fr))}.drawer .quad-row .qsub{grid-template-columns:repeat(3,minmax(0,1fr))}.drawer .quad-row>.del{grid-column:3;justify-self:end}
+.vkq{margin:0 0 16px}.vkqh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 8px;font-size:14px}.vkqh .rowbtn{margin-left:auto;padding:4px 9px}
+.vkq .badge{white-space:nowrap}.drawer .quad-row>label.qg{grid-column:span 2}
+.vkact{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px 2px}.vkact .rowbtn{padding:4px 9px;color:var(--accent);border-color:var(--accent)}
 .cable-row .del,.mot-row .del{background:none;border:1px solid var(--border);border-radius:7px;color:var(--crit);cursor:pointer;padding:7px 10px;font-size:14px;height:36px}
 .mot-row .del:hover{border-color:var(--crit)}
 .cable-row .del:hover{border-color:var(--crit)}
@@ -421,8 +433,8 @@ main{counter-reset:mod}
 .se small{display:block;font-size:11px;color:var(--text-muted)}
 .flash{box-shadow:0 0 0 2px var(--accent)}
 /* finestra del singolo oggetto: nel riquadro restano solo i campi dell'oggetto scelto nello schema. Gli altri restano nella pagina, fuori vista, così esportazioni e calcolo li leggono come sempre */
-.drawer.dr-one .tr-branch:not(.dr-sel),.drawer.dr-one .cable-row:not(.dr-sel),.drawer.dr-one .devrow:not(.dr-sel),.drawer.dr-one .mot-row:not(.dr-sel),.drawer.dr-one .devrow:not(.dr-sel)+.codev{position:absolute!important;left:-300vw;visibility:hidden;pointer-events:none}
-.drawer.dr-one .card>h2,.drawer.dr-one #addTr,.drawer.dr-one #addMot,.drawer.dr-one #fu_add,.drawer.dr-one #cb_add,.drawer.dr-one .cab-add,.drawer.dr-one .cab-offnote,.drawer.dr-one #cabNote,.drawer.dr-one #cabLenNote,.drawer.dr-one .card>.body>.hint{display:none!important}
+.drawer.dr-one .tr-branch:not(.dr-sel),.drawer.dr-one .cable-row:not(.dr-sel),.drawer.dr-one .devrow:not(.dr-sel),.drawer.dr-one .mot-row:not(.dr-sel),.drawer.dr-one .quad-row:not(.dr-sel),.drawer.dr-one .devrow:not(.dr-sel)+.codev{position:absolute!important;left:-300vw;visibility:hidden;pointer-events:none}
+.drawer.dr-one .card>h2,.drawer.dr-one #addTr,.drawer.dr-one #addMot,.drawer.dr-one #addQuad,.drawer.dr-one #fu_add,.drawer.dr-one #cb_add,.drawer.dr-one .cab-add,.drawer.dr-one .cab-offnote,.drawer.dr-one #cabNote,.drawer.dr-one #cabLenNote,.drawer.dr-one .card>.body>.hint{display:none!important}
 .drawer.dr-one .card{border-left-width:1px}
 .drawer.dr-one .dr-sel{border-left:0!important;margin:0}
 #drTit{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -566,7 +578,7 @@ details.adv>.in{margin-top:10px}
 </head>
 <body>
 <nav id="rail" class="rail" aria-label="Schema dell'impianto">
-  <div class="schd"><span class="scht" data-tt="L'impianto in sequenza, dalla sorgente in giù. Un clic su un oggetto apre la sua finestra, a destra. Gli oggetti con i puntini si spostano trascinandoli.">Schema impianto</span><button type="button" id="schAdd" aria-haspopup="menu" aria-expanded="false" title="Apre l'elenco degli oggetti da aggiungere all'impianto">+ Aggiungi</button><div id="schMenu" class="schmenu" role="menu" aria-label="Oggetti da aggiungere" hidden><div class="schat" id="schMenuAt" hidden></div><button type="button" role="menuitem" data-add="tr" data-tt="Aggiunge un trasformatore a due avvolgimenti. Più trasformatori lavorano in parallelo, ognuno con i suoi cavi." data-sy="cardTr">Trasformatore</button><button type="button" role="menuitem" data-add="cab" data-tt="Aggiunge una linea in fondo allo schema. La posizione si cambia trascinandola, oppure con il campo «Posizione»." data-sy="cardCab">Cavo o linea</button><button type="button" role="menuitem" data-add="cb" data-tt="Aggiunge un interruttore di bassa tensione, con le sue curve e le verifiche di coordinamento." data-sy="cardCb">Interruttore</button><button type="button" role="menuitem" data-add="fu" data-tt="Aggiunge un fusibile, con le sue curve e le verifiche di coordinamento." data-sy="cardFus">Fusibile</button><button type="button" role="menuitem" data-add="mot" data-tt="Aggiunge un motore asincrono: contribuisce alla corrente di cortocircuito e ha il suo spunto all'avviamento." data-sy="cardMot">Motore</button><button type="button" role="menuitem" aria-disabled="true" data-sy="quadro" title="In arrivo: il quadro che raccoglie sbarre e dispositivi di un punto, con tenuta al cortocircuito e sovratemperatura">Quadro elettrico</button><button type="button" role="menuitem" aria-disabled="true" data-sy="gen" title="In arrivo: da solo al posto della rete, oppure in parallelo su un punto dello schema">Gruppo elettrogeno</button><button type="button" role="menuitem" aria-disabled="true" data-sy="gen" title="In arrivo: generatore di altro tipo collegato a un punto dello schema">Generatore</button></div></div>
+  <div class="schd"><span class="scht" data-tt="L'impianto in sequenza, dalla sorgente in giù. Un clic su un oggetto apre la sua finestra, a destra. Gli oggetti con i puntini si spostano trascinandoli.">Schema impianto</span><button type="button" id="schAdd" aria-haspopup="menu" aria-expanded="false" title="Apre l'elenco degli oggetti da aggiungere all'impianto">+ Aggiungi</button><div id="schMenu" class="schmenu" role="menu" aria-label="Oggetti da aggiungere" hidden><div class="schat" id="schMenuAt" hidden></div><button type="button" role="menuitem" data-add="tr" data-tt="Aggiunge un trasformatore a due avvolgimenti. Più trasformatori lavorano in parallelo, ognuno con i suoi cavi." data-sy="cardTr">Trasformatore</button><button type="button" role="menuitem" data-add="cab" data-tt="Aggiunge una linea in fondo allo schema. La posizione si cambia trascinandola, oppure con il campo «Posizione»." data-sy="cardCab">Cavo o linea</button><button type="button" role="menuitem" data-add="cb" data-tt="Aggiunge un interruttore di bassa tensione, con le sue curve e le verifiche di coordinamento." data-sy="cardCb">Interruttore</button><button type="button" role="menuitem" data-add="fu" data-tt="Aggiunge un fusibile, con le sue curve e le verifiche di coordinamento." data-sy="cardFus">Fusibile</button><button type="button" role="menuitem" data-add="mot" data-tt="Aggiunge un motore asincrono: contribuisce alla corrente di cortocircuito e ha il suo spunto all'avviamento." data-sy="cardMot">Motore</button><button type="button" role="menuitem" data-add="quad" data-tt="Aggiunge un quadro di bassa tensione in un punto dello schema: generale, sbarre principali e derivate. Il modulo Verifica quadro ne ricava le caratteristiche minime di cortocircuito." data-sy="quadro">Quadro elettrico</button><button type="button" role="menuitem" aria-disabled="true" data-sy="gen" title="In arrivo: da solo al posto della rete, oppure in parallelo su un punto dello schema">Gruppo elettrogeno</button><button type="button" role="menuitem" aria-disabled="true" data-sy="gen" title="In arrivo: generatore di altro tipo collegato a un punto dello schema">Generatore</button></div></div>
   <div id="schBody"></div>
   <div id="railSy" hidden>
   <button type="button" data-card="cardGrid" title="Apre i dati di «Sorgente» in un riquadro che resta accanto alla pagina"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M7.5 12c1.5-3.4 3-3.4 4.5 0s3 3.4 4.5 0"/></svg><span>Sorgente</span></button>
@@ -584,7 +596,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.30</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.31</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -723,6 +735,18 @@ details.adv>.in{margin-top:10px}
     <div id="motList"></div>
     <div style="margin-top:4px"><button class="rowbtn" id="addMot">+ aggiungi motore</button></div>
     <p class="mini dsc" style="margin-top:8px">P = potenza nominale · cos φ·η la converte in potenza apparente · I<sub>avv</sub>/I<sub>r</sub> = rapporto di spunto (rotore bloccato) · p = coppie polari · t<sub>min</sub> = ritardo minimo dell'interruttore (per μ·q). R/X tipico: 0,42 gruppi BT; 0,10 (≥1 MW per coppia polare) o 0,15 (&lt;1 MW) motori MT.</p>
+    </div>
+  </div>
+
+  <!-- Quadri elettrici -->
+  <div class="card collapsible" id="cardQuad" data-off="1">
+    <h2><span class="ttl">Quadri elettrici</span>
+      <span class="toggle" data-tt="Spento: gli oggetti di questa scheda restano scritti ma non contano nel calcolo e non compaiono nello schema. Si riattivano da qui, oppure con «+ Aggiungi» nello schema."><input type="checkbox" id="onQuad"><span>includi</span></span></h2>
+    <div class="body">
+    <p class="hint">Quadri di bassa tensione collegati a un punto dell'impianto. Per ognuno si indica che cosa contiene: il generale, le sbarre principali, le eventuali sbarre derivate. Il modulo <b>Verifica quadro</b> ricava dal punto e dai dispositivi le caratteristiche minime di cortocircuito di ogni parte (CEI EN IEC 61439-1) e le confronta con quelle scelte.</p>
+    <div id="quadList"></div>
+    <div style="margin-top:4px"><button class="rowbtn" id="addQuad">+ aggiungi quadro</button></div>
+    <p class="mini dsc" style="margin-top:8px">I<sub>nA</sub> = corrente nominale del quadro · I<sub>cw</sub> = corrente ammissibile di breve durata, con la sua durata t<sub>cw</sub> · I<sub>pk</sub> = corrente di picco ammissibile · I<sub>cm</sub> = potere di chiusura del sezionatore. I valori «scelti» si possono lasciare vuoti: restano i minimi richiesti e le taglie proposte.</p>
     </div>
   </div>
 
@@ -1080,6 +1104,7 @@ details.adv>.in{margin-top:10px}
   <!-- Verifica 61439 (modulo separato) -->
   <div class="card" id="modVK" style="max-width:1360px;margin:14px auto;border-left:3px solid var(--accent)">
     <h2><span class="ttl">Verifica cortocircuito quadri elettrici IEC 61439</span><span class="pill">IEC 61439</span><span class="expbtns"><button type="button" onclick="exportModule('modVK','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modVK','xls')">↧ Excel</button></span></h2>
+    <div id="vkQuad" hidden></div>
     <p class="hint">Modulo autonomo: inserisci a mano le <b>correnti di guasto presunte</b> e le tenute di targa del quadro. Il calcolo non dipende dal modulo cortocircuito; se vuoi, puoi copiarne i risultati con il pulsante.</p>
     <div class="subh">Correnti di guasto presunte</div>
     <div class="grid3">
@@ -1118,7 +1143,7 @@ details.adv>.in{margin-top:10px}
     <div id="checks"></div>
     <hr class="sep">
     <div class="subh">Esenzione dalla verifica di cc (IEC 61439-1 §10.11.2)</div>
-    <p class="hint" style="margin:-2px 0 10px">La verifica di tenuta al cortocircuito <b>non è richiesta</b> se la tenuta dichiarata del quadro (I<sub>cw</sub> oppure I<sub>cc</sub>) non supera <b>10 kA</b> efficaci, o se a monte c'è un dispositivo limitatore (SCPD) la cui corrente di picco lasciata passare (cut-off) alla corrente presunta è ≤ <b>17 kA</b>. Casi ulteriori per i circuiti ausiliari (trasformatori ≤ 10 kVA con U<sub>n</sub> ≥ 110 V, o ≤ 1,6 kVA con U<sub>n</sub> &lt; 110 V, u<sub>k</sub> ≥ 4 %).</p>
+    <p class="hint" style="margin:-2px 0 10px">La verifica di tenuta al cortocircuito <b>non è richiesta</b> se la tenuta dichiarata del quadro (I<sub>cw</sub> oppure I<sub>cc</sub>) non supera <b>10 kA</b> efficaci, o se a monte c'è un dispositivo limitatore (SCPD) la cui corrente di picco lasciata passare (cut-off) alla corrente presunta è ≤ <b>17 kA</b>. Casi ulteriori per i circuiti ausiliari (trasformatori ≤ 10 kVA con U<sub>n</sub> ≥ 110 V, o ≤ 1,6 kVA con U<sub>n</sub> &lt; 110 V, u<sub>k</sub> ≥ 4 %) e per i circuiti protetti da convertitori di frequenza con protezione elettronica che limita il picco entro 17 kA.</p>
     <div class="grid3" style="align-items:end">
       <label class="f">Cut-off di picco SCPD <span class="u">(kA)</span><span class="tip" tabindex="0" data-tip="Corrente di picco lasciata passare (cut-off) dal dispositivo limitatore a monte, alla corrente di cortocircuito presunta (dalle curve del costruttore). Se ≤ 17 kA il circuito è esente dalla verifica di cc (§10.11.2). Lasciare 0 se non applicabile.">i</span><input type="number" id="vk_cutoff" value="" step="any"></label>
       <div class="kpi" style="grid-column:span 2"><div class="k">Esito esenzione</div><div class="v" style="font-size:13.5px"><span id="vk_exempt">—</span></div></div>
@@ -1325,7 +1350,8 @@ details.adv>.in{margin-top:10px}
       <p>Fattore n (Tab. 7): I<sub>pk</sub> = n·I, con n = 1,5/1,7/2,0/2,1/2,2 per cos φ = 0,7/0,5/0,3/0,25/0,2. Coerenza di targa: I<sub>pk</sub> ≥ n·I<sub>cw</sub>.</p>
       <p>Energia passante: I²t = I²·t; verifica termica cavi K²S² ≥ I²t.</p>
       <p>Grandezze collegate: I<sub>pk</sub> = n·I<sub>cc</sub>; I²t = I<sub>cc</sub>²·t; I<sub>cw</sub> = √(I²t/t<sub>cw</sub>) = I<sub>cc</sub>·√(t/t<sub>cw</sub>).</p>
-      <p>Esenzione dalla verifica (§10.11.2): I<sub>cw</sub> o I<sub>cc</sub> ≤ 10 kA, oppure SCPD con cut-off ≤ 17 kA di picco (più i casi dei circuiti ausiliari).</p>
+      <p>Esenzione dalla verifica (§10.11.2): I<sub>cw</sub> o I<sub>cc</sub> ≤ 10 kA, oppure SCPD con cut-off ≤ 17 kA di picco (più i casi dei circuiti ausiliari e dei convertitori di frequenza con protezione elettronica).</p>
+      <p>Caratteristiche minime di un quadro dell'impianto (5.3.4-5.3.6, 8.6.1, 9.3.2). Sbarre: I<sub>pk</sub> ≥ picco lasciato passare dai dispositivi che le proteggono (quello presunto, se nessuno limita); I<sub>cw</sub>·√t<sub>cw</sub> ≥ √(I²t) lasciata passare, oppure I<sub>th</sub>·√T<sub>k</sub> senza protezione nota, con I<sub>th</sub> = I″<sub>k</sub>·√(m+1). Generale: potere di interruzione ≥ I″<sub>k</sub>. Sezionatore (8.5.3): I<sub>cw</sub> e I<sub>cm</sub> sulle sollecitazioni lasciate passare da monte. Sbarre derivate: dietro il proprio dispositivo valgono le sue sollecitazioni; il tratto non protetto le usa solo fino a 3 m e secondo la tabella 4 (8.6.4). Taglia proposta: la più piccola I<sub>cw</sub> normalizzata che copre anche il picco con n·I<sub>cw</sub>.</p>
     </div>
     <div class="fblk">
       <h4>Sicurezza — guasto a terra MT (CEI EN 50522)</h4>
@@ -1398,7 +1424,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>=1,10 a monte del trasformatore) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.30 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.31 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1439,7 +1465,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.30";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.31";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -1472,7 +1498,7 @@ const MOD_DESC={
   modCOO:"Curve tempo-corrente, di limitazione e dell'energia passante I²t di fusibili e interruttori, sugli stessi grafici, con le verifiche di ogni dispositivo e di ogni linea: potere di interruzione, sovraccarico, guasto minimo a fondo linea, portata, caduta di tensione, spunto dei motori, inserzione dei trasformatori.",
   modPMT:"Curve di intervento dei relè di massima corrente di fase (50/51) e di terra (51N, 67N) sul lato MT: più protezioni in cascata per la selettività, limiti comunicati dal distributore, inserzione e tenuta dei trasformatori.",
   modMT:"Verifica dell'impianto di terra sul lato di media tensione (CEI EN 50522): corrente verso terra, tensione totale di terra UE e confronto con la tensione di contatto ammissibile UTp.",
-  modVK:"Tenuta al cortocircuito dei quadri elettrici (IEC 61439): le correnti di guasto presunte a confronto con le tenute di targa Icw, Ipk e Icc. Modulo autonomo: i valori si scrivono a mano o si copiano dal calcolo di cortocircuito.",
+  modVK:"Cortocircuito dei quadri elettrici (CEI EN IEC 61439-1). Per i quadri messi nello schema: le caratteristiche minime di generale, sbarre principali e derivate, con le taglie e gli interruttori proposti. Sotto, la verifica con i dati di targa Icw, Ipk e Icc, scritti a mano o presi da un punto dell'impianto.",
   modLP:"Valutazione del rischio da fulmine di una struttura (CEI EN IEC 62305-2): rischio e frequenza di danno di ogni zona a confronto con i valori tollerabili, per stabilire se la protezione è necessaria.",
   modREL:"Relazioni rapide tra le grandezze di corrente, senza rifare il calcolo di rete: Icc, I²t e Icw; picco ip da I″k e R/X; Ipk, Icc e Icw dei quadri.",
   modIMP:"I dati dell'impianto in esame: sorgente, trasformatori, linee, dispositivi di protezione e motori, collegati in sequenza. Sono gli stessi che si aprono dallo schema dell'impianto." };
@@ -1653,11 +1679,13 @@ function schDraw(){ const box=$("schBody"); if(!box||!SCH_SY.cardGrid) return;
   const P=(CC_ST&&CC_ST.pts)||[], devs=schDevs(), L='<div class="sl"></div>', V=u=>u>=1000?fusNum(u/1000)+" kV":fusNum(u)+" V";
   const mots=$("onMot").checked?[...document.querySelectorAll("#motList .mot-row")].map((r,i)=>{ const q=k=>r.querySelector(`[data-k=${k}]`), n=r.querySelector("input[type=number]"); return {i,pos:parseInt(q("pos")?q("pos").value:"",10),nome:(q("desc")&&q("desc").value)||"Motore",det:n&&n.value?n.value+" kW":""}; }):[];
   const lastPt=P.length-1; mots.forEach(m=>{ if(isNaN(m.pos)) m.pos=lastPt; });
+  const quads=quadRows().map(q=>{ const st=QUAD_ST.find(x=>x.i===q.i); return {i:q.i,pos:q.pos,nome:q.nome,gdev:q.gen==="cb"?q.gdev:"",det:q.gen==="sez"?"generale: sezionatore":(q.gen==="no"?"arrivo sulle sbarre":(q.gdev?"generale: "+(q.gdev[0]==="c"?"interruttore ":"fusibile ")+q.gdev.slice(-1):"generale da scegliere")),ok:st?st.ok:null}; });
   const trs=$("onTr").checked?[...document.querySelectorAll("#trList .tr-branch")]:[], rows=$("onCab").checked?readCables(false).rows:[], dom=document.querySelectorAll("#cableList .cable-row");
   let h="", un=null, first=true; const put=x=>{ h+=(first?"":L)+x; first=false; }, lvl=u=>{ if(u>0&&u!==un){ h+=`<div class="slv">${V(u)}</div>`; un=u; first=true; } };
   let af="src"; const one=trs.length===1, AF=schPtAf(), KC=schChain().c.length>1?1:0;   // KC: nella catena c'è più di un oggetto, quindi si può spostare   // af: l'oggetto della catena che precede il punto (dove finisce ciò che si lascia cadere lì)
-  const after=i=>{ devs.filter(d=>d.pt===i).forEach(d=>{ put(schNode({card:d.card,hl:1,drag:1,nome:d.nome,det:d.det,act:`dev:${d.p}:${d.s}`,col:d.col,ok:d.ok,pt:i,af}));
-      put(`<div class="sp spd" role="button" tabindex="0" data-pt="${i}" data-af="${af}" title="Dopo il dispositivo la corrente è la stessa del punto P${i+1}; il picco è quello che lascia passare. Un clic per aggiungere qui un altro oggetto."><span>P${i+1}</span><b>${d.aft}</b></div>`); });
+  const after=i=>{ const Q=quads.filter(q=>q.pos===i), isG=d=>Q.some(q=>q.gdev===d.p+":"+d.s), here=devs.filter(d=>d.pt===i), one=d=>{ put(schNode({card:d.card,hl:1,drag:1,nome:d.nome,det:d.det,act:`dev:${d.p}:${d.s}`,col:d.col,ok:d.ok,pt:i,af}));
+      put(`<div class="sp spd" role="button" tabindex="0" data-pt="${i}" data-af="${af}" title="Dopo il dispositivo la corrente è la stessa del punto P${i+1}; il picco è quello che lascia passare. Un clic per aggiungere qui un altro oggetto."><span>P${i+1}</span><b>${d.aft}</b></div>`); };
+    here.filter(isG).forEach(one); Q.forEach(q=>put(schNode({card:"cardQuad",hl:1,drag:1,nome:q.nome,det:q.det,act:"quad:"+q.i,ok:q.ok,pt:i,af}))); here.filter(d=>!isG(d)).forEach(one);
     mots.filter(m=>m.pos===i).forEach(m=>{ h+=`<div class="slat">${schNode({card:"cardMot",hl:1,drag:1,nome:m.nome,det:m.det,act:"mot:"+m.i,pt:i,af})}</div>`; }); };
   let trDone=false; const trNode=i=>{ if(trDone||!trs.length) return; trDone=true;
     if(one){ const g=k=>trs[0].querySelector(`[data-k=${k}]`).value; put(schNode({card:"cardTr",hl:1,drag:KC,nome:g("desc")||"Trasformatore",det:`${g("S")} kVA · ${fusNum((parseFloat(g("uhv"))||0)/1000)}/${fusNum((parseFloat(g("ulv"))||0)/1000)} kV · ${g("uk")} %`,act:"tr:0",pt:i,af})); }
@@ -1686,6 +1714,7 @@ function schObj(a){ const k=a.split(":")[0], x=a.slice(k.length+1), trs=document
     return {card:"cardCab",el,nome:cabuNm(x)+(x!=="rete"&&trs.length>1?" · «"+nmT(t)+"»":"")}; }
   if(k==="dev"){ const [p,sl]=x.split(":"); return {card:p==="fu"?"cardFus":"cardCb",el:$(p+"_row"+sl),nome:(p==="fu"?"Fusibile ":"Interruttore ")+sl}; }
   if(k==="mot"){ const el=document.querySelectorAll("#motList .mot-row")[+x]; return {card:"cardMot",el,nome:el?(el.querySelector("[data-k=desc]").value||"Motore"):"Motore"}; }
+  if(k==="quad"){ const el=document.querySelectorAll("#quadList .quad-row")[+x]; return {card:"cardQuad",el,nome:el?(el.querySelector("[data-k=desc]").value||"Quadro"):"Quadro"}; }
   return null; }
 // mostra nel riquadro un solo oggetto (el) oppure tutta la scheda (el nullo)
 function drOne(el,o){ const d=$("drawer"); d.querySelectorAll(".dr-sel").forEach(e=>e.classList.remove("dr-sel"));
@@ -1708,7 +1737,7 @@ function schPtAf(){ const P=(CC_ST&&CC_ST.pts)||[], rows=$("onCab").checked?read
    catena); schRehang() lo rimette dopo l'ultimo di quegli oggetti che c'è ancora. ali: oggetto di prima → oggetto di adesso, per i cavi
    che hanno cambiato posizione. */
 function schHold(){ const AF=schPtAf(), rows=[...document.querySelectorAll("#cableList .cable-row")], id=k=>k.slice(0,2)==="v:"?rows[+k.slice(2)]:k, o=[];
-  document.querySelectorAll("select[id^=fu_pt],select[id^=cb_pt],#motList .mot-row [data-k=pos]").forEach(e=>{ const i=parseInt(e.value,10); if(e.dataset.k==="pos"&&e.selectedIndex===e.options.length-1) return; if(isNaN(i)||AF[i]==null) return;
+  document.querySelectorAll("select[id^=fu_pt],select[id^=cb_pt],#motList .mot-row [data-k=pos],#quadList .quad-row [data-k=pos]").forEach(e=>{ const i=parseInt(e.value,10); if(e.dataset.k==="pos"&&e.selectedIndex===e.options.length-1) return; if(isNaN(i)||AF[i]==null) return;
     const path=[]; for(let j=0;j<=i;j++){ const x=id(AF[j]); if(x!=null&&path[path.length-1]!==x) path.push(x); } o.push({e,path}); }); return o; }
 function schRehang(held,ali){ const AF=schPtAf(), rows=[...document.querySelectorAll("#cableList .cable-row")]; let ch=false;
   const key=x=>{ if(ali&&ali.has(x)) x=ali.get(x); if(x==null) return null; if(typeof x==="string") return x; const i=rows.indexOf(x); return i<0?null:"v:"+i; };
@@ -1725,7 +1754,7 @@ function schChain(){ const trs=$("onTr").checked?[...document.querySelectorAll("
 // posto nella catena dell'oggetto scritto come azione dello schema («cab:rete», «cab:p:3», «cab:v:1», «tr:0»); vuoto se non ne fa parte
 function schKey(a,K){ const k=a.split(":")[0], x=a.slice(k.length+1); if(k==="tr") return K.one?"tr":""; if(k!=="cab") return "";
   if(x==="rete") return "rete"; if(x[0]==="v") return x; return K.one&&x.slice(2)===String(K.id)?x[0]:""; }
-function schCanMove(a){ if(!a) return false; const k=a.split(":")[0]; if(k==="dev"||k==="mot") return true; const K=schChain(), q=schKey(a,K); return !!q&&K.c.indexOf(q)>=0&&K.c.length>1; }
+function schCanMove(a){ if(!a) return false; const k=a.split(":")[0]; if(k==="dev"||k==="mot"||k==="quad") return true; const K=schChain(), q=schKey(a,K); return !!q&&K.c.indexOf(q)>=0&&K.c.length>1; }
 function schMove(a,af){ const K=schChain(), key=schKey(a,K), c=K.c.slice(), i=c.indexOf(key); if(!key||i<0||key===af) return;
   if(SCH_MSG){ SCH_MSG=false; $("allMsg").hidden=true; }
   c.splice(i,1); const j=af==="src"?0:c.indexOf(af)+1; if(af!=="src"&&j<=0) return; c.splice(j,0,key); if(c.join()===K.c.join()) return;
@@ -1752,6 +1781,7 @@ function schMove(a,af){ const K=schChain(), key=schKey(a,K), c=K.c.slice(), i=c.
 function schAddAt(k,at,act){ const set=e=>{ if(!e||![...e.options].some(q=>q.value===String(at.pt))) return; e.value=String(at.pt); if(e.dataset.k==="pos") e.dataset.want=String(at.pt); e.dispatchEvent(new Event("input",{bubbles:true})); e.dispatchEvent(new Event("change",{bubbles:true})); recompute(); };
   if(k==="cb"||k==="fu"){ recompute(); set($(k+"_pt"+act.slice(-1))); return act; }
   if(k==="mot"){ recompute(); const r=[...document.querySelectorAll("#motList .mot-row")].pop(); if(r) set(r.querySelector("[data-k=pos]")); return act; }
+  if(k==="quad"){ recompute(); const r=[...document.querySelectorAll("#quadList .quad-row")].pop(); if(r) set(r.querySelector("[data-k=pos]")); return act; }
   if(k!=="cab") return act;
   const was={}, prev=SCH_SEL; cabuAll().forEach(x=>{ was[x.pos]=x.on; }); if(SCH_MSG) $("allMsg").hidden=true; SCH_SEL=act; SCH_MSG=false; schMove(act,at.af);
   if(SCH_MSG){ const r=[...document.querySelectorAll("#cableList .cable-row")].pop(), held=schHold(); if(r){ r.remove(); recompute(); schRehang(held); } SCH_SEL=prev; return "none"; }   // posto non ammesso dal calcolo: il messaggio dice perché
@@ -1761,36 +1791,38 @@ function schAddAt(k,at,act){ const set=e=>{ if(!e||![...e.options].some(q=>q.val
 function schDrop(a,pt,af){ const k=a.split(":")[0], x=a.slice(k.length+1), set=(e,v)=>{ if(!e||![...e.options].some(q=>q.value===String(v))) return; e.value=String(v); e.dispatchEvent(new Event("input",{bubbles:true})); e.dispatchEvent(new Event("change",{bubbles:true})); };
   if(k==="dev"){ const [p,sl]=x.split(":"); set($(p+"_pt"+sl),pt); recompute(); }
   else if(k==="mot"){ const r=document.querySelectorAll("#motList .mot-row")[+x]; if(r) set(r.querySelector("[data-k=pos]"),pt); recompute(); }
+  else if(k==="quad"){ const r=document.querySelectorAll("#quadList .quad-row")[+x]; if(r) set(r.querySelector("[data-k=pos]"),pt); recompute(); }
   else schMove(a,af); }
 // un posto più su (dir −1) o più giù (dir +1): le frecce della finestra, per chi non trascina
 function schStep(a,dir){ const k=a.split(":")[0], x=a.slice(k.length+1), opt=e=>{ if(!e) return; const o=[...e.options].filter(q=>!q.disabled), i=o.findIndex(q=>q.value===e.value)+dir; if(i<0||i>=o.length) return; e.value=o[i].value; e.dispatchEvent(new Event("input",{bubbles:true})); e.dispatchEvent(new Event("change",{bubbles:true})); recompute(); };
   if(k==="dev"){ const [p,sl]=x.split(":"); opt($(p+"_pt"+sl)); }
   else if(k==="mot"){ const r=document.querySelectorAll("#motList .mot-row")[+x]; if(r) opt(r.querySelector("[data-k=pos]")); }
+  else if(k==="quad"){ const r=document.querySelectorAll("#quadList .quad-row")[+x]; if(r) opt(r.querySelector("[data-k=pos]")); }
   else { const K=schChain(), key=schKey(a,K), i=K.c.indexOf(key), j=i+dir; if(i<0||j<0||j>=K.c.length) return; schMove(a,dir<0?(j===0?"src":K.c[j-1]):K.c[j]); }
   const b=$("drTit").querySelector(`[data-mv="${dir}"]`); if(b) b.focus(); }
-function schInit(){ document.querySelectorAll("#railSy button[data-card]").forEach(b=>{ SCH_SY[b.dataset.card]=b.querySelector("svg").outerHTML; });
+function schInit(){ SCH_X.cardQuad=SCH_X.quadro; document.querySelectorAll("#railSy button[data-card]").forEach(b=>{ SCH_SY[b.dataset.card]=b.querySelector("svg").outerHTML; });
   let AT=null;   // punto scelto con un clic sulla sua voce: l'oggetto aggiunto subito dopo si aggancia lì
-  const menu=$("schMenu"), add=$("schAdd"), shut=()=>{ menu.hidden=true; add.setAttribute("aria-expanded","false"); AT=null; $("schMenuAt").hidden=true; menu.querySelector("[data-add=tr]").hidden=false; };
+  const menu=$("schMenu"), add=$("schAdd"), shut=()=>{ menu.hidden=true; add.setAttribute("aria-expanded","false"); AT=null; $("schMenuAt").hidden=true; menu.querySelector("[data-add=tr]").hidden=false; menu.querySelector("[data-add=quad]").hidden=false; };
   menu.querySelectorAll("button").forEach(b=>{ b.innerHTML=schSym(b.dataset.sy,18)+"<span>"+b.textContent+"</span>"+(b.dataset.add?"":"<span class=\"tag\">in arrivo</span>"); });
   add.addEventListener("click",e=>{ e.stopPropagation(); const o=menu.hidden; menu.hidden=!o; add.setAttribute("aria-expanded",String(o)); });
   document.addEventListener("click",e=>{ if(!menu.hidden&&!e.target.closest("#schMenu")) shut(); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!menu.hidden) shut(); });
-  const ADD={tr:["onTr","addTr","cardTr"],cab:["onCab","addCable","cardCab"],cb:["onCb","cb_add","cardCb"],fu:["onFus","fu_add","cardFus"],mot:["onMot","addMot","cardMot"]};
+  const ADD={tr:["onTr","addTr","cardTr"],cab:["onCab","addCable","cardCab"],cb:["onCb","cb_add","cardCb"],fu:["onFus","fu_add","cardFus"],mot:["onMot","addMot","cardMot"],quad:["onQuad","addQuad","cardQuad"]};
   menu.addEventListener("click",e=>{ const b=e.target.closest("button[data-add]"); if(!b) return; const at=AT; shut(); const [tog,btn,card]=ADD[b.dataset.add], t=$(tog);
     // scheda non inclusa che ha già le sue righe: basta includerla, senza aggiungerne un'altra
-    const had=$(card).querySelectorAll(".tr-branch,#cableList .cable-row,.devrow,.mot-row").length, off=t&&!t.checked;
+    const had=$(card).querySelectorAll(".tr-branch,#cableList .cable-row,.devrow,.mot-row,.quad-row").length, off=t&&!t.checked;
     if(off){ t.checked=true; t.dispatchEvent(new Event("change",{bubbles:true})); }
     if(b.dataset.add==="cab"){ const ap=document.querySelector("[data-addpos]"), r=document.querySelector("#cableList .cable-row[data-auto]"); if(ap) ap.value="valle";   // dallo schema si aggiunge sempre una linea a valle
       if(off&&r) cabPutAll(r,Object.assign(cabNewDef("valle"),{desc:r.querySelector("[data-k=desc]").value})); }   // la linea iniziale mai toccata prende il tipo adatto alla tensione di adesso
     if(!(off&&had)) $(btn).click();
-    const c=$(card), l=[...c.querySelectorAll(".tr-branch,#cableList .cable-row,.devrow,.mot-row")].pop(), k=b.dataset.add;
-    let act=!l?"card:"+card:k==="tr"?"tr:"+(c.querySelectorAll(".tr-branch").length-1):k==="cab"?"cab:v:"+(c.querySelectorAll("#cableList .cable-row").length-1):k==="mot"?"mot:"+(c.querySelectorAll(".mot-row").length-1):"dev:"+k+":"+l.id.slice(-1);
+    const c=$(card), l=[...c.querySelectorAll(".tr-branch,#cableList .cable-row,.devrow,.mot-row,.quad-row")].pop(), k=b.dataset.add;
+    let act=!l?"card:"+card:k==="tr"?"tr:"+(c.querySelectorAll(".tr-branch").length-1):k==="cab"?"cab:v:"+(c.querySelectorAll("#cableList .cable-row").length-1):k==="mot"?"mot:"+(c.querySelectorAll(".mot-row").length-1):k==="quad"?"quad:"+(c.querySelectorAll(".quad-row").length-1):"dev:"+k+":"+l.id.slice(-1);
     if(at&&l) act=schAddAt(k,at,act);
     schAct(act); });
   const body=$("schBody");
   body.addEventListener("click",e=>{ const g=e.target.closest("[data-pg]"); if(g){ SCH_PG=Math.max(0,SCH_PG+parseInt(g.dataset.pg,10)); schDraw(); return; } const n=e.target.closest("[data-sch]"); if(n){ schAct(n.dataset.sch); return; }
     const sp=e.target.closest(".sp[data-pt]"); if(!sp) return; e.stopPropagation();   // clic su un punto: il menù «Aggiungi» si apre per agganciare lì il prossimo oggetto
-    AT={pt:parseInt(sp.dataset.pt,10),af:sp.dataset.af}; const h=$("schMenuAt"); h.textContent="Aggiungi nel punto "+sp.querySelector("span").textContent; h.hidden=false; menu.querySelector("[data-add=tr]").hidden=true; menu.hidden=false; add.setAttribute("aria-expanded","true"); $("rail").scrollTop=0; const f=menu.querySelector("button[data-add]"); if(f) f.focus(); });
+    AT={pt:parseInt(sp.dataset.pt,10),af:sp.dataset.af}; const h=$("schMenuAt"); h.textContent="Aggiungi nel punto "+sp.querySelector("span").textContent; h.hidden=false; menu.querySelector("[data-add=tr]").hidden=true; { const pp=ccP(AT.pt); menu.querySelector("[data-add=quad]").hidden=!!(pp&&pp.Un>1000); } menu.hidden=false; add.setAttribute("aria-expanded","true"); $("rail").scrollTop=0; const f=menu.querySelector("button[data-add]"); if(f) f.focus(); });
   body.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".sp[data-pt]")){ e.preventDefault(); e.target.click(); } });
   $("drawer").addEventListener("click",e=>{ const m=e.target.closest("[data-mv]"); if(m&&SCH_SEL){ schStep(SCH_SEL,parseInt(m.dataset.mv,10)); return; } if(e.target.closest("#drAll")){ SCH_SEL=""; drOne(null); schDraw(); } });
   // trascinamento: linee, dispositivi e motori si lasciano su un punto dello schema
@@ -2944,7 +2976,7 @@ function recompute(){
   computeMT();
   computeFus();
   computeCb();
-  ccCond(); ccTable();   // corrente condizionata dai dispositivi: serve la loro posizione, poi la tabella dei punti si ridisegna
+  ccCond(); ccTable(); quadCompute();   // corrente condizionata dai dispositivi: serve la loro posizione, poi la tabella dei punti si ridisegna
   computeChecks();   // di nuovo: il quadro può essere derivato da un fusibile o da un interruttore appena calcolati
   computePMT();
   schDraw();   // lo schema laterale: dopo i calcoli, con punti, dispositivi ed esiti aggiornati
@@ -3102,6 +3134,134 @@ function computeI2t(){
 
 /* ======================== 7 · MODULO VERIFICA CORTOCIRCUITO QUADRI (IEC 61439) ========================
    Tenuta al cortocircuito del quadro: picco, termica, tenuta propria e condizionata. */
+/* ---------- QUADRI ELETTRICI (bassa tensione) ----------
+   Un quadro è collegato a un punto dell'impianto, il suo arrivo. Dentro: il generale (un interruttore o un fusibile dell'impianto messo nello
+   stesso punto, un sezionatore, oppure nessuno), le sbarre principali e fino a tre sbarre derivate. Dal punto e dai dispositivi si ricavano
+   le caratteristiche minime di cortocircuito di ogni parte (CEI EN IEC 61439-1: 5.3.4-5.3.6, 8.5.3, 8.6.1, 8.6.4, 9.3.2, 10.11.2);
+   accanto al minimo, il valore scelto e l'esito. QUAD_ST: un elemento per quadro, con le righe mostrate nel modulo Verifica quadro. */
+let quadSeq=0, QUAD_ST=[];
+const QUAD_ND=3, QUAD_STD=[6,10,15,20,25,35,50,65,80,100,120,150];   // taglie di Icw (kA per 1 s) tra cui proporre
+function quadRow(def={}){ quadSeq++; const id=quadSeq, d=document.createElement("div"); d.className="quad-row"; d.dataset.id=id;
+  const v=(k,x)=>def[k]!=null?def[k]:x, tip=t=>`<span class="tip" tabindex="0" data-tip="${t}">i</span>`,
+    n=(k,lab,t,x)=>`<label class="f">${lab}${tip(t)}<input type="number" data-k="${k}" value="${v(k,x==null?"":x)}" step="any"></label>`,
+    dev=(k,lab,t)=>`<label class="f qdd">${lab}${tip(t)}<select data-k="${k}" class="qdev"><option value="">da scegliere</option>${["cb","fu"].map(p=>"ABCDEFGH".split("").map(s=>`<option value="${p}:${s}" hidden disabled>${p==="cb"?"Interruttore":"Fusibile"} ${s}</option>`).join("")).join("")}</select></label>`,
+    T_ICW="Corrente ammissibile di breve durata scelta (di targa). Vuota: resta il minimo richiesto, con la taglia proposta.", T_TCW="Durata a cui è riferita la corrente di breve durata scelta. Il confronto si fa a energia I²t costante, fino a 3 s (9.3.2).", T_IPK="Corrente di picco ammissibile scelta (di targa). Vuota: resta il minimo richiesto.";
+  let der=""; for(let j=1;j<=QUAD_ND;j++) der+=`<div class="qsub qder" data-j="${j}"><div class="subh">Sbarre derivate ${j}</div>
+      <label class="f">Nome<input type="text" data-k="d${j}n" value="${escH(String(v("d"+j+"n","Sbarre derivate "+j)))}"></label>
+      <label class="f">Alimentazione${tip("Dietro il suo interruttore o fusibile: bastano le sollecitazioni che quel dispositivo lascia passare. Dalle sbarre principali con tratto fino a 3 m: valgono le sollecitazioni ridotte dal dispositivo di partenza più grande, solo se il tratto è posato secondo la tabella 4 (8.6.4). Dalle sbarre principali: stessa tenuta delle principali.")}<select data-k="d${j}t"><option value="dev">dietro il suo interruttore o fusibile</option><option value="dir3">dalle principali, tratto fino a 3 m</option><option value="dir">dalle principali</option></select></label>
+      ${dev("d"+j+"d","Dispositivo","Interruttore o fusibile dell'impianto, nello stesso punto del quadro, che protegge queste sbarre; per il tratto fino a 3 m, il dispositivo di partenza più grande.")}
+      ${n("d"+j+"Icw","I<sub>cw</sub> <span class='u'>(kA)</span>",T_ICW)}${n("d"+j+"tcw","t<sub>cw</sub> <span class='u'>(s)</span>",T_TCW,1)}${n("d"+j+"Ipk","I<sub>pk</sub> <span class='u'>(kA)</span>",T_IPK)}</div>`;
+  d.innerHTML=`
+    <label class="f">Nome<input type="text" data-k="desc" value="${escH(String(v("desc","Quadro "+id)))}"></label>
+    <label class="f">Posizione${tip("Punto dell'impianto a cui arriva la linea del quadro: da lì vengono la corrente di cortocircuito, il picco e quanto lasciano passare i dispositivi a monte. Solo punti in bassa tensione.")}<select data-k="pos" class="ccpt"></select></label>
+    ${n("InA","I<sub>nA</sub> <span class='u'>(A)</span>","Corrente nominale del quadro (CEI EN IEC 61439-1, 5.3.1). Serve a proporre l'interruttore generale dalla banca dati e a controllare la corrente nominale del generale.")}
+    <label class="f qg">Generale${tip("Che cosa c'è sull'arrivo. Interruttore o fusibile: un dispositivo dell'impianto messo nello stesso punto, che protegge le sbarre. Sezionatore: non interrompe il guasto, contano i dispositivi a monte. Nessuno: l'arrivo è direttamente sulle sbarre.")}<select data-k="gen"><option value="cb">interruttore o fusibile</option><option value="sez">sezionatore</option><option value="no">nessuno</option></select></label>
+    <button class="del" title="elimina">✕</button>
+    <div class="qsub qgcb">${dev("gdev","Dispositivo generale","Interruttore o fusibile dell'impianto che fa da generale: va messo nello stesso punto del quadro. «da scegliere»: Verifica quadro indica il potere di interruzione minimo e propone gli interruttori della banca dati.")}</div>
+    <div class="qsub qgsez"><div class="subh">Sezionatore generale</div>
+      ${n("sIn","I<sub>n</sub> <span class='u'>(A)</span>","Corrente nominale del sezionatore scelto (CEI EN IEC 60947-3).")}${n("sIcw","I<sub>cw</sub> <span class='u'>(kA)</span>","Corrente ammissibile di breve durata del sezionatore scelto. Vuota: resta il minimo richiesto.")}${n("stcw","t<sub>cw</sub> <span class='u'>(s)</span>",T_TCW,1)}${n("sIcm","I<sub>cm</sub> <span class='u'>(kA)</span>","Potere di chiusura in cortocircuito del sezionatore scelto (valore di picco). Vuoto: resta il minimo richiesto.")}</div>
+    <div class="qsub qbar"><div class="subh">Sbarre principali</div>
+      ${n("bIcw","I<sub>cw</sub> <span class='u'>(kA)</span>",T_ICW)}${n("btcw","t<sub>cw</sub> <span class='u'>(s)</span>",T_TCW,1)}${n("bIpk","I<sub>pk</sub> <span class='u'>(kA)</span>",T_IPK)}${n("tk","T<sub>k</sub> senza protezione <span class='u'>(s)</span>","Tempo di guasto da considerare quando nessun interruttore o fusibile dello schema protegge le sbarre (per esempio con la sola protezione di media tensione a monte). Con un dispositivo noto vale l'energia che lascia passare.",1)}</div>
+    ${der}
+    <div class="qbtn"><button type="button" class="rowbtn" data-q="more">+ sbarre derivate</button><button type="button" class="rowbtn" data-q="less">− togli le ultime</button><input type="hidden" data-k="nd" value="${v("nd",0)}"></div>`;
+  d.querySelector(".del").onclick=()=>{ d.remove(); recompute(); };
+  d.querySelector("[data-k=gen]").value=["cb","sez","no"].indexOf(def.gen)>=0?def.gen:"cb";
+  for(let j=1;j<=QUAD_ND;j++) if(def["d"+j+"t"]) d.querySelector(`[data-k=d${j}t]`).value=def["d"+j+"t"];
+  d.addEventListener("input",()=>quadVis(d));
+  d.querySelector(".qbtn").addEventListener("click",e=>{ const b=e.target.closest("button[data-q]"); if(!b) return; const h=d.querySelector("[data-k=nd]"), k=(parseInt(h.value,10)||0)+(b.dataset.q==="more"?1:-1); h.value=Math.max(0,Math.min(QUAD_ND,k)); quadVis(d); recompute(); });
+  $("quadList").appendChild(d); quadVis(d); return d; }
+// mostra solo i campi che servono: generale secondo il tipo, sbarre derivate fino al numero scelto
+function quadVis(d){ const g=d.querySelector("[data-k=gen]").value, nd=Math.max(0,Math.min(QUAD_ND,parseInt(d.querySelector("[data-k=nd]").value,10)||0));
+  d.querySelector(".qgcb").hidden=g!=="cb"; d.querySelector(".qgsez").hidden=g!=="sez";
+  d.querySelectorAll(".qder").forEach(e=>{ const j=+e.dataset.j; e.hidden=j>nd; e.querySelector(".qdd").hidden=e.querySelector(`[data-k=d${j}t]`).value==="dir"; });
+  d.querySelector("[data-q=less]").hidden=nd<1; d.querySelector("[data-q=more]").hidden=nd>=QUAD_ND; }
+// elenchi dei dispositivi: solo quelli dell'impianto messi nel punto del quadro (quello già scelto resta visibile, con l'avviso)
+function quadDevFill(d,pos){ const gk=d.querySelector("[data-k=gen]").value==="cb"?d.querySelector("[data-k=gdev]").value:"";   // il generale non è tra i dispositivi delle sbarre derivate
+  d.querySelectorAll("select.qdev").forEach(sel=>{ [...sel.options].forEach(o=>{ if(!o.value) return; const [p,s]=o.value.split(":"), e=$(p+"_pt"+s), on=!!e&&DEV[p].indexOf(s)>=0&&$("on"+(p==="fu"?"Fus":"Cb")).checked, here=on&&parseInt(e.value,10)===pos&&(sel.dataset.k==="gdev"||o.value!==gk), cur=sel.value===o.value;
+    const nm=on?((($(p+"_nm"+s)||{}).value)||"").trim():"", t=(p==="cb"?"Interruttore ":"Fusibile ")+s+(nm?" · "+nm:"")+(here?"":(on?" (in un altro punto)":" (non c'è)"));
+    if(o.textContent!==t) o.textContent=t; o.hidden=!(here||cur); o.disabled=!(here||cur); }); }); }
+function quadRows(){ if(!$("onQuad")||!$("onQuad").checked) return []; const P=(CC_ST&&CC_ST.pts)||[];
+  return [...document.querySelectorAll("#quadList .quad-row")].map((d,i)=>{ const g=k=>{ const e=d.querySelector(`[data-k="${k}"]`); return e?e.value:""; }, f=k=>{ const x=parseFloat(g(k)); return isFinite(x)?x:0; };
+    let pos=parseInt(g("pos"),10); if(isNaN(pos)||pos<0||pos>=P.length) pos=P.length-1;
+    return {i,d,g,f,pos,nome:g("desc").trim()||("Quadro "+(i+1)),gen:g("gen"),gdev:g("gdev"),nd:Math.max(0,Math.min(QUAD_ND,parseInt(g("nd"),10)||0))}; }); }
+// fattore m (effetto termico della componente continua, IEC 60909-0) per la durata Tk
+function quadM(Tk,kap,f){ const a=Math.log(Math.max(kap-1,1e-9)); if(!(Tk>0)||!(a<0)) return 0; const x=2*f*Tk*a; return (Math.exp(2*x)-1)/x; }
+// taglia normalizzata subito sopra i minimi: la più piccola Icw che copre la tenuta termica e, con il suo picco n·Icw (tabella 7), anche il picco
+function quadStd(icw1,ipk){ for(const s of QUAD_STD){ const n=nFactor(s*1000).n; if(s*1000>=icw1-0.5&&n*s*1000>=ipk-0.5) return {Icw:s,Ipk:+(n*s).toFixed(1),n}; } return null; }
+/* Sollecitazioni su una parte del quadro: si parte da quanto arriva nel punto (già condizionato dai dispositivi a monte) e si applicano
+   in serie i dispositivi L che proteggono quella parte. Senza energia nota vale I″k per il tempo di guasto Tk, con la componente continua. */
+function quadStress(p,L,Tk,f){ const A=p.max, mo=A.onMot&&!A.monoFault, IkM=mo?A.IkMot:0, ipM=mo?A.ipMot:0, In=A.oIk-IkM, ipn=A.oIp-ipM, c=p.cond;
+  let pk=c?Math.min(ipn,c.ip-ipM):ipn, by=c&&c.lim?c.by.slice():[], e=c&&c.e!=null?c.e:null, eby=e!=null?"dai dispositivi a monte":"";
+  L.forEach(dv=>{ const x=dv.cut(In,ipn); if(x!=null&&x<pk){ pk=x; by=[dv.nm]; } const y=dv.e(In); if(y!=null&&(e==null||y<e)){ e=y; eby=(dv.fam==="fu"?"dal ":"dall'")+dv.nm; } });
+  const lim=pk<ipn*0.999, Ipk=pk+ipM; let Icw1, why2;
+  if(e!=null){ Icw1=Math.sqrt(e); why2=`energia lasciata passare ${eby}: I²t = ${fusFmtE(e)}`; }
+  else { const m=quadM(Tk,A.oIp/(Math.SQRT2*A.oIk),f), Ith=A.oIk*Math.sqrt(m+1); Icw1=Ith*Math.sqrt(Math.min(Tk,3)); why2=`nessun dispositivo dello schema protegge questa parte: I″<sub>k</sub> per il tempo di guasto T<sub>k</sub> = ${fusNum(Tk)} s (I<sub>th</sub> ${kA(Ith)} kA)`; }
+  return {Ipk,Icw1,lim,e,by,ex:lim&&Ipk<=17000,why2,
+    why1:lim?`picco lasciato passare ${by.map(x=>(/^fus/.test(x)?"dal ":"dall'")+x).join(" e ")}`+(ipM>0?", più il contributo dei motori":""):"picco presunto: nessun dispositivo lo limita"}; }
+// interruttori scatolati e aperti della banca dati che rispettano i minimi, dal più piccolo
+function quadProp(Ik,U,InA){ const out=[];
+  CB_DB.p.forEach((p,i)=>{ const el=p[2]<0, x=el?CB_DB.xe[-p[2]-1]:CB_DB.x[p[2]], Iu=x[3]; if((x[0]!==1&&x[0]!==4)||!(Iu>=InA)||x[2]<U-0.5) return;
+    const ic=el?cbIcu(x[18],x[17],0,x[2],U):cbIcu(x[10],x[8],x[9],x[2],U); if(!ic||!(ic.v*1000>=Ik-0.5)) return; out.push({i,Iu,icu:ic.v,type:p[0],g:p[1]}); });
+  out.sort((a,b)=>a.Iu-b.Iu||a.icu-b.icu); const seen={}, res=[];
+  for(const o of out){ const k=CB_DB.g[o.g][0]+"|"+o.Iu; if(seen[k]) continue; seen[k]=1; res.push(o); if(res.length>=4) break; }   // uno per serie e taglia
+  return res; }
+function quadCompute(){ QUAD_ST=[]; const box=$("quadList"); if(!box) return; const all=[...box.querySelectorAll(".quad-row")], P=(CC_ST&&CC_ST.pts)||[];
+  all.forEach(quadVis); const Q=quadRows(); if(!Q.length||!P.length){ all.forEach(d=>quadDevFill(d,-9)); quadRender(); return; }
+  const D=ccDevs(), dev=(k,pos)=>{ const x=k?D.find(y=>y.fam+":"+y.s===k):null; return x&&x.p.kind!=="br"&&x.p.i===pos?x:null; }, f=num("freq")||50;
+  Q.forEach(q=>{ quadDevFill(q.d,q.pos); const p=P[q.pos], A=p.max, st={i:q.i,nome:q.nome,where:ccPtLbl(p),rows:[],kpi:[],ok:null}; QUAD_ST.push(st);
+    if(p.Un>1000){ st.err="Il quadro è previsto solo in bassa tensione: spostarlo su un punto fino a 1000 V."; return; }
+    if(!(A.oIk>0)){ st.err="Nel punto non c'è una corrente di cortocircuito calcolata."; return; }
+    const Ik=A.oIk, InA=q.f("InA"), Tk=q.f("tk")>0?q.f("tk"):1, pre=Q.length>1?escH(q.nome)+" · ":"", g=q.gen==="cb"?dev(q.gdev,q.pos):null, Lm=g?[g]:[];
+    const row=(l,x,s,act)=>st.rows.push({l:pre+l,x,st:s,act:act||""}), S=L=>quadStress(p,L,Tk,f), has=(v,min)=>v>0?(v>=min-0.5?"ok":"no"):"scegli", cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+    // generale
+    if(q.gen==="cb"&&g){ const cb=g.fam==="cb", icu=(cb?(g.r.b.icu&&g.r.b.icu.v)||0:g.r.f.Icn||0)*1000, In=cb?g.r.b.Iu:g.r.f.In, nm=(cb?"Interruttore ":"Fusibile ")+g.s+", "+escH(cb?g.r.b.type:g.r.f.type);
+      row(`Generale (${nm}): potere di interruzione ≥ <b>${kA(Ik)} kA</b> — scelto ${icu>0?kA(icu)+" kA":"non dichiarato"}`,"Deve interrompere la corrente presunta ai terminali di entrata (9.3.2)",icu>0?(icu>=Ik-0.5?"ok":"no"):"scegli");
+      if(InA>0) row(`Generale: corrente nominale ≥ I<sub>nA</sub> <b>${fusNum(InA)} A</b> — scelta ${fusNum(In)} A`,"",In>=InA-1e-6?"ok":"no"); }
+    else if(q.gen==="cb"){ const pr=InA>0?quadProp(Ik,p.Un,InA):[], moved=q.gdev&&!g;
+      row(`Generale: potere di interruzione ≥ <b>${kA(Ik)} kA</b>`+(InA>0?` e corrente nominale ≥ <b>${fusNum(InA)} A</b>`:""),
+        (moved?"Il dispositivo indicato come generale non è nel punto del quadro. ":"")+(pr.length?"Dalla banca dati: "+pr.map(o=>`${escH(o.type)} (${fusNum(o.Iu)} A, I<sub>cu</sub> ${fusNum(o.icu)} kA)`).join(" · "):(InA>0?"Nessun interruttore scatolato o aperto della banca dati rispetta questi minimi":"Scrivere la corrente nominale I<sub>nA</sub> del quadro per avere le proposte dalla banca dati")),"scegli",
+        pr.map(o=>`<button type="button" class="rowbtn" data-q="${q.i}" data-quse="${o.i}">usa ${escH(o.type)}</button>`).join("")); }
+    const sm=S(Lm);
+    st.kpi=[["Punto di arrivo",escH(p.id+" · "+p.name)],["Cortocircuito nel punto",kA(Ik)+" kA"],["Picco presunto",kA(A.oIp)+" kA"],["Picco sulle sbarre principali",kA(sm.Ipk)+" kA"+(sm.lim?" (limitato)":"")],["Tenuta termica richiesta",kA(sm.Icw1)+" kA per 1 s"]].map(k=>[pre+k[0],k[1]]);
+    if(q.gen==="sez"){ const s0=S([]), sIcw=q.f("sIcw")*1000, t=q.f("stcw")||1, sIcm=q.f("sIcm")*1000, sIn=q.f("sIn");
+      row(`Sezionatore: I<sub>cw</sub> ≥ <b>${kA(s0.Icw1)} kA</b> per 1 s`+(sIcw>0?` — scelta ${kA(sIcw)} kA per ${fusNum(t)} s`:""),cap(s0.why2)+". Il sezionatore non interrompe il guasto: lo protegge il dispositivo a monte (8.5.3)",has(sIcw*Math.sqrt(Math.min(t,3)),s0.Icw1));
+      row(`Sezionatore: potere di chiusura I<sub>cm</sub> ≥ <b>${kA(s0.Ipk)} kA</b>`+(sIcm>0?` — scelto ${kA(sIcm)} kA`:""),cap(s0.why1),has(sIcm,s0.Ipk));
+      if(InA>0) row(`Sezionatore: corrente nominale ≥ I<sub>nA</sub> <b>${fusNum(InA)} A</b>`+(sIn>0?` — scelta ${fusNum(sIn)} A`:""),"",sIn>0?(sIn>=InA-1e-6?"ok":"no"):"scegli"); }
+    // sbarre: picco e tenuta termica, con la taglia proposta
+    const bar=(name,s,kI,kT,kP,note)=>{ const Icw=q.f(kI)*1000, t=q.f(kT)||1, Ipk=q.f(kP)*1000, pz=quadStd(s.Icw1,s.Ipk);
+      row(`${name}: I<sub>pk</sub> ≥ <b>${kA(s.Ipk)} kA</b>`+(Ipk>0?` — scelta ${kA(Ipk)} kA`:""),cap(s.why1)+(note?". "+note:"")+(s.ex&&s!==sm?". Picco limitato entro 17 kA: per questo circuito la verifica di tenuta non è richiesta (10.11.2 b)":""),has(Ipk,s.Ipk));
+      row(`${name}: I<sub>cw</sub> ≥ <b>${kA(s.Icw1)} kA</b> per 1 s`+(Icw>0?` — scelta ${kA(Icw)} kA per ${fusNum(t)} s`:""),cap(s.why2)+(pz?`. Taglia proposta: I<sub>cw</sub> ${fusNum(pz.Icw)} kA per 1 s, I<sub>pk</sub> ${fusNum(pz.Ipk)} kA (n = ${fusNum(pz.n)})`:". Minimi oltre le taglie previste: servono valori dichiarati dal costruttore"),has(Icw*Math.sqrt(Math.min(t,3)),s.Icw1),
+        pz?`<button type="button" class="rowbtn" data-q="${q.i}" data-qad="${kI}|${kT}|${kP}" data-icw="${pz.Icw}" data-ipk="${pz.Ipk}">adotta ${fusNum(pz.Icw)} kA · ${fusNum(pz.Ipk)} kA</button>`:""); };
+    bar("Sbarre principali",sm,"bIcw","btcw","bIpk",q.gen==="cb"&&!g?"Scelto il generale i minimi possono scendere":"");
+    for(let j=1;j<=q.nd;j++){ const t=q.g("d"+j+"t"), dv=t==="dir"?null:dev(q.g("d"+j+"d"),q.pos), nm=escH(q.g("d"+j+"n").trim()||("Sbarre derivate "+j));
+      bar(nm,dv?S(Lm.concat([dv])):sm,"d"+j+"Icw","d"+j+"tcw","d"+j+"Ipk",t==="dir"?"Alimentate direttamente dalle sbarre principali: stessa tenuta (8.6.1)":(!dv?"Scegliere il dispositivo: per ora valgono i minimi delle sbarre principali":(t==="dir3"?"Tratto non protetto fino al dispositivo: vale solo se posato secondo la tabella 4 e lungo al massimo 3 m (8.6.4)":""))); }
+    // targa minima del quadro ed esenzioni dalla verifica di tenuta
+    const ex=[]; if(Ik<=10000) ex.push("con I<sub>cw</sub> o I<sub>cc</sub> dichiarata fino a 10 kA la verifica di tenuta non è richiesta (10.11.2 a)"); if(sm.ex) ex.push("picco limitato entro 17 kA: la verifica di tenuta non è richiesta (10.11.2 b)");
+    const exT=ex.length?". "+cap(ex.join("; ")):"";
+    if(g) row(`Targa minima del quadro: I<sub>cc</sub> ≥ <b>${kA(Ik)} kA</b> con il generale indicato`,"Entrata con dispositivo di protezione: si dichiara la massima corrente presunta ai terminali di entrata (9.3.2)"+exT,"min");
+    else row(`Targa minima del quadro: I<sub>cw</sub> ≥ <b>${kA(sm.Icw1)} kA</b> per 1 s e I<sub>pk</sub> ≥ <b>${kA(sm.Ipk)} kA</b>`+(p.cond?`, oppure I<sub>cc</sub> ≥ <b>${kA(Ik)} kA</b> con la protezione a monte`:""),"Entrata senza dispositivo di protezione (9.3.2)"+exT,"min");
+    const R=st.rows.filter(r=>r.st!=="min"); st.ok=R.some(r=>r.st==="no")?"no":(R.length&&R.every(r=>r.st==="ok")?"ok":null); });
+  quadRender(); }
+function quadRender(){ const box=$("vkQuad"); if(!box) return; let h="";
+  QUAD_ST.forEach(q=>{ h+=`<div class="vkq"><div class="vkqh"><b>${escH(q.nome)}</b><span class="mini">${escH(q.where)}</span><button type="button" class="rowbtn" data-qopen="${q.i}">apri il quadro</button></div>`;
+    if(q.err){ h+=`<p class="mini" style="color:var(--warn)">${q.err}</p></div>`; return; }
+    h+=`<div class="res-main">`+q.kpi.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div></div>`).join("")+`</div>`;
+    q.rows.forEach(r=>{ const b=r.st==="ok"?`<span class="badge ok">✓ ok</span>`:(r.st==="no"?`<span class="badge no">✗ no</span>`:`<span class="badge wa">${r.st==="min"?"minimo":"da scegliere"}</span>`);
+      h+=`<div class="check"><div class="lbl">${r.l}${r.x?`<span style="font-size:0"> — </span><br><span style="font-size:11.5px;color:var(--text-muted)">${r.x}</span>`:""}</div>${b}</div>`+(r.act?`<div class="vkact">${r.act}</div>`:""); });
+    h+=`</div>`; });
+  if(h) h=`<div class="subh">Quadri dell'impianto: caratteristiche minime di cortocircuito</div>`+h+`<div class="subh" style="margin-top:16px">Verifica con i dati di targa</div>`;
+  if(box.dataset.h!==h){ box.innerHTML=h; box.dataset.h=h; } box.hidden=!h; }
+// «adotta»: la taglia proposta diventa quella scelta per le sbarre
+function quadAdopt(qi,keys,icw,ipk){ const d=document.querySelectorAll("#quadList .quad-row")[qi]; if(!d) return; const k=keys.split("|"), set=(a,v)=>{ const e=d.querySelector(`[data-k="${a}"]`); if(e) e.value=v; }; set(k[0],icw); set(k[1],1); set(k[2],ipk); recompute(); }
+// «usa»: l'interruttore proposto entra nell'impianto, nel punto del quadro, e diventa il generale
+function quadUse(qi,pi){ const q=quadRows().find(x=>x.i===qi), p=CB_DB.p[pi]; if(!q||!p) return; const g=CB_DB.g[p[1]];
+  const off=!$("onCb").checked; if(off){ $("onCb").checked=true; collapse("cardCb","onCb"); }
+  const s=off&&DEV.cb.length?DEV.cb[DEV.cb.length-1]:devAdd("cb",null,true); if(!s){ recompute(); return; }
+  $("cb_ser"+s).value=g[0]; cbFillFams(s); $("cb_fam"+s).value=p[1]; cbFillSizes(s); $("cb_sel"+s).value=pi; cbFillSettings(s);
+  { const nm=$("cb_nm"+s); if(nm) nm.value="Generale "+q.nome; }
+  recompute(); const e=$("cb_pt"+s); if(e&&[...e.options].some(o=>o.value===String(q.pos))){ e.value=String(q.pos); e.dataset.prev=e.value; }
+  recompute(); const sel=q.d.querySelector("[data-k=gdev]"), o=[...sel.options].find(x=>x.value==="cb:"+s); if(o){ o.hidden=false; o.disabled=false; sel.value="cb:"+s; } recompute(); }
+
 /* ---------- verifica quadro IEC 61439 (correnti dal dispositivo o dal punto da cui è derivato, oppure a mano) ---------- */
 function computeChecks(){
   if(!$("checks")) return;
@@ -4412,7 +4572,7 @@ function cooDevHd(){ const q=COO_ST||{}, it=(q.onF||q.onC)?cooItems(FUS_PAL):[];
    tempo-corrente. Alla chiusura tutto torna dov'era. Salvataggio, apertura ed esportazioni chiudono prima il riquadro, così trovano
    le schede al loro posto. */
 let DR=null;
-const DR_TIT={cardGrid:"Sorgente di alimentazione",cardTr:"Trasformatori",cardCab:"Linee e cavi",cardFus:"Fusibili",cardCb:"Interruttori BT",cardMot:"Motori"};
+const DR_TIT={cardGrid:"Sorgente di alimentazione",cardTr:"Trasformatori",cardCab:"Linee e cavi",cardFus:"Fusibili",cardCb:"Interruttori BT",cardMot:"Motori",cardQuad:"Quadri elettrici"};
 /* La pagina resta ferma quando si apre, si cambia o si chiude il riquadro: le schede che entrano ed escono dalla pagina
    cambiano le altezze sopra la zona guardata, quindi si prende come riferimento l'elemento in alto nella vista e lo si riporta
    alla stessa altezza. Se il riferimento è una scheda che si sposta, vale il segnaposto che ne prende il posto (e viceversa). */
@@ -6140,7 +6300,7 @@ function collectModule(id){ drawerClose(true);
   const root=$(id); const sections=[];
   const title=_clean(root.querySelector('.ttl'));
   // i dati di ingresso comprendono le schede del modulo Impianto da cui il modulo legge, anche se quel modulo è chiuso
-  const inRows=[], cards={modCC:["cardGrid","cardTr","cardCab","cardMot"],modCOO:["cardFus","cardCb"],modFUS:["cardFus"],modCB:["cardCb"]}[id]||[], imp=cards.length?$("modIMP"):null, impShut=!!(imp&&imp.classList.contains("is-closed"));
+  const inRows=[], cards={modCC:["cardGrid","cardTr","cardCab","cardMot"],modCOO:["cardFus","cardCb"],modFUS:["cardFus"],modCB:["cardCb"],modVK:["cardQuad"]}[id]||[], imp=cards.length?$("modIMP"):null, impShut=!!(imp&&imp.classList.contains("is-closed"));
   if(impShut) imp.classList.remove("is-closed");
   [root].concat(cards.map(c=>$(c))).forEach(rt=>rt.querySelectorAll('label.f').forEach(lab=>{
     const inp=lab.querySelector('input,select'); if(!inp) return;
@@ -6157,7 +6317,8 @@ function collectModule(id){ drawerClose(true);
     if(seg) val=inp.placeholder;
     if(val===""&&dm&&inp.placeholder&&inp.placeholder!=="—"&&inp.type==="number") val="dal punto: "+inp.placeholder;   // tensione e correnti del dispositivo lasciate al punto
     if(val==="") return;
-    inRows.push([pre+_labelName(lab), val, seg?"":_unit(lab)]);
+    // campo di un quadro: davanti il nome del quadro e della sua parte
+    { const qr=lab.closest('.quad-row'), qh=qr&&lab.closest('.qsub')?lab.closest('.qsub').querySelector('.subh'):null, qn=qr?((qr.querySelector('[data-k=desc]').value||'Quadro')+' · '+(qh?_clean(qh)+' · ':'')):''; inRows.push([pre+qn+_labelName(lab), val, seg?"":_unit(lab)]); }
   }));
   // dati di targa dei dispositivi scelti
   cards.map(c=>$(c)).forEach(rt=>rt.querySelectorAll('.codev').forEach(bx=>{ const k=bx.querySelector('.kpi .v'), m=/^(fu|cb)_box([A-H])$/.exec(bx.id); if(!k||!m||k.offsetParent===null) return;
@@ -7109,7 +7270,7 @@ function allCb(s){ const p=CB_DB.p[parseInt($("cb_sel"+s).value,10)]; if(!p) ret
 function allCollect(){ drawerClose(true);
   const q=n=>{ const r=document.querySelector(`input[name=${n}]:checked`); return r?r.value:null; }, M={};
   ALL_MODS.forEach(m=>{ M[m]={campi:allFields(m)}; });
-  Object.assign(M.modIMP,{trasformatori:allRows("#trList .tr-branch"),cavi:allRows("#cableList .cable-row"),motori:allRows("#motList .mot-row")});
+  Object.assign(M.modIMP,{trasformatori:allRows("#trList .tr-branch"),cavi:allRows("#cableList .cable-row"),motori:allRows("#motList .mot-row"),quadri:allRows("#quadList .quad-row")});
   M.modFUS.elenco=DEV.fu.slice(); DEV.fu.forEach(x=>{ M.modFUS[x]=allFus(x); });
   M.modCB.elenco=DEV.cb.slice(); DEV.cb.forEach(x=>{ M.modCB[x]=allCb(x); });
   M.modPMT.dispositivi=[...PMT_DEV].sort();
@@ -7179,6 +7340,7 @@ function allApply(d){ drawerClose(true);
   allSetRows(cc.trasformatori,"trList",()=>trRow(),rep);
   if(Array.isArray(cc.trasformatori)) document.querySelectorAll("#trList .tr-branch").forEach((d,i)=>{ const r=cc.trasformatori[i]; if(r&&(r.kin==null||r.tau==null)) fillInrushRow(d); });
   allSetRows(cc.cavi,"cableList",()=>cableRow(),rep); allSetRows(cc.motori,"motList",()=>motRow(),rep);
+  { const im=M.modIMP||{}; allSetRows(Array.isArray(im.quadri)?im.quadri:[],"quadList",()=>quadRow(),rep); if(!(im.campi&&"onQuad" in im.campi)) $("onQuad").checked=false; }   // file senza quadri: la scheda torna vuota e spenta
   if(M.modFUS) DEV.fu.forEach(x=>allSetFus(x,M.modFUS[x],rep));
   if(M.modCB) DEV.cb.forEach(x=>allSetCb(x,M.modCB[x],rep));
   if(M.modPMT){ allSetRows(M.modPMT.protezioni,"pmtList",()=>pmtRow(),rep); pmtImpList();
@@ -7200,7 +7362,7 @@ function allApply(d){ drawerClose(true);
   if(M.modREL&&typeof M.modREL.datoDiPartenza==="string") lkDrv=M.modREL.datoDiPartenza;
   if(M.modLP&&M.modLP.site&&M.modLP.st){ LPUI.load(M.modLP); rep.ok++; }
   // riallinea ciò che dipende dai valori senza far scattare preset e compilazioni automatiche
-  const cards={onGrid:"cardGrid",onTr:"cardTr",onCab:"cardCab",onMot:"cardMot",onFus:"cardFus",onCb:"cardCb"}; Object.keys(cards).forEach(id=>collapse(cards[id],id));
+  const cards={onGrid:"cardGrid",onTr:"cardTr",onCab:"cardCab",onMot:"cardMot",onFus:"cardFus",onCb:"cardCb",onQuad:"cardQuad"}; Object.keys(cards).forEach(id=>collapse(cards[id],id));
   gridWraps();
   if($("sc_on").checked) $("sc_fields").removeAttribute("hidden"); else $("sc_fields").setAttribute("hidden","");
   if(oldT!=null&&oldT!==""){ const put=(sel,list,keys)=>document.querySelectorAll(sel).forEach((d,i)=>{ const r=(Array.isArray(list)&&list[i])||{}; keys.forEach(k=>{ if(r[k]==null) d.querySelector(`[data-k=${k}]`).value=oldT; }); });
@@ -7221,7 +7383,7 @@ function allApply(d){ drawerClose(true);
     const i=M[m].punti?M[m].punti[x]:M[m].punto, last=String(el.options.length-1);
     if(i==null){ el.value=last; return; }   // file precedenti, senza il punto: l'ultimo, come prima
     if([...el.options].some(o=>o.value===String(i))){ el.value=String(i); rep.ok++; } else { el.value=last; rep.skip.push(p+"_pt"+x); } }));
-  computeFus(); computeCb();
+  recompute();   // tutto di nuovo, ora che i dispositivi sono al loro posto: corrente condizionata, quadri, verifica quadro, protezioni MT
   return rep;
 }
 function allMsg(t,bad){ const m=$("allMsg"); m.hidden=false; m.textContent=t; m.style.color=bad?"var(--warn)":""; }
@@ -7425,9 +7587,9 @@ const CB_DB={"s":[["Eaton · Modulari (MCB)","Residenziali (xPole) · Icn = 10 k
 document.addEventListener("input",e=>{
   syncSeg();
 });
-["onGrid","onTr","onCab","onMot","onFus","onCb"].forEach(id=>{
+["onGrid","onTr","onCab","onMot","onFus","onCb","onQuad"].forEach(id=>{
   $(id).addEventListener("change",()=>{
-    collapse({onGrid:"cardGrid",onTr:"cardTr",onCab:"cardCab",onMot:"cardMot",onFus:"cardFus",onCb:"cardCb"}[id],id);
+    collapse({onGrid:"cardGrid",onTr:"cardTr",onCab:"cardCab",onMot:"cardMot",onFus:"cardFus",onCb:"cardCb",onQuad:"cardQuad"}[id],id);
     recompute();
   });
 });
@@ -7452,6 +7614,8 @@ $("addCable").addEventListener("click",()=>{ const ap=document.querySelector("[d
   if(pos!=="valle"){ cabuNew(pos); cabuGo(pos); return; }   // cavo fisso: si accende nei suoi campi di origine e compare tra i primi
   const held=schHold(); cabNewLine(); if(!$("onCab").checked){ $("onCab").checked=true; collapse("cardCab","onCab"); } recompute(); schRehang(held); });   // i dispositivi restano dopo il loro oggetto: la linea nuova viene dopo
 $("addMot").addEventListener("click",()=>{motRow();recompute();});
+$("addQuad").addEventListener("click",()=>{quadRow();recompute();});
+$("vkQuad").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.qopen!=null) schAct("quad:"+b.dataset.qopen); else if(b.dataset.quse!=null) quadUse(+b.dataset.q,+b.dataset.quse); else if(b.dataset.qad!=null) quadAdopt(+b.dataset.q,b.dataset.qad,+b.dataset.icw,+b.dataset.ipk); });
 document.addEventListener("input",recompute);
 /* init */
 trRow({S:630,uk:4,pcu:7.1,ulv:400});
@@ -7464,6 +7628,7 @@ collapse("cardCab","onCab");
 collapse("cardMot","onMot");
 collapse("cardFus","onFus");
 collapse("cardCb","onCb");
+collapse("cardQuad","onQuad");
 fusInit();
  cbInit();
  pmtInit();

@@ -67,9 +67,9 @@ async def main():
         M['modFUS']['campi'].update({'fu_Ik': '18.9', 'fu_ip': '38.2', 'fu_Imin': '0'}); M['modCB']['campi'].update({'cb_Ik': '18.9', 'cb_ip': '38.2', 'cb_Imin': '0'})
         TR0 = BASE['moduli']['modCC']['trasformatori'][0]
         # righe predefinite di cavi e motori (le schede sono escluse: si leggono aggiungendone una)
-        await p.evaluate('document.getElementById("addCable").click(); document.getElementById("addMot").click(); 0')
+        await p.evaluate('document.getElementById("addCable").click(); document.getElementById("addMot").click(); document.getElementById("addQuad").click(); 0')
         tmp = json.loads(await p.evaluate(SALVA))
-        CAV0 = tmp['moduli']['modIMP']['cavi'][-1]; MOT0 = tmp['moduli']['modIMP']['motori'][-1]
+        CAV0 = tmp['moduli']['modIMP']['cavi'][-1]; MOT0 = tmp['moduli']['modIMP']['motori'][-1]; QD0 = tmp['moduli']['modIMP']['quadri'][-1]
         PR0 = BASE['moduli']['modPMT']['protezioni'][0]
         # descrizione di fusibili e interruttori per nome, come nel file salvato
         FUS = await p.evaluate('''FUS_DB.p.map(p=>({gruppo:FUS_DB.g[p[1]][0],famiglia:FUS_DB.g[p[1]][1],tipo:p[0],In:p[3]}))''')
@@ -87,6 +87,7 @@ async def main():
     def tr(**kw): return riga(TR0, **kw)
     def cav(**kw): return riga(CAV0, **kw)
     def mot(**kw): return riga(MOT0, **kw)
+    def quad(**kw): return riga(QD0, **kw)
     def prot(**kw): return riga(PR0, **kw)
 
     # ============================ CORTOCIRCUITO ============================
@@ -702,6 +703,33 @@ async def main():
 
     @caso('vk04_con_corrente_condizionata', ['modVK'])
     def _(s): campi(s, 'modVK', vk_Ik=42, vk_ip=92, vk_Ith=42, Icw=0, Ipk=0, Icc=50, Tk=1)
+
+    # ============================ QUADRI ELETTRICI (dalla 0.2.31) ============================
+    # il quadro è collegato a un punto dell'impianto: le caratteristiche minime compaiono nel modulo Verifica quadro
+    def quadri(s):   # dispositivi che seguono il loro punto, come nei casi «co», e scheda dei quadri inclusa
+        M = s['moduli']
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modIMP']['campi']['onQuad'] = True; M['modCC']['campi']['onQuad'] = True   # nella struttura di prima i campi dell'impianto stanno anche nel cortocircuito
+        return M
+
+    @caso('qd01_quadro_sul_secondario_con_generale_limitatore_e_sbarre_derivate', ['modVK'])
+    def _(s):
+        M = quadri(s)
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN4-AE1000'); M['modCB']['punti'] = {'A': 1}
+        M['modFUS']['elenco'] = ['A']; M['modFUS']['punti'] = {'A': 1}
+        M['modIMP']['quadri'] = [quad(desc='Power center', pos=1, InA=1000, gen='cb', gdev='cb:A', bIcw=25, btcw=1, bIpk=52.5, nd=2, d1t='dev', d1d='fu:A', d2t='dir')]
+
+    @caso('qd02_quadro_a_fine_linea_con_sezionatore_protetto_da_monte', ['modVK'])
+    def _(s):
+        M = quadri(s); campi(s, 'modCC', onCab=True, onFus=False); ccm(s)['cavi'] = [cav(L=40, S=95)]
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 1}
+        M['modIMP']['quadri'] = [quad(desc='Quadro reparto', pos=2, InA=100, gen='sez', sIn=125, sIcw=2.5, stcw=1, sIcm=5, bIcw=10, btcw=1, bIpk=17)]
+
+    @caso('qd03_quadri_sul_parallelo_generale_da_scegliere_e_arrivo_diretto', ['modVK'])
+    def _(s):
+        M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=630), tr(S=630, desc='Trasf. 2')]
+        M['modIMP']['quadri'] = [quad(desc='Quadro generale', pos=1, InA=1600, gen='cb', gdev='', tk=0.3), quad(desc='Quadro senza generale', pos=1, gen='no', tk=0.3)]
 
     # ============================ GUASTO A TERRA MT ============================
     @caso('mt01_impianto_di_terra_globale', ['modMT'])

@@ -41656,8 +41656,8 @@
 },
 "esportazioni": {
 "excel": "54275d5c",
-"excel · foglio Punti": "44d56bfb",
-"pdf": "b61d4309",
+"excel · foglio Punti": "9da607d2",
+"pdf": "e3537da6",
 "righe": 86
 },
 "excel_ricalcolato": {
@@ -41714,6 +41714,7 @@
 "Punti · P2 · κ per il picco": 1.43866932,
 "Punti · P3 · Ib (kA)": 14.0784746,
 "Punti · P3 · Ib dei motori (A)": 0.0,
+"Punti · P3 · Ipk (kA)": 12.3179661,
 "Punti · P3 · Ith (kA)": 14.1103835,
 "Punti · P3 · I″k (kA)": 14.0784746,
 "Punti · P3 · I″k dalla rete (A)": 14078.4746,
@@ -41756,7 +41757,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V22,746,1—22,820,617,921,2P3 Fine «Tratto 2»400 V14,122,1—14,19,88,5—",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V22,746,1—22,820,617,921,2P3 Fine «Tratto 2»400 V14,122,112,314,19,88,5—",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Trasformatore2,869,7510,16Cavi/linee7,803,208,43 Totale al guasto10,7113,4917,22"
 ],
 "valori": {
@@ -42084,7 +42085,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 484339.9224,
+"ip": 12317.96606,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 2,
@@ -43769,8 +43777,8 @@
 },
 "esportazioni": {
 "excel": "b975fb68",
-"excel · foglio Punti": "5fef0ed8",
-"pdf": "4b4539af",
+"excel · foglio Punti": "9d239e03",
+"pdf": "0d868db6",
 "righe": 106
 },
 "excel_ricalcolato": {
@@ -43833,6 +43841,7 @@
 "Punti · P2 · κ per il picco": 1.43866932,
 "Punti · P3 · Ib (kA)": 14.7110784,
 "Punti · P3 · Ib dei motori (A)": 632.603847,
+"Punti · P3 · Ipk (kA)": 15.5096913,
 "Punti · P3 · Ith (kA)": 16.0945826,
 "Punti · P3 · I″k (kA)": 16.0581867,
 "Punti · P3 · I″k dalla rete (A)": 14078.4746,
@@ -43855,6 +43864,7 @@
 "Punti · P3 · κ per il picco": 1.11041074,
 "Punti · P4 · Ib (kA)": 6.17462129,
 "Punti · P4 · Ib dei motori (A)": 477.967055,
+"Punti · P4 · Ipk (kA)": 8.37086362,
 "Punti · P4 · Ith (kA)": 7.98020942,
 "Punti · P4 · I″k (kA)": 7.96997092,
 "Punti · P4 · I″k dalla rete (A)": 5696.65423,
@@ -43905,7 +43915,7 @@
 "Iavv · spunto lato fornitura57,7 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,812,510,8—P2 Secondario del trasformatore400 V24,549,1—24,720,617,921,2P3 Fine «Tratto 2»400 V16,125,3—16,19,88,5—P4 Fine «Tratto 2»400 V8,012,4—8,02,92,5—",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,812,510,8—P2 Secondario del trasformatore400 V24,549,1—24,720,617,921,2P3 Fine «Tratto 2»400 V16,125,315,516,19,88,5—P4 Fine «Tratto 2»400 V8,012,48,48,02,92,5—",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Trasformatore2,869,7510,16Cavi/linee36,735,2037,10Motori (1) — contributoI″kM = 2,3 kA— Totale al guasto39,6515,4942,57"
 ],
 "valori": {
@@ -44233,7 +44243,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 484339.9224,
+"ip": 15509.69125,
+"lim": true
+},
 "frac": 0.6153846154,
 "i": 2,
 "id": "P3",
@@ -44354,7 +44371,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore B"
+],
+"e": 25176.36871,
+"ip": 8370.863624,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 3,
@@ -48015,8 +48039,8 @@
 },
 "esportazioni": {
 "excel": "32b27633",
-"excel · foglio Punti": "9c64b6d9",
-"pdf": "ac795aeb",
+"excel · foglio Punti": "8e12c716",
+"pdf": "fe7201f7",
 "righe": 108
 },
 "excel_ricalcolato": {
@@ -48055,6 +48079,7 @@
 "Punti · P1 · κ per il picco": 1.74600186,
 "Punti · P2 · Ib (kA)": 41.551868,
 "Punti · P2 · Ib dei motori (A)": 0.0,
+"Punti · P2 · Ipk (kA)": 29.4283378,
 "Punti · P2 · Ith (kA)": 41.781565,
 "Punti · P2 · I″k (kA)": 41.551868,
 "Punti · P2 · I″k dalla rete (A)": 41551.868,
@@ -48107,7 +48132,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Parallelo dei trasformatori400 V41,695,0—41,837,432,436,9Ramo del trasformatore 1 — quota del ramo sul parallelo 50,0 %R1.1 Secondario Trasf.1400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,3—41,837,432,4—R1.2 Fine cavo al secondario Trasf.1400 Vtrasf. 20,8 · parallelo 20,8 kA41,695,0—41,837,432,4—Ramo del trasformatore 2 — quota del ramo sul parallelo 50,0 %R2.1 Secondario Trasf.2400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,3—41,837,432,4—R2.2 Fine cavo al secondario Trasf.2400 Vtrasf. 20,8 · parallelo 20,8 kA41,695,0—41,837,432,4—",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Parallelo dei trasformatori400 V41,695,029,441,837,432,436,9Ramo del trasformatore 1 — quota del ramo sul parallelo 50,0 %R1.1 Secondario Trasf.1400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,3—41,837,432,4—R1.2 Fine cavo al secondario Trasf.1400 Vtrasf. 20,8 · parallelo 20,8 kA41,695,0—41,837,432,4—Ramo del trasformatore 2 — quota del ramo sul parallelo 50,0 %R2.1 Secondario Trasf.2400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,3—41,837,432,4—R2.2 Fine cavo al secondario Trasf.2400 Vtrasf. 20,8 · parallelo 20,8 kA41,695,0—41,837,432,4—",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Rami trafo+cavo (2× ∥)1,685,035,31 Totale al guasto1,735,575,84"
 ],
 "valori": {
@@ -48559,7 +48584,15 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A",
+"interruttore B"
+],
+"e": 2322627.352,
+"ip": 29428.33776,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 1,
@@ -48964,8 +48997,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "05da2278",
-"pdf": "f24a3588",
+"excel": "8bc731c1",
+"pdf": "4b0ce350",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -48999,8 +49032,8 @@
 },
 "esportazioni": {
 "excel": "f322fa66",
-"excel · foglio Punti": "6599be0c",
-"pdf": "94d263e2",
+"excel · foglio Punti": "680d94ab",
+"pdf": "0898320a",
 "righe": 122
 },
 "excel_ricalcolato": {
@@ -49041,6 +49074,7 @@
 "Punti · P1 · κ per il picco": 1.74600186,
 "Punti · P2 · Ib (kA)": 68.9957793,
 "Punti · P2 · Ib dei motori (A)": 0.0,
+"Punti · P2 · Ipk (kA)": 78.1641486,
 "Punti · P2 · Ith (kA)": 69.4622633,
 "Punti · P2 · I″k (kA)": 68.9957793,
 "Punti · P2 · I″k dalla rete (A)": 68995.7793,
@@ -49098,7 +49132,7 @@
 "I0 · a vuoto (primario)0,58 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Parallelo dei trasformatori400 V69,0165,9—69,562,754,362,9Ramo del trasformatore 1 — quota del ramo sul parallelo 28,1 %R1.1 Secondario Trasf.1400 Vtrasf. 20,4 · parallelo 45,2 kA65,6151,3—66,158,350,5—R1.2 Fine cavo al secondario Trasf.1400 Vtrasf. 19,4 · parallelo 49,7 kA69,0165,9—69,562,754,3—Ramo del trasformatore 2 — quota del ramo sul parallelo 28,1 %R2.1 Secondario Trasf.2400 Vtrasf. 20,4 · parallelo 45,2 kA65,6151,3—66,158,350,5—R2.2 Fine cavo al secondario Trasf.2400 Vtrasf. 19,4 · parallelo 49,7 kA69,0165,9—69,562,754,3—Ramo del trasformatore 3 — quota del ramo sul parallelo 44,0 %R3.1 Secondario Trasf.3400 Vtrasf. 32,2 · parallelo 36,1 kA68,0163,9—68,561,353,1—R3.2 Fine cavo al secondario Trasf.3400 Vtrasf. 30,3 · parallelo 38,7 kA69,0165,9—69,562,754,3—",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Parallelo dei trasformatori400 V69,0165,978,269,562,754,362,9Ramo del trasformatore 1 — quota del ramo sul parallelo 28,1 %R1.1 Secondario Trasf.1400 Vtrasf. 20,4 · parallelo 45,2 kA65,6151,3—66,158,350,5—R1.2 Fine cavo al secondario Trasf.1400 Vtrasf. 19,4 · parallelo 49,7 kA69,0165,9—69,562,754,3—Ramo del trasformatore 2 — quota del ramo sul parallelo 28,1 %R2.1 Secondario Trasf.2400 Vtrasf. 20,4 · parallelo 45,2 kA65,6151,3—66,158,350,5—R2.2 Fine cavo al secondario Trasf.2400 Vtrasf. 19,4 · parallelo 49,7 kA69,0165,9—69,562,754,3—Ramo del trasformatore 3 — quota del ramo sul parallelo 44,0 %R3.1 Secondario Trasf.3400 Vtrasf. 32,2 · parallelo 36,1 kA68,0163,9—68,561,353,1—R3.2 Fine cavo al secondario Trasf.3400 Vtrasf. 30,3 · parallelo 38,7 kA69,0165,9—69,562,754,3—",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Rami trafo+cavo (3× ∥)0,812,872,98 Totale al guasto0,863,413,51"
 ],
 "valori": {
@@ -49672,7 +49706,15 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A",
+"interruttore B"
+],
+"e": null,
+"ip": 78164.1486,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 1,
@@ -50080,8 +50122,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "c1e08ad8",
-"pdf": "62ed6e82",
+"excel": "c16eda4d",
+"pdf": "460bdd60",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -50115,8 +50157,8 @@
 },
 "esportazioni": {
 "excel": "2ccb56aa",
-"excel · foglio Punti": "013657fc",
-"pdf": "1061ea66",
+"excel · foglio Punti": "d5e8c1b1",
+"pdf": "40baaf13",
 "righe": 102
 },
 "excel_ricalcolato": {
@@ -50151,6 +50193,7 @@
 "Punti · P1 · κ per il picco": 1.74600186,
 "Punti · P2 · Ib (kA)": 11.8505541,
 "Punti · P2 · Ib dei motori (A)": 0.0,
+"Punti · P2 · Ipk (kA)": 10.9009203,
 "Punti · P2 · Ith (kA)": 11.9801516,
 "Punti · P2 · I″k (kA)": 11.8505541,
 "Punti · P2 · I″k dalla rete (A)": 11850.5541,
@@ -50171,6 +50214,7 @@
 "Punti · P2 · κ per il picco": 1.63462568,
 "Punti · P3 · Ib (kA)": 11.7849815,
 "Punti · P3 · Ib dei motori (A)": 0.0,
+"Punti · P3 · Ipk (kA)": 10.8806562,
 "Punti · P3 · Ith (kA)": 11.9086546,
 "Punti · P3 · I″k (kA)": 11.7849815,
 "Punti · P3 · I″k dalla rete (A)": 11784.9815,
@@ -50235,6 +50279,7 @@
 "Punti · P5 · κ per il picco": 1.39050696,
 "Punti · P6 · Ib (kA)": 16.028216,
 "Punti · P6 · Ib dei motori (A)": 0.0,
+"Punti · P6 · Ipk (kA)": 13.0173944,
 "Punti · P6 · Ith (kA)": 16.0712738,
 "Punti · P6 · I″k (kA)": 16.028216,
 "Punti · P6 · I″k dalla rete (A)": 16028.216,
@@ -50255,6 +50300,7 @@
 "Punti · P6 · κ per il picco": 1.1558678,
 "Punti · P7 · Ib (kA)": 9.86931967,
 "Punti · P7 · Ib dei motori (A)": 0.0,
+"Punti · P7 · Ipk (kA)": 10.3996681,
 "Punti · P7 · Ith (kA)": 9.88467211,
 "Punti · P7 · I″k (kA)": 9.86931967,
 "Punti · P7 · I″k dalla rete (A)": 9869.31967,
@@ -50297,7 +50343,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Fine cavo dalla sorgente15.000 V11,927,4—12,011,710,1—P3 Fine cavo del primario del trasformatore15.000 V11,827,0—11,911,610,1—P4 Secondario del trasformatore400 V22,645,9—22,720,517,821,2P5 Fine cavo al secondario del trasformatore400 V21,742,7—21,819,416,818,9P6 Fine «Tratto 2»400 V16,026,2—16,112,010,4—P7 Fine «Tratto 2»400 V9,914,5—9,95,85,0—",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Fine cavo dalla sorgente15.000 V11,927,410,912,011,710,1—P3 Fine cavo del primario del trasformatore15.000 V11,827,010,911,911,610,1—P4 Secondario del trasformatore400 V22,645,9—22,720,517,821,2P5 Fine cavo al secondario del trasformatore400 V21,742,7—21,819,416,818,9P6 Fine «Tratto 2»400 V16,026,213,016,112,010,4—P7 Fine «Tratto 2»400 V9,914,510,49,95,85,0—",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Cavo sorgente→trafo0,030,030,04Trasformatore + cavo ramo3,3610,0710,62Cavi/linee15,984,4016,58 Totale al guasto19,4315,0324,57"
 ],
 "valori": {
@@ -50516,7 +50562,14 @@
 "Un": 15000,
 "cmax": 1.1,
 "cmin": 1,
-"cond": null,
+"cond": {
+"by": [
+"fusibile A"
+],
+"e": 118518.1559,
+"ip": 10900.92026,
+"lim": true
+},
 "frac": 0,
 "i": 1,
 "id": "P2",
@@ -50619,7 +50672,14 @@
 "Un": 15000,
 "cmax": 1.1,
 "cmin": 1,
-"cond": null,
+"cond": {
+"by": [
+"fusibile A"
+],
+"e": 118245.3513,
+"ip": 10880.6562,
+"lim": true
+},
 "frac": 0,
 "hv": true,
 "i": 2,
@@ -50992,7 +51052,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 512944.802,
+"ip": 13017.39438,
+"lim": true
+},
 "frac": 0.4545454545,
 "i": 5,
 "id": "P6",
@@ -51123,7 +51190,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 407054.1129,
+"ip": 10399.66807,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 6,
@@ -51439,14 +51513,14 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "bc0ec3fa",
-"pdf": "3f04aa52",
+"excel": "a2cb46cb",
+"pdf": "ad86bbf7",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
 "riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+"Esito esenzioneEsente — cut-off SCPD ≤ 17 kA di picco (§10.11.2)."
 ],
 "tabelle": [],
 "verifiche": [
@@ -51473,8 +51547,8 @@
 },
 "esportazioni": {
 "excel": "90074032",
-"excel · foglio Punti": "a4c9f1b6",
-"pdf": "b1b150f5",
+"excel · foglio Punti": "5d935e50",
+"pdf": "9f5d4f20",
 "righe": 110
 },
 "excel_ricalcolato": {
@@ -51513,6 +51587,7 @@
 "Punti · P1 · κ per il picco": 1.74600186,
 "Punti · P2 · Ib (kA)": 41.5387734,
 "Punti · P2 · Ib dei motori (A)": 0.0,
+"Punti · P2 · Ipk (kA)": 29.4245224,
 "Punti · P2 · Ith (kA)": 41.7681799,
 "Punti · P2 · I″k (kA)": 41.5387734,
 "Punti · P2 · I″k dalla rete (A)": 41538.7734,
@@ -51565,7 +51640,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Parallelo dei trasformatori400 V41,594,9—41,837,432,436,9Ramo del trasformatore 1 — quota del ramo sul parallelo 50,0 %R1.1 Fine cavo del primario Trasf.115.000 Vtrasf. 12,4 · parallelo 0,0 kA12,430,4—12,512,410,8—R1.2 Secondario Trasf.1400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,2—41,837,432,4—R1.3 Fine cavo al secondario Trasf.1400 Vtrasf. 20,8 · parallelo 20,8 kA41,594,9—41,837,432,4—Ramo del trasformatore 2 — quota del ramo sul parallelo 50,0 %R2.1 Fine cavo del primario Trasf.215.000 Vtrasf. 12,4 · parallelo 0,0 kA12,430,4—12,512,410,8—R2.2 Secondario Trasf.2400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,2—41,837,432,4—R2.3 Fine cavo al secondario Trasf.2400 Vtrasf. 20,8 · parallelo 20,8 kA41,594,9—41,837,432,4—",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Parallelo dei trasformatori400 V41,594,929,441,837,432,436,9Ramo del trasformatore 1 — quota del ramo sul parallelo 50,0 %R1.1 Fine cavo del primario Trasf.115.000 Vtrasf. 12,4 · parallelo 0,0 kA12,430,4—12,512,410,8—R1.2 Secondario Trasf.1400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,2—41,837,432,4—R1.3 Fine cavo al secondario Trasf.1400 Vtrasf. 20,8 · parallelo 20,8 kA41,594,9—41,837,432,4—Ramo del trasformatore 2 — quota del ramo sul parallelo 50,0 %R2.1 Fine cavo del primario Trasf.215.000 Vtrasf. 12,4 · parallelo 0,0 kA12,430,4—12,512,410,8—R2.2 Secondario Trasf.2400 Vtrasf. 21,7 · parallelo 19,9 kA41,695,2—41,837,432,4—R2.3 Fine cavo al secondario Trasf.2400 Vtrasf. 20,8 · parallelo 20,8 kA41,594,962,441,837,432,4—",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Rami trafo+cavo (2× ∥)1,685,035,31 Totale al guasto1,735,575,84"
 ],
 "valori": {
@@ -51878,7 +51953,14 @@
 {
 "Un": 400,
 "br": 1,
-"cond": null,
+"cond": {
+"by": [
+"interruttore B"
+],
+"e": 587526.4193,
+"ip": 62438.77857,
+"lim": true
+},
 "i": 105,
 "id": "R2.3",
 "j": 1,
@@ -52139,7 +52221,15 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A",
+"interruttore B"
+],
+"e": 2322284.898,
+"ip": 29424.52236,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 1,
@@ -52571,8 +52661,8 @@
 },
 "esportazioni": {
 "excel": "1417e4d1",
-"excel · foglio Punti": "b2fd1091",
-"pdf": "2b1de991",
+"excel · foglio Punti": "13a1d21f",
+"pdf": "6ef44c8f",
 "righe": 99
 },
 "excel_ricalcolato": {
@@ -52631,6 +52721,7 @@
 "Punti · P2 · κ per il picco": 1.43897821,
 "Punti · P3 · Ib (kA)": 19.8478188,
 "Punti · P3 · Ib dei motori (A)": 0.0,
+"Punti · P3 · Ipk (kA)": 14.1998946,
 "Punti · P3 · Ith (kA)": 19.9463994,
 "Punti · P3 · I″k (kA)": 19.8478188,
 "Punti · P3 · I″k dalla rete (A)": 19847.8188,
@@ -52653,6 +52744,7 @@
 "Punti · P3 · κ per il picco": 1.36634279,
 "Punti · P4 · Ib (kA)": 8.69989094,
 "Punti · P4 · Ib dei motori (A)": 0.0,
+"Punti · P4 · Ipk (kA)": 5.25662478,
 "Punti · P4 · Ith (kA)": 8.7129157,
 "Punti · P4 · I″k (kA)": 8.69989094,
 "Punti · P4 · I″k dalla rete (A)": 8699.89094,
@@ -52699,7 +52791,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V23,247,3—23,420,617,921,2P3 Fine «Montante»400 V19,838,4—19,917,114,813,7P4 Fine «Dorsale»400 V8,712,7—8,75,85,02,3",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V23,247,3—23,420,617,921,2P3 Fine «Montante»400 V19,838,414,219,917,114,813,7P4 Fine «Dorsale»400 V8,712,75,38,75,85,02,3",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Trasformatore2,799,509,91Cavi/linee19,736,3020,71 Totale al guasto22,5816,3427,87"
 ],
 "valori": {
@@ -53035,7 +53127,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 563275.4504,
+"ip": 14199.89458,
+"lim": true
+},
 "frac": 0.3333333333,
 "i": 2,
 "id": "P3",
@@ -53164,7 +53263,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore B"
+],
+"e": 40279.51001,
+"ip": 5256.624777,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 3,
@@ -53644,8 +53750,8 @@
 },
 "esportazioni": {
 "excel": "3345dcce",
-"excel · foglio Punti": "8d14358c",
-"pdf": "84b40879",
+"excel · foglio Punti": "5093ba06",
+"pdf": "aa8412f3",
 "righe": 99
 },
 "excel_ricalcolato": {
@@ -53704,6 +53810,7 @@
 "Punti · P2 · κ per il picco": 1.43897821,
 "Punti · P3 · Ib (kA)": 18.4173706,
 "Punti · P3 · Ib dei motori (A)": 0.0,
+"Punti · P3 · Ipk (kA)": 13.7846688,
 "Punti · P3 · Ith (kA)": 18.5165904,
 "Punti · P3 · I″k (kA)": 18.4173706,
 "Punti · P3 · I″k dalla rete (A)": 18417.3706,
@@ -53726,6 +53833,7 @@
 "Punti · P3 · κ per il picco": 1.39628702,
 "Punti · P4 · Ib (kA)": 14.699299,
 "Punti · P4 · Ib dei motori (A)": 0.0,
+"Punti · P4 · Ipk (kA)": 12.5463935,
 "Punti · P4 · Ith (kA)": 14.7799845,
 "Punti · P4 · I″k (kA)": 14.699299,
 "Punti · P4 · I″k dalla rete (A)": 14699.299,
@@ -53772,7 +53880,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V23,247,3—23,420,617,921,2P3 Fine «Montante»400 V18,436,4—18,516,013,812,7P4 Fine «Dorsale»400 V14,729,2—14,812,610,98,6",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V23,247,3—23,420,617,921,2P3 Fine «Montante»400 V18,436,413,818,516,013,812,7P4 Fine «Dorsale»400 V14,729,212,514,812,610,98,6",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Trasformatore2,799,509,91Cavi/linee2,085,706,07 Totale al guasto4,9315,7416,50"
 ],
 "valori": {
@@ -54108,7 +54216,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 545464.2577,
+"ip": 13784.66882,
+"lim": true
+},
 "frac": 0.3846153846,
 "i": 2,
 "id": "P3",
@@ -54237,7 +54352,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 468997.3828,
+"ip": 12546.3935,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 3,
@@ -54612,8 +54734,8 @@
 },
 "esportazioni": {
 "excel": "e096e75b",
-"excel · foglio Punti": "106efe87",
-"pdf": "bfd133f3",
+"excel · foglio Punti": "49a7b61b",
+"pdf": "7c25c15e",
 "righe": 101
 },
 "excel_ricalcolato": {
@@ -54672,6 +54794,7 @@
 "Punti · P2 · κ per il picco": 1.43897821,
 "Punti · P3 · Ib (kA)": 15.6305471,
 "Punti · P3 · Ib dei motori (A)": 0.0,
+"Punti · P3 · Ipk (kA)": 13.1298947,
 "Punti · P3 · Ith (kA)": 15.662943,
 "Punti · P3 · I″k (kA)": 15.6305471,
 "Punti · P3 · I″k dalla rete (A)": 15630.5471,
@@ -54694,6 +54817,7 @@
 "Punti · P3 · κ per il picco": 1.08982142,
 "Punti · P4 · Ib (kA)": 4.85279136,
 "Punti · P4 · Ib dei motori (A)": 0.0,
+"Punti · P4 · Ipk (kA)": 6.72895494,
 "Punti · P4 · Ith (kA)": 4.86197632,
 "Punti · P4 · I″k (kA)": 4.85279136,
 "Punti · P4 · I″k dalla rete (A)": 4852.79136,
@@ -54716,6 +54840,7 @@
 "Punti · P4 · κ per il picco": 1.07141773,
 "Punti · P5 · Ib (kA)": 3.51949434,
 "Punti · P5 · Ib dei motori (A)": 0.0,
+"Punti · P5 · Ipk (kA)": 3.17442789,
 "Punti · P5 · Ith (kA)": 3.52456218,
 "Punti · P5 · I″k (kA)": 3.51949434,
 "Punti · P5 · I″k dalla rete (A)": 3519.49434,
@@ -54762,7 +54887,7 @@
 "I0 · a vuoto (primario)0,36 A"
 ],
 "tabelle": [
-"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V23,247,3—23,420,617,921,2P3 Fine «Montante»400 V15,624,1—15,710,59,14,6P4 Fine «Aerea»400 V4,97,4—4,93,02,61,4P5 Fine «Speciale»400 V3,55,1—3,52,11,81,0",
+"Puntomassime (kA)minime (kA) I″kipIpkIthI″kI″k2I″k1 P1 Punto di consegna15.000 V12,530,9—12,712,510,8—P2 Secondario del trasformatore400 V23,247,3—23,420,617,921,2P3 Fine «Montante»400 V15,624,113,115,710,59,14,6P4 Fine «Aerea»400 V4,97,46,74,93,02,61,4P5 Fine «Speciale»400 V3,55,13,23,52,11,81,0",
 "ComponenteR (mΩ)X (mΩ)Z (mΩ) Rete0,050,540,54Trasformatore2,799,509,91Cavi/linee54,4028,3061,32 Totale al guasto57,2438,3468,90"
 ],
 "valori": {
@@ -55098,7 +55223,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 490399.0864,
+"ip": 13129.89472,
+"lim": true
+},
 "frac": 0.1538461538,
 "i": 2,
 "id": "P3",
@@ -55227,7 +55359,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore A"
+],
+"e": 145119.8372,
+"ip": 6728.954938,
+"lim": true
+},
 "frac": 0.7692307692,
 "i": 3,
 "id": "P4",
@@ -55356,7 +55495,14 @@
 "Un": 400,
 "cmax": 1.05,
 "cmin": 0.95,
-"cond": null,
+"cond": {
+"by": [
+"interruttore C"
+],
+"e": 14699.84636,
+"ip": 3174.427886,
+"lim": true
+},
 "frac": 1,
 "hv": false,
 "i": 4,
@@ -74251,6 +74397,141 @@
 ]
 }
 },
+"qd01_quadro_sul_secondario_con_generale_limitatore_e_sbarre_derivate": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "b3166565",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Punto di arrivoP2 · Secondario del trasformatore",
+"Cortocircuito nel punto23,2 kA",
+"Picco presunto47,3 kA",
+"Picco sulle sbarre principali47,3 kA",
+"Tenuta termica richiesta4,4 kA per 1 s",
+"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+],
+"tabelle": [],
+"verifiche": [
+"Generale (Interruttore A, NZMN4-AE1000): potere di interruzione ≥ 23,2 kA — scelto 50,0 kA — Deve interrompere la corrente presunta ai terminali di entrata (9.3.2) → ✓ ok",
+"Generale: corrente nominale ≥ InA 1000 A — scelta 1000 A → ✓ ok",
+"Sbarre principali: Ipk ≥ 47,3 kA — scelta 52,5 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
+"Sbarre principali: Icw ≥ 4,4 kA per 1 s — scelta 25,0 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 19,00 MA²s. Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✓ ok",
+"Sbarre derivate 1: Ipk ≥ 13,7 kA — Picco lasciato passare dal fusibile A. Picco limitato entro 17 kA: per questo circuito la verifica di tenuta non è richiesta (10.11.2 b) → da scegliere",
+"Sbarre derivate 1: Icw ≥ 0,4 kA per 1 s — Energia lasciata passare dal fusibile A: I²t = 156,74 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → da scegliere",
+"Sbarre derivate 2: Ipk ≥ 47,3 kA — Picco presunto: nessun dispositivo lo limita. Alimentate direttamente dalle sbarre principali: stessa tenuta (8.6.1) → da scegliere",
+"Sbarre derivate 2: Icw ≥ 4,4 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 19,00 MA²s. Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → da scegliere",
+"Targa minima del quadro: Icc ≥ 23,2 kA con il generale indicato — Entrata con dispositivo di protezione: si dichiara la massima corrente presunta ai terminali di entrata (9.3.2) → minimo",
+"ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
+"Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
+"I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+]
+}
+},
+"qd02_quadro_a_fine_linea_con_sezionatore_protetto_da_monte": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "6b418398",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Punto di arrivoP3 · Fine «Tratto 2»",
+"Cortocircuito nel punto13,8 kA",
+"Picco presunto21,8 kA",
+"Picco sulle sbarre principali12,3 kA (limitato)",
+"Tenuta termica richiesta0,7 kA per 1 s",
+"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+],
+"tabelle": [],
+"verifiche": [
+"Sezionatore: Icw ≥ 0,7 kA per 1 s — scelta 2,5 kA per 1 s — Energia lasciata passare dai dispositivi a monte: I²t = 446,56 kA²s. Il sezionatore non interrompe il guasto: lo protegge il dispositivo a monte (8.5.3) → ✓ ok",
+"Sezionatore: potere di chiusura Icm ≥ 12,3 kA — scelto 5,0 kA — Picco lasciato passare dall'interruttore A → ✗ no",
+"Sezionatore: corrente nominale ≥ InA 100 A — scelta 125 A → ✓ ok",
+"Sbarre principali: Ipk ≥ 12,3 kA — scelta 17,0 kA — Picco lasciato passare dall'interruttore A → ✓ ok",
+"Sbarre principali: Icw ≥ 0,7 kA per 1 s — scelta 10,0 kA per 1 s — Energia lasciata passare dai dispositivi a monte: I²t = 446,56 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Targa minima del quadro: Icw ≥ 0,7 kA per 1 s e Ipk ≥ 12,3 kA, oppure Icc ≥ 13,8 kA con la protezione a monte — Entrata senza dispositivo di protezione (9.3.2). Picco limitato entro 17 kA: la verifica di tenuta non è richiesta (10.11.2 b) → minimo",
+"ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
+"Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
+"I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+]
+}
+},
+"qd03_quadri_sul_parallelo_generale_da_scegliere_e_arrivo_diretto": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "b78e6f70",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Quadro generale · Punto di arrivoP2 · Parallelo dei trasformatori",
+"Quadro generale · Cortocircuito nel punto44,2 kA",
+"Quadro generale · Picco presunto90,7 kA",
+"Quadro generale · Picco sulle sbarre principali90,7 kA",
+"Quadro generale · Tenuta termica richiesta24,7 kA per 1 s",
+"Quadro senza generale · Punto di arrivoP2 · Parallelo dei trasformatori",
+"Quadro senza generale · Cortocircuito nel punto44,2 kA",
+"Quadro senza generale · Picco presunto90,7 kA",
+"Quadro senza generale · Picco sulle sbarre principali90,7 kA",
+"Quadro senza generale · Tenuta termica richiesta24,7 kA per 1 s",
+"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+],
+"tabelle": [],
+"verifiche": [
+"Quadro generale · Generale: potere di interruzione ≥ 44,2 kA e corrente nominale ≥ 1600 A — Dalla banca dati: LZMN4-AE1600-I (1600 A, Icu 50 kA) · NZMN4-AE1600 (1600 A, Icu 50 kA) · NZMN4-AX1600 (1600 A, Icu 50 kA) · NZMN4-VE1600 (1600 A, Icu 50 kA) → da scegliere",
+"Quadro generale · Sbarre principali: Ipk ≥ 90,7 kA — Picco presunto: nessun dispositivo lo limita. Scelto il generale i minimi possono scendere → da scegliere",
+"Quadro generale · Sbarre principali: Icw ≥ 24,7 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,3 s (Ith 45,1 kA). Taglia proposta: Icw 50 kA per 1 s, Ipk 105 kA (n = 2,1) → da scegliere",
+"Quadro generale · Targa minima del quadro: Icw ≥ 24,7 kA per 1 s e Ipk ≥ 90,7 kA — Entrata senza dispositivo di protezione (9.3.2) → minimo",
+"Quadro senza generale · Sbarre principali: Ipk ≥ 90,7 kA — Picco presunto: nessun dispositivo lo limita → da scegliere",
+"Quadro senza generale · Sbarre principali: Icw ≥ 24,7 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,3 s (Ith 45,1 kA). Taglia proposta: Icw 50 kA per 1 s, Ipk 105 kA (n = 2,1) → da scegliere",
+"Quadro senza generale · Targa minima del quadro: Icw ≥ 24,7 kA per 1 s e Ipk ≥ 90,7 kA — Entrata senza dispositivo di protezione (9.3.2) → minimo",
+"ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
+"Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
+"I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+]
+}
+},
 "re01_partenza_dal_picco": {
 "apertura": {
 "mancanti": [],
@@ -74496,6 +74777,6 @@
 }
 }
 },
-"programma": "0.2.28",
+"programma": "0.2.31",
 "riferimento_scritto_il": "28/11/2026"
 }
