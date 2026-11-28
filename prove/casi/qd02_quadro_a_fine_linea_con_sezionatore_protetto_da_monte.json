@@ -5,7 +5,7 @@
  ],
  "stato": {
   "app": "Calcoli elettrici",
-  "versione": "0.2.31",
+  "versione": "0.2.36",
   "formato": 1,
   "moduli": {
    "modIMP": {
@@ -209,6 +209,7 @@
       "d3Icw": "",
       "d3tcw": "1",
       "d3Ipk": "",
+      "up": "",
       "nd": "0"
      }
     ]
@@ -373,15 +374,16 @@
    },
    "modVK": {
     "campi": {
+     "vk_onMan": false,
      "vk_Ik": "18.9",
      "vk_ip": "38.2",
      "vk_Ith": "19",
+     "vk_cutoff": "0",
+     "Tk": "1",
      "Icw": "25",
      "tcw": "1",
      "Ipk": "52.5",
-     "Icc": "0",
-     "Tk": "1",
-     "vk_cutoff": "0"
+     "Icc": "0"
     },
     "derivatoDa": ""
    },

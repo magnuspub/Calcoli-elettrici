@@ -14054,20 +14054,19 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "19d33b5a",
+"pdf": "c88066bd",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
 "Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
 "I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 },
@@ -25540,20 +25539,19 @@
 },
 "esportazioni": {
 "excel": "7db213b5",
-"pdf": "a17d9dd1",
+"pdf": "fea674d2",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 62,0 kA ≤ Ipk 75,6 kA → ✓ ok",
 "Ith = 28,5 kA ≤ Icw·√(tcw/Tk) 50,9 kA → ✓ ok",
 "I″k = 28,0 kA ≤ Icw 36,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 75,6 kA ≥ n·Icw 75,6 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 75,6 kA ≥ n·Icw 75,6 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 },
@@ -43744,20 +43742,19 @@
 },
 "esportazioni": {
 "excel": "2f7e2416",
-"pdf": "27dec671",
+"pdf": "3f9976ab",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneEsente — cut-off SCPD ≤ 17 kA di picco (§10.11.2)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 46,1 kA ≤ Ipk 52,5 kA → ✓ ok",
 "Ith = 22,8 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
 "I″k = 22,7 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta non richiesta: cut-off SCPD ≤ 17 kA di picco esenzione secondo 10.11.2 → ✓ ok"
 ]
 }
 },
@@ -48998,21 +48995,20 @@
 },
 "esportazioni": {
 "excel": "8bc731c1",
-"pdf": "4b0ce350",
+"pdf": "d7b38ccd",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 95,0 kA ≤ Ipk 52,5 kA → ✗ no",
 "Ith = 41,8 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✗ no",
 "I″k = 41,6 kA ≤ Icw 25,0 kA la tenuta propria non basta: serve un dispositivo limitatore a monte (SCPD) → ✗ no",
 "Icc condizionata non inserita I″k supera Icw: inserire Icc e l'SCPD → verifica",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 },
@@ -50123,21 +50119,20 @@
 },
 "esportazioni": {
 "excel": "c16eda4d",
-"pdf": "460bdd60",
+"pdf": "f119915b",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 165,9 kA ≤ Ipk 52,5 kA → ✗ no",
 "Ith = 69,5 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✗ no",
 "I″k = 69,0 kA ≤ Icw 25,0 kA la tenuta propria non basta: serve un dispositivo limitatore a monte (SCPD) → ✗ no",
 "Icc condizionata non inserita I″k supera Icw: inserire Icc e l'SCPD → verifica",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 },
@@ -51514,20 +51509,19 @@
 },
 "esportazioni": {
 "excel": "a2cb46cb",
-"pdf": "ad86bbf7",
+"pdf": "7b52ba21",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneEsente — cut-off SCPD ≤ 17 kA di picco (§10.11.2)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 14,5 kA ≤ Ipk 52,5 kA → ✓ ok",
 "Ith = 9,9 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
 "I″k = 9,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta non richiesta: cut-off SCPD ≤ 17 kA di picco esenzione secondo 10.11.2 → ✓ ok"
 ]
 }
 },
@@ -74411,18 +74405,16 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "b3166565",
+"pdf": "c71692b9",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
 "riquadri": [
-"Punto di arrivoP2 · Secondario del trasformatore",
-"Cortocircuito nel punto23,2 kA",
+"Cortocircuito nel punto P223,2 kA",
 "Picco presunto47,3 kA",
 "Picco sulle sbarre principali47,3 kA",
-"Tenuta termica richiesta4,4 kA per 1 s",
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+"Tenuta termica richiesta4,4 kA per 1 s"
 ],
 "tabelle": [],
 "verifiche": [
@@ -74430,15 +74422,12 @@
 "Generale: corrente nominale ≥ InA 1000 A — scelta 1000 A → ✓ ok",
 "Sbarre principali: Ipk ≥ 47,3 kA — scelta 52,5 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
 "Sbarre principali: Icw ≥ 4,4 kA per 1 s — scelta 25,0 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 19,00 MA²s. Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✓ ok",
+"Sbarre principali: coerenza di targa, Ipk 52,5 kA ≥ n·Icw 52,5 kA — Fattore n = 2,1 dalla tabella 7 → ✓ ok",
 "Sbarre derivate 1: Ipk ≥ 13,7 kA — Picco lasciato passare dal fusibile A. Picco limitato entro 17 kA: per questo circuito la verifica di tenuta non è richiesta (10.11.2 b) → da scegliere",
 "Sbarre derivate 1: Icw ≥ 0,4 kA per 1 s — Energia lasciata passare dal fusibile A: I²t = 156,74 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → da scegliere",
 "Sbarre derivate 2: Ipk ≥ 47,3 kA — Picco presunto: nessun dispositivo lo limita. Alimentate direttamente dalle sbarre principali: stessa tenuta (8.6.1) → da scegliere",
 "Sbarre derivate 2: Icw ≥ 4,4 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 19,00 MA²s. Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → da scegliere",
-"Targa minima del quadro: Icc ≥ 23,2 kA con il generale indicato — Entrata con dispositivo di protezione: si dichiara la massima corrente presunta ai terminali di entrata (9.3.2) → minimo",
-"ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
-"Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
-"I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Targa minima del quadro: Icc ≥ 23,2 kA con il generale indicato — Entrata con dispositivo di protezione: si dichiara la massima corrente presunta ai terminali di entrata (9.3.2) → minimo"
 ]
 }
 },
@@ -74456,18 +74445,16 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "6b418398",
+"pdf": "a28e2888",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
 "riquadri": [
-"Punto di arrivoP3 · Fine «Tratto 2»",
-"Cortocircuito nel punto13,8 kA",
+"Cortocircuito nel punto P313,8 kA",
 "Picco presunto21,8 kA",
 "Picco sulle sbarre principali12,3 kA (limitato)",
-"Tenuta termica richiesta0,7 kA per 1 s",
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+"Tenuta termica richiesta0,7 kA per 1 s"
 ],
 "tabelle": [],
 "verifiche": [
@@ -74476,11 +74463,8 @@
 "Sezionatore: corrente nominale ≥ InA 100 A — scelta 125 A → ✓ ok",
 "Sbarre principali: Ipk ≥ 12,3 kA — scelta 17,0 kA — Picco lasciato passare dall'interruttore A → ✓ ok",
 "Sbarre principali: Icw ≥ 0,7 kA per 1 s — scelta 10,0 kA per 1 s — Energia lasciata passare dai dispositivi a monte: I²t = 446,56 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
-"Targa minima del quadro: Icw ≥ 0,7 kA per 1 s e Ipk ≥ 12,3 kA, oppure Icc ≥ 13,8 kA con la protezione a monte — Entrata senza dispositivo di protezione (9.3.2). Picco limitato entro 17 kA: la verifica di tenuta non è richiesta (10.11.2 b) → minimo",
-"ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
-"Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
-"I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Sbarre principali: coerenza di targa, Ipk 17,0 kA ≥ n·Icw 17,0 kA — Fattore n = 1,7 dalla tabella 7 → ✓ ok",
+"Targa minima del quadro: Icw ≥ 0,7 kA per 1 s e Ipk ≥ 12,3 kA, oppure Icc ≥ 13,8 kA con la protezione a monte — Entrata senza dispositivo di protezione (9.3.2). Picco limitato entro 17 kA: la verifica di tenuta non è richiesta (10.11.2 b) → minimo"
 ]
 }
 },
@@ -74498,37 +74482,66 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "b78e6f70",
+"pdf": "a9706da2",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
 "riquadri": [
-"Quadro generale · Punto di arrivoP2 · Parallelo dei trasformatori",
-"Quadro generale · Cortocircuito nel punto44,2 kA",
+"Quadro generale · Cortocircuito nel punto P244,2 kA",
 "Quadro generale · Picco presunto90,7 kA",
 "Quadro generale · Picco sulle sbarre principali90,7 kA",
 "Quadro generale · Tenuta termica richiesta24,7 kA per 1 s",
-"Quadro senza generale · Punto di arrivoP2 · Parallelo dei trasformatori",
-"Quadro senza generale · Cortocircuito nel punto44,2 kA",
+"Quadro senza generale · Cortocircuito nel punto P244,2 kA",
 "Quadro senza generale · Picco presunto90,7 kA",
 "Quadro senza generale · Picco sulle sbarre principali90,7 kA",
-"Quadro senza generale · Tenuta termica richiesta24,7 kA per 1 s",
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
+"Quadro senza generale · Tenuta termica richiesta24,7 kA per 1 s"
 ],
 "tabelle": [],
 "verifiche": [
-"Quadro generale · Generale: potere di interruzione ≥ 44,2 kA e corrente nominale ≥ 1600 A — Dalla banca dati: LZMN4-AE1600-I (1600 A, Icu 50 kA) · NZMN4-AE1600 (1600 A, Icu 50 kA) · NZMN4-AX1600 (1600 A, Icu 50 kA) · NZMN4-VE1600 (1600 A, Icu 50 kA) → da scegliere",
+"Quadro generale · Generale: potere di interruzione ≥ 44,2 kA e corrente nominale ≥ 1600 A — Dalla banca dati: LZMN4-AE1600-I (1600 A, Icu 50 kA) · XT7S 1600 Ekip Dip LSI 1600 (1600 A, Icu 50 kA) · NZMN4-AE1600 (1600 A, Icu 50 kA) · XT7S 1600 Ekip Touch LSI 1600 (1600 A, Icu 50 kA) · NZMN4-AX1600 (1600 A, Icu 50 kA) → da scegliere",
 "Quadro generale · Sbarre principali: Ipk ≥ 90,7 kA — Picco presunto: nessun dispositivo lo limita. Scelto il generale i minimi possono scendere → da scegliere",
 "Quadro generale · Sbarre principali: Icw ≥ 24,7 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,3 s (Ith 45,1 kA). Taglia proposta: Icw 50 kA per 1 s, Ipk 105 kA (n = 2,1) → da scegliere",
 "Quadro generale · Targa minima del quadro: Icw ≥ 24,7 kA per 1 s e Ipk ≥ 90,7 kA — Entrata senza dispositivo di protezione (9.3.2) → minimo",
 "Quadro senza generale · Sbarre principali: Ipk ≥ 90,7 kA — Picco presunto: nessun dispositivo lo limita → da scegliere",
 "Quadro senza generale · Sbarre principali: Icw ≥ 24,7 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,3 s (Ith 45,1 kA). Taglia proposta: Icw 50 kA per 1 s, Ipk 105 kA (n = 2,1) → da scegliere",
-"Quadro senza generale · Targa minima del quadro: Icw ≥ 24,7 kA per 1 s e Ipk ≥ 90,7 kA — Entrata senza dispositivo di protezione (9.3.2) → minimo",
-"ip = 38,2 kA ≤ Ipk 52,5 kA → ✓ ok",
-"Ith = 19,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✓ ok",
-"I″k = 18,9 kA ≤ Icw 25,0 kA il quadro regge da solo, con la sua tenuta Icw/Ipk, senza limitatore a monte → ✓ ok",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Quadro senza generale · Targa minima del quadro: Icw ≥ 24,7 kA per 1 s e Ipk ≥ 90,7 kA — Entrata senza dispositivo di protezione (9.3.2) → minimo"
+]
+}
+},
+"qd04_interruttore_a_monte_del_quadro_nello_stesso_punto": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "495a87a6",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Cortocircuito nel punto P223,2 kA",
+"Picco presunto47,3 kA",
+"Picco sulle sbarre principali15,7 kA (limitato)",
+"Tenuta termica richiesta0,8 kA per 1 s"
+],
+"tabelle": [],
+"verifiche": [
+"Generale (Interruttore B, NZMN1-A100): potere di interruzione ≥ 23,2 kA — scelto 50,0 kA — Deve interrompere la corrente presunta ai terminali di entrata (9.3.2) → ✓ ok",
+"Generale: corrente nominale ≥ InA 100 A — scelta 100 A → ✓ ok",
+"Sbarre principali: Ipk ≥ 15,7 kA — scelta 17,0 kA — Picco lasciato passare dall'interruttore B → ✓ ok",
+"Sbarre principali: Icw ≥ 0,8 kA per 1 s — scelta 10,0 kA per 1 s — Energia lasciata passare dall'interruttore B: I²t = 623,63 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Sbarre principali: coerenza di targa, Ipk 17,0 kA ≥ n·Icw 17,0 kA — Fattore n = 1,7 dalla tabella 7 → ✓ ok",
+"Targa minima del quadro: Icc ≥ 23,2 kA con il generale indicato — Entrata con dispositivo di protezione: si dichiara la massima corrente presunta ai terminali di entrata (9.3.2). Picco limitato entro 17 kA: la verifica di tenuta non è richiesta (10.11.2 b) → minimo"
 ]
 }
 },
@@ -74663,21 +74676,20 @@
 },
 "esportazioni": {
 "excel": "164a74e3",
-"pdf": "061e20b6",
+"pdf": "d23dc5c7",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 77,0 kA ≤ Ipk 52,5 kA → ✗ no",
 "Ith = 36,0 kA ≤ Icw·√(tcw/Tk) 25,0 kA → ✗ no",
 "I″k = 35,0 kA ≤ Icw 25,0 kA la tenuta propria non basta: serve un dispositivo limitatore a monte (SCPD) → ✗ no",
 "Icc condizionata non inserita I″k supera Icw: inserire Icc e l'SCPD → verifica",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 },
@@ -74695,21 +74707,20 @@
 },
 "esportazioni": {
 "excel": "398fca8b",
-"pdf": "c9b3598b",
+"pdf": "82289346",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 66,0 kA ≤ Ipk 52,5 kA → ✗ no",
 "Ith = 31,0 kA ≤ Icw·√(tcw/Tk) 79,1 kA → ✓ ok",
 "I″k = 30,0 kA ≤ Icw 25,0 kA la tenuta propria non basta: serve un dispositivo limitatore a monte (SCPD) → ✗ no",
 "Icc condizionata non inserita I″k supera Icw: inserire Icc e l'SCPD → verifica",
-"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 52,5 kA ≥ n·Icw 52,5 kA (n=2,1, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 },
@@ -74727,21 +74738,20 @@
 },
 "esportazioni": {
 "excel": "8870cbc1",
-"pdf": "14c6eaf0",
+"pdf": "a8482aa8",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneEsente — cut-off SCPD ≤ 17 kA di picco (§10.11.2)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 110,0 kA ≤ Ipk 40,0 kA → ✗ no",
 "Ith = 50,0 kA ≤ Icw·√(tcw/Tk) 44,7 kA → ✗ no",
 "I″k = 50,0 kA ≤ Icw 20,0 kA la tenuta propria non basta: serve un dispositivo limitatore a monte (SCPD) → ✗ no",
 "Icc condizionata non inserita I″k supera Icw: inserire Icc e l'SCPD → verifica",
-"Coerenza targa: Ipk 40,0 kA ≥ n·Icw 40,0 kA (n=2,0, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok"
+"Coerenza targa: Ipk 40,0 kA ≥ n·Icw 40,0 kA (n=2,0, Tab. 7) il picco di targa deve essere coerente con Icw secondo il fattore n → ✓ ok",
+"Verifica di tenuta non richiesta: cut-off SCPD ≤ 17 kA di picco esenzione secondo 10.11.2 → ✓ ok"
 ]
 }
 },
@@ -74759,24 +74769,23 @@
 },
 "esportazioni": {
 "excel": "cdd2efc1",
-"pdf": "6a41ede8",
+"pdf": "4ca878a3",
 "righe": 26
 },
 "excel_ricalcolato": {},
 "note": [],
-"riquadri": [
-"Esito esenzioneVerifica richiesta — nessuna condizione soddisfatta (Icw e Icc > 10 kA, nessun SCPD con cut-off ≤ 17 kA)."
-],
+"riquadri": [],
 "tabelle": [],
 "verifiche": [
 "ip = 92,0 kA ≤ Ipk 0,0 kA → dato mancante",
 "Ith = 42,0 kA ≤ Icw·√(tcw/Tk) 0,0 kA → dato mancante",
 "I″k = 42,0 kA ≤ Icw 0,0 kA Icw non dichiarata: vale la corrente condizionata Icc → dato mancante",
-"I″k = 42,0 kA ≤ Icc condizionata 50,0 kA con SCPD coordinato; verificare picco e I²t lasciati passare → ✓ ok"
+"I″k = 42,0 kA ≤ Icc condizionata 50,0 kA con SCPD coordinato; verificare picco e I²t lasciati passare → ✓ ok",
+"Verifica di tenuta richiesta: nessuna esenzione Icw e Icc oltre 10 kA, nessun SCPD con cut-off entro 17 kA di picco (10.11.2) → verifica"
 ]
 }
 }
 },
-"programma": "0.2.31",
+"programma": "0.2.36",
 "riferimento_scritto_il": "28/11/2026"
 }

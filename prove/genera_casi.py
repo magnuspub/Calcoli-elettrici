@@ -731,6 +731,12 @@ async def main():
         M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=630), tr(S=630, desc='Trasf. 2')]
         M['modIMP']['quadri'] = [quad(desc='Quadro generale', pos=1, InA=1600, gen='cb', gdev='', tk=0.3), quad(desc='Quadro senza generale', pos=1, gen='no', tk=0.3)]
 
+    @caso('qd04_interruttore_a_monte_del_quadro_nello_stesso_punto', ['modVK'])
+    def _(s):
+        M = quadri(s)
+        M['modCB']['elenco'] = ['A', 'B']; cb(s)['A'] = intr('NZMN4-AE1000'); cb(s)['B'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 1, 'B': 1}; campi(s, 'modCC', onFus=False)
+        M['modIMP']['quadri'] = [quad(desc='Quadro con protezione a monte', pos=1, InA=100, gen='cb', gdev='cb:B', up='cb:A', bIcw=10, btcw=1, bIpk=17)]
+
     # ============================ GUASTO A TERRA MT ============================
     @caso('mt01_impianto_di_terra_globale', ['modMT'])
     def _(s): campi(s, 'modMT', mt_global=True)
