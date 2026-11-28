@@ -4769,7 +4769,7 @@
 },
 "tabelle": {
 "CABLE_K": "d20e720a",
-"CABLE_X": "50d72b13",
+"CABLE_X": "87fdbe82",
 "CB_DB": "29890bbd",
 "FMT_TR": "f5f62ec5",
 "FUS_DB": "a69362c8",
@@ -51161,7 +51161,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "b317aa2d"
+"pdf": "77275b98"
 },
 "note": [],
 "riquadri": [
@@ -51176,7 +51176,7 @@
 "Picco lasciato passare11,10 kA",
 "I²t passante a I″k121,17 kA²s",
 "Sezione minima protetta4,58 mm²alluminio PVC, K 76energia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
-"Linea protettacavo MT: portata non calcolata"
+"Linea protettacavo MT: Iz 201 A"
 ],
 "tabelle": [],
 "valori": {
@@ -51268,7 +51268,9 @@
 "n": 1,
 "ri": 0,
 "start": 4,
-"up": [],
+"up": [
+4
+],
 "x": 0.08
 },
 "cut": {
@@ -51333,6 +51335,8 @@
 "mat": "Al",
 "mt": true,
 "n": 1,
+"named": false,
+"pos": "rete",
 "start": 0,
 "up": [],
 "x": 0.12
@@ -52173,7 +52177,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "2a4edc2e"
+"pdf": "1fb2644b"
 },
 "note": [],
 "riquadri": [
@@ -52187,8 +52191,8 @@
 "B · Intervento a I″k min≤ 10 ms",
 "B · Picco lasciato passare15,25 kA",
 "B · I²t passante a I″k601,40 kA²s",
-"B · Sezione minima protetta5,42 mm²rame EPR/XLPE, K 143energia massima a 21,70 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
-"B · Linea protettaportata non calcolata: il cavo non è una riga delle Linee",
+"B · Sezione minima protetta5,42 mm²rame EPR/XLPE, K 143energia massima a 21,70 kAPer il sovraccarico vale la verifica di «Linea protetta».",
+"B · Linea protettaIz 387 A · consigliata 2 × 16 mm²",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,38 kA",
@@ -52391,14 +52395,21 @@
 "back": 19900,
 "cab": {
 "K": 143,
-"L": 0,
+"L": 8,
 "S": 150,
 "desc": "cavo al secondario del trasformatore 2",
+"end": 105,
+"endMin": 18400,
+"endTxt": "fase-terra",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "mt": false,
 "n": 2,
-"x": 0
+"named": false,
+"pos": "s:3",
+"start": 104,
+"up": [],
+"x": 0.08
 },
 "cut": {
 "lim": true,
@@ -52529,6 +52540,11 @@
 "A · Rientro massimo dal parallelo 20,77 kA nel cavo al secondario del trasformatore 1 (2 × 150 mm² EPR/XLPE): I²t = 573,66 kA²s ≤ K²S² 1840,41 MA²s intervento dell'interruttore in ≤ 10 ms → ✓ ok",
 "A · Rientro minimo dal parallelo 18,71 kA nel cavo al secondario del trasformatore 1 (2 × 150 mm² EPR/XLPE): I²t = 549,33 kA²s ≤ K²S² 1840,41 MA²s intervento dell'interruttore in ≤ 10 ms → ✓ ok",
 "B · Picco lasciato passare 15,25 kA ≤ 17 kA l'interruttore limita: picco presunto 49,7 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
+"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: In 100 A ≤ Iz 387 A I0 300 A × 2 · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 55 °C 0,65 · corrente d'impiego Ib non inserita nella riga della linea → ✓ ok",
+"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 562 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
+"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: guasto minimo a fondo linea 18,40 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 546,66 kA²s ≤ K²S² 1840,41 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: caduta di tensioneinserire la corrente d'impiego nella riga della linea (scheda «Linee e cavi», «Portata e caduta di tensione») → manca Ib",
+"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: sezione consigliata 2 × 16 mm² la sezione scelta è sovrabbondante: va bene, ma potrebbe essere ridotta · senza Ib la caduta di tensione non è considerata · corrente a fondo linea stimata per ogni sezione → ✓ ok",
 "B · Cavo «cavo al secondario del trasformatore 2» 2 × 150 mm² rame EPR/XLPE a I″k: I²t = 601,40 kA²s ≤ K²S² 1840,41 MA²s curva I²t di catalogo a 415 V → ✓ ok",
 "B · Cavo «cavo al secondario del trasformatore 2» 2 × 150 mm² rame EPR/XLPE a I″k min: I²t = 522,75 kA²s ≤ K²S² 1840,41 MA²s curva I²t di catalogo a 415 V → ✓ ok",
 "I″k = 12,4 kA ≤ Icn 63 kA potere di interruzione del fusibile FMT 24kV 1902040 → ✓ ok",
@@ -55378,7 +55394,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "f537d036"
+"pdf": "cdbd7cb0"
 },
 "note": [],
 "riquadri": [
@@ -55829,8 +55845,8 @@
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: Ib 80 A ≤ In 100 A ≤ Iz 270 A I0 300 A · fattore aggiuntivo 0,90 · portata I0 scritta a mano → ✓ ok",
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 392 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: guasto minimo a fondo linea 1,40 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 19,48 kA²s ≤ K²S² 79,74 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
-"B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: caduta di tensione 1,35 %, totale dall'origine 1,74 % ≤ 4 % Ib 80 A, cos φ 0,9, 80 m · R 0,396 Ω/km a 90 °C, X 0,3 Ω/km · la CEI-UNEL 35023 vale per i cavi fino a 1 kV: R calcolata dalla resistività e X della riga della linea · la caduta nel trasformatore non è compresa → ✓ ok",
-"B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: sezione consigliataper i cavi MT e le linee aeree le tabelle delle portate non valgono: la sezione consigliata non è calcolata → non calcolata",
+"B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: caduta di tensione 1,35 %, totale dall'origine 1,74 % ≤ 4 % Ib 80 A, cos φ 0,9, 80 m · R 0,396 Ω/km a 90 °C, X 0,3 Ω/km · la CEI-UNEL 35023 vale per i cavi fino a 1 kV: R calcolata dalla resistività e X scritta nei dati del cavo · la caduta nel trasformatore non è compresa → ✓ ok",
+"B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: sezione consigliatala sezione consigliata è calcolata solo per i cavi di bassa tensione delle tabelle CEI-UNEL 35024/1 e 35026 → non calcolata",
 "B · Cavo «Aerea» 95 mm² alluminio EPR/XLPE a I″k: I²t = 489,70 kA²s ≤ K²S² 79,74 MA²s curva I²t di catalogo a 415 V → ✓ ok",
 "B · Cavo «Aerea» 95 mm² alluminio EPR/XLPE a I″k min: I²t = 136,33 kA²s ≤ K²S² 79,74 MA²s curva I²t di catalogo a 415 V → ✓ ok",
 "C · Picco lasciato passare 3,86 kA ≤ 17 kA l'interruttore limita: picco presunto 7,4 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
@@ -74480,6 +74496,6 @@
 }
 }
 },
-"programma": "0.2.26",
+"programma": "0.2.28",
 "riferimento_scritto_il": "28/11/2026"
 }
