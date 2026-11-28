@@ -11,7 +11,7 @@ Programma per il calcolo delle correnti di cortocircuito e per le verifiche che 
 1. Apri [`Calcoli_elettrici.html`](Calcoli_elettrici.html) e scaricalo con **Download raw file**.
 2. Fai doppio clic sul file: si apre nel browser (Chrome, Edge, Firefox o Safari recenti).
 3. Descrivi l'impianto nello **schema** a sinistra: con **+ Aggiungi** si inseriscono trasformatori, linee, interruttori, fusibili e motori; un clic su un oggetto apre la sua finestra, un clic su un punto aggiunge lì un cavo o un dispositivo. I risultati si aggiornano a ogni modifica.
-4. Scegli il modulo dalle schede in alto.
+4. Scegli il modulo dalle schede in alto; **Norme e formule** raccoglie le norme di riferimento e le formule usate.
 
 Il lavoro si salva con **Salva** in un file `.json` e si riapre con **Apri**. Il modulo aperto si esporta con **PDF** (la relazione) ed **Excel** (un foglio con le formule). Passando con il mouse su un nome compare la sua descrizione; **Descrizioni** mostra anche le spiegazioni estese.
 
