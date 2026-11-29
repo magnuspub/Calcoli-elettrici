@@ -169,7 +169,7 @@ input:disabled{opacity:.45}
 /* cavi unificati: i campi di origine dei cavi fissi restano nelle schede Sorgente e Trasformatori, nascosti; si scrivono dalle righe di #cabFixed */
 .cab-legacy{display:none!important}
 #cabFixed .cable-row{border-left:3px solid var(--accent)}
-#cabFixed .cable-row.off>label{opacity:.55}
+#cabFixed .cable-row.off>label,#cableList .cable-row.off>label{opacity:.55}
 #cabFixed .cable-row[data-kd="rete"] .cab-le,#cabFixed .cable-row[data-kd="p"] .cab-le{display:none}   /* N/PE e X0/X servono solo dove si calcola il guasto fase-terra: a valle del trasformatore */
 #cabFixed .cable-row.flash{box-shadow:0 0 0 2px var(--accent)}
 .cable-row input[readonly]{background:transparent;border-color:transparent;padding-left:0;padding-right:0;font-weight:600;color:var(--text-primary);text-overflow:ellipsis}
@@ -599,7 +599,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.36</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.37</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -699,7 +699,7 @@ details.adv>.in{margin-top:10px}
     <div id="cableList"></div>
     <div class="cab-add" style="display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap">
       <button class="rowbtn" id="addCable">+ aggiungi cavo o linea</button>
-      <label class="mini" style="display:inline-flex;gap:6px;align-items:center">posizione <select data-addpos style="width:auto;min-width:150px" title="Dove aggiungere il cavo: una linea a valle, oppure una delle posizioni ancora libere sul lato rete e sui trasformatori"></select></label>
+      <label class="mini" style="display:inline-flex;gap:6px;align-items:center">posizione <select data-addpos style="width:auto;min-width:150px" title="Dove aggiungere il cavo: una linea a valle, una linea a monte dei trasformatori (quante se ne vuole), oppure una delle posizioni fisse ancora libere sul lato rete e sui trasformatori"></select></label>
 
     </div>
     <p class="mini dsc" style="margin-top:8px">Il <b>Tipo</b> precompila la reattanza tipica (modificabile): multipolare BT 0,08 · unipolare BT 0,10 · unipolare MT 0,12 · tripolare MT 0,10 · linea aerea 0,30 mΩ/m (= Ω/km). Decide anche le pose proposte in «Portata e caduta di tensione»: quelle dei cavi unipolari o del cavo multipolare in bassa tensione (CEI-UNEL 35024/1 e 35026), quelle della CEI-UNEL 35027 per i cavi di media tensione isolati in gomma G7; per le linee aeree la portata si scrive a mano. Per un cavo nuovo il tipo è proposto secondo la tensione della sua posizione (unipolare MT oltre 1000 V, unipolare BT fino a 1000 V), con caduta massima 1 %, posa in tubo o canale in aria e temperatura massima di lavoro 55 °C. La resistenza dipende solo da materiale, sezione e lunghezza (uguale per BT e MT). Resistività a 20&nbsp;°C: rame 1/54, alluminio 1/34 Ω·mm²/m (IEC TR 60909-2); coefficiente di temperatura 0,004/K (IEC 60909-0).</p>
@@ -1407,7 +1407,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>=1,10 a monte del trasformatore) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.36 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.37 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1448,7 +1448,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.36";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.37";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -1665,7 +1665,7 @@ function schDraw(){ const box=$("schBody"); if(!box||!SCH_SY.cardGrid) return;
   const quads=quadRows().map(q=>{ const st=QUAD_ST.find(x=>x.i===q.i), gd=(q.gen==="cb"||q.gen==="fu")?q.gdev:"", der=[], bI=q.f("bIcw"), bP=q.f("bIpk");
     for(let j=1;j<=q.nd;j++) der.push({nome:q.g("d"+j+"n").trim()||("Sbarre derivate "+j),key:q.g("d"+j+"t")==="dir"?"":q.g("d"+j+"d")});
     return {i:q.i,pos:q.pos,nome:q.nome,gen:q.gen,gdev:gd,up:(q.g("up")||"").split(",").filter(Boolean),der,det:bI>0||bP>0?[bI>0?"Icw "+fusNum(bI)+" kA":"",bP>0?"Ipk "+fusNum(bP)+" kA":""].filter(Boolean).join(" · "):"",ok:st?st.ok:null}; });
-  const trs=$("onTr").checked?[...document.querySelectorAll("#trList .tr-branch")]:[], rows=$("onCab").checked?readCables(false).rows:[], dom=document.querySelectorAll("#cableList .cable-row");
+  const trs=$("onTr").checked?[...document.querySelectorAll("#trList .tr-branch")]:[], rows=$("onCab").checked?readCables(false).rows:[], ups=$("onCab").checked?readCables(false,null,true).rows:[], dom=document.querySelectorAll("#cableList .cable-row");
   let h="", un=null, first=true; const put=x=>{ h+=(first?"":L)+x; first=false; }, lvl=u=>{ if(u>0&&u!==un){ h+=`<div class="slv">${V(u)}</div>`; un=u; first=true; } };
   let af="src"; const one=trs.length===1, AF=schPtAf(), KC=schChain().c.length>1?1:0;   // KC: nella catena c'è più di un oggetto, quindi si può spostare   // af: l'oggetto della catena che precede il punto (dove finisce ciò che si lascia cadere lì)
   const after=i=>{ const Q=quads.filter(q=>q.pos===i), isG=d=>Q.some(q=>q.gdev===d.p+":"+d.s), here=devs.filter(d=>d.pt===i), one=d=>{ put(schNode({card:d.card,hl:1,drag:1,nome:d.nome,det:d.det,act:`dev:${d.p}:${d.s}`,col:d.col,ok:d.ok,pt:i,af}));
@@ -1694,8 +1694,8 @@ function schDraw(){ const box=$("schBody"); if(!box||!SCH_SY.cardGrid) return;
     else if(p.kind==="hv"&&t0){ put(schNode({card:"cardCab",hl:1,drag:one,nome:cabuNm("p:"+t0.dataset.id),det:cabuTxt("p:"+t0.dataset.id),act:"cab:p:"+t0.dataset.id,pt:i,af})); }
     else if(p.kind==="sec") trNode(i);
     else if(p.kind==="bus"){ if(!trDone) trNode(i); else if(t0){ put(schNode({card:"cardCab",hl:1,drag:one,nome:cabuNm("s:"+t0.dataset.id),det:cabuTxt("s:"+t0.dataset.id),act:"cab:s:"+t0.dataset.id,pt:i,af})); } }
-    else if(p.kind==="cab"){ const ci=isFinite(p.nCab)?p.nCab-1:rows.length-1, r=rows[ci], e=r&&dom[r.ri], q=k=>e?e.querySelector(`[data-k=${k}]`).value:"", n=parseFloat(q("n"))||1;
-      put(schNode({card:"cardCab",hl:1,drag:KC,nome:(r&&r.desc)||("Linea "+(ci+1)),det:e?`${n>1?fusNum(n)+" × ":""}${q("S")} mm² · ${q("L")} m`:"",act:"cab:v:"+(r?r.ri:0),pt:i,af})); }
+    else if(p.kind==="cab"||p.kind==="up"){ const u=p.kind==="up", ci=u?p.nUp-1:(isFinite(p.nCab)?p.nCab-1:rows.length-1), r=(u?ups:rows)[ci], e=r&&dom[r.ri], q=k=>e?e.querySelector(`[data-k=${k}]`).value:"", n=parseFloat(q("n"))||1;
+      put(schNode({card:"cardCab",hl:1,drag:KC,nome:(r&&r.desc)||((u?"Linea a monte ":"Linea ")+(ci+1)),det:e?`${n>1?fusNum(n)+" × ":""}${q("S")} mm² · ${q("L")} m`:"",act:"cab:v:"+(r?r.ri:0),pt:i,af})); }
     { lvl(p.Un); const k=p.max&&p.max.oIk>0?fmt(p.max.oIk/1000,p.max.oIk<10000?2:1)+" kA":"—";   // ogni punto ha la sua voce, anche quello di consegna: è il posto a cui agganciare un cavo o un dispositivo
       put(`<div class="sp" role="button" tabindex="0" data-pt="${i}" data-af="${af}" title="${escH(p.name)}. Un clic per aggiungere qui un cavo, un interruttore, un fusibile o un motore; gli oggetti dello schema si possono anche trascinare qui."><span>P${i+1}</span><b>${k}</b></div>`); }
     after(i); });
@@ -1721,13 +1721,14 @@ function drOne(el,o){ const d=$("drawer"); d.querySelectorAll(".dr-sel").forEach
   else { d.classList.remove("dr-one"); if(DR) $("drTit").textContent=DR_TIT[DR.id]; } }
 // clic su un oggetto dello schema: apre la sua finestra nel riquadro
 function schAct(a){ const o=schObj(a); if(!o||!$(o.card)) return; if(SCH_MSG){ SCH_MSG=false; $("allMsg").hidden=true; } SCH_SEL=a; if(!DR||DR.id!==o.card) drawerOpen(o.card); drOne(o.el,o); schDraw(); }
-/* SPOSTAMENTI. La catena dell'impianto è: [cavo dalla sorgente] [cavo del primario] trasformatore [cavo al secondario] linee.
+/* SPOSTAMENTI. La catena dell'impianto è: [cavo dalla sorgente] [linee a monte] [cavo del primario] trasformatore [cavo al secondario] linee.
    Dispositivi e motori si spostano cambiando il loro punto; le linee cambiando l'ordine delle righe. Un cavo o il trasformatore
    portato dall'altra parte cambia la posizione dei cavi: i dati passano da una posizione all'altra come con il campo «Posizione».
-   Il calcolo prevede a monte del trasformatore al più due cavi (uno solo, quello dalla sorgente, con più trasformatori in parallelo). */
+   A monte dei trasformatori i cavi sono quanti si vuole: il cavo dalla sorgente resta tale finché è il primo e quello del primario
+   finché è l'ultimo; gli altri sono linee a monte (righe di «Linee e cavi» con il campo «lv» = 0, vedi cabUpMode). */
 // per ogni punto di guasto, l'oggetto della catena che lo precede: «src», «rete», «p», «tr», «s», «v:<riga>»
-function schPtAf(){ const P=(CC_ST&&CC_ST.pts)||[], rows=$("onCab").checked?readCables(false).rows:[], nt=$("onTr").checked?document.querySelectorAll("#trList .tr-branch").length:0; let af="src", tr=false;
-  return P.map(p=>{ if(p.kind==="sc") af="rete"; else if(p.kind==="hv"&&nt) af="p"; else if(p.kind==="sec"&&nt){ tr=true; af="tr"; } else if(p.kind==="bus"&&nt){ if(!tr){ tr=true; af="tr"; } else af="s"; }
+function schPtAf(){ const P=(CC_ST&&CC_ST.pts)||[], rows=$("onCab").checked?readCables(false).rows:[], ups=$("onCab").checked?readCables(false,null,true).rows:[], nt=$("onTr").checked?document.querySelectorAll("#trList .tr-branch").length:0; let af="src", tr=false;
+  return P.map(p=>{ if(p.kind==="sc") af="rete"; else if(p.kind==="up"){ const r=ups[p.nUp-1]; af="v:"+(r?r.ri:0); } else if(p.kind==="hv"&&nt) af="p"; else if(p.kind==="sec"&&nt){ tr=true; af="tr"; } else if(p.kind==="bus"&&nt){ if(!tr){ tr=true; af="tr"; } else af="s"; }
     else if(p.kind==="cab"){ const r=rows[isFinite(p.nCab)?p.nCab-1:rows.length-1]; af="v:"+(r?r.ri:0); } return af; }); }
 /* Dispositivi e motori restano attaccati all'oggetto che li precede quando la struttura cambia (un cavo aggiunto, tolto o spostato):
    schHold() ricorda per ognuno gli oggetti che ha a monte, dalla sorgente in giù (le linee come righe, gli altri con il loro nome nella
@@ -1742,12 +1743,14 @@ function schRehang(held,ali){ const AF=schPtAf(), rows=[...document.querySelecto
     if(i<0||String(i)===h.e.value||![...h.e.options].some(q=>q.value===String(i))) return; h.e.value=String(i); if(h.e.dataset.k==="pos") h.e.dataset.want=String(i);
     h.e.dispatchEvent(new Event("input",{bubbles:true})); h.e.dispatchEvent(new Event("change",{bubbles:true})); ch=true; }); if(ch) recompute(); }
 function schChain(){ const trs=$("onTr").checked?[...document.querySelectorAll("#trList .tr-branch")]:[], one=trs.length===1, id=one?trs[0].dataset.id:"", on=pos=>{ const e=cabuEl(pos,"on"); return !!(e&&e.checked); }, c=[];
+  const um=cabUpMode(), rs=$("onCab").checked?[...document.querySelectorAll("#cableList .cable-row")]:[], isUp=r=>(um==="on"||um==="off")&&cabLv0(r);
   if($("onGrid").checked&&on("rete")) c.push("rete");
+  if(um==="on") rs.forEach((r,i)=>{ if(isUp(r)) c.push("v:"+i); });
   if(one&&on("p:"+id)) c.push("p");
   if(trs.length) c.push("tr");
   if(one&&on("s:"+id)) c.push("s");
-  if($("onCab").checked) document.querySelectorAll("#cableList .cable-row").forEach((r,i)=>c.push("v:"+i));
-  return {c,one,id,n:trs.length}; }
+  rs.forEach((r,i)=>{ if(!isUp(r)) c.push("v:"+i); });
+  return {c,one,id,n:trs.length,um}; }
 // posto nella catena dell'oggetto scritto come azione dello schema («cab:rete», «cab:p:3», «cab:v:1», «tr:0»); vuoto se non ne fa parte
 function schKey(a,K){ const k=a.split(":")[0], x=a.slice(k.length+1); if(k==="tr") return K.one?"tr":""; if(k!=="cab") return "";
   if(x==="rete") return "rete"; if(x[0]==="v") return x; return K.one&&x.slice(2)===String(K.id)?x[0]:""; }
@@ -1755,23 +1758,21 @@ function schCanMove(a){ if(!a) return false; const k=a.split(":")[0]; if(k==="de
 function schMove(a,af){ const K=schChain(), key=schKey(a,K), c=K.c.slice(), i=c.indexOf(key); if(!key||i<0||key===af) return;
   if(SCH_MSG){ SCH_MSG=false; $("allMsg").hidden=true; }
   c.splice(i,1); const j=af==="src"?0:c.indexOf(af)+1; if(af!=="src"&&j<=0) return; c.splice(j,0,key); if(c.join()===K.c.join()) return;
-  const t=c.indexOf("tr"), ups=t>=0?c.slice(0,t):(c[0]==="rete"?["rete"]:[]), downs=t>=0?c.slice(t+1):c.slice(ups.length);
-  const avail=[]; if($("onGrid").checked) avail.push("rete"); if(K.one) avail.push("p");
-  if(ups.length>avail.length){ allMsg(K.one?"A monte del trasformatore il calcolo prevede al più due cavi: quello dalla sorgente e quello del primario.":K.n?"Con più trasformatori in parallelo, a monte del gruppo il calcolo prevede un solo cavo: quello dalla sorgente. I cavi di ogni ramo si scelgono con il campo «Posizione».":"Senza trasformatore il cavo dalla sorgente resta il primo: le linee si ordinano tra loro.",true); SCH_MSG=true; return; }
-  const slots=ups.length===avail.length?avail:[ups[0]==="p"?"p":avail[0]], dest={}; ups.forEach((k,q)=>dest[k]=slots[q]); downs.forEach((k,q)=>dest[k]=(q===0&&k==="s")?"s":"line");
-  const pos=k=>k==="rete"?"rete":k+":"+K.id, L=$("cableList"), rows=[...L.querySelectorAll(".cable-row")], isV=k=>k[0]==="v", same=k=>dest[k]===(isV(k)?"line":k);
-  const held=schHold(), val={}; c.forEach(k=>{ if(k==="tr"||same(k)) return; val[k]=cabGetAll(isV(k)?rows[+k.slice(2)]:pos(k)); });
-  const tog=new Set(), used=Object.keys(dest).map(k=>dest[k]);
-  ["rete","p","s"].forEach(k=>{ if(c.indexOf(k)>=0&&!same(k)&&used.indexOf(k)<0){ const e=cabuEl(pos(k),"on"); if(e){ e.checked=false; tog.add(e); } } });
-  Object.keys(val).forEach(k=>{ const d=dest[k]; if(d==="line") return; cabPutAll(pos(d),cabAdapt(val[k],pos(d)));
-    const e=cabuEl(pos(d),"on"); if(e){ e.checked=true; tog.add(e); } if(isV(k)) rows[+k.slice(2)].remove(); });
-  const nuova={}; Object.keys(val).forEach(k=>{ if(dest[k]!=="line"||isV(k)) return; cableRow(); nuova[k]=L.lastElementChild; cabPutAll(nuova[k],cabAdapt(val[k],"valle"));
+  const t=c.indexOf("tr"), ups=t>=0?c.slice(0,t):(c[0]==="rete"?["rete"]:[]), downs=t>=0?c.slice(t+1):c.slice(ups.length), dest={};
+  ups.forEach((k,q)=>dest[k]=(k==="rete"&&q===0)?"rete":((k==="p"&&q===ups.length-1)?"p":"up")); downs.forEach((k,q)=>dest[k]=(q===0&&k==="s")?"s":"line");
+  if(ups.some(k=>dest[k]==="up")&&!cabUpCan()){ allMsg("Una linea a monte dei trasformatori ha bisogno della sorgente e di un trasformatore con i dati completi.",true); SCH_MSG=true; return; }
+  const pos=k=>k==="rete"?"rete":k+":"+K.id, L=$("cableList"), rows=[...L.querySelectorAll(".cable-row")], isV=k=>k[0]==="v";
+  const held=schHold(), tog=new Set(), ali=new Map(), el={};   // el: la riga di ogni cavo che dopo lo spostamento è una linea (a monte o a valle)
+  c.forEach(k=>{ const d=dest[k]; if(d!=="up"&&d!=="line") return; const w=d==="up"?"monte":"valle";
+    if(isV(k)){ const r=rows[+k.slice(2)], was=(K.um==="on"&&cabLv0(r))?"monte":"valle"; if(was!==w) cabPutAll(r,cabAdapt(cabGetAll(r),w)); r.querySelector("[data-k=lv]").value=d==="up"?"0":""; el[k]=r; return; }
+    const v=cabAdapt(cabGetAll(pos(k)),w); cableRow(d==="up"?{lv:"0"}:{}); const r=L.lastElementChild; cabPutAll(r,v); el[k]=r; ali.set(k,r);   // un cavo fisso fuori dal suo posto diventa una linea, con i suoi dati
+    const e=cabuEl(pos(k),"on"); if(e){ e.checked=false; tog.add(e); }
     if(!$("onCab").checked){ $("onCab").checked=true; collapse("cardCab","onCab"); } });
-  const rowOf=k=>isV(k)?rows[+k.slice(2)]:nuova[k];
-  downs.forEach(k=>{ if(dest[k]==="line"&&rowOf(k)) L.appendChild(rowOf(k)); });
-  const now=[...L.querySelectorAll(".cable-row")], ali=new Map(); Object.keys(val).forEach(k=>ali.set(isV(k)?rows[+k.slice(2)]:k,dest[k]==="line"?rowOf(k):dest[k]));
-  if(SCH_SEL===a){ const q=key==="tr"?a:"cab:"+(dest[key]==="line"?"v:"+now.indexOf(rowOf(key)):pos(dest[key])); SCH_SEL=q; SCH_MOVE=q; }
-  if(tog.size){ CABU_SIG=""; tog.forEach(e=>e.dispatchEvent(new Event("change",{bubbles:true}))); } else recompute();
+  c.forEach(k=>{ if(el[k]) L.appendChild(el[k]); });   // le righe nell'ordine della catena: prima quelle a monte
+  const now=[...L.querySelectorAll(".cable-row")];
+  if(SCH_SEL===a){ const q=key==="tr"?a:"cab:"+(el[key]?"v:"+now.indexOf(el[key]):pos(key)); SCH_SEL=q; SCH_MOVE=q; }
+  CABU_SIG="";
+  if(tog.size) tog.forEach(e=>e.dispatchEvent(new Event("change",{bubbles:true}))); else recompute();
   schRehang(held,ali); }
 // aggancia al punto scelto l'oggetto appena aggiunto: un dispositivo o un motore prende quel punto; un cavo va subito dopo l'oggetto che
 // precede il punto e, se finisce a monte del trasformatore, prende i valori di un cavo nuovo di quella posizione. Restituisce l'azione che apre la sua finestra.
@@ -1783,6 +1784,7 @@ function schAddAt(k,at,act){ const set=e=>{ if(!e||![...e.options].some(q=>q.val
   const was={}, prev=SCH_SEL; cabuAll().forEach(x=>{ was[x.pos]=x.on; }); if(SCH_MSG) $("allMsg").hidden=true; SCH_SEL=act; SCH_MSG=false; schMove(act,at.af);
   if(SCH_MSG){ const r=[...document.querySelectorAll("#cableList .cable-row")].pop(), held=schHold(); if(r){ r.remove(); recompute(); schRehang(held); } SCH_SEL=prev; return "none"; }   // posto non ammesso dal calcolo: il messaggio dice perché
   const now=cabuAll().find(x=>x.on&&!was[x.pos]); if(now){ cabPutAll(now.pos,cabNewDef(now.pos)); recompute(); return "cab:"+now.pos; }
+  { const m=/^cab:v:(\d+)$/.exec(SCH_SEL||""), r=m&&document.querySelectorAll("#cableList .cable-row")[+m[1]]; if(r&&cabLv0(r)&&cabUpMode()==="on"){ cabPutAll(r,cabNewDef("monte")); recompute(); } }   // finito a monte dei trasformatori: i valori di un cavo nuovo a quella tensione
   return SCH_SEL||act; }
 // lascia cadere l'oggetto «a» sul punto pt, dopo l'oggetto «af» della catena
 /* Un cavo si mette subito dopo l'oggetto o il punto su cui lo si lascia: i dispositivi e i quadri dello stesso punto che nello schema
@@ -1937,7 +1939,7 @@ let cableSeq=0;
 function cabRowHTML(def,id){ const tp=def.tipo||"mult";
   return `
     <label class="f">Nome<input type="text" data-k="desc" value="${escH(def.desc||('Tratto '+id))}"></label>
-    <label class="f">Posizione<span class="tip" tabindex="0" data-tip="Dove si trova il cavo. Linea a valle: in serie alle altre, nell'ordine dell'elenco. Scegliendo il lato rete o un trasformatore il cavo si sposta lì con i suoi dati, e lascia l'elenco delle linee a valle.">i</span><select data-ps></select></label>
+    <label class="f">Posizione<span class="tip" tabindex="0" data-tip="Dove si trova il cavo. Linea a valle: in serie alle altre, nell'ordine dell'elenco. Linea a monte dei trasformatori: alla tensione della rete, tra la sorgente e i trasformatori; se ne possono mettere quante si vuole, in serie nell'ordine dell'elenco. Scegliendo il lato rete o un trasformatore il cavo prende quel posto fisso, con i suoi dati.">i</span><select data-ps></select><input type="hidden" data-k="lv" value=""></label>
     <label class="f">Tipo di cavo<select data-k="tipo">${tipoOpts(true)}</select></label>
     <label class="f">Materiale<select data-k="mat">${matOpts()}</select></label>
     <label class="f">Sezione (mm²)<input type="number" data-k="S" value="${def.S||150}" step="any"></label>
@@ -1954,13 +1956,14 @@ function cableRow(def={}){
   div.className="cable-row"; div.dataset.id=id;
   const tp=def.tipo||"mult";
   div.innerHTML=cabRowHTML(def,id);
+  if(def.lv==="0") div.querySelector("[data-k=lv]").value="0";   // linea a monte dei trasformatori
   div.querySelector(".del").onclick=()=>{ const held=schHold(); div.remove(); recompute(); schRehang(held); };   // i dispositivi che seguivano la linea tolta passano dopo l'oggetto a monte
-  div.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",recompute));
+  div.querySelectorAll("input,select").forEach(el=>{ if(el.dataset.ps==null) el.addEventListener("input",recompute); });   // il campo «Posizione» sposta il cavo: ricalcola lui
   const tipoSel=div.querySelector('[data-k=tipo]'), xIn=div.querySelector('[data-k=x]');
   tipoSel.value=tp;
   tipoSel.addEventListener("change",()=>{ const vx=cabX(tipoSel.value); if(vx!=null)xIn.value=vx; recompute(); });
   if(def.mat)div.querySelector('[data-k=mat]').value=def.mat;
-  div.querySelector("[data-ps]").addEventListener("change",e=>cabuMove(div,e.target.value));
+  div.querySelector("[data-ps]").addEventListener("input",e=>cabuMove(div,e.target.value));   // su «input»: prima che un ricalcolo riallinei l'elenco alla posizione di prima
   $("cableList").appendChild(div);
 }
 /* ---------- CAVI UNIFICATI ----------
@@ -1994,15 +1997,15 @@ function cabPutAll(dst,o){ CAB_ALLK.forEach(k=>{ if(o[k]==null) return; const e=
 // tensione nella posizione di un cavo: quella della sorgente a monte dei trasformatori, quella del secondario a valle
 function cabVolt(pos){ const U=num("UnQ"), trs=$("onTr").checked?[...document.querySelectorAll("#trList .tr-branch")]:[];
   const sec=b=>{ const a=parseFloat(b.querySelector("[data-k=uhv]").value), c=parseFloat(b.querySelector("[data-k=ulv]").value); return a>0&&c>0?U*c/a:U; };
-  if(pos==="rete"||pos[0]==="p") return U; if(pos[0]==="s"){ const b=document.querySelector(`#trList .tr-branch[data-id="${pos.slice(2)}"]`); return b?sec(b):U; }
+  if(pos==="rete"||pos==="monte"||pos[0]==="p") return U; if(pos[0]==="s"){ const b=document.querySelector(`#trList .tr-branch[data-id="${pos.slice(2)}"]`); return b?sec(b):U; }
   return trs.length?sec(trs[0]):U; }
 // tipo proposto secondo la tensione: unipolare di media tensione oltre 1000 V, unipolare di bassa tensione fino a 1000 V
 function cabTipoFor(U,multi){ const mv=U>1000, w=mv?(multi?"mt3":"mt"):(multi?"mult":"uni"), kd=mv?(multi?"k":"h"):(multi?"m":"u"); if(CABLE_X[w]) return w; return Object.keys(CABLE_X).find(k=>cabKind(k)===kd)||Object.keys(CABLE_X)[0]; }
 // dati di un cavo nuovo nella posizione scelta («valle» per una linea)
-function cabNewDef(pos){ const U=cabVolt(pos), mv=U>1000, tipo=cabTipoFor(U), kd=pos==="valle"?"":cabuKind(pos), x=cabX(tipo);
-  const o=Object.assign({},CAB_NEW,{tipo,x:x!=null?x:0.1,mat:"Cu",S:mv?95:(kd==="s"?240:150),L:kd==="rete"?30:(kd==="p"?50:(kd==="s"?10:20)),n:1}); if(kd) o.desc=CABU[kd].nome; return o; }
+function cabNewDef(pos){ const U=cabVolt(pos), mv=U>1000, tipo=cabTipoFor(U), kd=(pos==="valle"||pos==="monte")?"":cabuKind(pos), x=cabX(tipo);
+  const o=Object.assign({},CAB_NEW,{tipo,x:x!=null?x:0.1,mat:"Cu",S:mv?95:(kd==="s"?240:150),L:kd==="rete"?30:((kd==="p"||pos==="monte")?50:(kd==="s"?10:20)),n:1}); if(kd) o.desc=CABU[kd].nome; return o; }
 // nome di un cavo che cambia posizione: quello scritto a mano resta, quello predefinito diventa il predefinito della nuova posizione (vuoto: «Tratto n»)
-const cabDefName=(pos,nm)=>{ const d=!nm||/^Tratto \d+$/.test(nm)||Object.keys(CABU).some(k=>CABU[k].nome===nm); return d?(pos==="valle"?"":CABU[cabuKind(pos)].nome):nm; };
+const cabDefName=(pos,nm)=>{ const d=!nm||/^Tratto \d+$/.test(nm)||Object.keys(CABU).some(k=>CABU[k].nome===nm); return d?((pos==="valle"||pos==="monte")?"":CABU[cabuKind(pos)].nome):nm; };
 // dati di un cavo che cambia posizione: il nome come sopra, e il tipo adatto alla tensione se passa dalla bassa alla media o viceversa
 function cabAdapt(v,pos){ const o=Object.assign({},v), nm=cabDefName(pos,o.desc); if(nm) o.desc=nm; else delete o.desc;
   const mv=cabVolt(pos)>1000, k=cabKind(o.tipo); if((mv&&(k==="m"||k==="u"))||(!mv&&cabMv(k))){ o.tipo=cabTipoFor(mv?20000:400,k==="m"||k==="k"); const x=cabX(o.tipo); if(x!=null) o.x=x; } return o; }
@@ -2014,7 +2017,8 @@ function cabuAll(){ const o=[{pos:"rete",lab:"Lato rete",inc:$("onGrid").checked
     o.push({pos:"p:"+b.dataset.id,lab:`Primario di «${nm}»`,inc:tr});
     o.push({pos:"s:"+b.dataset.id,lab:`Secondario di «${nm}»`,inc:tr}); });
   o.forEach(x=>{ const e=cabuEl(x.pos,"on"); x.on=!!(e&&e.checked); x.nome=cabuNm(x.pos); }); return o; }
-function cabuOpts(all,cur){ return all.map(x=>{ const busy=x.on&&x.pos!==cur; return `<option value="${x.pos}"${x.pos===cur?" selected":""}${busy?" disabled":""}>${escH(x.lab)}${busy?" (c'è già)":""}</option>`; }).join("")+`<option value="valle"${cur==="valle"?" selected":""}>Linea a valle</option>`; }
+function cabuOpts(all,cur){ const up=cur==="monte"||all.some(x=>x.pos[0]==="p");   // la linea a monte si propone quando c'è almeno un trasformatore
+  return all.map(x=>{ const busy=x.on&&x.pos!==cur; return `<option value="${x.pos}"${x.pos===cur?" selected":""}${busy?" disabled":""}>${escH(x.lab)}${busy?" (c'è già)":""}</option>`; }).join("")+(up?`<option value="monte"${cur==="monte"?" selected":""}>Linea a monte</option>`:"")+`<option value="valle"${cur==="valle"?" selected":""}>Linea a valle</option>`; }
 // riga di un cavo fisso: gli stessi campi di una linea, collegati ai campi di origine
 function cabuRow(x,all){ const kd=cabuKind(x.pos), d=document.createElement("div"); d.className="cable-row cabfx"+(x.inc?"":" off"); d.dataset.pos=x.pos; d.dataset.kd=kd;
   const tip=kd==="rete"?"Cavo tra la sorgente e il trasformatore, alla tensione della rete. Con il trasformatore la sua impedenza è riferita al punto di guasto con il rapporto reale di targa (secondario/primario)² = 1/t_r².":(kd==="p"?"Cavo sul lato primario del singolo trasformatore, in serie con lui. L'impedenza è riportata al lato secondario con il rapporto reale t_r = primario/secondario (÷ t_r²).":"Cavo di ramo sul lato secondario del singolo trasformatore, in serie con lui: con più trasformatori ogni ramo è trasformatore più cavo.");
@@ -2029,14 +2033,20 @@ function cabuSet(pos,on){ const e=cabuEl(pos,"on"); if(!e) return; e.checked=on;
 function cabuNew(pos){ const held=schHold(); cabPutAll(pos,cabNewDef(pos)); cabuSet(pos,true); schRehang(held); }
 function cabuDel(pos){ const held=schHold(); cabuSet(pos,false); schRehang(held); }
 // sposta un cavo da una posizione all'altra, con tutti i suoi dati
-function cabuMove(row,to){ const from=row.dataset.pos||"valle"; if(to===from) return; const held=schHold(), ali=new Map(), was=from==="valle"?row:cabuKind(from);
-  SCH_MOVE=to==="valle"?"cab:v:"+(document.querySelectorAll("#cableList .cable-row").length-(from==="valle"?1:0)):"cab:"+to;
-  const v=cabAdapt(cabGetAll(from==="valle"?row:from),to);
-  if(from==="valle") row.remove(); else { const e=cabuEl(from,"on"); if(e) e.checked=false; }
-  if(to==="valle"){ cableRow(); const r=$("cableList").lastElementChild; cabPutAll(r,v); if(!$("onCab").checked){ $("onCab").checked=true; collapse("cardCab","onCab"); }
-    if(from!=="valle") cabuSet(from,false); else recompute(); ali.set(was,r); schRehang(held,ali); return; }
+function cabuMove(row,to){ const ln=p=>p==="valle"||p==="monte", from=row.dataset.pos||(cabLv0(row)?"monte":"valle"); if(to===from) return;
+  const held=schHold(), ali=new Map(), L=$("cableList"), was=ln(from)?row:cabuKind(from);
+  const v=cabAdapt(cabGetAll(ln(from)?row:from),to);
+  if(ln(to)){ let r=row;   // verso una linea: a valle in fondo all'elenco; a monte (o da monte a valle) accanto ai trasformatori
+    if(ln(from)) cabPutAll(r,v); else { cableRow(); r=L.lastElementChild; cabPutAll(r,v); const e=cabuEl(from,"on"); if(e) e.checked=false; ali.set(was,r);
+      if(!$("onCab").checked){ $("onCab").checked=true; collapse("cardCab","onCab"); } }
+    r.querySelector("[data-k=lv]").value=to==="monte"?"0":"";
+    if(to==="monte"||ln(from)){ const f=[...L.querySelectorAll(".cable-row")].find(q=>q!==r&&!cabLv0(q)); if(f) L.insertBefore(r,f); else L.appendChild(r); }
+    SCH_MOVE="cab:v:"+[...L.querySelectorAll(".cable-row")].indexOf(r); CABU_SIG="";
+    if(!ln(from)) cabuSet(from,false); else recompute(); schRehang(held,ali); return; }
+  SCH_MOVE="cab:"+to;
+  if(ln(from)) row.remove(); else { const e=cabuEl(from,"on"); if(e) e.checked=false; }
   cabPutAll(to,v);
-  if(from!=="valle"){ const e=cabuEl(from,"on"); if(e) e.dispatchEvent(new Event("change",{bubbles:true})); }
+  if(!ln(from)){ const e=cabuEl(from,"on"); if(e) e.dispatchEvent(new Event("change",{bubbles:true})); }
   cabuSet(to,true); ali.set(was,cabuKind(to)); schRehang(held,ali); }
 // riga di rimando nelle schede Sorgente e Trasformatori: che cavo c'è, con il pulsante che apre la sua finestra, e quelli che si possono aggiungere
 function cabuTxt(pos){ const g=k=>{ const e=cabuEl(pos,k); return e?e.value:""; }, n=parseFloat(g("n"))||1; return `${n>1?fusNum(n)+" × ":""}${fusNum(parseFloat(g("S"))||0)} mm², ${fusNum(parseFloat(g("L"))||0)} m`; }
@@ -2048,10 +2058,14 @@ function cabuRefs(all){ const put=(el,h)=>{ if(el&&el.dataset.h!==h){ el.innerHT
 function cabuGo(pos){ schAct("cab:"+pos); }   // apre la finestra del cavo
 // allinea le righe dei cavi fissi ai campi di origine: ricostruite solo se cambia la struttura, altrimenti si aggiornano i valori
 function cabuSync(){ const box=$("cabFixed"); if(!box||!$("sc_on")||!$("onGrid")||!$("sc_tipo").options.length||!$("sc_desc")) return; const all=cabuAll(), sig=JSON.stringify(all.map(x=>[x.pos,x.lab,x.on,x.inc]));
+  const um=cabUpMode(), lnPs=force=>document.querySelectorAll("#cableList .cable-row").forEach(r=>{ const s=r.querySelector("[data-ps]"), w=cabLv0(r)?"monte":"valle";   // il campo «Posizione» di ogni linea: a monte o a valle
+    if(force||!s.options.length||(w==="monte"&&![...s.options].some(o=>o.value==="monte"))) s.innerHTML=cabuOpts(all,w); else if(s.value!==w&&s!==document.activeElement) s.value=w;
+    const off=w==="monte"&&um==="off"; let n=r.querySelector(".cabfx-note"); r.classList.toggle("off",off);   // sorgente esclusa: la linea a monte non conta, come il cavo dalla sorgente
+    if(off&&!n){ n=document.createElement("span"); n.className="cabfx-note"; n.textContent="La sorgente non è inclusa nel calcolo: questa linea a monte non conta."; r.insertBefore(n,r.querySelector(".cab-ext")); } else if(!off&&n) n.remove(); });
   if(sig!==CABU_SIG){ CABU_SIG=sig; box.innerHTML=""; all.filter(x=>x.on).forEach(x=>box.appendChild(cabuRow(x,all)));
-    document.querySelectorAll("#cableList [data-ps]").forEach(s=>{ s.innerHTML=cabuOpts(all,"valle"); });
-    const ap=document.querySelector("[data-addpos]"); if(ap){ const cur=ap.value; ap.innerHTML=`<option value="valle">Linea a valle</option>`+all.filter(x=>!x.on).map(x=>`<option value="${x.pos}">${escH(x.lab)}</option>`).join(""); ap.value=[...ap.options].some(q=>q.value===cur)?cur:"valle"; } }
-  else document.querySelectorAll("#cableList [data-ps]").forEach(s=>{ if(!s.options.length) s.innerHTML=cabuOpts(all,"valle"); });
+    lnPs(true);
+    const ap=document.querySelector("[data-addpos]"); if(ap){ const cur=ap.value; ap.innerHTML=`<option value="valle">Linea a valle</option>`+(all.some(x=>x.pos[0]==="p")?`<option value="monte">Linea a monte</option>`:"")+all.filter(x=>!x.on).map(x=>`<option value="${x.pos}">${escH(x.lab)}</option>`).join(""); ap.value=[...ap.options].some(q=>q.value===cur)?cur:"valle"; } }
+  else lnPs(false);
   box.querySelectorAll(".cable-row").forEach(row=>row.querySelectorAll("[data-b]").forEach(e=>{ if(e===document.activeElement) return; const t=cabuEl(row.dataset.pos,e.dataset.b); if(!t) return;
     if(e.type==="checkbox"){ if(e.checked!==t.checked) e.checked=t.checked; return; }
     if(e.value!==t.value&&!(e.tagName==="SELECT"&&![...e.options].some(o=>o.value===t.value))) e.value=t.value; }));
@@ -2066,11 +2080,23 @@ function cabuWire(){ const box=$("cabFixed"); if(!box) return;
   box.addEventListener("click",ev=>{ const b=ev.target.closest(".del"); if(b) cabuDel(b.closest(".cable-row").dataset.pos); });
   document.addEventListener("click",ev=>{ const a=ev.target.closest("[data-cabadd]"), g=ev.target.closest("[data-cabgo]");
     if(a){ cabuNew(a.dataset.cabadd); cabuGo(a.dataset.cabadd); } else if(g) cabuGo(g.dataset.cabgo); }); }
+/* LINEE A MONTE DEI TRASFORMATORI. Una riga di #cableList con il campo nascosto «lv» = 0 è una linea alla tensione della rete, tra la
+   sorgente (con il suo cavo) e i trasformatori: se ne possono mettere quante si vuole, in serie nell'ordine dell'elenco. Vale come tale
+   solo se nel calcolo ci sono la sorgente e almeno un trasformatore: senza trasformatori è una linea come le altre (tutto è alla stessa
+   tensione); con i trasformatori ma senza la sorgente non entra nel calcolo, come il cavo dalla sorgente.
+   cabUpMode: «» nessuna riga a monte · «line» valgono come linee · «off» non contano · «on» sono a monte dei trasformatori. */
+const cabLv0=d=>{ const e=d.querySelector("[data-k=lv]"); return !!e&&e.value==="0"; };
+const cabUpTr=()=>$("onTr").checked&&!(gridMono()&&ccSys().lvl==="BT")&&readTransformers(false).n>0;
+const cabUpCan=()=>$("onGrid").checked&&cabUpTr();
+function cabUpMode(){ if(![...document.querySelectorAll("#cableList .cable-row")].some(cabLv0)) return ""; if(!cabUpTr()) return "line"; return $("onGrid").checked?"on":"off"; }
+// righe delle linee di un lato: a monte dei trasformatori (up) oppure a valle
+function cabDomRows(up){ const um=cabUpMode(); return [...document.querySelectorAll("#cableList .cable-row")].filter(d=>{ const u=(um==="on"||um==="off")&&cabLv0(d); return up?(u&&um==="on"):!u; }); }
 // isMin: correnti minime, con ogni tratto alla sua temperatura a fine guasto; altrimenti 20 °C (IEC 60909-0, 7.1.2 e 7.1.3)
-function readCables(isMin,nMax){   // nMax: solo i primi nMax tratti validi (punto intermedio della catena)
-  let R=0,X=0,R0=0,X0=0,miss=null; const rows=[];   // R0, X0: sequenza zero; miss: primo tratto senza la sezione N/PE (da lì il fase-terra non si calcola)
+function readCables(isMin,nMax,up){   // nMax: solo i primi nMax tratti validi (punto intermedio della catena); up: le linee a monte dei trasformatori invece di quelle a valle
+  let R=0,X=0,R0=0,X0=0,miss=null; const rows=[], um=cabUpMode();   // R0, X0: sequenza zero; miss: primo tratto senza la sezione N/PE (da lì il fase-terra non si calcola)
   document.querySelectorAll("#cableList .cable-row").forEach((d,ri)=>{   // ri: posizione della riga nell'elenco, per ritrovarne i dati di portata
     if(nMax!=null&&rows.length>=nMax) return;
+    if((um==="on"||um==="off")&&cabLv0(d)){ if(!up||um==="off") return; } else if(up) return;
     const g=k=>d.querySelector(`[data-k=${k}]`);
     const mat=g("mat").value, S=parseFloat(g("S").value)||0, L=parseFloat(g("L").value)||0;
     const n=Math.max(1,parseFloat(g("n").value)||1), xpm=parseFloat(g("x").value)||0;
@@ -2139,10 +2165,11 @@ function readMotors(cVal,at){
    delle correnti e lo stesso picco. La corrente di interruzione segue la Formula (77): la riduzione μ·q pesa quanto
    la tensione che resta ai morsetti dei motori. */
 // impedenza accumulata dalla sorgente fino a un punto della catena, riportata al lato BT (a 20 °C): la distanza elettrica tra due punti è la differenza
-function ccZc(p){ let R=0, X=0; const trOn=$("onTr").checked&&readTransformers(false).n>0;
+function ccZc(p){ let R=0, X=0, k2=1; const trOn=$("onTr").checked&&readTransformers(false).n>0;
+  if(trOn){ const fb=document.querySelector('#trList .tr-branch'), uhv=fb?(parseFloat(fb.querySelector('[data-k=uhv]').value)||0):0, ulv=fb?(parseFloat(fb.querySelector('[data-k=ulv]').value)||0):0; if(uhv>0&&ulv>0) k2=Math.pow(uhv/ulv,2); }
   if(p.sc&&$("sc_on")&&$("sc_on").checked){ const S=num("sc_S"), L=num("sc_L"), n=Math.max(1,num("sc_n"));
-    if(S>0&&L>0){ let k2=1; if(trOn){ const fb=document.querySelector('#trList .tr-branch'), uhv=fb?(parseFloat(fb.querySelector('[data-k=uhv]').value)||0):0, ulv=fb?(parseFloat(fb.querySelector('[data-k=ulv]').value)||0):0; if(uhv>0&&ulv>0) k2=Math.pow(uhv/ulv,2); }
-      R+=MAT[$("sc_mat").value].rho*L/(n*S)/k2; X+=num("sc_x")*L/n/1000/k2; } }
+    if(S>0&&L>0){ R+=MAT[$("sc_mat").value].rho*L/(n*S)/k2; X+=num("sc_x")*L/n/1000/k2; } }
+  if(p.nUp!==0&&$("onCab").checked) readCables(false,(p.nUp==null||p.nUp===Infinity)?null:p.nUp,true).rows.forEach(r=>{ R+=r.R/k2; X+=r.X/k2; });   // linee a monte fino al punto, riportate come il cavo dalla sorgente
   if(trOn){ if(p.tr){ const a=readTransformers(false,p.noLv?{noLv:true}:null); R+=a.R; X+=a.X; }
     else if(p.hv){ const a=readTransformers(false), b=readTransformers(false,{noHv:true}); R+=a.R-b.R; X+=a.X-b.X; } }
   if(p.tr&&$("onCab").checked) readCables(false).rows.slice(0,p.nCab===Infinity?undefined:p.nCab).forEach(r=>{ R+=r.R; X+=r.X; });
@@ -2180,6 +2207,7 @@ function ccMotAt(sy,c,pt){
     R*=k2; X*=k2;
     if(!pt.sc&&$("sc_on")&&$("sc_on").checked){ const S=num("sc_S"), L=num("sc_L"), n=Math.max(1,num("sc_n"));
       if(S>0&&L>0){ R+=MAT[$("sc_mat").value].rho*L/(n*S); X+=num("sc_x")*L/n/1000; } }
+    if($("onCab").checked) readCables(false,null,true).rows.slice(pt.nUp==null?Infinity:pt.nUp).forEach(r=>{ R+=r.R; X+=r.X; });   // linee a monte tra il punto e i trasformatori, alla tensione della rete
   }
   const Zd=Math.hypot(R,X); if(!(Zd>0)) return {Ik:0,ip:0,Ib:0,n:m.n,R:0,X:0};
   const Ik=c*pt.Un/(SQ3*Zd), ip=(1.02+0.98*Math.exp(-3*(X>0?R/X:1e9)))*SQ2*Ik;
@@ -2391,13 +2419,14 @@ function drawSLD(parts){
   const ic=id=>{ const e=document.querySelector(`#rail button[data-card="${id}"] svg`); return e?e.outerHTML:""; }, IG=ic("cardGrid"), IT=ic("cardTr"), IC=ic("cardCab"), IM=ic("cardMot");
   let h=box(IG,"rete",parts.grid), sep=mark(pk("cons"));
   if(parts.scCab){ h+=sep+box(IC,"cavo rete",true); sep=mark(pk("sc")); }
+  P.filter(p=>p.kind==="up").forEach((p,i,a)=>{ h+=sep+box(IC,a.length>1?("monte "+(i+1)):"linea monte",true); sep=mark(p); });
   if(parts.tr){ const ti=readTransformers(false);   // cavi dedicati del trasformatore: a monte prima, di ramo dopo; con un solo trasformatore i morsetti sono punti
     if(ti.hvAny){ h+=sep+box(IC,"cavo primario",true); sep=mark(pk("hv")); }
     h+=sep+box(IT,parts.trN>1?(parts.trN+"× trafo ∥"):"trafo",true); sep=mark(pk("sec"));
     if(ti.lvAny){ h+=sep+box(IC,"cavo second.",true); }
     sep=mark(pk("bus")); }
   if(cabs.length) cabs.forEach((p,i)=>{ h+=sep+box(IC,cabs.length>1?("tratto "+(i+1)):"cavi linea",true); sep=mark(p); });
-  else if(parts.cab){ h+=sep+box(IC,"cavi linea",true); sep=arr; }
+  else if(parts.cab&&!P.some(p=>p.kind==="up")){ h+=sep+box(IC,"cavi linea",true); sep=arr; }
   h+=(sep===arr)?mark(P[P.length-1]):sep;   // la catena finisce sempre con l'ultimo punto
   if(parts.mot){h+=`<div style="color:var(--axis);font-size:18px;padding:0 2px;margin-bottom:16px">←</div>`+box(IM,"motori",true);}
   el.innerHTML=h;
@@ -2492,6 +2521,13 @@ function ccCore(sy,c,withMot,pt){
       Rk+=Rsc; Xk+=Xsc; RcAcc+=Rsc; XcAcc+=Xsc*FC;
       rows.push({name:"Cavo sorgente→trafo", R:Rsc, X:Xsc}); scCab=true;
     }
+  }
+  // --- linee a monte dei trasformatori: alla tensione della rete, riferite al punto di guasto come il cavo dalla sorgente ---
+  const nUp=pt.nUp==null?Infinity:pt.nUp;
+  if(onGrid && $("onCab").checked && nUp>0){
+    const u=readCables(isMin,nUp===Infinity?null:nUp,true);
+    if(u.R>0||u.X>0){ const UnQv=num("UnQ"), kref = onTr ? (trRatio ? 1/(trRatio*trRatio) : (UnQv>0?Math.pow(Un/UnQv,2):1)) : 1, Ru=u.R*kref, Xu=u.X*kref;
+      Rk+=Ru; Xk+=Xu; RcAcc+=Ru; XcAcc+=Xu*FC; rows.push({name:"Linee a monte dei trasformatori",R:Ru,X:Xu}); }
   }
   if(pt.hv){   // morsetti primari del trasformatore: anche il suo cavo a monte dedicato, alla tensione del primario
     const h=trHvCable(isMin); if(h){ Rk+=h.R; Xk+=h.X; RcAcc+=h.R; XcAcc+=h.X*FC; rows.push({name:"Cavo a monte del trasformatore",R:h.R,X:h.X}); }
@@ -2749,10 +2785,13 @@ function ccPoints(sy){
   // un solo trasformatore: anche i suoi morsetti sono punti della catena, se tra questi e il resto c'è un cavo dedicato
   const hvOk=trOk&&trI.n===1&&trI.hvAny&&onGrid, lvOk=trOk&&trI.n===1&&trI.lvAny;
   const cab=$("onCab").checked?readCables(false).rows:[], Ltot=cab.reduce((a,r)=>a+r.L,0);
+  const upc=(trOk&&onGrid&&$("onCab").checked)?readCables(false,null,true).rows:[];   // linee a monte dei trasformatori: un punto alla fine di ognuna
   const uUp=UnQ>0?UnQ:sy.Un, lUp=uUp>1000?"MT":"BT";
   const P=[], add=(kind,name,tr,sc,nCab,frac,ext)=>P.push(Object.assign({kind,name,tr,sc,nCab,frac,Un:tr?sy.Un:uUp,lvl:tr?sy.lvl:lUp},ext||{}));
-  if(gridOk) add("cons","Punto di consegna",!trOk,false,0,0);
-  if(scOk) add("sc","Fine cavo dalla sorgente",!trOk,true,0,0);
+  const u0=upc.length?{nUp:0}:null;   // nUp: quante linee a monte stanno tra la sorgente e il punto; non indicato = tutte
+  if(gridOk) add("cons","Punto di consegna",!trOk,false,0,0,u0);
+  if(scOk) add("sc","Fine cavo dalla sorgente",!trOk,true,0,0,u0);
+  upc.forEach((r,i)=>add("up","Fine «"+(r.desc||("Linea a monte "+(i+1)))+"»",false,true,0,0,{nUp:i+1}));
   if(hvOk) add("hv","Fine cavo del primario del trasformatore",false,true,0,0,{hv:true});   // dopo il cavo del primario
   if(lvOk) add("sec","Secondario del trasformatore",true,true,0,0,{noLv:true});              // prima del cavo al secondario
   // dopo il trasformatore: la fine del suo cavo al secondario; senza cavo, il secondario stesso; con più trasformatori, il parallelo
@@ -2760,7 +2799,7 @@ function ccPoints(sy){
   let Lc=0; cab.forEach((r,i)=>{ Lc+=r.L; add("cab","Fine «"+(r.desc||("Tratto "+(i+1)))+"»",true,true,i+1,Ltot>0?Lc/Ltot:1); });
   if(!P.length) add("end","Punto di guasto",true,true,0,1);
   // l'ultimo punto è la fine della catena: stesso calcolo di sempre, con tutti gli elementi inclusi
-  Object.assign(P[P.length-1],{tr:true,sc:true,nCab:Infinity,frac:1,last:true,Un:sy.Un,lvl:sy.lvl,hv:false,noLv:false});
+  Object.assign(P[P.length-1],{tr:true,sc:true,nCab:Infinity,frac:1,last:true,Un:sy.Un,lvl:sy.lvl,hv:false,noLv:false}); delete P[P.length-1].nUp;
   P.forEach((p,i)=>{ p.i=i; p.id="P"+(i+1);
     p.cmax=p.tr?num("cfac"):(p.lvl==="BT"?1.05:1.10); p.cmin=p.tr?num("cfacMin"):(p.lvl==="BT"?0.95:1.00); });
   return P;
@@ -2779,7 +2818,7 @@ const zAdd=(a,b)=>({R:a.R+b.R,X:a.X+b.X}), zMul=(a,b)=>({R:a.R*b.R-a.X*b.X,X:a.R
 function ccBranches(sy,P){ const bus=P.find(p=>p.kind==="bus"); if(!bus||!$("onTr").checked) return [];
   const TX=readTransformers(false), TN=readTransformers(true); if(TX.br.length<2) return [];
   const upP=P.find(p=>!p.tr), UnQ=num("UnQ")>0?num("UnQ"):bus.Un, s2=Math.SQRT2, out=[];
-  const zq=A=>(A.oRows||[]).filter(r=>r.name==="Rete"||r.name==="Cavo sorgente→trafo").reduce((a,r)=>zAdd(a,r),{R:0,X:0});
+  const zq=A=>(A.oRows||[]).filter(r=>r.name==="Rete"||r.name==="Cavo sorgente→trafo"||r.name==="Linee a monte dei trasformatori").reduce((a,r)=>zAdd(a,r),{R:0,X:0});
   const solve=(T,A,c,j,sub)=>{ const cp=T.comp[j], full=T.comp.map(x=>zAdd(zAdd(x.hv,x.t),x.lv)), Zo=parallelZ(full.filter((_,i)=>i!==j));
     const Za=sub==="hv"?cp.hv:(sub==="sec"?zAdd(cp.hv,cp.t):full[j]), Zb=sub==="hv"?zAdd(cp.t,cp.lv):(sub==="sec"?cp.lv:{R:0,X:0}), den=zAdd(zAdd(Za,Zo),Zb), Zk=zAdd(zq(A),zDiv(zMul(Za,zAdd(Zo,Zb)),den));
     const It=c*bus.Un/Math.sqrt(3)/zAbs(Zk), rx=Zk.X>0?Zk.R/Zk.X:0;
@@ -2913,7 +2952,7 @@ function ccLvCabs(only){ const P=CC_ST&&CC_ST.pts, rows=[...document.querySelect
       txt:`${many?"Trasformatore "+(mx[j].row+1)+" · cavo":"Cavo"} al secondario ${n>1?n+" × ":""}${fusNum(S)} mm² ${al?"alluminio":"rame"} ${iso}`}; }).filter(Boolean); }
 // cavi in serie a monte del punto, alla sua stessa tensione: i punti in cui finiscono (per la caduta di tensione totale dall'origine)
 function cabUps(start){ const P=CC_ST&&CC_ST.pts, a=[]; if(!P||!(start<CC_BR0)||!P[start]) return a; const U=P[start].Un;
-  for(let j=1;j<=start;j++){ const q=P[j]; if(Math.abs(q.Un-U)>1) continue; if(q.kind==="cab"||q.kind==="sc"||q.kind==="hv"||(q.kind==="bus"&&P[j-1].kind==="sec")) a.push(j); } return a; }
+  for(let j=1;j<=start;j++){ const q=P[j]; if(Math.abs(q.Un-U)>1) continue; if(q.kind==="cab"||q.kind==="up"||q.kind==="sc"||q.kind==="hv"||(q.kind==="bus"&&P[j-1].kind==="sec")) a.push(j); } return a; }
 /* cavo in una posizione fissa («rete», «p:id», «s:id») descritto come una linea: dati, riga in «Linee e cavi», punto da cui parte e punto
    in cui finisce. Nella catena principale i punti sono quelli dello schema; con più trasformatori in parallelo i cavi di ramo stanno tra
    i punti del ramo (da CC_BR0 in su). null se il cavo non c'è o non entra nel calcolo. */
@@ -2936,6 +2975,7 @@ function ccDown(k){ const P=CC_ST&&CC_ST.pts, no={cab:null,side:"",lv:[],rev:nul
   let cab=null;
   const t0=document.querySelector("#trList .tr-branch");
   if(nx&&nx.kind==="sc") cab=cabFix("rete");
+  else if(nx&&nx.kind==="up"){ const rows=$("onCab").checked?readCables(false,null,true).rows:[], r=rows[nx.nUp-1]; if(r){ cab=mk(r.desc||"linea a monte",r.mat,r.S,r.n,r.te,r.L,r.xpm,p.Un>1000); if(cab){ cab.ri=r.ri; cab.el=cabRowEl(r.ri); } } }
   else if(nx&&nx.kind==="hv") cab=t0?cabFix("p:"+t0.dataset.id):null;
   else if(nx&&nx.kind==="bus"&&p.kind==="sec") cab=t0?cabFix("s:"+t0.dataset.id):null;   // un solo trasformatore: il cavo al secondario parte dai suoi morsetti
   else if(nx&&nx.kind==="cab"){ const rows=$("onCab").checked?readCables(false).rows:[], r=rows[nx.nCab===Infinity?rows.length-1:nx.nCab-1]; if(r){ cab=mk(r.desc||"tratto",r.mat,r.S,r.n,r.te,r.L,r.xpm); if(cab){ cab.ri=r.ri; cab.el=cabRowEl(r.ri); } } }
@@ -2948,7 +2988,7 @@ function ccDown(k){ const P=CC_ST&&CC_ST.pts, no={cab:null,side:"",lv:[],rev:nul
     if(p.sub==="sec") return {cab:lvc(), side:"2", lv:[], rev:null};                                  // sul secondario: il cavo al secondario parte da qui
     // a fine ramo: il cavo al secondario è alle spalle del dispositivo ed è alimentato anche dal parallelo (rientro dagli altri rami)
     const c=lvc(); return {cab:null, side:"2", lv:[], rev:c?{cab:c,Imax:p.max.back.Ik,Imin:p.min.back.Ik}:null}; }
-  const side=!trOn?"":(p.kind==="cons"||p.kind==="sc"||p.kind==="hv"?"1":(p.kind==="sec"||p.kind==="bus"?"2":""));
+  const side=!trOn?"":(p.kind==="cons"||p.kind==="sc"||p.kind==="up"||p.kind==="hv"?"1":(p.kind==="sec"||p.kind==="bus"?"2":""));
   return {cab, side, lv:side==="1"?ccLvCabs():[], rev:null}; }
 /* ---------- calcolo principale: in ogni punto le correnti massime (c max, con i motori) e minime (c min, senza motori) ---------- */
 // avviso quando la tensione della sorgente è diversa da quella di targa del primario di un trasformatore
@@ -6361,7 +6401,7 @@ function collectModule(id){ drawerClose(true);
     const inp=lab.querySelector('input,select'); if(!inp) return;
     const sf=inp.closest('.subfold.shut');   // sotto-modulo chiuso: i suoi campi sono dati di ingresso come gli altri
     const dv=lab.closest('.devrow,.codev'), dm=dv&&/^(fu|cb)_(?:row|box)([A-H])$/.exec(dv.id), pre=dm?(dm[1]==="fu"?"Fusibile ":"Interruttore ")+dm[2]+" · ":"";   // campo di un dispositivo: la sua sigla davanti
-    if(inp.closest('.cabfx.off')) return;   // cavo di una sorgente o di un trasformatore non inclusi: non entra nel calcolo
+    if(inp.closest('.cabfx.off,#cableList .cable-row.off')) return;   // cavo di una sorgente o di un trasformatore non inclusi: non entra nel calcolo
     { const ce=inp.closest('.cab-ext'); if(ce&&!ce.open) return; }   // dati di portata di una linea: solo se il riquadro è aperto (si apre da solo quando c'è la corrente d'impiego)
     if((inp.offsetParent===null&&!(sf&&sf.offsetParent!==null))||(inp.classList.contains('ccpt')&&!dm)) return;   // campo nascosto, scheda chiusa o scelta del punto da copiare (la posizione di un dispositivo invece è un dato)
     let val;
@@ -6449,7 +6489,7 @@ function buildExportSLD(){
   if(grid){ if($("gridMode").value==="Ik") IkQ=(+num("IkQ")).toString(); else { const Sk=num("SkQ")*1e6, uq=num("UnQ"); if(uq>0) IkQ=(Sk/(SQ3*uq)/1000).toFixed(1); } }
   const trS=fv('S'), trUk=fv('uk');
   const brcS=trCab?fv('cS'):'', brcL=trCab?fv('cL'):'';
-  const cr=document.querySelector('#cableList .cable-row');
+  const upD=cab?cabDomRows(true):[], dnD=cabDomRows(false), cr=dnD[0]||null, cabD=cab&&(dnD.length>0||!upD.length);   // linee a monte e a valle dei trasformatori
   const clS=cr?cr.querySelector('[data-k=S]').value:'', clL=cr?cr.querySelector('[data-k=L]').value:'';
   const motRows=[...document.querySelectorAll('#motList .mot-row')];
   let motPtot=0; motRows.forEach(d=>{ motPtot+=parseFloat(d.querySelector('[data-k=P]').value)||0; });
@@ -6493,6 +6533,9 @@ function buildExportSLD(){
   }
   // cavo rete
   if(scCab){ cableSeg('cavo rete',gv('sc_S'),gv('sc_L'),CABLEN); Pl(x,pk('sc'),'end',-6,true); }
+  // linee a monte dei trasformatori: una per ogni riga valida, con il punto alla fine di ciascuna
+  upD.map(d=>({desc:d.querySelector('[data-k=desc]').value,S:d.querySelector('[data-k=S]').value,L:d.querySelector('[data-k=L]').value})).filter(c=>parseFloat(c.S)>0&&parseFloat(c.L)>0)
+    .forEach((c,i,a)=>{ const nm=c.desc.length>15?c.desc.slice(0,14)+'…':c.desc; node(x); cableSeg(_xe(nm||('linea a monte '+(i+1))),c.S,c.L,a.length>3?96:CABLEN); Pl(x,PT.filter(q=>q.kind==='up')[i],'end',-6,true); });
   // trasformatore/i
   if(trN>0){
     const r=19, gap=30, dv=50;
@@ -6548,15 +6591,15 @@ function buildExportSLD(){
   } else if(!cab) link(100);
   else if(scCab) node(x);   // senza trasformatore: nodo tra il cavo dalla sorgente e i tratti a valle
   // cavi a valle del trasformatore
-  if(trN===1 && trCab){ cableSeg('cavo secondario',brcS,brcL,CABLEN); if(cab) node(x); }
+  if(trN===1 && trCab){ cableSeg('cavo secondario',brcS,brcL,CABLEN); if(cabD) node(x); }
   if(trN===1) Pl(x,pk('bus')); else if(trN>1) Pl(x,pk('bus'),'middle',0,false,y+trHalf+13);   // sigla sotto il nodo delle sbarre; con più trasformatori sotto la sbarra
   // tratti di cavo a valle: uno per ogni tratto valido, con il punto alla fine di ciascuno
-  if(cab){ const rows=[...document.querySelectorAll('#cableList .cable-row')].map(d=>({desc:d.querySelector('[data-k=desc]').value,S:d.querySelector('[data-k=S]').value,L:d.querySelector('[data-k=L]').value})).filter(c=>parseFloat(c.S)>0&&parseFloat(c.L)>0);
+  if(cabD){ const rows=dnD.map(d=>({desc:d.querySelector('[data-k=desc]').value,S:d.querySelector('[data-k=S]').value,L:d.querySelector('[data-k=L]').value})).filter(c=>parseFloat(c.S)>0&&parseFloat(c.L)>0);
     const pc=PT.filter(q=>q.kind==='cab');
     if(rows.length<2) cableSeg('cavo linea',clS,clL,CABLEN);
     else rows.forEach((c,i)=>{ const nm=c.desc.length>15?c.desc.slice(0,14)+'…':c.desc; cableSeg(_xe(nm||('tratto '+(i+1))),c.S,c.L,rows.length>3?96:CABLEN);
       if(i<rows.length-1){ node(x); Pl(x,pc[i]); } }); }
-  if(!(trN===1 && trCab) && !cab) link(54);
+  if(!(trN===1 && trCab) && !cabD) link(54);
   // barra di guasto + motore
   const busx=x; if(mot&&readMotors(1).list.some(q=>q.pos===pLast.i)) node(busx);   // nodo di giunzione solo dove si collega il motore
   at(pLast,busx,y); const DL=take();   // dispositivi nell'ultimo punto: sul tratto che va al guasto
@@ -6719,11 +6762,13 @@ function _xCabV(S,th,mat,s,l,n,x,fac){
   return {R,X:Xo};
 }
 /* ---- tabella cavi/linee: somma di R e X (moltiplicate per mult) ---- */
-function _xCabTable(S,th,mult){
-  const list=[...document.querySelectorAll('#cableList .cable-row')].map(d=>{const g=k=>d.querySelector(`[data-k=${k}]`);
+function _xCabTable(S,th,mult,up){   // up: le linee a monte dei trasformatori, con mult = fattore che le riporta al punto di guasto
+  const list=cabDomRows(!!up).map(d=>{const g=k=>d.querySelector(`[data-k=${k}]`);
     return {desc:g('desc').value,mat:g('mat').value,S:_pf(g('S').value),L:_pf(g('L').value),n:Math.max(1,_pf(g('n').value)||1),x:_pf(g('x').value),Sn:Math.max(0,_pf(g('Sn').value)||0),kx:cabKx0(g('kx0'))};}).filter(c=>c.S>0&&c.L>0);
   if(!list.length) return null;
-  const zero=mult==='1';   // sequenza zero di ogni tratto: R0 = R + 3·R del conduttore N/PE, X0 = (X0/X)·X
+  const zero=mult==='1'&&!up, lab=up?'Linee a monte':'Cavi/linee';
+  if(up) S.head('Linee a monte dei trasformatori (lato rete)');
+  // sequenza zero di ogni tratto: R0 = R + 3·R del conduttore N/PE, X0 = (X0/X)·X
   S.thead(['Tratto','Materiale','ρ20 (Ω·mm²/m)','α (1/°C)','Sezione (mm²)','Lunghezza (m)','N° parallelo','x (mΩ/m)','R (Ω)','X (Ω)'].concat(zero?['N/PE (mm²) — 0 = non indicata','X0/X','R del ritorno (Ω)','R0 = R + 3·R ritorno (Ω)','X0 = (X0/X)·X (Ω)']:[]));
   let r0=0,r1=0;
   list.forEach(c=>{ const m=MAT[c.mat]||MAT.Cu, r=S.rows.length+1;
@@ -6731,7 +6776,7 @@ function _xCabTable(S,th,mult){
       {f:`${mult}*C${r}*(1+D${r}*(${th}-20))*F${r}/(MAX(1,G${r})*E${r})`,s:9},{f:`${mult}*H${r}*F${r}/MAX(1,G${r})/1000`,s:9}].concat(zero?[
       {v:c.Sn,s:3},{v:c.kx,s:3},{f:`IF(K${r}>0,C${r}*(1+D${r}*(${th}-20))*F${r}/(MAX(1,G${r})*K${r}),0)`,s:9},{f:`I${r}+3*M${r}`,s:9},{f:`L${r}*J${r}`,s:9}]:[]));
     if(!r0)r0=r; r1=r; });
-  const R=S.calc('Cavi/linee — R totale',`SUM(I${r0}:I${r1})`,'Ω','',9), X=S.calc('Cavi/linee — X totale',`SUM(J${r0}:J${r1})`,'Ω','',9);
+  const R=S.calc(lab+' — R totale',`SUM(I${r0}:I${r1})`,'Ω','',9), X=S.calc(lab+' — X totale',`SUM(J${r0}:J${r1})`,'Ω','',9);
   const o={R,X,r0,r1};
   if(zero){ o.R0=S.calc('Cavi/linee — R0 totale',`SUM(N${r0}:N${r1})`,'Ω','sequenza zero: vale se tutti i tratti hanno la sezione N/PE',9); o.X0=S.calc('Cavi/linee — X0 totale',`SUM(O${r0}:O${r1})`,'Ω','',9); }
   return o;
@@ -6902,6 +6947,10 @@ function xlsCC(){
     Rp.push(k.R); Xp.push(k.X); Rcp.push(k.R); Xcp.push(`0.4*${k.X}`);
     PX.sc=k; PX.scInv = onTr ? (trRatio ? '{{tr1}}^2' : (UnQv>0 ? `(${UnQv}/${Un})^2` : '1')) : '1';   // per riportare il cavo al lato rete
   }
+  if(onCab&&onGrid){   // linee a monte dei trasformatori: riportate al punto di guasto come il cavo dalla sorgente
+    const fac = onTr ? (trRatio ? '1/{{tr1}}^2' : (UnQv>0 ? `(${Un}/${UnQv})^2` : '1')) : '1', k=_xCabTable(S,th,`(${fac})`,true);
+    if(k){ Rp.push(k.R); Xp.push(k.X); Rcp.push(k.R); Xcp.push(`0.4*${k.X}`); PX.up=k; PX.upInv = onTr ? (trRatio ? '{{tr1}}^2' : (UnQv>0 ? `(${UnQv}/${Un})^2` : '1')) : '1'; }
+  }
   let tr=null;
   if(onTr){
     S.head('Trasformatori');
@@ -6974,6 +7023,7 @@ function xlsPunti(S,X){
   const M=a=>String(a).replace(/\{\{(\w+)\}\}/g,(m,k)=>S.ref[k]!=null?S.ref[k]:'0').replace(/\$[A-Z]+\$\d+/g,m=>'Cortocircuito!'+m);   // indirizzo sull'altro foglio
   const ONE=(X.tr&&X.tr.one)||null;   // un solo trasformatore: celle dei suoi cavi dedicati
   const cabSum=(col,k)=>`SUM(Cortocircuito!${col}${X.cab.r0}:${col}${X.cab.r0+k-1})`;
+  const upN=X.up?X.up.r1-X.up.r0+1:0, upSum=(col,a,b)=>`SUM(Cortocircuito!${col}${X.up.r0+a}:${col}${X.up.r0+b-1})`;   // linee a monte: righe da a (compresa) a b (esclusa)
   Q.widths=[7,40,12,8,13,13,13,9,9,11,13,13,13,13,13,13,12,12,12,12,12,12,8,12,12,12,12,34];
   Q.title('Correnti di cortocircuito in ogni punto della catena');
   Q.sub(APP_NAME+' '+APP_VER+' · '+_now()+' · le formule riprendono dati e impedenze dal foglio «Cortocircuito»: R e X si accumulano punto per punto');
@@ -6992,16 +7042,18 @@ function xlsPunti(S,X){
     'I″k (kA)','ip (kA)','Ib (kA)','Ith (kA)','I″k2 (kA)','I″k1 (kA)','c min','I″k min (kA)','I″k2 min (kA)','I″k1 min (kA)','Ipk (kA)','Ipk limitata da']);
   P.forEach(p=>{
     const r=Q.rows.length+1, a=c=>c+r, up=!p.tr, nC=X.cab?(p.nCab===Infinity?X.cab.r1-X.cab.r0+1:Math.min(p.nCab,X.cab.r1-X.cab.r0+1)):0;
-    const Rs=[],Xs=[],Rc=[],Xc=[]; let Un,cc;
+    const Rs=[],Xs=[],Rc=[],Xc=[]; let Un,cc; const nU=X.up?((p.nUp==null||p.nUp===Infinity)?upN:Math.min(p.nUp,upN)):0;
     if(up){   // a monte del trasformatore: impedenze alla tensione della rete, con il c del punto
       Un=X.uq?{f:M(X.uq),s:11}:{v:p.Un,s:11}; cc={v:p.cmax,s:3};
       if(X.gr&&X.uq){ const z=`${a('D')}*${M(X.uq)}/(SQRT(3)*${M(X.ik)}*1000)/SQRT(1+${M(X.rx)}^2)`; Xs.push(z); Rs.push(`${M(X.rx)}*${z}`); }
       if(p.sc&&X.sc){ Rs.push(`${M(X.sc.R)}*${M(X.scInv)}`); Xs.push(`${M(X.sc.X)}*${M(X.scInv)}`); }
+      if(nU>0){ Rs.push(`${upSum('I',0,nU)}*${M(X.upInv)}`); Xs.push(`${upSum('J',0,nU)}*${M(X.upInv)}`); }   // linee a monte fino al punto, alla tensione della rete
       if(p.hv&&ONE){ Rs.push(`${M(ONE.Rhv)}*${M(X.k2)}`); Xs.push(`${M(ONE.Xhv)}*${M(X.k2)}`); }   // cavo a monte dedicato, riportato al primario
     } else {
       Un={f:M(X.Un),s:11}; cc={f:M(X.c),s:11};
       if(X.gr){ Rs.push(M(X.gr.r)); Xs.push(M(X.gr.x)); Rc.push(M(X.gr.r)); Xc.push(`0.4*${M(X.gr.x)}`); }
       if(p.sc&&X.sc){ Rs.push(M(X.sc.R)); Xs.push(M(X.sc.X)); Rc.push(M(X.sc.R)); Xc.push(`0.4*${M(X.sc.X)}`); }
+      if(X.up){ Rs.push(M(X.up.R)); Xs.push(M(X.up.X)); Rc.push(M(X.up.R)); Xc.push(`0.4*${M(X.up.X)}`); }
       if(X.tr){ Rs.push(M(X.tr.R)); Xs.push(M(X.tr.X)); Rc.push(M(X.tr.Rc)); Xc.push(M(X.tr.Xc)); }
       if(p.noLv&&ONE){ Rs.push('-'+M(ONE.Rlv)); Xs.push('-'+M(ONE.Xlv)); }   // morsetti secondari: senza il cavo di ramo
       if(nC>0){ Rs.push(cabSum('I',nC)); Xs.push(cabSum('J',nC)); Rc.push(cabSum('I',nC)); Xc.push(`0.4*${cabSum('J',nC)}`); }
@@ -7014,7 +7066,8 @@ function xlsPunti(S,X){
     if(p.noLv&&ONE){ Rd+='+'+lvR; Xd+='+'+lvX; }
     if(up){ const hR=(p.hv&&ONE)?'-'+M(ONE.Rhv):'', hX=(p.hv&&ONE)?'-'+M(ONE.Xhv):'';   // dai morsetti primari il cavo a monte dedicato non è interposto
       Rd=`(${Rd}${X.tr?'+'+M(X.tr.R):''}${hR})*${M(X.k2)}`; Xd=`(${Xd}${X.tr?'+'+M(X.tr.X):''}${hX})*${M(X.k2)}`;
-      if(!p.sc&&X.sc){ Rd+=`+${M(X.sc.R)}*${M(X.scInv)}`; Xd+=`+${M(X.sc.X)}*${M(X.scInv)}`; } }
+      if(!p.sc&&X.sc){ Rd+=`+${M(X.sc.R)}*${M(X.scInv)}`; Xd+=`+${M(X.sc.X)}*${M(X.scInv)}`; }
+      if(X.up&&nU<upN){ Rd+=`+${upSum('I',nU,upN)}*${M(X.upInv)}`; Xd+=`+${upSum('J',nU,upN)}*${M(X.upInv)}`; } }   // linee a monte tra il punto e i trasformatori
     const A=p.max, B=p.min;
     const cM = !mot ? [{v:'—',s:11},{v:'—',s:11},{v:0,s:11},{v:0,s:11},{v:0,s:11}]
       : FAR ? [{v:'—',s:11},{v:'—',s:11},{v:A.IkMot,s:11},{v:A.ipMot,s:11},{v:A.IbMot,s:11}]
@@ -7664,10 +7717,11 @@ $("sld").addEventListener("click",e=>{ const b=e.target.closest(".sldp"); if(b) 
 $("sc_fields").insertAdjacentHTML("beforeend",cabuHid("rete"));   // gli altri dati del cavo dalla sorgente: nome, portata e caduta di tensione
 cabuWire();
 // linea nuova a valle: tipo secondo la tensione e valori predefiniti di portata
-function cabNewLine(nome){ cableRow(); const r=$("cableList").lastElementChild, d=cabNewDef("valle"); if(nome) d.desc=nome; cabPutAll(r,d); return r; }
+function cabNewLine(nome,up){ cableRow(up?{lv:"0"}:{}); const L=$("cableList"), r=L.lastElementChild, d=cabNewDef(up?"monte":"valle"); if(nome) d.desc=nome; cabPutAll(r,d);
+  if(up){ const f=[...L.querySelectorAll(".cable-row")].find(q=>!cabLv0(q)); if(f) L.insertBefore(r,f); } return r; }   // la linea a monte va dopo le altre a monte, prima di quelle a valle
 $("addCable").addEventListener("click",()=>{ const ap=document.querySelector("[data-addpos]"), pos=ap&&ap.value||"valle";
-  if(pos!=="valle"){ cabuNew(pos); cabuGo(pos); return; }   // cavo fisso: si accende nei suoi campi di origine e compare tra i primi
-  const held=schHold(); cabNewLine(); if(!$("onCab").checked){ $("onCab").checked=true; collapse("cardCab","onCab"); } recompute(); schRehang(held); });   // i dispositivi restano dopo il loro oggetto: la linea nuova viene dopo
+  if(pos!=="valle"&&pos!=="monte"){ cabuNew(pos); cabuGo(pos); return; }   // cavo fisso: si accende nei suoi campi di origine e compare tra i primi
+  const held=schHold(); cabNewLine("",pos==="monte"); CABU_SIG=""; if(!$("onCab").checked){ $("onCab").checked=true; collapse("cardCab","onCab"); } recompute(); schRehang(held); });   // i dispositivi restano dopo il loro oggetto: la linea nuova viene dopo
 $("addMot").addEventListener("click",()=>{motRow();recompute();});
 $("addQuad").addEventListener("click",()=>{quadRow();recompute();});
 $("vkQuad").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.qopen!=null) schAct("quad:"+b.dataset.qopen); else if(b.dataset.quse!=null) quadUse(+b.dataset.q,+b.dataset.quse); else if(b.dataset.qad!=null) quadAdopt(+b.dataset.q,b.dataset.qad,+b.dataset.icw,+b.dataset.ipk); });

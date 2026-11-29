@@ -330,6 +330,38 @@ async def main():
         ccm(s)['trasformatori'] = [tr(S=630, uhv=20000, ulv=400)]
         campi(s, 'modFUS', fu_Ik='', fu_ip='', fu_Imin=''); campi(s, 'modCB', cb_Ik='', cb_ip='', cb_Imin='', cb_onInr=True); campi(s, 'modPMT', pm_U='')
 
+    # Linee a monte dei trasformatori (dalla 0.2.37): righe delle linee con «lv» = 0, alla tensione della rete, quante se ne vuole
+    @caso('lm01_tre_linee_a_monte_con_cavo_dalla_sorgente_e_cavo_del_primario', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(S=1000, uk=6, pcu=10.5, hvcab=True, hvS=95, hvL=35, hvmat='Cu', hvx=0.13)]
+        ccm(s)['cavi'] = [cav(desc='Dorsale MT', lv='0', tipo='mt', mat='Al', S=185, L=1200, x=0.12),
+                          cav(desc='Linea aerea MT', lv='0', tipo='aerea', mat='Al', S=70, L=800, x=0.35, te=160),
+                          cav(desc='Entra-esci', lv='0', tipo='mt', S=95, L=150, x=0.13, zIb=30),
+                          cav(desc='Montante', S=240, L=18, n=2, Sn=120), cav(desc='Dorsale', S=95, L=42, te=160, Sn=50)]
+        campi(s, 'modCC', onCab=True, sc_on=True, sc_S=185, sc_L=60, sc_mat='Al', sc_x=0.12, IkQmin=8)
+
+    @caso('lm02_linee_a_monte_di_due_trasformatori_in_parallelo_con_motori', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='T1', S=1000, uk=6, pcu=10.5, hvcab=True, hvS=95, hvL=20, hascab=True, cS=240, cL=30, cn=3, cSn=240),
+                                   tr(desc='T2', S=630, hascab=True, cS=240, cL=45, cn=2, cSn=120, cte=160)]
+        ccm(s)['cavi'] = [cav(desc='Linea MT 1', lv='0', tipo='mt', mat='Al', S=185, L=900, x=0.12), cav(desc='Linea MT 2', lv='0', tipo='mt', S=95, L=400, x=0.13, te=160),
+                          cav(desc='Montante', S=240, L=18, n=2, Sn=120)]
+        ccm(s)['motori'] = [mot(P=160, klr=6.5), mot(desc='Motore 2', P=75, klr=7, poles=2)]
+        campi(s, 'modCC', onKT=True, ipMethod='C', onCab=True, onMot=True)
+
+    # senza trasformatori tutto è alla stessa tensione: la riga segnata «a monte» vale come una linea qualsiasi
+    @caso('lm03_linea_a_monte_senza_trasformatori_vale_come_linea', ['modCC'])
+    def _(s):
+        ccm(s)['cavi'] = [cav(desc='Linea MT 1', lv='0', tipo='mt', mat='Al', S=185, L=900, x=0.12), cav(desc='Linea MT 2', tipo='mt', S=95, L=400, x=0.13)]
+        campi(s, 'modCC', onTr=False, onCab=True, cfac=1.10, cfacMin=1.00)
+
+    @caso('lm04_linee_a_monte_e_motori_in_punti_diversi', ['modCC'])
+    def _(s):
+        ccm(s)['cavi'] = [cav(desc='Linea MT 1', lv='0', tipo='mt', mat='Al', S=185, L=700, x=0.12), cav(desc='Linea MT 2', lv='0', tipo='mt', S=95, L=300, x=0.13),
+                          cav(desc='Montante', S=240, L=18, n=2, Sn=120), cav(desc='Dorsale', S=95, L=42, te=160, Sn=50)]
+        ccm(s)['motori'] = [mot(P=160, klr=6.5, pos=4), mot(desc='Motore 2', P=75, klr=7, poles=2)]
+        campi(s, 'modCC', onCab=True, onMot=True)
+
     @caso('cc37_tensione_nominale_imposta_690_V', ['modCC'])
     def _(s):
         ccm(s)['trasformatori'] = [tr(ulv=720)]
