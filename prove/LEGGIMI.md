@@ -4,9 +4,9 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 119 casi campione nel formato di «Salva tutto» (si possono aprire anche a mano con «Apri tutto»):
-  44 di cortocircuito, 11 di fusibili, 13 di interruttori, 13 di coordinamento delle protezioni BT, 20 di protezioni MT,
-  4 di verifica quadro, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
+- `casi/` — 147 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
+  4 di verifica quadro, 4 di quadri elettrici, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
   i file vecchi danno gli stessi risultati.
   Dalla 0.1.25 il guasto fase-terra si calcola dalla sezione N/PE e dal rapporto X0/X dei cavi: i casi con cavi e
@@ -14,6 +14,27 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   provare l'apertura dei file vecchi.
   Dalla 0.2.0 la pagina è divisa in moduli numerati: sorgente, trasformatori, linee, motori, fusibili e interruttori sono
   componenti del modulo «Impianto», e i grafici di fusibili e interruttori stanno nel modulo «Coordinamento protezioni».
+  Dalla 0.2.31 i casi `qd…` provano i quadri elettrici messi nello schema: le caratteristiche minime compaiono nel modulo
+  «Verifica quadro». Dalla stessa versione, dopo l'apertura di un file il programma ricalcola tutto con i dispositivi al loro
+  posto: nei casi `co…` la corrente di picco condizionata c'è subito, senza attendere una modifica.
+  Dalla 0.2.37 i casi `lm…` provano le linee a monte dei trasformatori (righe delle linee con il campo `lv` = 0): con il cavo
+  dalla sorgente e quello del primario, con due trasformatori in parallelo e i motori, senza trasformatori, con motori in punti diversi.
+  Dalla 0.2.38 i casi `ts…` provano i trasformatori in serie (campo `st` di ogni trasformatore, livello `lv` di ogni linea): alta, media e
+  bassa tensione con linee a ogni livello, un parallelo nel secondo stadio con cavi di ramo e motori, un motore sul livello intermedio,
+  tre stadi fino a un trasformatore BT/BT. Dalla stessa versione il PDF dei casi con più trasformatori riporta anche il campo «Collegamento».
+  Dalla 0.2.39 i casi `cf…` provano i fattori di tensione per livello (campi `cfacQ` e `cfacQmin` per la rete, `cmx` e `cmn` del primo
+  trasformatore di uno stadio per il livello che alimenta) e la correzione KT con il c max del livello a valle del trasformatore. Dalla
+  stessa versione il PDF e il foglio Excel dei casi con sorgente e trasformatore riportano i fattori del livello della rete.
+  Dalla 0.2.42 nel Coordinamento trasformatori e motori si scelgono con una levetta ciascuno (`trasformatoriEsclusi` e `motoriEsclusi`
+  nel modulo, come in Protezioni MT) e l'inserzione è la somma dei trasformatori accesi: i casi `ct…` provano il parallelo con tutti i
+  trasformatori accesi e un interruttore sul ramo, un trasformatore e un motore spenti, i trasformatori in serie. I casi precedenti
+  hanno ancora la scelta di un solo trasformatore e di un solo motore (`trasformatore`, `motore`): riaperti lasciano acceso solo quello
+  e danno gli stessi risultati. Dalla stessa versione il tempo massimo di interruzione è scritto in millisecondi nei fogli Excel.
+  Dalla 0.2.43 ogni cavo ha la sezione del neutro (`Sn`) e quella del PE (`Spe`), vuote = sezioni della CEI 64-8, e in ogni punto di bassa
+  tensione ci sono due guasti monofase, fase-neutro (`ln`) e fase-PE (`le`): i casi `np…` provano le sezioni della norma con le verifiche
+  della linea, neutro a piena sezione e PE ridotto con il cavo al secondario e i motori, un tratto senza neutro, la fornitura trifase in
+  bassa tensione con la corrente fase-neutro della rete (`Ik1Q`), i trasformatori in serie. I casi precedenti hanno un solo campo: all'apertura
+  vale per tutti e due e il vuoto diventa 0, quindi danno gli stessi risultati (cambiano i nomi dei riquadri e le note).
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
@@ -25,8 +46,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 - `banca.js` — che cosa viene raccolto della banca dati.
 - `genera_casi.py` — come sono stati costruiti i casi; per aggiungerne si usa `--solo prefisso`, che scrive
   solo i casi nuovi e lascia gli altri come sono.
-- `fumetti.py` — controllo a parte, non legato al riferimento: apre tutti i fumetti delle informazioni a varie
-  larghezze di finestra e verifica che restino dentro la pagina.
+- `fumetti.py` — controllo a parte, non legato al riferimento: apre tutte le nuvolette delle descrizioni a varie
+  larghezze di finestra e verifica che compaiano, con il testo giusto, dentro la finestra.
 
 ## Senza Python
 
@@ -57,12 +78,13 @@ Servono Python con Playwright e Chromium; per `--excel` anche LibreOffice e open
 Il comando elenca i casi diversi con il valore di riferimento e quello attuale, e termina con 1 se cambiano
 risultati o valori.
 
-## I fumetti delle informazioni
+## Le nuvolette delle descrizioni
 
-Le «i» accanto ai campi aprono un fumetto disegnato dal foglio di stile, che non sa dove si trova: su una finestra
-stretta uno vicino al bordo ne uscirebbe. `fumetti.py` li apre uno per uno e misura dove finisce quello disegnato,
-confrontando due immagini della pagina (fumetto nascosto e fumetto aperto). Segnala quelli che escono dal bordo,
-quelli tagliati e quelli che allargano la pagina.
+Dalla 0.2.26 ogni descrizione compare passando sul nome, in un'unica nuvoletta che il programma mette vicino al
+nome. Le «i» restano nella pagina senza ingombro, per la tastiera: `fumetti.py` le mette a fuoco una per una e
+misura dove finisce la nuvoletta, confrontando due immagini della pagina (prima e con la nuvoletta aperta). Segnala
+quelle che non compaiono, quelle con un testo diverso da quello della «i», quelle che escono dalla finestra e
+quelle che allargano la pagina.
 
     python3 prove/fumetti.py                                   larghezze abituali (da 320 a 1400 px)
     python3 prove/fumetti.py --largh 390                       solo una larghezza
@@ -70,10 +92,10 @@ quelli tagliati e quelli che allargano la pagina.
     python3 prove/fumetti.py --salva /tmp/fumetti              salva l'immagine di quelli che non vanno
 
 Servono Python con Playwright, Chromium e Pillow. Con un caso ricco di righe (trasformatori, cavi, motori) i
-fumetti controllati sono circa 150; senza, una decina in meno. Il comando termina con 1 se almeno uno non va.
+nuvolette controllate sono circa 150; senza, una decina in meno. Il comando termina con 1 se almeno una non va.
 
 Va eseguito dopo le modifiche all'aspetto della pagina: `prova.py` non se ne accorge, perché confronta i risultati
-e non la posizione dei fumetti.
+e non la posizione delle nuvolette.
 
 ## Quando cambia qualcosa
 
