@@ -362,6 +362,67 @@ async def main():
         ccm(s)['motori'] = [mot(P=160, klr=6.5, pos=4), mot(desc='Motore 2', P=75, klr=7, poles=2)]
         campi(s, 'modCC', onCab=True, onMot=True)
 
+    # Trasformatori in serie (dalla 0.2.38): ogni trasformatore ha lo stadio «st» (vuoto = 1), ogni linea il livello «lv» (0 = a monte di tutti,
+    # k = dopo lo stadio k, vuoto = a valle di tutti)
+    @caso('ts01_alta_media_bassa_tensione_con_linee_a_ogni_livello', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='AT/MT', S=25000, uk=12, pcu=110, uhv=132000, ulv=20000, vg='Dyn', kin=8, tau=0.45),
+                                   tr(desc='MT/BT', S=1000, uk=6, pcu=10.5, uhv=20000, ulv=400, st='2')]
+        ccm(s)['cavi'] = [cav(desc='Linea AT', lv='0', tipo='aerea', mat='Al', S=300, L=5000, x=0.4, te=160),
+                          cav(desc='Dorsale MT', lv='1', tipo='mt', mat='Al', S=185, L=2500, x=0.12), cav(desc='Derivazione MT', lv='1', tipo='mt', S=95, L=400, x=0.13),
+                          cav(desc='Montante', S=240, L=18, n=2, Sn=120), cav(desc='Dorsale', S=95, L=42, te=160, Sn=50)]
+        campi(s, 'modCC', gridMode='Sk', SkQ=3000, SkQmin=2000, UnQ=132000, rxGrid=0.1, onKT=True, onCab=True)
+
+    @caso('ts02_secondo_stadio_con_due_trasformatori_in_parallelo_cavi_di_ramo_e_motori', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='AT/MT', S=40000, uk=13, pcu=160, uhv=132000, ulv=20000, vg='Dyn', kin=8, tau=0.45, hascab=True, cS=300, cL=60, cn=2, cx=0.11, ctype='mt', cmat='Cu'),
+                                   tr(desc='T1', S=1000, uk=6, pcu=10.5, uhv=20000, ulv=400, st='2', hvcab=True, hvS=95, hvL=30, hascab=True, cS=240, cL=30, cn=3, cSn=240),
+                                   tr(desc='T2', S=630, uhv=20000, ulv=400, st='2', hascab=True, cS=240, cL=45, cn=2, cSn=120, cte=160)]
+        ccm(s)['cavi'] = [cav(desc='Dorsale MT', lv='1', tipo='mt', mat='Al', S=185, L=1800, x=0.12), cav(desc='Montante', S=240, L=18, n=2, Sn=120), cav(desc='Dorsale', S=95, L=42, te=160, Sn=50)]
+        ccm(s)['motori'] = [mot(P=160, klr=6.5), mot(desc='Motore 2', P=75, klr=7, poles=2)]
+        campi(s, 'modCC', gridMode='Sk', SkQ=5000, UnQ=132000, rxGrid=0.1, onKT=True, ipMethod='C', onCab=True, onMot=True)
+
+    @caso('ts03_media_media_bassa_tensione_con_motore_sul_livello_intermedio', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='MT/MT', S=4000, uk=7, pcu=30, uhv=20000, ulv=6300, vg='Dyn', hvcab=True, hvS=95, hvL=40),
+                                   tr(desc='MT/BT', S=800, uk=6, pcu=8.5, uhv=6000, ulv=410, st='2')]
+        ccm(s)['cavi'] = [cav(desc='Linea 20 kV', lv='0', tipo='mt', mat='Al', S=185, L=900, x=0.12), cav(desc='Linea 6 kV', lv='1', tipo='mt', S=120, L=350, x=0.11),
+                          cav(desc='Montante', S=240, L=25, n=2, Sn=120)]
+        ccm(s)['motori'] = [mot(desc='Motore 6 kV', P=630, U=6000, klr=5.5, poles=2, pos=4), mot(desc='Motore BT', P=90, klr=7)]
+        campi(s, 'modCC', UnQ=20000, IkQ=12.5, IkQmin=8, sc_on=True, sc_tipo='mt', sc_mat='Al', sc_S=185, sc_L=200, sc_x=0.12, onKT=True, onCab=True, onMot=True)
+
+    @caso('ts04_tre_stadi_fino_a_un_trasformatore_BT_BT', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='AT/MT', S=25000, uk=12, pcu=110, uhv=132000, ulv=15000, vg='Dyn', kin=8, tau=0.45), tr(desc='MT/BT', S=630, st='2'),
+                                   tr(desc='Isolamento', S=100, uk=4, pcu=1.75, uhv=400, ulv=230, vg='Dyn', kin=14, tau=0.15, st='3')]
+        ccm(s)['cavi'] = [cav(desc='Dorsale MT', lv='1', tipo='mt', mat='Al', S=185, L=600, x=0.12), cav(desc='Linea 400 V', lv='2', S=70, L=35, Sn=35), cav(desc='Linea 230 V', S=35, L=20, Sn=35)]
+        campi(s, 'modCC', gridMode='Sk', SkQ=2500, UnQ=132000, rxGrid=0.1, onCab=True)
+
+    # Fattori di tensione per livello (dalla 0.2.39): cfacQ e cfacQmin per il livello della rete, «cmx» e «cmn» del primo trasformatore di uno
+    # stadio per il livello che alimenta, cfac e cfacMin a valle dell'ultimo stadio; KT usa il c max del livello a valle del trasformatore
+    @caso('cf01_bassa_tensione_con_tolleranza_10_per_cento_e_KT', ['modCC'])
+    def _(s):
+        ccm(s)['cavi'] = [cav(desc='Montante', S=240, L=18, n=2, Sn=120)]
+        campi(s, 'modCC', cfac=1.10, cfacMin=0.90, onKT=True, onCab=True)
+
+    @caso('cf02_rete_a_132_kV_con_c_max_entro_Um_e_bassa_tensione_al_10_per_cento', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='AT/MT', S=25000, uk=12, pcu=110, uhv=132000, ulv=20000, vg='Dyn', kin=8, tau=0.45), tr(desc='MT/BT', S=1000, uk=6, pcu=10.5, uhv=20000, ulv=400, st='2')]
+        ccm(s)['cavi'] = [cav(desc='Dorsale MT', lv='1', tipo='mt', mat='Al', S=185, L=2500, x=0.12), cav(desc='Montante', S=240, L=18, n=2, Sn=120)]
+        campi(s, 'modCC', gridMode='Sk', SkQ=3000, SkQmin=2000, UnQ=132000, rxGrid=0.1, onKT=True, onCab=True, cfacQ=1.098, cfac=1.10, cfacMin=0.90)
+
+    @caso('cf03_livello_intermedio_a_400_V_al_10_per_cento_prima_di_un_BT_BT', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='MT/BT', S=630, cmx='1.10', cmn='0.90'), tr(desc='Isolamento', S=100, uk=4, pcu=1.75, uhv=400, ulv=230, vg='Dyn', kin=14, tau=0.15, st='2')]
+        ccm(s)['cavi'] = [cav(desc='Linea 400 V', lv='1', S=70, L=35, Sn=35), cav(desc='Linea 230 V', S=35, L=20, Sn=35)]
+        campi(s, 'modCC', onKT=True, onCab=True)
+
+    @caso('cf04_sorgente_in_bassa_tensione_al_10_per_cento_e_trasformatore_BT_BT', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='Isolamento', S=100, uk=4, pcu=1.75, uhv=400, ulv=230, vg='Dyn', kin=14, tau=0.15)]
+        ccm(s)['cavi'] = [cav(desc='Linea 230 V', S=35, L=20, Sn=35)]
+        campi(s, 'modCC', IkQ=10, UnQ=400, rxGrid=0.5, onKT=True, onCab=True, cfacQ=1.10, cfacQmin=0.90)
+
     @caso('cc37_tensione_nominale_imposta_690_V', ['modCC'])
     def _(s):
         ccm(s)['trasformatori'] = [tr(ulv=720)]
@@ -529,6 +590,43 @@ async def main():
             for m in M.values(): (m.get('campi') or {}).pop(k, None)
         M['modFUS']['elenco'] = ['A']; fu(s)['A'] = fusn('Un = 24 kV', 40); M['modFUS']['punti'] = {'A': 100}   # sul primario del trasformatore 1
         M['modCB']['elenco'] = ['A', 'B']; cb(s)['B'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 102, 'B': 104}   # fine cavo al secondario T1, secondario T2
+
+    # levette dei trasformatori e dei motori nel Coordinamento (dalla 0.2.42): inserzione totale dei trasformatori accesi, uno spunto per motore acceso
+    @caso('ct01_tre_trasformatori_in_parallelo_tutti_accesi_inserzione_totale_e_protezione_del_proprio_ramo', ['modCC', 'modCOO'])
+    def _(s):
+        M = s['moduli']
+        ccm(s)['trasformatori'] = [tr(desc='T1', S=630, hvcab=True, hvL=30, hascab=True, cS=150, cL=8, cn=2, cSn=150), tr(desc='T2', S=630, hascab=True, cS=150, cL=8, cn=2, cSn=150), tr(desc='T3', S=1000, uk=6, kin=9, tau=0.3, hascab=True, cS=240, cL=8, cn=2, cSn=240)]
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modFUS']['elenco'] = ['A', 'B']; fu(s)['A'] = fusn('Un = 24 kV', 40); fu(s)['B'] = fusn('Un = 24 kV', 40); M['modFUS']['punti'] = {'A': 0, 'B': 100}   # a monte del parallelo e sul primario di T1
+        M['modCB']['elenco'] = ['A', 'B']; cb(s)['B'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 102, 'B': 1}   # fine cavo al secondario di T1 e sbarre del parallelo
+        M['modCOO']['campi'].update({'co_onInr': True, 'cb_onOvl': True, 'co_tmax': '0.4'}); M['modCOO']['trasformatoriEsclusi'] = []; M['modCOO']['motoriEsclusi'] = []
+
+    @caso('ct02_parallelo_con_un_trasformatore_spento_e_due_motori_accesi_su_tre', ['modCC', 'modCOO'])
+    def _(s):
+        M = s['moduli']
+        ccm(s)['trasformatori'] = [tr(desc='T1', S=630), tr(desc='T2', S=400, uk=4, kin=11, tau=0.25), tr(desc='T3', S=1000, uk=6, kin=9, tau=0.3)]
+        ccm(s)['cavi'] = [cav(S=95, L=25)]
+        ccm(s)['motori'] = [mot(desc='Pompa', P=55, klr=7), mot(desc='Ventilatore', P=30, klr=6.5), mot(desc='Compressore', P=110, klr=6)]
+        campi(s, 'modCC', onCab=True, onMot=True)
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modFUS']['elenco'] = ['A']; fu(s)['A'] = fusn('Un = 24 kV', 40); M['modFUS']['punti'] = {'A': 0}
+        M['modCB']['elenco'] = ['A']; M['modCB']['punti'] = {'A': 1}
+        M['modCOO']['campi'].update({'co_onInr': True, 'cb_onOvl': True, 'co_onMot': True, 'co_tavv': '3', 'co_tmax': '0.25'}); M['modCOO']['trasformatoriEsclusi'] = [1]; M['modCOO']['motoriEsclusi'] = [1]
+
+    @caso('ct03_trasformatori_in_serie_ogni_dispositivo_con_quelli_che_alimenta', ['modCC', 'modCOO'])
+    def _(s):
+        M = s['moduli']
+        ccm(s)['trasformatori'] = [tr(desc='AT/MT', S=40000, uk=13, pcu=160, uhv=132000, ulv=20000, vg='Dyn', kin=8, tau=0.45),
+                                   tr(desc='T1', S=1000, uk=6, pcu=10.5, uhv=20000, ulv=400, st='2'), tr(desc='T2', S=630, uhv=20000, ulv=400, st='2')]
+        ccm(s)['cavi'] = [cav(desc='Dorsale MT', lv='1', tipo='mt', mat='Al', S=185, L=1800, x=0.12), cav(desc='Montante', S=240, L=18, n=2, Sn=120)]
+        campi(s, 'modCC', gridMode='Sk', SkQ=5000, UnQ=132000, rxGrid=0.1, onKT=True, onCab=True)
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modFUS']['elenco'] = ['A']; fu(s)['A'] = fusn('Un = 24 kV', 100); M['modFUS']['punti'] = {'A': 2}   # fine della dorsale a 20 kV: alimenta T1 e T2
+        M['modCB']['elenco'] = ['A', 'B']; cb(s)['B'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 3, 'B': 4}   # sbarre a 400 V e fine del montante
+        M['modCOO']['campi'].update({'co_onInr': True, 'cb_onOvl': True}); M['modCOO']['trasformatoriEsclusi'] = []; M['modCOO']['motoriEsclusi'] = []
 
     # collegamenti tra moduli (dalla 0.2.4): quadro derivato da un interruttore, guasto a terra MT dai dati delle protezioni MT
     @caso('co05_quadro_derivato_da_un_interruttore_e_guasto_a_terra_dalle_protezioni_MT', ['modCC', 'modVK', 'modMT', 'modPMT'])

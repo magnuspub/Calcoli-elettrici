@@ -4,8 +4,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 131 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
-  45 di cortocircuito, 4 di linee a monte dei trasformatori, 11 di fusibili, 13 di interruttori, 16 di coordinamento delle protezioni, 21 di protezioni MT,
+- `casi/` — 142 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
   i file vecchi danno gli stessi risultati.
@@ -19,6 +19,17 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   posto: nei casi `co…` la corrente di picco condizionata c'è subito, senza attendere una modifica.
   Dalla 0.2.37 i casi `lm…` provano le linee a monte dei trasformatori (righe delle linee con il campo `lv` = 0): con il cavo
   dalla sorgente e quello del primario, con due trasformatori in parallelo e i motori, senza trasformatori, con motori in punti diversi.
+  Dalla 0.2.38 i casi `ts…` provano i trasformatori in serie (campo `st` di ogni trasformatore, livello `lv` di ogni linea): alta, media e
+  bassa tensione con linee a ogni livello, un parallelo nel secondo stadio con cavi di ramo e motori, un motore sul livello intermedio,
+  tre stadi fino a un trasformatore BT/BT. Dalla stessa versione il PDF dei casi con più trasformatori riporta anche il campo «Collegamento».
+  Dalla 0.2.39 i casi `cf…` provano i fattori di tensione per livello (campi `cfacQ` e `cfacQmin` per la rete, `cmx` e `cmn` del primo
+  trasformatore di uno stadio per il livello che alimenta) e la correzione KT con il c max del livello a valle del trasformatore. Dalla
+  stessa versione il PDF e il foglio Excel dei casi con sorgente e trasformatore riportano i fattori del livello della rete.
+  Dalla 0.2.42 nel Coordinamento trasformatori e motori si scelgono con una levetta ciascuno (`trasformatoriEsclusi` e `motoriEsclusi`
+  nel modulo, come in Protezioni MT) e l'inserzione è la somma dei trasformatori accesi: i casi `ct…` provano il parallelo con tutti i
+  trasformatori accesi e un interruttore sul ramo, un trasformatore e un motore spenti, i trasformatori in serie. I casi precedenti
+  hanno ancora la scelta di un solo trasformatore e di un solo motore (`trasformatore`, `motore`): riaperti lasciano acceso solo quello
+  e danno gli stessi risultati. Dalla stessa versione il tempo massimo di interruzione è scritto in millisecondi nei fogli Excel.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
