@@ -4,9 +4,9 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 147 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+- `casi/` — 149 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
   45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
-  4 di verifica quadro, 4 di quadri elettrici, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
+  4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
   i file vecchi danno gli stessi risultati.
   Dalla 0.1.25 il guasto fase-terra si calcola dalla sezione N/PE e dal rapporto X0/X dei cavi: i casi con cavi e
@@ -35,6 +35,9 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   della linea, neutro a piena sezione e PE ridotto con il cavo al secondario e i motori, un tratto senza neutro, la fornitura trifase in
   bassa tensione con la corrente fase-neutro della rete (`Ik1Q`), i trasformatori in serie. I casi precedenti hanno un solo campo: all'apertura
   vale per tutti e due e il vuoto diventa 0, quindi danno gli stessi risultati (cambiano i nomi dei riquadri e le note).
+  Dalla 0.2.44 il sezionatore generale di un quadro si sceglie dalla banca dati `SW_DB` (campo `sTipo` del quadro): i casi `sz…` provano
+  un tipo manuale a 4 poli e un motorizzato con la sola Icw a tempo breve, accanto a un quadro con i dati scritti a mano. La tabella
+  `SW_DB` entra nell'impronta della banca dati.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.

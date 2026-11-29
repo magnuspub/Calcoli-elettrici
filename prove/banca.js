@@ -7,7 +7,7 @@ async()=>{
   // dalla 0.2.14 fusibili e interruttori sono esclusi all'apertura: per provare le curve vanno inclusi
   ["onFus","onCb"].forEach(id=>{ const e=document.getElementById(id); if(e&&!e.checked){ e.checked=true; } }); if(typeof recompute==="function") recompute();
   const T={MAT,CABLE_X,CABLE_K,GRID_PRESETS,TR_TYP,INRUSH,UTP_TABLE,FMT_TR,LP_EX,FUS_DB,CB_DB};
-  ["TR_WTH","PMT_CUR","PMT_MOD","VG"].forEach(k=>{ try{ T[k]=eval(k); }catch(e){} });
+  ["TR_WTH","PMT_CUR","PMT_MOD","VG","SW_DB"].forEach(k=>{ try{ T[k]=eval(k); }catch(e){} });
   Object.keys(T).forEach(k=>{ out.tabelle[k]=h(JSON.stringify(T[k])); });
   out.numero={fusibili:FUS_DB.p.length,interruttori:CB_DB.p.length,serie:CB_DB.s.length};
   // fusibili: primo, centrale e ultimo di ogni famiglia
