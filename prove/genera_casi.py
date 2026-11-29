@@ -628,6 +628,44 @@ async def main():
         M['modCB']['elenco'] = ['A', 'B']; cb(s)['B'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 3, 'B': 4}   # sbarre a 400 V e fine del montante
         M['modCOO']['campi'].update({'co_onInr': True, 'cb_onOvl': True}); M['modCOO']['trasformatoriEsclusi'] = []; M['modCOO']['motoriEsclusi'] = []
 
+    # neutro e PE separati (dalla 0.2.43): campi «Sn» (neutro) e «Spe» (PE) di ogni cavo, vuoti = sezioni della CEI 64-8; guasti fase-neutro e fase-PE
+    @caso('np01_neutro_e_PE_con_le_sezioni_della_norma_e_verifiche_della_linea', ['modCC', 'modCOO'])
+    def _(s):
+        M = s['moduli']
+        ccm(s)['trasformatori'] = [tr(S=630, hascab=True, cS=240, cL=12, cn=2)]
+        ccm(s)['cavi'] = [cav(desc='Dorsale', S=95, L=35), cav(desc='Derivazione', S=25, L=20, te=160)]
+        campi(s, 'modCC', onCab=True)
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modFUS']['elenco'] = ['A']; M['modFUS']['punti'] = {'A': 0}; M['modCB']['elenco'] = ['A', 'B']; cb(s)['B'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 2, 'B': 3}   # in testa alla dorsale e alla derivazione
+
+    @caso('np02_neutro_a_piena_sezione_PE_ridotto_cavo_al_secondario_e_motori', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(S=1000, uk=6, pcu=10.5, hascab=True, cS=240, cL=15, cn=3, cSn=240, cSpe=120), tr(desc='Trasf. 2', S=1000, uk=6, pcu=10.5, hascab=True, cS=240, cL=15, cn=3, cSn=240, cSpe=120)]
+        ccm(s)['cavi'] = [cav(desc='Montante', S=185, L=40, n=2, Sn=185, Spe=95), cav(desc='Linea in alluminio', mat='Al', S=120, L=60, te=160, Sn=120, Spe=35, kx0=3.5)]
+        ccm(s)['motori'] = [mot(P=132, klr=6.5)]
+        campi(s, 'modCC', onCab=True, onMot=True, onKT=True, ipMethod='C')
+
+    @caso('np03_neutro_non_distribuito_in_un_tratto_e_PE_non_noto_nel_successivo', ['modCC'])
+    def _(s):
+        ccm(s)['cavi'] = [cav(desc='Con il neutro', S=70, L=30), cav(desc='Senza neutro', S=35, L=25, Sn=0), cav(desc='PE non noto', S=16, L=15, Sn=0, Spe=0)]
+        campi(s, 'modCC', onCab=True)
+
+    @caso('np04_fornitura_trifase_in_bassa_tensione_con_la_corrente_fase_neutro_della_rete', ['modCC', 'modCOO'])
+    def _(s):
+        M = s['moduli']
+        ccm(s)['cavi'] = [cav(desc='Montante', mat='Al', S=35, L=25), cav(desc='Linea', S=10, L=30, te=160)]
+        campi(s, 'modCC', gridPreset='cei_tri33', gridMode='Ik', IkQ=10, UnQ=400, rxGrid=0.577, Ik1Q=6, rx1Q=0.98, onTr=False, onCab=True, cfac=1.05, cfacMin=0.95)
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modFUS']['elenco'] = ['A']; M['modFUS']['punti'] = {'A': 0}; M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 1}
+
+    @caso('np05_trasformatori_in_serie_fino_a_un_BT_BT_con_neutro_e_PE_diversi', ['modCC'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(desc='MT/BT', S=800, uk=6, pcu=8.5), tr(desc='Isolamento', S=100, uk=4, pcu=1.75, uhv=400, ulv=400, st='2', hascab=True, cS=50, cL=10, cSn=50, cSpe=25)]
+        ccm(s)['cavi'] = [cav(desc='Linea 400 V', lv='1', S=70, L=40), cav(desc='Linea isolata', S=35, L=30, Sn=35, Spe=16)]
+        campi(s, 'modCC', onCab=True, onKT=True)
+
     # collegamenti tra moduli (dalla 0.2.4): quadro derivato da un interruttore, guasto a terra MT dai dati delle protezioni MT
     @caso('co05_quadro_derivato_da_un_interruttore_e_guasto_a_terra_dalle_protezioni_MT', ['modCC', 'modVK', 'modMT', 'modPMT'])
     def _(s):

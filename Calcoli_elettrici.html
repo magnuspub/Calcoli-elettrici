@@ -178,7 +178,8 @@ input:disabled{opacity:.45}
 .cab-legacy{display:none!important}
 #cabFixed .cable-row{border-left:3px solid var(--accent)}
 #cabFixed .cable-row.off>label,#cableList .cable-row.off>label{opacity:.55}
-#cabFixed .cable-row[data-kd="rete"] .cab-le,#cabFixed .cable-row[data-kd="p"] .cab-le{display:none}   /* N/PE e X0/X servono solo dove si calcola il guasto fase-terra: a valle del trasformatore */
+#cabFixed .cable-row[data-kd="rete"] .cab-le,#cabFixed .cable-row[data-kd="p"] .cab-le{display:none}   /* Neutro, PE e X0/X servono solo dove si calcolano i guasti monofase: a valle del trasformatore, oppure dalla sorgente quando la fornitura è in bassa tensione */
+body.lvsrc #cabFixed .cable-row[data-kd="rete"] .cab-le{display:block}
 #cabFixed .cable-row.flash{box-shadow:0 0 0 2px var(--accent)}
 .cable-row input[readonly]{background:transparent;border-color:transparent;padding-left:0;padding-right:0;font-weight:600;color:var(--text-primary);text-overflow:ellipsis}
 .cabfx-note{grid-column:1/-1;font-size:11.5px;color:var(--warn)}
@@ -610,7 +611,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.42</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.43</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -667,6 +668,14 @@ details.adv>.in{margin-top:10px}
         <input type="number" id="rxGrid" value="0.10" step="0.01">
       </label>
     </div>
+    <div class="grid3" id="wrapIk1Q" style="display:none;margin-top:8px">
+      <label class="f">I″<sub>k1</sub> fase-neutro <span class="u">(kA)</span><span class="tip" tabindex="0" data-tip="Corrente di cortocircuito fase-neutro della rete nel punto di consegna, per le forniture trifase in bassa tensione. Da qui parte il guasto fase-neutro nei punti dell'impianto: l'anello della rete più, per ogni cavo, la fase e il neutro. La CEI 0-21 (5.1.3) indica per convenzione 6 kA con cos φ 0,7 nelle forniture trifase; il distributore può comunicare un valore diverso. Vuoto: il guasto fase-neutro non è calcolato. Il guasto fase-PE non si calcola: nel sistema TT si chiude attraverso il terreno.">i</span>
+        <input type="number" id="Ik1Q" value="" placeholder="non calcolato" step="any" min="0">
+      </label>
+      <label class="f">R/X fase-neutro<span class="tip" tabindex="0" data-tip="Rapporto R/X dell'anello fase-neutro della rete nel punto di consegna. Con il valore convenzionale di 6 kA la CEI 0-21 (Tabella 4) indica cos φ 0,7, cioè R/X = 0,98. Vuoto: lo stesso R/X della rete.">i</span>
+        <input type="number" id="rx1Q" value="" placeholder="come la rete" step="0.01" min="0">
+      </label>
+    </div>
     <p class="mini dsc" style="margin-top:8px">R<sub>Q</sub>/X<sub>Q</sub> (60909-0 §6.7): <b>0,1</b> se la resistenza non è nota (default); <b>≈0</b> (X<sub>Q</sub>=Z<sub>Q</sub>) per alimentatori &gt;35 kV in linea aerea; valore reale dal distributore. Serve per il picco i<sub>p</sub> e la componente continua.</p>
     <p class="cab-ref" id="sc_ref"></p>
     <div class="cab-legacy">
@@ -704,7 +713,7 @@ details.adv>.in{margin-top:10px}
     <h2><span class="ttl">Linee e cavi</span>
       <span class="toggle" title="Riguarda le linee a valle. I cavi della sorgente e dei trasformatori seguono le loro schede."><input type="checkbox" id="onCab"><span>includi le linee a valle</span></span></h2>
     <div class="body">
-    <p class="hint">Tutti i cavi dell'impianto, ognuno con la sua <b>Posizione</b>: lato rete (dalla sorgente), primario o secondario di un trasformatore, linea a valle. Ogni cavo ha gli stessi dati, compresi il nome e la sezione <b>Portata e caduta di tensione</b>. Le linee a valle sono in serie, nell'ordine dell'elenco, fino al punto di guasto. Per le correnti massime la resistenza è calcolata a 20 °C; per le minime alla temperatura a fine guasto θ<sub>e</sub> di ogni tratto (250 °C per EPR e XLPE, 160 °C per il PVC). Il campo <b>N/PE</b> è la sezione del conduttore di ritorno del tratto: dove è indicata per tutti i cavi fino al trasformatore è calcolato anche il <b>guasto fase-terra</b>. <b>X<sub>0</sub>/X</b> è il rapporto tra reattanza omopolare e diretta: 4 per i cavi con il ritorno nel conduttore N/PE.</p>
+    <p class="hint">Tutti i cavi dell'impianto, ognuno con la sua <b>Posizione</b>: lato rete (dalla sorgente), primario o secondario di un trasformatore, linea a valle. Ogni cavo ha gli stessi dati, compresi il nome e la sezione <b>Portata e caduta di tensione</b>. Le linee a valle sono in serie, nell'ordine dell'elenco, fino al punto di guasto. Per le correnti massime la resistenza è calcolata a 20 °C; per le minime alla temperatura a fine guasto θ<sub>e</sub> di ogni tratto (250 °C per EPR e XLPE, 160 °C per il PVC). I campi <b>Neutro</b> e <b>PE</b> sono le sezioni dei due conduttori del tratto (vuoti: quelle della CEI 64-8, scritte in grigio): dove ci sono per tutti i cavi fino al trasformatore sono calcolati anche i guasti <b>fase-neutro</b> e <b>fase-PE</b>. <b>X<sub>0</sub>/X</b> è il rapporto tra reattanza omopolare e diretta: 4 per i cavi con il ritorno nel neutro o nel PE.</p>
     <div id="cabFixed"></div>
     <p class="cab-offnote">Le linee a valle non sono incluse nel calcolo. I cavi qui sopra seguono la sorgente e i trasformatori.</p>
     <div id="cableList"></div>
@@ -827,7 +836,7 @@ details.adv>.in{margin-top:10px}
 
     <div class="sld" id="sld"></div>
 
-    <div class="subh" style="margin:10px 0 4px">Correnti nei punti<span class="tip d r" tabindex="0" data-tip="Il guasto è calcolato in ogni punto della catena: punto di consegna, fine del cavo dalla sorgente, fine del cavo del primario e secondario del trasformatore (quando ha i suoi cavi), fine del cavo al secondario e fine di ogni tratto di cavo. Con più trasformatori in parallelo ogni ramo ha i suoi punti (fine cavo del primario, secondario, fine cavo al secondario), elencati in fondo: per ognuno la corrente nel punto e le due parti che la compongono, dal proprio trasformatore e dal parallelo. Ogni punto usa la sua tensione; quelli a monte del trasformatore usano i fattori c di tabella del loro livello. Ogni motore è collegato nel punto scelto nella sua riga (se non si sceglie, alla fine dell'ultima linea): negli altri punti il loro contributo arriva attraverso i cavi (e il trasformatore) che li separano dal punto, con le impedenze riportate alla tensione del punto (IEC 60909-0, 5.2 e 9.2). Nei punti intermedi il conduttore N/PE del guasto fase-terra è preso in proporzione alla lunghezza dei tratti a monte. L'ultimo punto è la fine della catena. Toccare una riga per vederne il dettaglio. Colonna «Ipk» — corrente di picco condizionata (limitata): a valle di un fusibile o di un interruttore limitatore il picco non è più quello presunto, ma quello che il dispositivo lascia passare alla corrente presunta del punto. Più dispositivi in serie: vale il più basso. Con i trasformatori in parallelo ogni ramo porta la sua quota, limitata dal proprio dispositivo, e sul parallelo i picchi si sommano. La parte dovuta ai motori non è limitata. «—» se a monte non c'è un dispositivo; «non limitata» se c'è ma a quella corrente non limita. La I″k resta quella presunta. Fermando il puntatore sulla cella: il dispositivo che limita e l'energia I²t lasciata passare.">i</span></div>
+    <div class="subh" style="margin:10px 0 4px">Correnti nei punti<span class="tip d r" tabindex="0" data-tip="Il guasto è calcolato in ogni punto della catena: punto di consegna, fine del cavo dalla sorgente, fine del cavo del primario e secondario del trasformatore (quando ha i suoi cavi), fine del cavo al secondario e fine di ogni tratto di cavo. Con più trasformatori in parallelo ogni ramo ha i suoi punti (fine cavo del primario, secondario, fine cavo al secondario), elencati in fondo: per ognuno la corrente nel punto e le due parti che la compongono, dal proprio trasformatore e dal parallelo. Ogni punto usa la sua tensione; quelli a monte del trasformatore usano i fattori c di tabella del loro livello. Ogni motore è collegato nel punto scelto nella sua riga (se non si sceglie, alla fine dell'ultima linea): negli altri punti il loro contributo arriva attraverso i cavi (e il trasformatore) che li separano dal punto, con le impedenze riportate alla tensione del punto (IEC 60909-0, 5.2 e 9.2). Nei punti intermedi il conduttore di ritorno dei guasti monofase (neutro o PE) è preso in proporzione alla lunghezza dei tratti a monte. Nell'ultima colonna, quando fase-neutro e fase-PE sono diversi, compaiono tutti e due (N e PE). L'ultimo punto è la fine della catena. Toccare una riga per vederne il dettaglio. Colonna «Ipk» — corrente di picco condizionata (limitata): a valle di un fusibile o di un interruttore limitatore il picco non è più quello presunto, ma quello che il dispositivo lascia passare alla corrente presunta del punto. Più dispositivi in serie: vale il più basso. Con i trasformatori in parallelo ogni ramo porta la sua quota, limitata dal proprio dispositivo, e sul parallelo i picchi si sommano. La parte dovuta ai motori non è limitata. «—» se a monte non c'è un dispositivo; «non limitata» se c'è ma a quella corrente non limita. La I″k resta quella presunta. Fermando il puntatore sulla cella: il dispositivo che limita e l'energia I²t lasciata passare.">i</span></div>
     <div class="ptwrap"><table class="z pts" id="ccPts">
       <thead><tr><th rowspan="2">Punto</th><th colspan="4" class="gmx">massime (kA)</th><th colspan="3" class="gmn">minime (kA)</th></tr>
         <tr><th>I″<sub>k</sub></th><th>i<sub>p</sub></th><th>I<sub>pk</sub></th><th>I<sub>th</sub></th><th>I″<sub>k</sub></th><th>I″<sub>k2</sub></th><th>I″<sub>k1</sub></th></tr></thead>
@@ -861,11 +870,14 @@ details.adv>.in{margin-top:10px}
       </div>
     </div>
     <div id="leSec" style="display:none">
-      <div class="subh" style="margin:14px 0 8px">Guasto fase-terra (L‑E, BT)<span class="tip d r" tabindex="0" data-tip="Cortocircuito monofase a terra: I″k1 = √3·c·Un / |2·Z̄1 + Z̄0|. Z̄0 = Z̄0T (gruppo del trasformatore) + per ogni cavo, di ramo o di linea, Z̄1 + 3·Z̄ del suo conduttore N/PE. Si calcola da solo nei punti in cui tutti i cavi fino al centro stella hanno la sezione N/PE (sistemi TN). Nella corrente massima, con i motori, Z̄1 è il parallelo tra la rete e il ramo dei motori (IEC 60909-0, art. 13). Serve per la verifica dell'interruzione automatica dell'alimentazione. (IEC 60909-0 §7.5)">i</span></div>
+      <div class="subh" style="margin:14px 0 8px">Guasti monofase (BT): fase-neutro e fase-PE<span class="tip d r" tabindex="0" data-tip="Cortocircuito tra una fase e il neutro e tra una fase e il conduttore di protezione (a terra, sistemi TN): I″k1 = √3·c·Un / |2·Z̄1 + Z̄0|. Z̄0 = Z̄0T (gruppo del trasformatore) + per ogni cavo, di ramo o di linea, Z̄1 + 3·Z̄ del conduttore di ritorno: il neutro per il guasto fase-neutro, il PE per il guasto fase-PE. Ognuno si calcola nei punti in cui tutti i cavi fino al centro stella hanno quel conduttore. Nella corrente massima, con i motori, Z̄1 è il parallelo tra la rete e il ramo dei motori (IEC 60909-0, art. 13). Il fase-neutro è la corrente di cortocircuito minima delle linee con il neutro (CEI 64-8, 533.3); il fase-PE serve per l'interruzione automatica dell'alimentazione e per la tenuta del PE. Con la fornitura trifase in bassa tensione il fase-neutro parte dalla corrente fase-neutro della rete scritta nella Sorgente. (IEC 60909-0 §7.5)">i</span></div>
       <div class="res-main" id="leVals">
-        <div class="kpi"><div class="k">I″<sub>k1</sub> · fase-terra</div><div class="v" style="font-size:20px"><span id="Ik1">—</span> <small>kA</small></div></div>
-        <div class="kpi"><div class="k">i<sub>p1</sub> · picco</div><div class="v" style="font-size:20px"><span id="ip1">—</span> <small>kA</small></div></div>
+        <div class="kpi" id="wrapIk1N"><div class="k">I″<sub>k1</sub> · fase-neutro</div><div class="v" style="font-size:20px"><span id="Ik1N">—</span> <small>kA</small></div></div>
+        <div class="kpi" id="wrapIp1N"><div class="k">i<sub>p1</sub> · picco fase-neutro</div><div class="v" style="font-size:20px"><span id="ip1N">—</span> <small>kA</small></div></div>
+        <div class="kpi" id="wrapIk1"><div class="k">I″<sub>k1</sub> · fase-PE</div><div class="v" style="font-size:20px"><span id="Ik1">—</span> <small>kA</small></div></div>
+        <div class="kpi" id="wrapIp1"><div class="k">i<sub>p1</sub> · picco fase-PE</div><div class="v" style="font-size:20px"><span id="ip1">—</span> <small>kA</small></div></div>
       </div>
+      <div class="warnrow" id="lnMsg" style="display:none"></div>
       <div class="warnrow" id="leMsg" style="display:none"></div>
     </div>
     <div id="minSec">
@@ -873,7 +885,8 @@ details.adv>.in{margin-top:10px}
       <div class="res-main">
         <div class="kpi"><div class="k" id="IkkMinLbl">I″<sub>k</sub> min · trifase</div><div class="v" style="font-size:20px"><span id="IkkMin">—</span> <small>kA</small></div></div>
         <div class="kpi" id="wrapIk2Min"><div class="k">I″<sub>k2</sub> min · bifase</div><div class="v" style="font-size:20px"><span id="Ik2Min">—</span> <small>kA</small></div></div>
-        <div class="kpi" id="wrapIk1Min"><div class="k">I″<sub>k1</sub> min · fase-terra</div><div class="v" style="font-size:20px"><span id="Ik1Min">—</span> <small>kA</small></div></div>
+        <div class="kpi" id="wrapIk1NMin"><div class="k">I″<sub>k1</sub> min · fase-neutro</div><div class="v" style="font-size:20px"><span id="Ik1NMin">—</span> <small>kA</small></div></div>
+        <div class="kpi" id="wrapIk1Min"><div class="k">I″<sub>k1</sub> min · fase-PE</div><div class="v" style="font-size:20px"><span id="Ik1Min">—</span> <small>kA</small></div></div>
       </div>
     </div>
     <div class="warnrow" id="warnFar">Nota: calcolo con l'ipotesi di guasto «lontano dal generatore» (I<sub>b</sub>=I<sub>k</sub>=I″<sub>k</sub> per la parte di rete).</div>
@@ -1354,8 +1367,8 @@ details.adv>.in{margin-top:10px}
       <h4>Guasto bifase, fase-terra e monofase</h4>
       <p>Bifase (L-L): I″<sub>k2</sub> = (√3/2)·I″<sub>k3</sub> ≈ 0,866·I″<sub>k3</sub>; i<sub>p2</sub> = 0,866·i<sub>p3</sub>.</p>
       <p>Fase-terra BT: I″<sub>k1</sub> = √3·c·U<sub>n</sub>/|2·Z̄<sub>1</sub> + Z̄<sub>0</sub>|.</p>
-      <p>Z̄<sub>0</sub> = Z̄<sub>0T</sub> + Σ<sub>tratti</sub> (Z̄<sub>1</sub> + 3·Z̄<sub>N</sub>), dove per ogni cavo R<sub>0</sub> = R + 3·R<sub>N</sub>, con R<sub>N</sub> dalla sezione del conduttore N/PE, e X<sub>0</sub> = (X<sub>0</sub>/X)·X; con il ritorno a piena sezione e X<sub>0</sub>/X = 4 è Z̄<sub>0</sub> = 4·Z̄<sub>1</sub> (IEC TR 60909-2). Z̄<sub>0T</sub>: rami dei trasformatori in parallelo, ciascuno con il suo cavo di ramo; trasformatore Dyn R<sub>0</sub> = R<sub>T</sub> e X<sub>0</sub> ≈ 0,95·X<sub>T</sub>, Dzn Z̄<sub>0</sub> ≈ 0,10·Z̄<sub>T</sub>, Yyn ≈ 7·Z̄<sub>T</sub>.</p>
-      <p>Il guasto fase-terra è calcolato nei punti in cui tutti i cavi fino al centro stella hanno la sezione N/PE (ritorno nel conduttore, sistema TN); un ramo con il cavo senza N/PE non entra nella sequenza zero. Con i motori Z̄<sub>1</sub> = Z̄<sub>2</sub> = rete ∥ motori nella corrente massima. Picco: i<sub>p1</sub> = κ·√2·I″<sub>k1</sub>, con lo stesso κ del guasto trifase nel punto.</p>
+      <p>Z̄<sub>0</sub> = Z̄<sub>0T</sub> + Σ<sub>tratti</sub> (Z̄<sub>1</sub> + 3·Z̄<sub>N</sub>), dove per ogni cavo R<sub>0</sub> = R + 3·R<sub>N</sub>, con R<sub>N</sub> dalla sezione del conduttore di ritorno (il neutro per il guasto fase-neutro, il PE per il guasto fase-PE), e X<sub>0</sub> = (X<sub>0</sub>/X)·X; con il ritorno a piena sezione e X<sub>0</sub>/X = 4 è Z̄<sub>0</sub> = 4·Z̄<sub>1</sub> (IEC TR 60909-2). Z̄<sub>0T</sub>: rami dei trasformatori in parallelo, ciascuno con il suo cavo di ramo; trasformatore Dyn R<sub>0</sub> = R<sub>T</sub> e X<sub>0</sub> ≈ 0,95·X<sub>T</sub>, Dzn Z̄<sub>0</sub> ≈ 0,10·Z̄<sub>T</sub>, Yyn ≈ 7·Z̄<sub>T</sub>.</p>
+      <p>I guasti fase-neutro e fase-PE sono calcolati, ognuno con il suo conduttore, nei punti in cui tutti i cavi fino al centro stella ne hanno la sezione (ritorno nel conduttore, sistema TN); un ramo con il cavo senza quel conduttore non entra nella sequenza zero. Campo vuoto: sezione della CEI 64-8 (neutro: 524.2 e 524.3; PE: Tabella 54F). Con la fornitura trifase in bassa tensione il fase-neutro parte dalla corrente fase-neutro della rete nel punto di consegna (CEI 0-21, 5.1.3) e il fase-PE non si calcola (sistema TT). Con i motori Z̄<sub>1</sub> = Z̄<sub>2</sub> = rete ∥ motori nella corrente massima. Picco: i<sub>p1</sub> = κ·√2·I″<sub>k1</sub>, con lo stesso κ del guasto trifase nel punto.</p>
       <p>Monofase (fase-neutro, fornitura BT monofase): I″<sub>k</sub> = c·U/Z̄<sub>anello</sub>, con Z̄<sub>anello</sub> = Z̄<sub>sorgente</sub> + 2·Z̄<sub>conduttore</sub> (fase + neutro di pari sezione); nessun √3; Z<sub>sorgente</sub> = c·U<sub>nQ</sub>/I″<sub>kQ</sub>; i<sub>p</sub> e I<sub>th</sub> dalle stesse formule del trifase. Attivo con la connessione CEI 0-21 monofase.</p>
     </div>
     <div class="fblk">
@@ -1439,7 +1452,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.42 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.43 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1480,7 +1493,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.42";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.43";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -2015,8 +2028,9 @@ function cabRowHTML(def,id){ const tp=def.tipo||"mult";
     <label class="f">Cavi in parallelo<input type="number" data-k="n" value="${def.n||1}" step="1"></label>
     <label class="f">X (mΩ/m)<input type="number" data-k="x" value="${def.x!=null?def.x:(cabX(tp)||0.08)}" step="0.01"></label>
     <label class="f">θ<sub>e</sub> (°C)<span class="tip r" tabindex="0" data-tip="Temperatura del conduttore a fine guasto, usata solo per le correnti minime: R = [1 + α·(θe − 20)]·R20 (IEC 60909-0, 7.1.3). Valori usuali: 250 °C per EPR e XLPE, 160 °C per il PVC. Le correnti massime sono calcolate a 20 °C, come prescrive la norma.">i</span><input type="number" data-k="te" value="${def.te!=null?def.te:250}" step="any"></label>
-    <label class="f cab-le">N/PE <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di ritorno del guasto a terra (neutro o PE) di questo tratto, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve solo al guasto fase-terra: R0 = R + 3·R del ritorno; la reattanza omopolare viene dal campo X0/X. Vuoto o 0: da questo tratto in giù il guasto fase-terra non è calcolato.">i</span></span><input type="number" data-k="Sn" value="${def.Sn!=null?def.Sn:""}" step="any"></label>
-    <label class="f cab-le">X<sub>0</sub>/X<span class="tip r" tabindex="0" data-tip="Rapporto tra la reattanza omopolare e la reattanza diretta del cavo, usato solo nel guasto fase-terra: X0 = (X0/X)·X. Vale 4 per i cavi con il ritorno nel conduttore N/PE (IEC TR 60909-2). Per le linee aeree e per i cavi di cui si conosce Z0 si indica il valore del costruttore: nell'esempio di IEC TR 60909-4 la linea aerea ha 3. Vuoto o 0: 4.">i</span><input type="number" data-k="kx0" value="${def.kx0!=null?def.kx0:4}" step="0.1"></label>
+    <label class="f cab-le">Neutro <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di neutro di questo tratto, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve al guasto fase-neutro: R0 = R + 3·R del neutro; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio, quella ammessa dalla CEI 64-8 (524.2 e 524.3): uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio; oltre, la metà, ma non meno di 16 o 25 mm². 0: neutro non distribuito, da questo tratto in giù il guasto fase-neutro non è calcolato.">i</span></span><input type="number" data-k="Sn" value="${def.Sn!=null?def.Sn:""}" step="any" min="0"></label>
+    <label class="f cab-le">PE <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di protezione di questo tratto, dello stesso materiale delle fasi. Serve al guasto fase-PE (a terra, sistemi TN): R0 = R + 3·R del PE; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio, la minima della Tabella 54F della CEI 64-8 (543.1.2): uguale alla fase fino a 16 mm², 16 mm² fino a 35, la metà oltre. 0: PE non noto, da questo tratto in giù il guasto fase-PE non è calcolato.">i</span></span><input type="number" data-k="Spe" value="${def.Spe!=null?def.Spe:""}" step="any" min="0"></label>
+    <label class="f cab-le">X<sub>0</sub>/X<span class="tip r" tabindex="0" data-tip="Rapporto tra la reattanza omopolare e la reattanza diretta del cavo, usato nei guasti fase-neutro e fase-PE: X0 = (X0/X)·X. Vale 4 per i cavi con il ritorno nel conduttore di neutro o di protezione (IEC TR 60909-2). Per le linee aeree e per i cavi di cui si conosce Z0 si indica il valore del costruttore: nell'esempio di IEC TR 60909-4 la linea aerea ha 3. Vuoto o 0: 4.">i</span><input type="number" data-k="kx0" value="${def.kx0!=null?def.kx0:4}" step="0.1"></label>
     <button class="del" title="elimina">✕</button>${cabExtHTML(def)}`; }
 function cableRow(def={}){
   cableSeq++; const id=cableSeq;
@@ -2043,12 +2057,12 @@ function cableRow(def={}){
    (#cabFixed) è una copia collegata: ogni campo ha «data-b» con il nome del dato e ogni modifica va subito nel campo di origine.
    Nei file salvati si aggiungono solo i campi nuovi: i file di prima si aprono come sempre. */
 const CAB_ZK=["Ib","cos","nc","du","uis","posa","ta","nr","gr","dist","dep","rho","dir","kx","I0","tw"];
-const CABU_K=["tipo","mat","S","L","n","x","te","Sn","kx0"], CAB_ALLK=["desc"].concat(CABU_K,CAB_ZK.map(k=>"z"+k));
+const CABU_K=["tipo","mat","S","L","n","x","te","Sn","Spe","kx0"], CAB_ALLK=["desc"].concat(CABU_K,CAB_ZK.map(k=>"z"+k));
 const CABU={ rete:{on:"sc_on",pre:"sc_",nome:"Cavo dalla sorgente",old:["tipo","mat","S","L","n","x","te"]},
   p:{on:"hvcab",pre:"hv",nome:"Cavo del primario",old:["tipo","mat","S","L","n","x","te"]},
   s:{on:"hascab",pre:"c",nome:"Cavo al secondario",old:["tipo","mat","S","L","n","x","te","Sn","kx0"]} };
 // valori di un cavo nuovo. Portata: caduta massima 1 %, posa in tubo o canale in aria, temperatura massima di lavoro 55 °C
-const CAB_NEW={te:250,Sn:"",kx0:4,zIb:"",zcos:0.9,znc:3,zdu:1,zuis:"",zposa:"U2",zta:"",znr:1,zgr:"0",zdist:0,zdep:0.8,zrho:1.5,zdir:false,zkx:1,zI0:"",ztw:55};
+const CAB_NEW={te:250,Sn:"",Spe:"",kx0:4,zIb:"",zcos:0.9,znc:3,zdu:1,zuis:"",zposa:"U2",zta:"",znr:1,zgr:"0",zdist:0,zdep:0.8,zrho:1.5,zdir:false,zkx:1,zI0:"",ztw:55};
 let CABU_SIG="";
 const cabuKind=pos=>pos==="rete"?"rete":pos[0];
 // nome del campo di origine di un dato: «sc_S» nella sorgente, «hvS» e «cS» nella riga del trasformatore (il tipo lì si chiama «type»)
@@ -2195,7 +2209,7 @@ function cabDomRows(sel){ const C=trAct(), want=sel===true?0:((sel==null||sel===
   return [...document.querySelectorAll("#cableList .cable-row")].filter(d=>cabLev(d,C)===want); }
 // isMin: correnti minime, con ogni tratto alla sua temperatura a fine guasto; altrimenti 20 °C (IEC 60909-0, 7.1.2 e 7.1.3)
 function readCables(isMin,nMax,sel){   // nMax: solo i primi nMax tratti validi (punto intermedio della catena); sel: il livello delle linee, come in cabDomRows
-  let R=0,X=0,R0=0,X0=0,miss=null; const rows=[], C=trAct(), want=sel===true?0:(sel==null?C.N:sel), skip=sel===true&&(C.N===0||!$("onGrid").checked);   // R0, X0: sequenza zero; miss: primo tratto senza la sezione N/PE (da lì il fase-terra non si calcola)
+  let R=0,X=0,R0=0,X0=0,miss=null,R0n=0,X0n=0,missN=null; const rows=[], C=trAct(), want=sel===true?0:(sel==null?C.N:sel), skip=sel===true&&(C.N===0||!$("onGrid").checked);   // R0, X0: sequenza zero; miss: primo tratto senza la sezione N/PE (da lì il fase-terra non si calcola)
   document.querySelectorAll("#cableList .cable-row").forEach((d,ri)=>{   // ri: posizione della riga nell'elenco, per ritrovarne i dati di portata
     if(nMax!=null&&rows.length>=nMax) return;
     if(skip||cabLev(d,C)!==want) return;
@@ -2208,11 +2222,13 @@ function readCables(isMin,nMax,sel){   // nMax: solo i primi nMax tratti validi 
     const r=rho*L/(n*S);           // ohm
     const x=xpm*L/n/1000;          // ohm
     // sequenza zero del tratto, per il guasto fase-terra: R0 = R + 3·R del conduttore di ritorno (N/PE), X0 = (X0/X)·X
-    const sn=parseFloat(g("Sn").value)||0, rn=sn>0?rho*L/(n*sn):0, kx=cabKx0(g("kx0"));
-    if(sn>0){ R0+=r+3*rn; X0+=kx*x; } else if(miss==null) miss=g("desc").value;
-    R+=r; X+=x; rows.push({desc:g("desc").value,mat,S,n,te:g("te").value,R:r,X:x,L:L,xpm,ri,R0:sn>0?r+3*rn:null,X0:sn>0?kx*x:null});
+    // due ritorni: nel PE (guasto fase-PE: R0, X0, miss) e nel neutro (guasto fase-neutro: R0n, X0n, missN)
+    const sp=cabRet(g("Spe"),S,mat,true), rn=sp>0?rho*L/(n*sp):0, sn=cabRet(g("Sn"),S,mat,false), rnn=sn>0?rho*L/(n*sn):0, kx=cabKx0(g("kx0"));
+    if(sp>0){ R0+=r+3*rn; X0+=kx*x; } else if(miss==null) miss=g("desc").value;
+    if(sn>0){ R0n+=r+3*rnn; X0n+=kx*x; } else if(missN==null) missN=g("desc").value;
+    R+=r; X+=x; rows.push({desc:g("desc").value,mat,S,n,te:g("te").value,R:r,X:x,L:L,xpm,ri,R0:sp>0?r+3*rn:null,X0:sp>0?kx*x:null,R0n:sn>0?r+3*rnn:null,X0n:sn>0?kx*x:null,Sn:sn,Spe:sp});
   });
-  return {R,X,rows,R0,X0,okN:miss==null,miss};
+  return {R,X,rows,R0,X0,okN:miss==null,miss,R0n,X0n,okNn:missN==null,missN};
 }
 /* ---------- motori asincroni dinamici ---------- */
 let motSeq=0;
@@ -2376,7 +2392,7 @@ function trRow(def={}){
       <label class="f">Cavi in parallelo<input type="number" data-k="cn" value="${c.n||1}" step="1"></label>
       <label class="f">X (mΩ/m)<input type="number" data-k="cx" value="${c.x!=null?c.x:(cabX(c.tipo||'mult')||0.08)}" step="0.01"></label>
       <label class="f">θ<sub>e</sub> (°C)<span class="tip r" tabindex="0" data-tip="Temperatura del conduttore a fine guasto, usata solo per le correnti minime: R = [1 + α·(θe − 20)]·R20 (IEC 60909-0, 7.1.3). Valori usuali: 250 °C per EPR e XLPE, 160 °C per il PVC. Le correnti massime sono calcolate a 20 °C, come prescrive la norma.">i</span><input type="number" data-k="cte" value="${c.te!=null?c.te:250}" step="any"></label>
-      <label class="f">N/PE <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di ritorno del guasto a terra (neutro o PE) del cavo di ramo, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve solo al guasto fase-terra: R0 = R + 3·R del ritorno; la reattanza omopolare viene dal campo X0/X (a piena sezione e con X0/X = 4 è Z0 = 4·Z1, IEC TR 60909-2). Vuoto o 0: il ritorno di questo ramo non è noto e il ramo non entra nel guasto fase-terra; se nessun trasformatore ha il ritorno, il guasto fase-terra non è calcolato in nessun punto a valle.">i</span></span><input type="number" data-k="cSn" value="${c.Sn!=null?c.Sn:""}" step="any"></label>
+      <label class="f">Neutro <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del neutro del cavo di ramo, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve solo al guasto fase-terra: R0 = R + 3·R del ritorno; la reattanza omopolare viene dal campo X0/X (a piena sezione e con X0/X = 4 è Z0 = 4·Z1, IEC TR 60909-2). Vuoto o 0: il ritorno di questo ramo non è noto e il ramo non entra nel guasto fase-terra; se nessun trasformatore ha il ritorno, il guasto fase-terra non è calcolato in nessun punto a valle.">i</span></span><input type="number" data-k="cSn" value="${c.Sn!=null?c.Sn:""}" step="any"></label>
       <label class="f">X<sub>0</sub>/X<span class="tip r" tabindex="0" data-tip="Rapporto tra la reattanza omopolare e la reattanza diretta del cavo, usato solo nel guasto fase-terra: X0 = (X0/X)·X. Vale 4 per i cavi con il ritorno nel conduttore N/PE (IEC TR 60909-2). Per le linee aeree e per i cavi di cui si conosce Z0 si indica il valore del costruttore: nell'esempio di IEC TR 60909-4 la linea aerea ha 3. Vuoto o 0: 4.">i</span><input type="number" data-k="ckx0" value="${c.kx0!=null?c.kx0:4}" step="0.1"></label>
     </div>
     </div>`;
@@ -2409,14 +2425,26 @@ const VG={Dyn:{k0:0.95,kr:1,ln:true}, Yyn:{k0:7,kr:7,ln:true}, Dzn:{k0:0.10,kr:0
 function ccTe(v){ const t=parseFloat(v); return isFinite(t)?t:20; }
 // isMin: correnti minime, senza fattori di correzione dell'impedenza e con i cavi alla loro temperatura a fine guasto (IEC 60909-0, 7.1.3)
 // sezione del conduttore di ritorno (N/PE) del cavo di ramo: vuoto o 0 = non indicata
-function trCabSn(d){ const e=d.querySelector('[data-k=cSn]'), v=e?parseFloat(e.value):0; return v>0?v:0; }
+/* Sezioni del neutro e del PE di un cavo. Campo vuoto: la sezione della CEI 64-8 secondo la sezione di fase S.
+   Neutro (524.2 e 524.3): uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio; oltre, la metà, ma non meno di 16 o 25 mm².
+   PE (543.1.2, Tabella 54F, stesso materiale delle fasi): S fino a 16 mm², 16 mm² fino a 35, la metà oltre.
+   La metà è portata alla sezione unificata più vicina (la maggiore, a pari distanza). 0: conduttore assente o non noto. */
+const S_UNI=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400,500,630];
+const sUni=v=>S_UNI.reduce((b,x)=>{ const a=Math.abs(x-v), c=Math.abs(b-v); return (a<c-1e-9||(Math.abs(a-c)<=1e-9&&x>b))?x:b; },S_UNI[0]);
+function cabAutoN(S,mat){ const lim=/^al/i.test(mat||"")?25:16; return !(S>0)?0:(S<=lim?S:Math.max(lim,sUni(S/2))); }
+function cabAutoPE(S){ return !(S>0)?0:(S<=16?S:(S<=35?16:sUni(S/2))); }
+function cabRet(e,S,mat,pe){ const t=e?String(e.value).trim():""; if(t==="") return pe?cabAutoPE(S):cabAutoN(S,mat); const v=parseFloat(t.replace(",",".")); return v>0?v:0; }
+function trCabSn(d,pe){ const g=k=>d.querySelector('[data-k='+k+']'); return cabRet(g(pe?"cSpe":"cSn"),parseFloat(g("cS").value)||0,g("cmat").value,pe); }
+// sezioni proposte, scritte in grigio nei campi vuoti di Neutro e PE (righe delle linee e righe collegate dei cavi fissi)
+function cabRetHints(){ document.querySelectorAll("#cableList .cable-row, #cabFixed .cable-row").forEach(d=>{ const g=k=>d.querySelector('[data-k='+k+']'), S=g("S")?parseFloat(g("S").value)||0:0, mat=g("mat")?g("mat").value:"";
+    [["Sn",cabAutoN(S,mat)],["Spe",cabAutoPE(S)]].forEach(([k,v])=>{ const e=g(k), w=v>0?fusNum(v):""; if(e&&e.placeholder!==w) e.placeholder=w; }); }); }
 // rapporto X0/X di un cavo: vuoto o 0 = 4, il cavo con il ritorno nel conduttore N/PE (IEC TR 60909-2)
 function cabKx0(e){ const v=e?parseFloat(e.value):0; return v>0?v:4; }
 function readTransformers(isMin,opt){ const noKT=isMin;   // opt.noHv / opt.noLv: senza il cavo a monte / senza il cavo di ramo (punti ai morsetti del trasformatore)
   opt=opt||{};
   // opt.st: lo stadio da leggere (senza: l'ultimo). La correzione KT usa il c max del livello a valle dello stadio (IEC 60909-0, 6.3.3)
   const C0=trChain(), stSel=opt.st!=null?opt.st:(C0.N?C0.S[C0.N-1].st:null), sLev=C0.S.findIndex(o=>o.st===stSel)+1;
-  const zlist=[], z0list=[]; const applyKT=$("onKT").checked&&!noKT, cm=sLev>0?cLevel(sLev,C0).max:sysCmax(); let anyCab=false, hasN=false, hvAny=false, lvAny=false, noRet=false;
+  const zlist=[], z0list=[], z0nlist=[]; const applyKT=$("onKT").checked&&!noKT, cm=sLev>0?cLevel(sLev,C0).max:sysCmax(); let anyCab=false, hasN=false, hvAny=false, lvAny=false, noRet=false, noRetN=false;
   const rowsOk=[], comp=[];   // posizione nell'elenco di ogni trasformatore valido e le sue tre parti, nello stesso ordine di zlist
   document.querySelectorAll("#trList .tr-branch").forEach((d,row)=>{
     if(stSel!=null&&trSt(d)!==stSel) return;
@@ -2433,8 +2461,8 @@ function readTransformers(isMin,opt){ const noKT=isMin;   // opt.noHv / opt.noLv
     if(applyKT){ const xT=XT*S/(ulv*ulv); const KT=0.95*cm/(1+0.6*xT); RT*=KT; XT*=KT; }
     // sequenza zero del trasformatore secondo il gruppo (prima del cavo di ramo)
     const vg=VG[(g("vg")?g("vg").value:"Dyn")]||VG.Dyn;
-    let z0=null;
-    if(vg.ln && vg.k0!=null){ z0={R:RT*vg.kr,X:XT*vg.k0}; hasN=true; }
+    let z0=null, z0n=null;   // z0: ritorno nel PE; z0n: ritorno nel neutro
+    if(vg.ln && vg.k0!=null){ z0={R:RT*vg.kr,X:XT*vg.k0}; z0n={R:RT*vg.kr,X:XT*vg.k0}; hasN=true; }
     const cp={hv:{R:0,X:0},t:{R:RT,X:XT},lv:{R:0,X:0},tr:1,hvOn:false,lvOn:false};
     // cavo a monte (lato primario MT) in serie, riportato al lato BT con t_r² = (U prim./U second.)²
     { const uhv0=parseFloat(g("uhv").value)||0; cp.tr=(uhv0>0&&ulv>0)?uhv0/ulv:1; }
@@ -2458,21 +2486,22 @@ function readTransformers(isMin,opt){ const noKT=isMin;   // opt.noHv / opt.noLv
         // sequenza zero del cavo di ramo: R0 = R + 3·R del conduttore di ritorno (N/PE), X0 = (X0/X)·X. Con il ritorno a piena sezione e X0/X = 4
         // dà Z0 = 4·Z1, come la Formula (19) di IEC TR 60909-2 per il cavo a quattro conduttori. Senza la sezione N/PE il ritorno non è noto:
         // il ramo non entra nella sequenza zero (se nessun ramo ha il ritorno, il guasto fase-terra non si calcola).
-        const sN=trCabSn(d);
-        if(z0){ if(sN>0){ z0.R+=rc+3*rho*cL/(cn*sN); z0.X+=cabKx0(g("ckx0"))*xc; } else { z0=null; noRet=true; } } } }
+        const sN=trCabSn(d,true), sNn=trCabSn(d,false);
+        if(z0){ if(sN>0){ z0.R+=rc+3*rho*cL/(cn*sN); z0.X+=cabKx0(g("ckx0"))*xc; } else { z0=null; noRet=true; } }
+        if(z0n){ if(sNn>0){ z0n.R+=rc+3*rho*cL/(cn*sNn); z0n.X+=cabKx0(g("ckx0"))*xc; } else { z0n=null; noRetN=true; } } } }
     }
-    if(z0) z0list.push(z0);
+    if(z0) z0list.push(z0); if(z0n) z0nlist.push(z0n);
     zlist.push({R:RT,X:XT}); rowsOk.push(row); comp.push(cp);
   });
   const rxMax=zlist.reduce((m,z)=>Math.max(m,z.X>0?z.R/z.X:Infinity),0);
   const eq=parallelZ(zlist);
   // combinazione a frequenza equivalente fc (reattanze ×0,4) per il metodo C
   const eqc=parallelZ(zlist.map(z=>({R:z.R,X:z.X*0.4})));
-  const eq0=z0list.length?parallelZ(z0list):{R:0,X:0};
+  const eq0=z0list.length?parallelZ(z0list):{R:0,X:0}, eq0n=z0nlist.length?parallelZ(z0nlist):{R:0,X:0};
   // ripartizione della corrente tra i rami in parallelo (partitore tra impedenze complesse): s = quota del ramo per un guasto sulle sbarre,
   // b = quota che rientra dagli altri rami attraverso il dispositivo di questo ramo per un guasto a monte di esso (1 − Zeq/Zi)
   const br=zlist.map((z,i)=>{ const d2=z.R*z.R+z.X*z.X, re=d2>0?(eq.R*z.R+eq.X*z.X)/d2:1, im=d2>0?(eq.X*z.R-eq.R*z.X)/d2:0; return zlist.length<2?{row:rowsOk[i],s:1,b:0}:{row:rowsOk[i],s:Math.hypot(re,im),b:Math.hypot(1-re,im)}; });
-  return {R:eq.R,X:eq.X,Rc:eqc.R,Xc:eqc.X,R0:eq0.R,X0:eq0.X,n:zlist.length,anyCab,hasN,hvAny,lvAny,rxMax,z0ok:z0list.length>0,noRet,br,comp};
+  return {R:eq.R,X:eq.X,Rc:eqc.R,Xc:eqc.X,R0:eq0.R,X0:eq0.X,n:zlist.length,anyCab,hasN,hvAny,lvAny,rxMax,z0ok:z0list.length>0,noRet,R0n:eq0n.R,X0n:eq0n.X,z0okN:z0nlist.length>0,noRetN,br,comp};
 }
 // cavo a monte dedicato del primo trasformatore valido, alla tensione del primario (punto ai morsetti primari)
 function trHvCable(isMin,st){   // st: lo stadio (senza: il primo trasformatore valido)
@@ -2695,24 +2724,24 @@ function ccCore(sy,c,withMot,pt){
     const h=trHvCable(isMin,C.S[L]?C.S[L].st:null); if(h){ Rk+=h.R; Xk+=h.X; RcAcc+=h.R; XcAcc+=h.X*FC; rows.push({name:"Cavo a monte del trasformatore",R:h.R,X:h.X}); }
   }
   // --- trafo (uno o più in parallelo): lo stadio che alimenta il livello del punto ---
-  let trN=0, trR0=0, trX0=0, trHasN=false, trCab=false, trRx=0, trZ0ok=false;
+  let trN=0, trR0=0, trX0=0, trHasN=false, trCab=false, trRx=0, trZ0ok=false, trR0n=0, trX0n=0, trZ0okN=false;
   if(onTr){
     const o=L>0?{st:C.S[L-1].st}:{}; if(pt.noLv) o.noLv=true;   // morsetti secondari: senza il cavo di ramo
     const tr=readTransformers(isMin,o);
     if(tr.n>0){
       Rk+=tr.R; Xk+=tr.X; RcAcc+=tr.Rc; XcAcc+=tr.Xc; trN=tr.n;
-      trR0=tr.R0; trX0=tr.X0; trHasN=tr.hasN; trCab=tr.anyCab; trRx=tr.rxMax; trZ0ok=tr.z0ok;
+      trR0=tr.R0; trX0=tr.X0; trHasN=tr.hasN; trCab=tr.anyCab; trRx=tr.rxMax; trZ0ok=tr.z0ok; trR0n=tr.R0n; trX0n=tr.X0n; trZ0okN=tr.z0okN;
       let nm = tr.n>1 ? (tr.anyCab?`Rami trafo+cavo (${tr.n}× ∥)`:`Trasformatori (${tr.n}× ∥)`)
                       : (tr.anyCab?"Trasformatore + cavo ramo":"Trasformatore");
       rows.push({name:nm,R:tr.R,X:tr.X});
     }
   }
   // --- cavi: le linee del livello del punto ---
-  let cabR=0, cabX=0, cabR0=0, cabX0=0, cabOkN=true, cabMiss=null;
+  let cabR=0, cabX=0, cabR0=0, cabX0=0, cabOkN=true, cabMiss=null, cabR0n=0, cabX0n=0, cabOkNn=true, cabMissN=null;
   if(onCab){
     const cab=readCables(isMin,pt.nCab===Infinity?null:pt.nCab,(L>0&&L<C.N)?L:null);
     if(cab.R>0||cab.X>0){ Rk+=cab.R; Xk+=cab.X; cabR=cab.R; cabX=cab.X; RcAcc+=cab.R; XcAcc+=cab.X*FC; rows.push({name:"Cavi/linee",R:cab.R,X:cab.X}); }
-    cabR0=cab.R0; cabX0=cab.X0; cabOkN=cab.okN; cabMiss=cab.miss;
+    cabR0=cab.R0; cabX0=cab.X0; cabOkN=cab.okN; cabMiss=cab.miss; cabR0n=cab.R0n; cabX0n=cab.X0n; cabOkNn=cab.okNn; cabMissN=cab.missN;
   }
 
   const Zk=Math.sqrt(Rk*Rk+Xk*Xk);
@@ -2774,30 +2803,39 @@ function ccCore(sy,c,withMot,pt){
     oIk=mo.Ik; oIp=mo.ip; oIb=mo.Ik; oIkSt=mo.Ik; oIth=mo.Ith;
   }
 
-  // guasto fase-terra (BT): I''k1 = √3·c·Un / |2·Z1 + Z0|.
-  // Si calcola da solo dove il ritorno è noto fino al centro stella: gruppo con neutro, almeno un ramo di trasformatore con il suo
-  // ritorno (senza cavo di ramo, oppure con la sezione N/PE del cavo di ramo) e la sezione N/PE di tutti i tratti fino al punto.
-  // Z0 = Z0 dei rami in parallelo + per ogni tratto Z1 + 3·Z del suo conduttore N/PE. Sistemi TN: il ritorno è nel conduttore N/PE.
-  let le=null;
+  // guasti monofase (BT): I''k1 = √3·c·Un / |2·Z1 + Z0|, una volta con il ritorno nel PE (fase-PE, «le») e una con il ritorno nel neutro
+  // (fase-neutro, «ln»). Si calcolano da soli dove il ritorno è noto fino al centro stella: gruppo con neutro, almeno un ramo di trasformatore
+  // con il suo ritorno (senza cavo di ramo, oppure con la sezione del conduttore nel cavo di ramo) e la sezione del conduttore in tutti i tratti
+  // fino al punto. Z0 = Z0 dei rami in parallelo + per ogni tratto Z1 + 3·Z del suo conduttore di ritorno. Sistemi TN: il ritorno è nel conduttore.
+  let le=null, ln=null;
   if(sysLvl==="BT" && !monoFault && pt.tr && onTr && trN>0){
-    if(!trHasN) le={ok:false,why:"gruppo"};
-    else if(!trZ0ok) le={ok:false,why:"ramo"};
-    else if(!cabOkN) le={ok:false,why:"tratto",desc:cabMiss};
-    else {
-      const Z0R=trR0+cabR0, Z0X=trX0+cabX0;
-      // motori (IEC 60909-0, art. 13): nei sistemi con neutro a terra contano anche nel guasto fase-terra. Il loro ramo è in parallelo
-      // alla rete nelle sequenze diretta e inversa (Z1 = Z2 = rete ∥ motori); non entra nella sequenza zero, perché il centro stella dei motori è isolato.
-      let R1=Rk, X1=Xk;
-      if(IkMot>0&&(motR>0||motX>0)){ const sR=Rk+motR, sX=Xk+motX, d=sR*sR+sX*sX, pR=Rk*motR-Xk*motX, pX=Rk*motX+Xk*motR; if(d>0){ R1=(pR*sR+pX*sX)/d; X1=(pX*sR-pR*sX)/d; } }
-      const denR=2*R1+Z0R, denX=2*X1+Z0X, denZ=Math.hypot(denR,denX);
-      const Ik1=denZ>0?SQ3*c*Un/denZ:0;
-      // picco: ip1 = κ·√2·I″k1 con lo stesso κ del guasto trifase nel punto, come ammette IEC 60909-0 e come fa l'esempio di IEC TR 60909-4.
-      // κ è il rapporto ip/(√2·I″k) del trifase: senza motori è il κ del metodo scelto, con i motori comprende il loro contributo.
-      const k1=oIk>0?oIp/(SQ2*oIk):kappaIp;
-      le={ok:true,Ik1,ip1:k1*SQ2*Ik1,k1,R0:Z0R,X0:Z0X,mot:IkMot>0&&(R1!==Rk||X1!==Xk)};
-    }
+    // motori (IEC 60909-0, art. 13): nei sistemi con neutro a terra contano anche nel guasto monofase. Il loro ramo è in parallelo
+    // alla rete nelle sequenze diretta e inversa (Z1 = Z2 = rete ∥ motori); non entra nella sequenza zero, perché il centro stella dei motori è isolato.
+    let R1=Rk, X1=Xk;
+    if(IkMot>0&&(motR>0||motX>0)){ const sR=Rk+motR, sX=Xk+motX, d=sR*sR+sX*sX, pR=Rk*motR-Xk*motX, pX=Rk*motX+Xk*motR; if(d>0){ R1=(pR*sR+pX*sX)/d; X1=(pX*sR-pR*sX)/d; } }
+    // picco: ip1 = κ·√2·I″k1 con lo stesso κ del guasto trifase nel punto, come ammette IEC 60909-0 e come fa l'esempio di IEC TR 60909-4.
+    // κ è il rapporto ip/(√2·I″k) del trifase: senza motori è il κ del metodo scelto, con i motori comprende il loro contributo.
+    const k1=oIk>0?oIp/(SQ2*oIk):kappaIp;
+    const one=(okTr,okCab,miss,Z0R,Z0X)=>{ if(!trHasN) return {ok:false,why:"gruppo"}; if(!okTr) return {ok:false,why:"ramo"}; if(!okCab) return {ok:false,why:"tratto",desc:miss};
+      const denR=2*R1+Z0R, denX=2*X1+Z0X, denZ=Math.hypot(denR,denX), Ik1=denZ>0?SQ3*c*Un/denZ:0;
+      return {ok:true,Ik1,ip1:k1*SQ2*Ik1,k1,R0:Z0R,X0:Z0X,mot:IkMot>0&&(R1!==Rk||X1!==Xk)}; };
+    le=one(trZ0ok,cabOkN,cabMiss,trR0+cabR0,trX0+cabX0);
+    ln=one(trZ0okN,cabOkNn,cabMissN,trR0n+cabR0n,trX0n+cabX0n);
   }
-  return {c,monoFault,meshed,meshNote,trRx,kappaC,kappaIp,onGrid,onTr,onCab,onMot,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,le,
+  // fornitura trifase in bassa tensione senza trasformatore (CEI 0-21): il guasto fase-neutro parte dalla corrente fase-neutro della rete nel punto
+  // di consegna. Anello = anello della rete + per ogni cavo fase e neutro, cioè (2·Z1 + Z0)/3 con il ritorno nel neutro. Il guasto fase-PE non si
+  // calcola: nel sistema TT si chiude attraverso il terreno.
+  else if(sysLvl==="BT" && !monoFault && !onTr && onGrid && num("Ik1Q")>0){
+    const ZQ=c*Un/(SQ3*num("Ik1Q")*1000), rq=num("rx1Q")>0?num("rx1Q"):num("rxGrid"), XQ=ZQ/Math.sqrt(1+rq*rq); let Rl=rq*XQ, Xl=XQ, ok=true, miss=null;
+    if(scCab){ const mat=$("sc_mat").value, S=num("sc_S"), L1=num("sc_L"), n=Math.max(1,num("sc_n")), m=MAT[mat], rho=m.rho*(1+m.a*((isMin?ccTe($("sc_te").value):20)-20)), sn=cabRet($("sc_Sn"),S,mat,false);
+      if(sn>0){ Rl+=rho*L1/(n*S)+rho*L1/(n*sn); Xl+=(2+cabKx0($("sc_kx0")))/3*num("sc_x")*L1/n/1000; } else { ok=false; miss=($("sc_desc")&&$("sc_desc").value)||"cavo dalla sorgente"; } }
+    if(ok&&!cabOkNn){ ok=false; miss=cabMissN; }
+    if(!ok) ln={ok:false,why:"tratto",desc:miss};
+    else { Rl+=(2*cabR+cabR0n)/3; Xl+=(2*cabX+cabX0n)/3; const Zl=Math.hypot(Rl,Xl), Ik1=Zl>0?c*Un/(SQ3*Zl):0, k1=1.02+0.98*Math.exp(-3*(Xl>0?Rl/Xl:0));
+      ln={ok:true,Ik1,ip1:k1*SQ2*Ik1,k1,R0:3*Rl-2*Rk,X0:3*Xl-2*Xk,mot:false,rete:true}; }
+    le={ok:false,why:"tt"};
+  }
+  return {c,monoFault,meshed,meshNote,trRx,kappaC,kappaIp,onGrid,onTr,onCab,onMot,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,le,ln,
     oRows,oRk,oXk,oZk,oRx,oKappa,oIk,oIp,oIb,oIkSt,oIth};
 }
 // dettaglio di un punto: riquadri, tabella delle impedenze e note (senza argomento: il punto scelto nella tabella)
@@ -2877,27 +2915,27 @@ function ccRender(p){
   const LL=Math.sqrt(3)/2;
   $("Ik2").textContent=kA(oIk*LL); $("ip2").textContent=kA(oIp*LL);
   if($("llSec")) $("llSec").style.display = monoFault ? "none" : "";
-  // guasto fase-terra (BT)
-  let leShow=false;
-  if(A.le){
-    if(A.le.ok){ $("Ik1").textContent=kA(A.le.Ik1); $("ip1").textContent=kA(A.le.ip1); $("leVals").style.display=""; $("leMsg").style.display="none"; }
-    else { $("leVals").style.display="none"; $("leMsg").style.display="block";
-      $("leMsg").textContent = A.le.why==="gruppo" ? "Il gruppo del trasformatore non ha neutro BT (Dd/Yd): guasto fase-terra non disponibile."
-        : A.le.why==="ramo" ? "Guasto fase-terra non calcolato: manca la sezione N/PE del cavo di ramo del trasformatore."
-        : "Guasto fase-terra non calcolato in questo punto: manca la sezione N/PE del tratto «"+(A.le.desc||"")+"»."; }
-    leShow=true;
-  }
-  if($("leSec")) $("leSec").style.display = leShow ? "" : "none";
+  // guasti monofase (BT): fase-neutro e fase-PE
+  { const why=(o,nm,cond)=>o.why==="gruppo" ? `Il gruppo del trasformatore non ha neutro BT (Dd/Yd): guasto ${nm} non disponibile.`
+        : o.why==="tt" ? "Fornitura in bassa tensione (sistema TT): il guasto fase-PE si chiude attraverso il terreno e non è calcolato."
+        : o.why==="ramo" ? `Guasto ${nm} non calcolato: nel cavo di ramo del trasformatore la sezione del ${cond} è 0 (${cond==="neutro"?"neutro non distribuito":"PE non noto"}).`
+        : `Guasto ${nm} non calcolato in questo punto: nel tratto «${o.desc||""}» la sezione del ${cond} è 0 (${cond==="neutro"?"neutro non distribuito":"PE non noto"}).`;
+    const put=(o,ik,ip,msg,nm,cond)=>{ const ok=!!(o&&o.ok); $("wrap"+ik[0].toUpperCase()+ik.slice(1)).style.display=ok?"":"none"; $("wrap"+ip[0].toUpperCase()+ip.slice(1)).style.display=ok?"":"none";
+      if(ok){ $(ik).textContent=kA(o.Ik1); $(ip).textContent=kA(o.ip1); } $(msg).style.display=(o&&!o.ok)?"block":"none"; if(o&&!o.ok) $(msg).textContent=why(o,nm,cond); };
+    put(A.ln,"Ik1N","ip1N","lnMsg","fase-neutro","neutro"); put(A.le,"Ik1","ip1","leMsg","fase-PE","PE");
+    $("leVals").style.display=((A.ln&&A.ln.ok)||(A.le&&A.le.ok))?"":"none";
+    if($("leSec")) $("leSec").style.display = (A.le||A.ln) ? "" : "none"; }
   // correnti minime: trifase (o monofase), bifase e, se disponibile, fase-terra
   $("IkkMinLbl").innerHTML = B.monoFault ? "I″<sub>k</sub> min · monofase" : "I″<sub>k</sub> min · trifase";
   $("IkkMin").textContent=kA(B.oIk);
   $("wrapIk2Min").style.display = B.monoFault ? "none" : ""; $("Ik2Min").textContent=kA(B.oIk*LL);
   const le1=!!(B.le&&B.le.ok); $("wrapIk1Min").style.display = le1 ? "" : "none"; if(le1) $("Ik1Min").textContent=kA(B.le.Ik1);
+  const ln1=!!(B.ln&&B.ln.ok); $("wrapIk1NMin").style.display = ln1 ? "" : "none"; if(ln1) $("Ik1NMin").textContent=kA(B.ln.Ik1);
   $("rx").textContent=fmt(oRx,3); $("kappa").textContent=fmt(oKappa,3);
   $("Ith").textContent=kA(oIth); $("TkLbl").textContent=fmt(Tk,Tk%1?1:0);
   // nota: guasto «lontano dal generatore» oppure formula monofase
   if($("warnFar")) $("warnFar").innerHTML = monoFault
-    ? `Guasto <b>monofase</b> (fase-neutro): I″<sub>k</sub> = c·U / Z<sub>anello</sub>, con Z<sub>anello</sub> = Z<sub>sorgente</sub> + 2·Z<sub>conduttore</sub> (fase + neutro di pari sezione). Trasformatore e motori non inclusi; i guasti bifase e fase-terra non si applicano.`
+    ? `Guasto <b>monofase</b> (fase-neutro): I″<sub>k</sub> = c·U / Z<sub>anello</sub>, con Z<sub>anello</sub> = Z<sub>sorgente</sub> + 2·Z<sub>conduttore</sub> (fase + neutro di pari sezione). Trasformatore e motori non inclusi; i guasti bifase e fase-PE non si applicano.`
     : `Nota: calcolo con l'ipotesi di guasto «lontano dal generatore» (I<sub>b</sub>=I<sub>k</sub>=I″<sub>k</sub> per la parte di rete).`;
   if(meshed && !monoFault){
     $("warnMesh").style.display="block";
@@ -2996,7 +3034,7 @@ function ccBranches(sy,P){ const C=trChain(); if(!C.N||!$("onTr").checked||!P.so
       return {It, Ia:It*zAbs(zDiv(zAdd(Zo,Zb),den)), Ib:It*zAbs(zDiv(Za,den)), kap:1.02+0.98*Math.exp(-3*rx)}; };
     const mk=(T,A,isMax,j,sub)=>{ const mo=isMax&&A.onMot&&!A.monoFault, IkM=mo?A.IkMot:0, ipM=mo?A.ipMot:0, q=T.br[j]; let up, back, tot;
       if(sub==="end"){ const IkN=A.oIk-IkM, ipN=A.oIp-ipM;   // stesso nodo del parallelo: quota del ramo e rientro dagli altri
-        up={Ik:IkN*q.s,ip:ipN*q.s,Ik1:(A.le&&A.le.ok&&A.le.Ik1>0)?A.le.Ik1*q.s:0}; back={Ik:IkN*q.b+IkM,ip:ipN*q.b+ipM}; tot={Ik:A.oIk,ip:A.oIp}; }
+        const l1=ccL1(A); up={Ik:IkN*q.s,ip:ipN*q.s,Ik1:l1?l1.Ik1*q.s:0,Ik1nm:l1?l1.nm:""}; back={Ik:IkN*q.b+IkM,ip:ipN*q.b+ipM}; tot={Ik:A.oIk,ip:A.oIp}; }
       else { const c=isMax?bus.cmax:bus.cmin, r=solve(T,A,c,j,sub), m=sub==="sec", cp=T.comp[j];
         // sul lato BT il fattore di picco segue il metodo scelto per la catena: si riporta quello del parallelo con il rapporto tra i κ dei due punti
         if(m){ const r0=solve(T,A,c,j,"end"), k0=(A.oIk-IkM)>0?(A.oIp-ipM)/(s2*(A.oIk-IkM)):r0.kap; r.kap=Math.min(2,r.kap*k0/r0.kap); }
@@ -3018,15 +3056,20 @@ function ccP(k){ const P=CC_ST&&CC_ST.pts, R=(CC_ST&&CC_ST.brs)||[]; if(!P||!P.l
 function ccSelIdx(){ const n=CC_ST?CC_ST.pts.length:0; return (CC_SEL==null||CC_SEL>=n)?n-1:CC_SEL; }
 function ccSelect(i,focus){ if(!CC_ST) return; CC_SEL=(i>=CC_ST.pts.length-1)?null:i; ccTable(); ccRender();
   if(focus){ const r=$("ccPtsBody").children[ccSelIdx()]; if(r) r.focus(); } }
+// il guasto monofase più basso tra fase-neutro e fase-PE (a parità vale il fase-PE): è quello che decide l'intervento delle protezioni
+function ccL1(V){ const a=V&&V.le&&V.le.ok&&V.le.Ik1>0?V.le:null, b=V&&V.ln&&V.ln.ok&&V.ln.Ik1>0?V.ln:null; if(!a&&!b) return null;
+  return (b&&(!a||b.Ik1<a.Ik1*(1-1e-9)))?{Ik1:b.Ik1,ip1:b.ip1,nm:"fase-neutro",n:true}:{Ik1:a.Ik1,ip1:a.ip1,nm:"fase-terra",n:false}; }
 // valori di un punto come compaiono a video (kA con un decimale): usati dai tasti «copia» degli altri moduli
 function ccPtVals(k){ const P=CC_ST&&CC_ST.pts; if(!P||!P.length) return null;
   const p=ccP(k), A=p.max, B=p.min, LL=Math.sqrt(3)/2, U=A.up, V=B.up;   // U, V: punto di un ramo, corrente dal lato del proprio trasformatore
   const r=x=>{ const v=parseFloat(kA(x).replace(/\./g,"").replace(",",".")); return isFinite(v)?v:null; };
   const c=p.cond?{ip:r(p.cond.ip),lim:p.cond.lim,e:p.cond.e,by:p.cond.by}:null;
   if(U) return {p,cond:c,back:{Ik:r(A.back.Ik),ip:r(A.back.ip)},tot:{Ik:r(A.oIk),ip:r(A.oIp)},Ik:r(U.Ik),ip:r(U.ip),Ith:r(A.oIk>0?A.oIth*U.Ik/A.oIk:0),IkMin:r(V.Ik),Ik2Min:r(V.Ik*LL),
-    Ik1Min:V.Ik1>0?r(V.Ik1):null,min:V.Ik1>0?r(V.Ik1):r(V.Ik*LL)};
-  return {p,cond:c,back:null,Ik:r(A.oIk),ip:r(A.oIp),Ith:r(A.oIth),IkMin:r(B.oIk),Ik2Min:B.monoFault?null:r(B.oIk*LL),Ik1Min:(B.le&&B.le.ok)?r(B.le.Ik1):null,
-    min:(B.le&&B.le.ok)?r(B.le.Ik1):(B.monoFault?r(B.oIk):r(B.oIk*LL))};   // min: la più bassa disponibile (fase-terra, altrimenti bifase)
+    Ik1Min:V.Ik1>0?r(V.Ik1):null,Ik1Txt:V.Ik1>0?(V.Ik1nm||"fase-terra"):"",min:V.Ik1>0?r(V.Ik1):r(V.Ik*LL)};
+  const l1=ccL1(B), on=o=>(o&&o.ok&&o.Ik1>0)?r(o.Ik1):null;
+  return {p,cond:c,back:null,Ik:r(A.oIk),ip:r(A.oIp),Ith:r(A.oIth),IkMin:r(B.oIk),Ik2Min:B.monoFault?null:r(B.oIk*LL),Ik1Min:l1?r(l1.Ik1):null,Ik1Txt:l1?l1.nm:"",
+    IkNMin:on(B.ln),IkPEMin:on(B.le),IkNMax:on(A.ln),IkPEMax:on(A.le),
+    min:l1?r(l1.Ik1):(B.monoFault?r(B.oIk):r(B.oIk*LL))};   // min: la più bassa disponibile (monofase: fase-neutro o fase-PE; altrimenti bifase)
 }
 /* ---------- corrente condizionata ----------
    A valle di un fusibile o di un interruttore limitatore il picco e l'energia non sono più quelli presunti: sono quelli che il dispositivo
@@ -3074,13 +3117,16 @@ const ccCondTxt=p=>!p.cond?'—':(p.cond.lim?kA(p.cond.ip):'non limitata');
 function ccCondCell(p){ const c=p.cond; if(!c) return `<td>—</td>`;
   const tt=(c.by.length?"limitata da "+c.by.join(" + "):"i dispositivi a monte non limitano a questa corrente")+(c.e!=null?" · I²t lasciata passare "+fusFmtE(c.e):"");
   return `<td title="${escH(tt)}">${c.lim?"<b>"+kA(c.ip)+"</b>":'<span class="pu">non limitata</span>'}</td>`; }
+// cella «I″k1 min» della tabella dei punti: un valore solo quando fase-neutro e fase-PE coincidono, altrimenti tutti e due
+function ccK1Cell(B){ const a=(B.le&&B.le.ok)?kA(B.le.Ik1):null, b=(B.ln&&B.ln.ok)?kA(B.ln.Ik1):null; if(!a&&!b) return "—"; if(a&&b) return a===b?a:`${b}<span class="pu">N</span> ${a}<span class="pu">PE</span>`;
+  return a?`${a}<span class="pu">PE</span>`:`${b}<span class="pu">N</span>`; }
 function ccTable(){
   const tb=$("ccPtsBody"), LL=Math.sqrt(3)/2, sel=ccSelIdx(); tb.innerHTML="";
   CC_ST.pts.forEach(p=>{ const A=p.max, B=p.min, tr=document.createElement("tr");
     if(p.i===sel) tr.className="sel"; tr.tabIndex=0; tr.setAttribute("role","button"); tr.setAttribute("aria-pressed",p.i===sel?"true":"false");
     tr.title="Mostra il dettaglio di "+p.id;
     tr.innerHTML=`<td><b>${p.id}</b> ${escH(p.name)}<span class="pu">${fusNum(p.Un)} V</span></td><td>${kA(A.oIk)}</td><td>${kA(A.oIp)}</td>${ccCondCell(p)}<td>${kA(A.oIth)}</td>`+
-      `<td>${kA(B.oIk)}</td><td>${B.monoFault?"—":kA(B.oIk*LL)}</td><td>${(B.le&&B.le.ok)?kA(B.le.Ik1):"—"}</td>`;
+      `<td>${kA(B.oIk)}</td><td>${B.monoFault?"—":kA(B.oIk*LL)}</td><td>${ccK1Cell(B)}</td>`;
     tr.addEventListener("click",()=>ccSelect(p.i));
     tr.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); ccSelect(p.i,true); } });
     tb.appendChild(tr); });
@@ -3107,7 +3153,7 @@ function ccLvCabs(only,st){ const P=CC_ST&&CC_ST.pts, rows=[...document.querySel
   const C=trChain(); if(st==null&&only!=null&&rows[only]) st=trSt(rows[only]); const so=st!=null?C.S.find(o=>o.st===st):C.S[C.N-1]; if(!so) return [];
   const bus=P.find(p=>p.kind==="bus"&&(p.stg==null||p.stg===so.lev)); if(!bus) return [];
   const A=bus.max, B=bus.min, mx=readTransformers(false,{st:so.st}).br, mn=readTransformers(true,{st:so.st}).br, many=mx.length>1, r3=Math.sqrt(3);
-  const Imax=A.oIk-((A.onMot&&!A.monoFault)?A.IkMot:0), Imin=B.oIk, Ik1=(B.le&&B.le.ok&&B.le.Ik1>0)?B.le.Ik1:0;
+  const Imax=A.oIk-((A.onMot&&!A.monoFault)?A.IkMot:0), Imin=B.oIk, l1=ccL1(B), Ik1=l1?l1.Ik1:0, n1=l1?l1.nm:"fase-terra";
   // ogni ramo: rapporto di esercizio e fattore del gruppo per il guasto fase-terra
   const T=mx.map((q,j)=>{ const d=rows[q.row], g=x=>d.querySelector(`[data-k=${x}]`), u=trUsOf(d,parseFloat(g("uhv").value)||0,parseFloat(g("ulv").value)||0), vg=(g("vg")||{}).value||"Dyn";
     return {d,g,k:(u.U1>0&&u.U2>0)?u.U1/u.U2:0,vg,dyn:vg==="Dyn",f1:vg==="Dyn"?1/r3:2/3,s:q.s,sm:(mn[j]||q).s}; });
@@ -3120,7 +3166,7 @@ function ccLvCabs(only,st){ const P=CC_ST&&CC_ST.pts, rows=[...document.querySel
     const al=/^al/i.test(mat), hot=ccTe(g("cte").value)>=200, iso=hot?"EPR/XLPE":"PVC";
     const cases=[{I:Imax*t.s,Ip:up(Imax,"s"),nm:"I″<sub>k</sub>",txt:"massimo",why:""},{I:Imin*t.sm,Ip:up(Imin,"sm"),nm:"I″<sub>k</sub> min",txt:"minimo",why:""}];
     if(!B.monoFault&&noDyn) cases.push({I:Imin*t.sm*r3/2,Ip:up(Imin*r3/2,"sm"),nm:"I″<sub>k2</sub> min (bifase)",txt:"bifase minimo",why:`con il gruppo ${vgs} il guasto bifase arriva al primario ridotto come nel cavo`});
-    if(Ik1) cases.push({I:Ik1*t.sm,Ip:up(Ik1,"sm",true),nm:"I″<sub>k1</sub> min (fase-terra)",txt:"fase-terra minimo",why:`con il gruppo ${vgs} il dispositivo a monte vede ${allDyn?"1/√3":(noDyn?"2/3":"1/√3 (Dyn) o 2/3 (Yyn, Dzn)")} della corrente di guasto fase-terra riportata al primario`});
+    if(Ik1) cases.push({I:Ik1*t.sm,Ip:up(Ik1,"sm",true),nm:`I″<sub>k1</sub> min (${n1})`,txt:n1+" minimo",why:`con il gruppo ${vgs} il dispositivo a monte vede ${allDyn?"1/√3":(noDyn?"2/3":"1/√3 (Dyn) o 2/3 (Yyn, Dzn)")} della corrente di guasto ${n1} riportata al primario`});
     if(many) cases.forEach(c=>{ c.why=(c.why?c.why+"; ":"")+(own?"nel cavo e nel dispositivo passa la quota di questo ramo":"nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami"); });
     return {S,n,mat,iso,K:al?(hot?94:76):(hot?143:115),k:t.k,vg:t.vg,cases,row:mx[j].row,
       txt:`${many?"Trasformatore "+(mx[j].row+1)+" · cavo":"Cavo"} al secondario ${n>1?n+" × ":""}${fusNum(S)} mm² ${al?"alluminio":"rame"} ${iso}`}; }).filter(Boolean); }
@@ -3141,20 +3187,25 @@ function cabFix(pos){ const P=CC_ST&&CC_ST.pts, on=cabuEl(pos,"on"), kd=cabuKind
   const cab={desc:named?nm:(kd==="rete"?"cavo dalla sorgente":(kd==="p"?"cavo a monte del trasformatore":"cavo al secondario del trasformatore"+(brs.length>1?" "+(bi+1):""))),named,
     S,n:Math.max(1,parseFloat(g("n"))||1),K:al?(hot?94:76):(hot?143:115),iso:hot?"EPR/XLPE":"PVC",mat,L,x:parseFloat(g("x"))||0,mt:U>1000,pos,
     el:document.querySelector(`#cabFixed .cable-row[data-pos="${pos}"]`),start,end,up:cabUps(start)};
-  const v=ccPtVals(end); if(v){ cab.endMin=(v.min||0)*1000; cab.endTxt=v.Ik1Min?"fase-terra":"bifase"; }
+  cab.Sn=cabRet(cabuEl(pos,"Sn"),S,mat,false); cab.Spe=cabRet(cabuEl(pos,"Spe"),S,mat,true);
+  cabEnds(cab);
   return cab; }
+// correnti di guasto ai capi di un cavo protetto: la più bassa a fondo linea, e le monofase (fase-neutro e fase-PE) minime alla fine e massime all'inizio
+function cabEnds(cab){ const e=ccPtVals(cab.end), a=ccPtVals(cab.start);
+  if(e){ cab.endMin=(e.min||0)*1000; cab.endTxt=e.Ik1Min?(e.Ik1Txt||"fase-terra"):"bifase"; cab.endN=(e.IkNMin||0)*1000; cab.endPE=(e.IkPEMin||0)*1000; }
+  if(a){ cab.maxN=(a.IkNMax||0)*1000; cab.maxPE=(a.IkPEMax||0)*1000; } }
 function ccDown(k){ const P=CC_ST&&CC_ST.pts, no={cab:null,side:"",lv:[],rev:null}; if(!P||!P.length||k===-1) return no;   // -1: dispositivo non collegato all'impianto
   const p=ccP(k), nx=p.kind==="br"?null:P[p.i+1], trOn=$("onTr").checked&&P.some(x=>x.kind==="bus");
   const mk=(desc,mat,S,n,te,L,x,mt)=>{ if(!(S>0)) return null; const al=/^al/i.test(mat), hot=ccTe(te)>=200; return {desc,S,n:Math.max(1,n||1),K:al?(hot?94:76):(hot?143:115),iso:hot?"EPR/XLPE":"PVC",mat,L:L||0,x:x||0,mt:!!mt}; };
   let cab=null;
   const CH=trChain(), okT=d=>["S","ulv","uk"].every(k=>parseFloat(d.querySelector(`[data-k=${k}]`).value)>0), tOf=q=>{ const o=CH.S[(q.stg||1)-1]; return o?(o.rows.find(okT)||o.first):document.querySelector("#trList .tr-branch"); }, t0=nx?tOf(nx):null;   // il trasformatore dello stadio del punto che segue
   if(nx&&nx.kind==="sc") cab=cabFix("rete");
-  else if(nx&&nx.kind==="up"){ const rows=$("onCab").checked?readCables(false,null,true).rows:[], r=rows[nx.nUp-1]; if(r){ cab=mk(r.desc||"linea a monte",r.mat,r.S,r.n,r.te,r.L,r.xpm,p.Un>1000); if(cab){ cab.ri=r.ri; cab.el=cabRowEl(r.ri); } } }
+  else if(nx&&nx.kind==="up"){ const rows=$("onCab").checked?readCables(false,null,true).rows:[], r=rows[nx.nUp-1]; if(r){ cab=mk(r.desc||"linea a monte",r.mat,r.S,r.n,r.te,r.L,r.xpm,p.Un>1000); if(cab){ cab.ri=r.ri; cab.el=cabRowEl(r.ri); cab.Sn=r.Sn; cab.Spe=r.Spe; } } }
   else if(nx&&nx.kind==="hv") cab=t0?cabFix("p:"+t0.dataset.id):null;
   else if(nx&&nx.kind==="bus"&&p.kind==="sec") cab=t0?cabFix("s:"+t0.dataset.id):null;   // un solo trasformatore: il cavo al secondario parte dai suoi morsetti
-  else if(nx&&nx.kind==="cab"){ const mid=nx.lev!=null&&nx.lev<CH.N, rows=$("onCab").checked?readCables(false,null,mid?nx.lev:null).rows:[], r=rows[nx.nCab===Infinity?rows.length-1:nx.nCab-1]; if(r){ cab=mk(r.desc||"tratto",r.mat,r.S,r.n,r.te,r.L,r.xpm,mid&&p.Un>1000); if(cab){ cab.ri=r.ri; cab.el=cabRowEl(r.ri); } } }
+  else if(nx&&nx.kind==="cab"){ const mid=nx.lev!=null&&nx.lev<CH.N, rows=$("onCab").checked?readCables(false,null,mid?nx.lev:null).rows:[], r=rows[nx.nCab===Infinity?rows.length-1:nx.nCab-1]; if(r){ cab=mk(r.desc||"tratto",r.mat,r.S,r.n,r.te,r.L,r.xpm,mid&&p.Un>1000); if(cab){ cab.ri=r.ri; cab.el=cabRowEl(r.ri); cab.Sn=r.Sn; cab.Spe=r.Spe; } } }
   // per il cavo protetto: corrente di guasto più bassa alla fine del cavo e cavi a monte alla stessa tensione (per la caduta di tensione totale)
-  if(cab&&nx&&cab.start==null){ const v=ccPtVals(p.i+1); cab.start=p.i; cab.end=p.i+1; if(v){ cab.endMin=(v.min||0)*1000; cab.endTxt=v.Ik1Min?"fase-terra":"bifase"; } cab.up=cabUps(p.i); }
+  if(cab&&nx&&cab.start==null){ cab.start=p.i; cab.end=p.i+1; cabEnds(cab); cab.up=cabUps(p.i); }
   const rw=p.kind==="br"?document.querySelectorAll("#trList .tr-branch")[p.br]:null, rg=x=>rw&&rw.querySelector(`[data-k=${x}]`);
   const lvc=()=>rw&&rg("hascab").checked&&parseFloat(rg("cL").value)>0?cabFix("s:"+rw.dataset.id):null;
   if(p.kind==="br"){   // punto di un ramo in parallelo
@@ -3192,7 +3243,8 @@ function trNorm(){ const rows=[...document.querySelectorAll("#trList .tr-branch"
 function trStSet(d,v){ const held=schHold(), all=[...document.querySelectorAll("#trList .tr-branch")]; d.querySelector("[data-k=st]").value=v==="new"?String(Math.max(...all.map(trSt))+1):String(v);
   CABU_SIG=""; recompute(); schRehang(held); }
 function recompute(){
-  trNorm(); modVis(); tabsSync(); trUNote(); cabuSync(); cLevSync();
+  trNorm(); modVis(); tabsSync(); trUNote(); cabuSync(); cabRetHints(); cLevSync();
+  { const lv=num("UnQ")>0&&num("UnQ")<=1000&&!gridMono(); $("wrapIk1Q").style.display=lv?"":"none"; document.body.classList.toggle("lvsrc",lv&&!$("onTr").checked); }   // fornitura trifase in bassa tensione: corrente fase-neutro della rete
   const sy=ccSys();
   if(CC_LVL!==null&&sy.lvl!==CC_LVL) autoC(sy.lvl);   // è cambiato il livello di tensione del punto di guasto: fattori c di tabella
   CC_LVL=sy.lvl;
@@ -3229,6 +3281,7 @@ function applyGridPreset(){
   $("onGrid").checked=true; collapse("cardGrid","onGrid");
   $("gridMode").value="Ik"; gridWraps(); $("IkQmin").value=""; $("SkQmin").value="";   // valori convenzionali: nessuna minima distinta
   $("IkQ").value=p.Ik; $("UnQ").value=p.Un; $("rxGrid").value=cosToRx(p.cos).toFixed(3);
+  $("Ik1Q").value=p.mono?"":6; $("rx1Q").value=p.mono?"":cosToRx(0.7).toFixed(3);   // fase-neutro nelle forniture trifase: 6 kA, cos φ 0,7 (CEI 0-21, 5.1.3 e Tab. 4)
   // la fornitura è già in BT: niente trasformatore/cavi a monte
   $("onTr").checked=false; collapse("cardTr","onTr");
   $("onCab").checked=false; collapse("cardCab","onCab");
@@ -5189,6 +5242,14 @@ function cabCheck(p,r,dn,checks){
       ok:t<=tl&&(!q.e||q.e.v<=K2S2), extra:`corrente di guasto più bassa alla fine della linea (${cab.endTxt||"fase-terra o bifase"})`+(t>5&&t<Infinity?": oltre 5 s la formula adiabatica non vale e il cavo non è protetto dal cortocircuito":(t>tl&&t<Infinity?": intervento più lento del tempo massimo ammesso":"")),
       tip:"Alla corrente di guasto più bassa, a fondo linea, il dispositivo deve intervenire entro il tempo massimo e l'energia lasciata passare non deve superare K²S² (CEI 64-8, 434.3.2). Per dispositivi fino a 63 A si usa il tempo della tabella 41.1 per i sistemi TN secondo la tensione verso terra U0 (0,4 s a 230 V; la norma lo chiede per i circuiti terminali fino a 63 A con prese e fino a 32 A con soli apparecchi fissi); oltre 63 A 5 s."}); }
   else checks.push({l:`${nm}: guasto minimo a fondo linea`, dis:true, disTxt:"non calcolato", extra:"la corrente di guasto minima alla fine della linea non è disponibile"});
+  // 2b. neutro e PE di sezione ridotta: l'energia lasciata passare nei guasti che li percorrono non deve superare il loro K²S² (CEI 64-8, 434.3.2 e 543.1.1)
+  if(!cab.mt) [["neutro",cab.Sn,cab.endN,cab.maxN,"fase-neutro","Il neutro di sezione ridotta è percorso dalla corrente del guasto fase-neutro: l'energia lasciata passare dal dispositivo non deve superare K²S² del neutro (CEI 64-8, 434.3.2; per la riduzione vedi 524.3)."],
+    ["PE",cab.Spe,cab.endPE,cab.maxPE,"fase-PE","Il conduttore di protezione è percorso dalla corrente del guasto fase-PE: la sua sezione non deve essere inferiore a √(I²t)/K (CEI 64-8, 543.1.1), cioè l'energia lasciata passare non deve superare K²S² del PE. K è quello di un'anima del cavo, come per le fasi (Tabella 54C)."]].forEach(([cn,Sc,Ie,Im,gu,tp])=>{
+    if(!(Sc>0)||!(Sc<cab.S)||!(Ie>0)) return;
+    const K2=Math.pow(cab.K*Sc*cab.n,2), w=[Ie,Im].filter(I=>I>0).map(I=>({I,e:cabTrip(r,I).e})).filter(x=>x.e).sort((a,b)=>b.e.v-a.e.v)[0];
+    if(!w) checks.push({l:`${nm}: ${cn} ${cabSn(Sc,cab.n)}: I²t non determinabile`, dis:true, disTxt:"non interviene", extra:`al guasto ${gu} a fondo linea (${fmtA(Ie)}) il dispositivo non interviene: il ${cn} non è protetto`, tip:tp});
+    else checks.push({l:`${nm}: ${cn} ${cabSn(Sc,cab.n)}, guasto ${gu}: I²t <b>${fusFmtE(w.e.v)}</b> ≤ K²S² ${fusFmtE(K2)}`, ok:w.e.v<=K2,
+      extra:`energia più alta tra il guasto ${gu} massimo all'inizio della linea${Im>0?" ("+fmtA(Im)+")":""} e il minimo alla fine (${fmtA(Ie)}): a ${fmtA(w.I)}`, tip:tp}); });
   // 3. caduta di tensione del tratto e totale dall'origine
   if(L.du!=null){ txt+=` · ΔU ${fmt(L.tot,2)} %`;
     checks.push({l:`${nm}: caduta di tensione ${L.nUp?`${fmt(L.du,2)} %, totale dall'origine <b>${fmt(L.tot,2)} %</b>`:`<b>${fmt(L.du,2)} %</b>`} ≤ ${fusNum(c.du)} %`, ok:L.tot<=c.du+1e-9,
@@ -6104,7 +6165,7 @@ function pmtInit(){
     const up=P.filter(q=>SL.multi&&q.lev!=null?q.lev===SL.L-1:!q.tr), last=P[P.length-1], mtp=up.length?up[up.length-1]:last, bus=P.find(q=>q.kind==="bus"&&(!SL.multi||q.stg==null||q.stg===SL.L));
     if(mtp&&mtp.lvl==="MT"&&mtp.max.oIk>0){ const a=k2(mtp.max.oIk), b=k2(mtp.min.oIk*LL); $("pm_Ik").value=a; $("pm_IkMin").value=b;
       out.push(`I″k MT ${fmt(a,2)} kA e bifase minima ${fmt(b,2)} kA da ${mtp.id} (${mtp.name})`); }
-    if(bus&&t&&t.U1>0&&t.U2>0){ const A=bus.max, net=A.oIk-(A.onMot?A.IkMot:0), v=+(net*t.U2/t.U1).toFixed(0), L=ccLvGroup(SL.multi?SL.st:null), B=bus.min, cand=[[B.oIk,"trifase"]].concat(!B.monoFault&&!L.dyn?[[B.oIk*Math.sqrt(3)/2,"bifase"]]:[],(B.le&&B.le.ok&&B.le.Ik1>0)?[[B.le.Ik1*L.f1,"fase-terra, "+(L.dyn?"1/√3":"2/3")+" con il gruppo "+L.vg]]:[]).sort((a,b)=>a[0]-b[0])[0],
+    if(bus&&t&&t.U1>0&&t.U2>0){ const A=bus.max, net=A.oIk-(A.onMot?A.IkMot:0), v=+(net*t.U2/t.U1).toFixed(0), L=ccLvGroup(SL.multi?SL.st:null), B=bus.min, cand=[[B.oIk,"trifase"]].concat(!B.monoFault&&!L.dyn?[[B.oIk*Math.sqrt(3)/2,"bifase"]]:[],ccL1(B)?[[ccL1(B).Ik1*L.f1,ccL1(B).nm+", "+(L.dyn?"1/√3":"2/3")+" con il gruppo "+L.vg]]:[]).sort((a,b)=>a[0]-b[0])[0],
         w=+(cand[0]*t.U2/t.U1).toFixed(0); $("pm_Ibt").value=v; $("pm_IbtMin").value=w;
       out.push(`guasto sulle sbarre BT (${bus.id}) ${fmt(net/1000,2)} kA → ${fusNum(v)} A al primario, minimo visto dal primario ${fusNum(w)} A (${cand[1]}; rapporto di ${t.desc})`); }
     if(t&&t.U1>1000&&!(num("UnQ")>1000)&&!(SL.multi&&SL.L>1)){ $("pm_U").value=+(t.U1/1000).toFixed(2); }   // con la sorgente in media tensione il campo resta vuoto e segue la sorgente
@@ -6682,7 +6743,7 @@ function collectModule(id){ drawerClose(true);
 // modulo cortocircuito: tabella riassuntiva dei punti e, per ognuno, impedenze e risultati come a video
 function ccCollectPoints(root,sections){
   const P=CC_ST.pts, R=CC_ST.brs||[], LL=Math.sqrt(3)/2, sum=[['Punto','U (V)','I″k max (kA)','ip (kA)','Ipk (kA)','Ith (kA)','I″k min (kA)','I″k2 min (kA)','I″k1 min (kA)']];
-  P.forEach(p=>{ const A=p.max, B=p.min; sum.push([p.id+' · '+p.name, fusNum(p.Un), kA(A.oIk), kA(A.oIp), ccCondTxt(p), kA(A.oIth), kA(B.oIk), B.monoFault?'—':kA(B.oIk*LL), (B.le&&B.le.ok)?kA(B.le.Ik1):'—']); });
+  P.forEach(p=>{ const A=p.max, B=p.min; sum.push([p.id+' · '+p.name, fusNum(p.Un), kA(A.oIk), kA(A.oIp), ccCondTxt(p), kA(A.oIth), kA(B.oIk), B.monoFault?'—':kA(B.oIk*LL), ccK1Cell(B).replace(/<span class="pu">(\w+)<\/span>/g," $1")]); });
   sections.push({h:'Correnti nei punti', rows:sum, raw:true});
   { const by=P.concat(R).filter(p=>p.cond&&p.cond.lim).map(p=>[p.id, kA(p.cond.ip)+' kA', 'limitata da '+p.cond.by.join(' + ')+(p.cond.e!=null?' · I²t '+fusFmtE(p.cond.e):'')]);
     if(by.length) sections.push({h:'Corrente di picco condizionata Ipk — dispositivi che la limitano', rows:by}); }
@@ -7022,12 +7083,12 @@ function _xCabV(S,th,mat,s,l,n,x,fac){
 /* ---- tabella cavi/linee: somma di R e X (moltiplicate per mult) ---- */
 function _xCabTable(S,th,mult,up){   // up: le linee a monte dei trasformatori, con mult = fattore che le riporta al punto di guasto
   const list=cabDomRows(!!up).map(d=>{const g=k=>d.querySelector(`[data-k=${k}]`);
-    return {desc:g('desc').value,mat:g('mat').value,S:_pf(g('S').value),L:_pf(g('L').value),n:Math.max(1,_pf(g('n').value)||1),x:_pf(g('x').value),Sn:Math.max(0,_pf(g('Sn').value)||0),kx:cabKx0(g('kx0'))};}).filter(c=>c.S>0&&c.L>0);
+    return {desc:g('desc').value,mat:g('mat').value,S:_pf(g('S').value),L:_pf(g('L').value),n:Math.max(1,_pf(g('n').value)||1),x:_pf(g('x').value),Sn:cabRet(g('Spe'),_pf(g('S').value),g('mat').value,true),kx:cabKx0(g('kx0'))};}).filter(c=>c.S>0&&c.L>0);   // Sn: il ritorno del guasto fase-PE
   if(!list.length) return null;
   const zero=mult==='1'&&!up, lab=up?'Linee a monte':'Cavi/linee';
   if(up) S.head('Linee a monte dei trasformatori (lato rete)');
   // sequenza zero di ogni tratto: R0 = R + 3·R del conduttore N/PE, X0 = (X0/X)·X
-  S.thead(['Tratto','Materiale','ρ20 (Ω·mm²/m)','α (1/°C)','Sezione (mm²)','Lunghezza (m)','N° parallelo','x (mΩ/m)','R (Ω)','X (Ω)'].concat(zero?['N/PE (mm²) — 0 = non indicata','X0/X','R del ritorno (Ω)','R0 = R + 3·R ritorno (Ω)','X0 = (X0/X)·X (Ω)']:[]));
+  S.thead(['Tratto','Materiale','ρ20 (Ω·mm²/m)','α (1/°C)','Sezione (mm²)','Lunghezza (m)','N° parallelo','x (mΩ/m)','R (Ω)','X (Ω)'].concat(zero?['PE (mm²) — 0 = non noto','X0/X','R del ritorno (Ω)','R0 = R + 3·R ritorno (Ω)','X0 = (X0/X)·X (Ω)']:[]));
   let r0=0,r1=0;
   list.forEach(c=>{ const m=MAT[c.mat]||MAT.Cu, r=S.rows.length+1;
     S.row([{v:c.desc},{v:c.mat==='Al'?'Alluminio':'Rame',s:3},{v:m.rho,s:3},{v:m.a,s:3},{v:c.S,s:3},{v:c.L,s:3},{v:c.n,s:3},{v:c.x,s:3},
@@ -7036,7 +7097,7 @@ function _xCabTable(S,th,mult,up){   // up: le linee a monte dei trasformatori, 
     if(!r0)r0=r; r1=r; });
   const R=S.calc(lab+' — R totale',`SUM(I${r0}:I${r1})`,'Ω','',9), X=S.calc(lab+' — X totale',`SUM(J${r0}:J${r1})`,'Ω','',9);
   const o={R,X,r0,r1};
-  if(zero){ o.R0=S.calc('Cavi/linee — R0 totale',`SUM(N${r0}:N${r1})`,'Ω','sequenza zero: vale se tutti i tratti hanno la sezione N/PE',9); o.X0=S.calc('Cavi/linee — X0 totale',`SUM(O${r0}:O${r1})`,'Ω','',9); }
+  if(zero){ o.R0=S.calc('Cavi/linee — R0 totale',`SUM(N${r0}:N${r1})`,'Ω','sequenza zero del guasto fase-PE: vale se tutti i tratti hanno la sezione del PE',9); o.X0=S.calc('Cavi/linee — X0 totale',`SUM(O${r0}:O${r1})`,'Ω','',9); }
   return o;
 }
 /* ---- parallelo di due impedenze (R1+jX1) ∥ (R2+jX2) come formule di foglio ---- */
@@ -7047,7 +7108,7 @@ function _xTrTable(S,th,cmax){
   const brs=[...document.querySelectorAll('#trList .tr-branch')];
   const list=brs.map((d,i)=>{const g=k=>d.querySelector(`[data-k=${k}]`), v=k=>_pf(g(k).value);
     const vg=VG[g('vg').value]||VG.Dyn, hv=g('hvcab').checked, lv=g('hascab').checked;
-    return {first:i===0,desc:g('desc').value,S:v('S'),uk:v('uk'),pcu:v('pcu'),uhv:v('uhv'),ulv:v('ulv'),vgn:g('vg').value,k0:(vg.ln&&vg.k0!=null)?vg.k0:null,kr:(vg.ln&&vg.k0!=null)?vg.kr:null,lSn:lv?trCabSn(d):0,lkx:cabKx0(g('ckx0')),
+    return {first:i===0,desc:g('desc').value,S:v('S'),uk:v('uk'),pcu:v('pcu'),uhv:v('uhv'),ulv:v('ulv'),vgn:g('vg').value,k0:(vg.ln&&vg.k0!=null)?vg.k0:null,kr:(vg.ln&&vg.k0!=null)?vg.kr:null,lSn:lv?trCabSn(d,true):0,lkx:cabKx0(g('ckx0')),
       hm:g('hvmat').value,hS:v('hvS'),hL:hv?v('hvL'):0,hn:Math.max(1,v('hvn')||1),hx:v('hvx'),
       lm:g('cmat').value,lS:v('cS'),lL:lv?v('cL'):0,ln:Math.max(1,v('cn')||1),lx:v('cx')};}).filter(t=>t.S>0&&t.ulv>0&&t.uk>0);
   if(!list.length) return null;
@@ -7058,7 +7119,7 @@ function _xTrTable(S,th,cmax){
     'Cavo monte ρ20','Cavo monte α','Cavo monte S (mm²)','Cavo monte L (m) — 0 = assente','Cavo monte N°','Cavo monte x (mΩ/m)',
     'Cavo valle ρ20','Cavo valle α','Cavo valle S (mm²)','Cavo valle L (m) — 0 = assente','Cavo valle N°','Cavo valle x (mΩ/m)',
     'ZT (Ω)','RT (Ω)','XT (Ω)','KT','R cavo monte al BT (Ω)','X cavo monte al BT (Ω)','R cavo valle (Ω)','X cavo valle (Ω)','R ramo (Ω)','X ramo (Ω)',
-    'G ramo (S)','B ramo (S)','G ramo a fc','B ramo a fc','G0','B0','kr = R0/R1','Cavo valle S N/PE (mm²) — 0 = non indicata: il ramo non entra nella sequenza zero','R del ritorno del cavo valle (Ω)','R/X del ramo','Cavo valle X0/X']);
+    'G ramo (S)','B ramo (S)','G ramo a fc','B ramo a fc','G0','B0','kr = R0/R1','Cavo valle S PE (mm²) — 0 = non noto: il ramo non entra nella sequenza zero','R del ritorno del cavo valle (Ω)','R/X del ramo','Cavo valle X0/X']);
   let r0=0,r1=0;
   list.forEach(t=>{ const r=S.rows.length+1, a=k=>cl[k]+r, hm=MAT[t.hm]||MAT.Cu, lm=MAT[t.lm]||MAT.Cu;
     const R1=`(${a('RT')}*${a('KT')})`, X1=`(${a('XT')}*${a('KT')})`;
@@ -7133,6 +7194,7 @@ function xlsMinInto(S){
   S.row([{v:st.min.monoFault?'I″k min · monofase':'I″k min · trifase'},{v:st.min.oIk/1000,s:11},{v:'kA'}]);
   if(!st.min.monoFault) S.row([{v:'I″k2 min · bifase'},{v:st.min.oIk*Math.sqrt(3)/2/1000,s:11},{v:'kA'}]);
   if(st.min.le&&st.min.le.ok) S.row([{v:'I″k1 min · fase-terra'},{v:st.min.le.Ik1/1000,s:11},{v:'kA'}]);
+  if(st.min.ln&&st.min.ln.ok) S.row([{v:'I″k1 min · fase-neutro'},{v:st.min.ln.Ik1/1000,s:11},{v:'kA'}]);
 }
 function xlsCCchain(){ const st=CC_ST, C=trChain(), P=st.pts, A=st.max, sy=ccSys(), S=new XS('Cortocircuito'), n=v=>({v:v,s:11}), LL=Math.sqrt(3)/2;
   S.title('Calcolo corrente di cortocircuito IEC 60909 — guasto trifase '+sy.lvl);
@@ -7154,14 +7216,15 @@ function xlsCCchain(){ const st=CC_ST, C=trChain(), P=st.pts, A=st.max, sy=ccSys
   S.head('Risultati nel punto di guasto');
   S.res('I″k · simmetrica iniziale',String(A.oIk/1000),'kA'); S.res('ip · picco',String(A.oIp/1000),'kA'); S.res('Ib · interruzione',String(A.oIb/1000),'kA'); S.res('Ik · regime',String(A.oIkSt/1000),'kA'); S.res('Ith · termica equivalente',String(A.oIth/1000),'kA');
   if(A.le&&A.le.ok){ S.res('I″k1 · fase-terra iniziale',String(A.le.Ik1/1000),'kA'); S.res('ip1 · picco fase-terra',String(A.le.ip1/1000),'kA'); }
+  if(A.ln&&A.ln.ok){ S.res('I″k1 · fase-neutro iniziale',String(A.ln.Ik1/1000),'kA'); S.res('ip1 · picco fase-neutro',String(A.ln.ip1/1000),'kA'); }
   xlsMinInto(S); xlsMagInto(S);
   const Q=new XS('Punti'); Q.widths=[7,46,12,8,13,13,13,9,13,13,13,13,13,13,8,13,13,13];
   Q.title('Correnti di cortocircuito in ogni punto della catena');
   Q.sub(APP_NAME+' '+APP_VER+' · '+_now()+' · valori calcolati dal programma: impianto con più trasformatori in serie');
   Q.blank();
-  Q.thead(['Punto','Descrizione','Un (V)','c max','R (Ω)','X (Ω)','Z (Ω)','κ','I″k (kA)','ip (kA)','Ib (kA)','Ith (kA)','I″k2 (kA)','I″k1 (kA)','c min','I″k min (kA)','I″k2 min (kA)','I″k1 min (kA)']);
-  P.forEach(p=>{ const a=p.max, b=p.min, k1=x=>(x.le&&x.le.ok)?n(x.le.Ik1/1000):{v:'—',s:11};
-    Q.row([{v:p.id},{v:p.name},n(p.Un),n(p.cmax),{v:a.oRk,s:9},{v:a.oXk,s:9},{v:a.oZk,s:9},n(a.oKappa),n(a.oIk/1000),n(a.oIp/1000),n(a.oIb/1000),n(a.oIth/1000),a.monoFault?{v:'—',s:11}:n(a.oIk*LL/1000),k1(a),n(p.cmin),n(b.oIk/1000),b.monoFault?{v:'—',s:11}:n(b.oIk*LL/1000),k1(b)]); });
+  Q.thead(['Punto','Descrizione','Un (V)','c max','R (Ω)','X (Ω)','Z (Ω)','κ','I″k (kA)','ip (kA)','Ib (kA)','Ith (kA)','I″k2 (kA)','I″k1 (kA)','c min','I″k min (kA)','I″k2 min (kA)','I″k1 min (kA)','I″k1 fase-neutro (kA)','I″k1 fase-neutro min (kA)']);
+  P.forEach(p=>{ const a=p.max, b=p.min, k1=x=>(x.le&&x.le.ok)?n(x.le.Ik1/1000):{v:'—',s:11}, kN=x=>(x.ln&&x.ln.ok)?n(x.ln.Ik1/1000):{v:'—',s:11};
+    Q.row([{v:p.id},{v:p.name},n(p.Un),n(p.cmax),{v:a.oRk,s:9},{v:a.oXk,s:9},{v:a.oZk,s:9},n(a.oKappa),n(a.oIk/1000),n(a.oIp/1000),n(a.oIb/1000),n(a.oIth/1000),a.monoFault?{v:'—',s:11}:n(a.oIk*LL/1000),k1(a),n(p.cmin),n(b.oIk/1000),b.monoFault?{v:'—',s:11}:n(b.oIk*LL/1000),k1(b),kN(a),kN(b)]); });
   S.more=[Q]; return S; }
 function xlsCC(){
   if(CC_ST&&CC_ST.pts.some(p=>p.stg!=null)) return xlsCCchain();   // più stadi di trasformazione in serie
@@ -7282,9 +7345,9 @@ function xlsCC(){
   S.res('I″k2 · bifase iniziale',`SQRT(3)/2*${Ik}/1000`,'kA','I″k2 = (√3/2)·I″k3'); S.res('ip2 · picco bifase',`SQRT(3)/2*${ip}/1000`,'kA');
   const leOn=!!(CC_ST&&CC_ST.max.le&&CC_ST.max.le.ok);   // il programma lo calcola dove il ritorno è noto fino al centro stella
   if(leOn && tr && tr.hasN){
-    S.head('Guasto fase-terra (L-E, BT)');
+    S.head('Guasto fase-PE, a terra (L-PE, BT)');
     PX.le=true;
-    const z0r=S.calc('R0 totale',`${tr.R0}+${cab?cab.R0:'0'}`,'Ω','Z0 = Z0 dei rami dei trasformatori + per ogni tratto R + 3·R del conduttore N/PE e (X0/X)·X',9), z0x=S.calc('X0 totale',`${tr.X0}+${cab?cab.X0:'0'}`,'Ω','',9);
+    const z0r=S.calc('R0 totale',`${tr.R0}+${cab?cab.R0:'0'}`,'Ω','Z0 = Z0 dei rami dei trasformatori + per ogni tratto R + 3·R del conduttore PE e (X0/X)·X',9), z0x=S.calc('X0 totale',`${tr.X0}+${cab?cab.X0:'0'}`,'Ω','',9);
     let R1e=Rk, X1e=Xk;
     if(mot){   // motori: in parallelo alla rete nelle sequenze diretta e inversa (IEC 60909-0, art. 13)
       S.sub('Motori nel guasto fase-terra: Z1 = Z2 = rete ∥ motori');
@@ -7300,6 +7363,9 @@ function xlsCC(){
     const k1=S.calc('κ del guasto trifase',`IF(${Ik}>0,${ip}/(SQRT(2)*${Ik}),${kip})`,'','ip1 = κ·√2·I″k1 con lo stesso κ del guasto trifase nel punto (IEC 60909-0)');
     S.res('I″k1 · fase-terra iniziale',`${i1}/1000`,'kA'); S.res('ip1 · picco fase-terra',`${k1}*SQRT(2)*${i1}/1000`,'kA');
   }
+  { const N=CC_ST&&CC_ST.max.ln;   // guasto fase-neutro: valori del programma, stesso metodo con il ritorno nel neutro
+    if(N&&N.ok){ S.head('Guasto fase-neutro (L-N, BT)'); S.row([{v:'I″k1 · fase-neutro iniziale'},{v:N.Ik1/1000,s:11},{v:'kA'},{v:N.rete?'valore calcolato dal programma: anello della rete (corrente fase-neutro nel punto di consegna) più fase e neutro di ogni cavo':'valore calcolato dal programma: I″k1 = √3·c·Un/|2·Z1+Z0| con il ritorno nel neutro (sezione del neutro di ogni cavo)'}]);
+      S.row([{v:'ip1 · picco fase-neutro'},{v:N.ip1/1000,s:11},{v:'kA'}]); } }
   xlsMinInto(S);
   xlsMagInto(S);
   S.more=[xlsPunti(S,PX)];
@@ -7327,7 +7393,7 @@ function xlsPunti(S,X){
   Q.blank();
   Q.thead(['Punto','Descrizione','Un (V)','c max','R (Ω)','X (Ω)','Z (Ω)','R/X','κ','κ per il picco','I″k dalla rete (A)',
     'R ramo dei motori (Ω)','X ramo dei motori (Ω)','I″k dei motori (A)','ip dei motori (A)','Ib dei motori (A)',
-    'I″k (kA)','ip (kA)','Ib (kA)','Ith (kA)','I″k2 (kA)','I″k1 (kA)','c min','I″k min (kA)','I″k2 min (kA)','I″k1 min (kA)','Ipk (kA)','Ipk limitata da']);
+    'I″k (kA)','ip (kA)','Ib (kA)','Ith (kA)','I″k2 (kA)','I″k1 (kA)','c min','I″k min (kA)','I″k2 min (kA)','I″k1 min (kA)','Ipk (kA)','Ipk limitata da','I″k1 fase-neutro (kA)','I″k1 fase-neutro min (kA)']);
   P.forEach(p=>{
     const r=Q.rows.length+1, a=c=>c+r, up=!p.tr, nC=X.cab?(p.nCab===Infinity?X.cab.r1-X.cab.r0+1:Math.min(p.nCab,X.cab.r1-X.cab.r0+1)):0;
     const Rs=[],Xs=[],Rc=[],Xc=[]; let Un,cc; const nU=X.up?((p.nUp==null||p.nUp===Infinity)?upN:Math.min(p.nUp,upN)):0;
@@ -7378,7 +7444,7 @@ function xlsPunti(S,X){
       {f:`(${a('K')}+${a('P')})/1000`,s:5},{f:`(${a('K')}+${a('N')})*SQRT(${_mExpr(a('I'),M(X.f),M(X.Tk))}+1)/1000`,s:5},
       X.mono?{v:'—',s:11}:{f:`SQRT(3)/2*${a('Q')}`,s:5},i1,
       {v:B.c,s:11},{v:B.oIk/1000,s:11},B.monoFault?{v:'—',s:11}:{v:B.oIk*LLv/1000,s:11},(B.le&&B.le.ok)?{v:B.le.Ik1/1000,s:11}:{v:'—',s:11},
-      (p.cond&&p.cond.lim)?{v:p.cond.ip/1000,s:11}:{v:p.cond?'non limitata':'—',s:11},{v:(p.cond&&p.cond.lim)?p.cond.by.join(' + '):'',s:11}]));
+      (p.cond&&p.cond.lim)?{v:p.cond.ip/1000,s:11}:{v:p.cond?'non limitata':'—',s:11},{v:(p.cond&&p.cond.lim)?p.cond.by.join(' + '):'',s:11},(A.ln&&A.ln.ok)?{v:A.ln.Ik1/1000,s:11}:{v:'—',s:11},(B.ln&&B.ln.ok)?{v:B.ln.Ik1/1000,s:11}:{v:'—',s:11}]));
   });
   // punti dei rami in parallelo: valori calcolati dal programma
   { const R=CC_ST.brs||[]; if(R.length){ Q.blank(); Q.row([{v:''},{v:'Punti dei rami in parallelo — valori calcolati dal programma',s:2}]);
@@ -7391,7 +7457,7 @@ function xlsPunti(S,X){
   Q.sub('Punti a monte del trasformatore: tensione della rete e fattore c di tabella del loro livello (cella gialla).');
   Q.sub(FAR?'Motori: collegati in punti diversi dell\'impianto. In ogni punto contribuiscono attraverso gli elementi che li separano dal punto; qui i loro contributi e la I″k1 sono valori calcolati dal programma, non formule.':'Motori: collegati alla fine dell\'ultima linea. Negli altri punti contribuiscono attraverso gli elementi che li separano dal punto, con le impedenze riportate alla tensione del punto (IEC 60909-0, 5.2).');
   Q.sub('Ib dei motori nei punti a monte: valore calcolato dal programma con la Formula (77) della IEC 60909-0; negli altri casi è una formula.');
-  Q.sub('I″k1: calcolata nei punti in cui tutti i cavi fino al centro stella hanno la sezione N/PE. Sequenza zero: rami dei trasformatori in parallelo più, per ogni tratto, R + 3·R del conduttore N/PE e (X0/X)·X.');
+  Q.sub('I″k1: guasto fase-PE (a terra), calcolato nei punti in cui tutti i cavi fino al centro stella hanno la sezione del PE. Sequenza zero: rami dei trasformatori in parallelo più, per ogni tratto, R + 3·R del conduttore PE e (X0/X)·X. Il guasto fase-neutro, con il ritorno nel neutro, è riportato come valore calcolato dal programma nelle ultime due colonne e nel foglio «Cortocircuito».');
   Q.sub('I″k1 con i motori: nelle sequenze diretta e inversa il ramo dei motori è in parallelo alla rete (IEC 60909-0, art. 13); non entra nella sequenza zero.');
   Q.sub('Correnti minime: valori calcolati dal programma (c min, senza motori, senza KT, cavi alla temperatura a fine guasto).');
   return Q;
@@ -7736,6 +7802,11 @@ function allApply(d){ drawerClose(true);
   allSetRows(cc.trasformatori,"trList",()=>trRow(),rep);
   if(Array.isArray(cc.trasformatori)) document.querySelectorAll("#trList .tr-branch").forEach((d,i)=>{ const r=cc.trasformatori[i]; if(r&&(r.kin==null||r.tau==null)) fillInrushRow(d); });
   allSetRows(cc.cavi,"cableList",()=>cableRow(),rep); allSetRows(cc.motori,"motList",()=>motRow(),rep);
+  // file precedenti: un solo campo «N/PE» valeva per il neutro e per il PE, e vuoto voleva dire «non calcolato» (ora vuoto è la sezione della norma)
+  { const old=(sel,arr,kN,kP)=>{ if(Array.isArray(arr)) document.querySelectorAll(sel).forEach((d,i)=>{ const r=arr[i], eN=d.querySelector("[data-k="+kN+"]"), eP=d.querySelector("[data-k="+kP+"]"); if(!r||r[kP]!=null||!eN||!eP) return;
+      const v=parseFloat(eN.value)>0?eN.value:"0"; eN.value=v; eP.value=v; }); };
+    old("#cableList .cable-row",cc.cavi,"Sn","Spe"); old("#trList .tr-branch",cc.trasformatori,"cSn","cSpe");
+    if(!["modIMP","modCC"].some(m=>M[m]&&M[m].campi&&M[m].campi.Ik1Q!=null)){ $("Ik1Q").value=""; $("rx1Q").value=""; } }   // corrente fase-neutro della rete: campo nato dopo
   { const im=M.modIMP||{}; allSetRows(Array.isArray(im.quadri)?im.quadri:[],"quadList",()=>quadRow(),rep); if(!(im.campi&&"onQuad" in im.campi)) $("onQuad").checked=false; }   // file senza quadri: la scheda torna vuota e spenta
   if(M.modFUS) DEV.fu.forEach(x=>allSetFus(x,M.modFUS[x],rep));
   if(M.modCB) DEV.cb.forEach(x=>allSetCb(x,M.modCB[x],rep));

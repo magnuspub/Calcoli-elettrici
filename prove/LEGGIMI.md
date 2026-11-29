@@ -4,8 +4,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 142 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
-  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
+- `casi/` — 147 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
   i file vecchi danno gli stessi risultati.
@@ -30,6 +30,11 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   trasformatori accesi e un interruttore sul ramo, un trasformatore e un motore spenti, i trasformatori in serie. I casi precedenti
   hanno ancora la scelta di un solo trasformatore e di un solo motore (`trasformatore`, `motore`): riaperti lasciano acceso solo quello
   e danno gli stessi risultati. Dalla stessa versione il tempo massimo di interruzione è scritto in millisecondi nei fogli Excel.
+  Dalla 0.2.43 ogni cavo ha la sezione del neutro (`Sn`) e quella del PE (`Spe`), vuote = sezioni della CEI 64-8, e in ogni punto di bassa
+  tensione ci sono due guasti monofase, fase-neutro (`ln`) e fase-PE (`le`): i casi `np…` provano le sezioni della norma con le verifiche
+  della linea, neutro a piena sezione e PE ridotto con il cavo al secondario e i motori, un tratto senza neutro, la fornitura trifase in
+  bassa tensione con la corrente fase-neutro della rete (`Ik1Q`), i trasformatori in serie. I casi precedenti hanno un solo campo: all'apertura
+  vale per tutti e due e il vuoto diventa 0, quindi danno gli stessi risultati (cambiano i nomi dei riquadri e le note).
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
