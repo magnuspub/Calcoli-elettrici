@@ -894,6 +894,19 @@ async def main():
         M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 1}
         M['modIMP']['quadri'] = [quad(desc='Quadro reparto', pos=2, InA=100, gen='sez', sIn=125, sIcw=2.5, stcw=1, sIcm=5, bIcw=10, btcw=1, bIpk=17)]
 
+    # sezionatore generale scelto dalla banca dati SW_DB (dalla 0.2.44): il tipo è salvato per nome nel campo «sTipo» del quadro
+    @caso('sz01_quadro_con_sezionatore_scelto_dalla_banca_dati', ['modVK'])
+    def _(s):
+        M = quadri(s); campi(s, 'modCC', onCab=True, onFus=False); ccm(s)['cavi'] = [cav(L=40, S=95)]
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 1}
+        M['modIMP']['quadri'] = [quad(desc='Quadro reparto', pos=2, InA=250, gen='sez', sTipo='OT250E04', sIn=250, sIcw=8, stcw=1, sIcm=30, bIcw=10, btcw=1, bIpk=17)]
+
+    @caso('sz02_sezionatore_motorizzato_con_la_sola_Icw_a_tempo_breve_sulle_sbarre_del_trasformatore', ['modVK'])
+    def _(s):
+        M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=2000, uk=6, pcu=18)]
+        M['modIMP']['quadri'] = [quad(desc='Power center', pos=1, InA=3200, gen='sez', sTipo='OTM3200E3M230C', sIn=3200, sIcw=60, stcw=0.25, sIcm=176, bIcw=65, btcw=1, bIpk=143, tk=0.5),
+                                 quad(desc='Quadro con dati a mano', pos=1, InA=1000, gen='sez', sIn=1000, sIcw=50, stcw=1, sIcm=105, bIcw=50, btcw=1, bIpk=105)]
+
     @caso('qd03_quadri_sul_parallelo_generale_da_scegliere_e_arrivo_diretto', ['modVK'])
     def _(s):
         M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=630), tr(S=630, desc='Trasf. 2')]
