@@ -907,6 +907,30 @@ async def main():
         M['modIMP']['quadri'] = [quad(desc='Power center', pos=1, InA=3200, gen='sez', sTipo='OTM3200E3M230C', sIn=3200, sIcw=60, stcw=0.25, sIcm=176, bIcw=65, btcw=1, bIpk=143, tk=0.5),
                                  quad(desc='Quadro con dati a mano', pos=1, InA=1000, gen='sez', sIn=1000, sIcw=50, stcw=1, sIcm=105, bIcw=50, btcw=1, bIpk=105)]
 
+    # ripartitori dalla banca dati RP_DB per le sbarre del quadro (dalla 0.2.45): il tipo è salvato per nome nei campi «bTipo» e «d1Tipo»…
+    @caso('rp01_sbarre_principali_e_derivate_con_ripartitori_dalla_banca_dati', ['modVK'])
+    def _(s):
+        M = quadri(s)
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN4-AE1000'); M['modCB']['punti'] = {'A': 1}
+        M['modFUS']['elenco'] = ['A']; M['modFUS']['punti'] = {'A': 1}
+        M['modIMP']['quadri'] = [quad(desc='Power center', pos=1, InA=400, gen='cb', gdev='cb:A', bTipo='RPU3015', bIcw=25, btcw=1, bIpk=66, nd=2,
+                                      d1t='dev', d1d='fu:A', d1Tipo='RPQ1018', d1Icw=9, d1tcw=1, d1Ipk=22, d2t='dir', d2Tipo='PSP1040', d2Icw=15, d2tcw=1, d2Ipk=30)]
+
+    @caso('rp02_ripartitore_ABB_a_690_V_oltre_la_sua_tensione_e_sotto_la_corrente_del_quadro', ['modVK'])
+    def _(s):
+        M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=400, ulv=690)]
+        M['modIMP']['quadri'] = [quad(desc='Quadro 690 V', pos=1, InA=315, gen='no', bTipo='AD1034', bIcw=15, btcw=1, bIpk=30, tk=0.5),
+                                 quad(desc='Quadro con Unifix', pos=1, InA=315, gen='no', bTipo='Unifix H', bIcw=25, btcw=1, bIpk=52.5, tk=0.5),
+                                 quad(desc='Quadro con dati a mano', pos=1, InA=315, gen='no', bIcw=25, btcw=1, bIpk=52.5, tk=0.5)]
+
+    @caso('rp03_corrente_nominale_dei_ripartitori_delle_sbarre_derivate_sul_dispositivo_a_monte', ['modVK'])
+    def _(s):
+        M = quadri(s); campi(s, 'modCC', onFus=False)
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN1-A100'); M['modCB']['punti'] = {'A': 1}
+        M['modIMP']['quadri'] = [quad(desc='Quadro senza generale', pos=1, InA=250, gen='no', bTipo='RPU3010', bIcw=21, btcw=1, bIpk=51, tk=0.5, nd=3,
+                                      d1t='dev', d1d='cb:A', d1Tipo='RPB0995', d1Icw=4.5, d1tcw=1, d1Ipk=20, d2t='dir', d2Tipo='RPU3010', d2Icw=21, d2tcw=1, d2Ipk=51,
+                                      d3t='dev', d3Tipo='RPQ1015', d3Icw=9, d3tcw=1, d3Ipk=22)]
+
     @caso('qd03_quadri_sul_parallelo_generale_da_scegliere_e_arrivo_diretto', ['modVK'])
     def _(s):
         M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=630), tr(S=630, desc='Trasf. 2')]
