@@ -611,7 +611,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.45</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.46</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -1452,12 +1452,12 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.45 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.46 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
-    <div class="mini">L'aggiornamento sostituisce tutto il file, comprese curve e tabelle: se le hai modificate con «Gestione curve» andranno perse. «Sostituisci questo file» chiede la cartella in cui si trova, ne tiene una copia col numero di versione nel nome e lo riscrive; «Scarica» lo mette nella cartella dei download, da spostare a mano.</div></div>
-  <div class="updact"><button type="button" id="updGet">↧ Scarica</button><button type="button" id="updPut" hidden title="Chiede la cartella in cui si trova questo file, ne tiene una copia col numero di versione nel nome e lo sostituisce con la versione nuova">Sostituisci questo file…</button><button type="button" id="updSkip">Non ora</button></div>
+    <div class="mini">L'aggiornamento sostituisce tutto il file, comprese curve e tabelle: se le hai modificate con «Gestione curve» andranno perse. «Sostituisci questo file» chiede di indicare il file aperto in questa pagina, prepara la versione nuova e, dopo la conferma, lo riscrive; la versione attuale viene scaricata in copia, col numero di versione nel nome, nella cartella dei download. «Scarica» mette il file nuovo nella cartella dei download, da spostare a mano.</div></div>
+  <div class="updact"><button type="button" id="updGet">↧ Scarica</button><button type="button" id="updPut" hidden title="Chiede di indicare il file aperto in questa pagina e prepara la versione nuova; poi «Conferma» lo riscrive, e la versione attuale viene scaricata in copia nella cartella dei download">Sostituisci questo file…</button><button type="button" id="updOk" hidden title="Riscrive il file scelto con la versione nuova: il browser chiede il permesso di salvare le modifiche">Conferma la sostituzione</button><button type="button" id="updSkip">Non ora</button></div>
 </div>
 </div>
 
@@ -1493,7 +1493,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.45";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.46";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -7941,7 +7941,7 @@ function allOpenText(txt,name){
 /* AGGIORNAMENTI DAL REPOSITORY
    Solo su richiesta («cerca aggiornamenti», in fondo alla pagina; accanto, «scarica Gestione curve») si legge versione.json dal repository pubblico e lo si confronta con APP_VER.
    All'avvio non si fa nessuna richiesta di rete; se la ricerca non riesce l'avviso di nuova versione non viene mostrato.
-   Il file nuovo si scarica oppure, dove il browser lo permette (Chrome, Edge), sostituisce quello aperto dopo una conferma. */
+   Il file nuovo si scarica oppure, dove il browser lo permette (Chrome, Edge), sostituisce quello aperto: si indica il file e si conferma. */
 const UPD_URL="https://raw.githubusercontent.com/magnuspub/Calcoli-elettrici/main/", UPD_FILE="Calcoli_elettrici.html";
 const UPD={info:null};
 function updCmp(a,b){ const x=String(a).split(".").map(Number), y=String(b).split(".").map(Number); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0?1:-1; } return 0; }
@@ -7961,7 +7961,7 @@ async function updCheck(){
   if(!it||!it.versione){ updSay("Nel repository manca l'indicazione della versione.",true); return; }
   if(updCmp(it.versione,APP_VER)<=0){ updSay(`Hai già l'ultima versione (${APP_VER}).`); return; }
   UPD.info=it; $("updVer").textContent=it.versione; $("updDate").textContent=it.data?`del ${it.data} · in uso la ${APP_VER}`:`in uso la ${APP_VER}`; $("updNews").textContent=it.novita?"Novità: "+it.novita:"";
-  $("updPut").hidden=!(window.showDirectoryPicker&&window.isSecureContext!==false); $("updBar").hidden=false; updSay(`Disponibile la versione ${it.versione}.`);
+  $("updPut").hidden=!(window.showOpenFilePicker&&window.isSecureContext!==false); $("updOk").hidden=true; UPD.rep=null; $("updBar").hidden=false; updSay(`Disponibile la versione ${it.versione}.`);
 }
 // scarica il file nuovo e controlla che sia davvero il programma, nella versione annunciata
 async function updText(){
@@ -7973,33 +7973,41 @@ async function updText(){
   if(UPD.info&&updCmp(m[1],APP_VER)<=0) throw new Error("il file nel repository non è più recente di quello in uso");
   return {t,v:m[1]};
 }
-// Sostituzione del file in uso: si chiede la cartella che lo contiene, e non il file, perché accanto al file nuovo va
-// scritta la copia della versione attuale e da un handle di file non si possono creare file vicini. Il selettore si apre
-// subito, prima di ogni attesa e prima delle richieste di conferma: il browser lo consente solo mentre il clic è ancora
-// valido (meno di un secondo) e un clic vale per un solo selettore, quindi la copia non si può chiedere a parte.
+/* Sostituzione del file in uso, in due passi.
+   1. «Sostituisci questo file…» chiede il file (non la cartella: Chrome ed Edge rifiutano le cartelle Download, Desktop e Documenti, con l'avviso
+      «contiene file di sistema», ma lasciano scegliere i file che ci stanno dentro), lo legge e scarica la versione nuova.
+   2. «Conferma la sostituzione» lo riscrive: il permesso di scrittura va chiesto su un clic, e il primo è già servito per scegliere il file.
+   Da un file non si possono creare file vicini: la copia della versione attuale viene scaricata nella cartella dei download. */
 async function updReplace(){
-  let dir;
-  try{ dir=await window.showDirectoryPicker({mode:"readwrite",id:"ce-upd"}); }
+  UPD.rep=null; $("updOk").hidden=true;
+  let fh;
+  try{ [fh]=await window.showOpenFilePicker({id:"ce-upd",multiple:false,types:[{description:"Calcoli elettrici",accept:{"text/html":[".html",".htm"]}}]}); }
   catch(e){ const ab=e&&(e.name==="AbortError"||e.name==="NotAllowedError");
-    updSay(ab?"Sostituzione annullata.":"Scelta della cartella non riuscita ("+((e&&e.message)||e)+"): usa «Scarica» e sostituisci il file a mano.",!ab); return; }
+    updSay(ab?"Sostituzione annullata.":"Scelta del file non riuscita ("+((e&&e.message)||e)+"): usa «Scarica» e sostituisci il file a mano.",!ab); return; }
   try{
-    // controllo del permesso prima di toccare la cartella, per non lasciarci un file di copia vuoto
-    try{ if(dir.queryPermission&&(await dir.queryPermission({mode:"readwrite"}))!=="granted"){
-      updSay(`Il browser non ha consentito la scrittura nella cartella «${dir.name}»: usa «Scarica» e sostituisci il file a mano.`,true); return; } }catch(e){}
-    let fh=null; try{ fh=await dir.getFileHandle(UPD_FILE); }catch(e){}
-    if(!fh){ updSay(`Nella cartella «${dir.name}» non c'è ${UPD_FILE}: ripeti scegliendo la cartella in cui si trova questo file.`,true); return; }
-    const vecchio=await (await fh.getFile()).text(), mv=vecchio.match(/APP_VER="([^"]+)"/), vv=mv?mv[1]:null;
-    if(vv!==APP_VER&&!confirm(`Nella cartella «${dir.name}» il file è la versione ${vv||"non riconoscibile"}, non la ${APP_VER} aperta qui.\n\nSostituirlo comunque?`)){ updSay("Sostituzione annullata."); return; }
-    const bak=UPD_FILE.replace(/\.html?$/i,"")+"_bak_"+(vv||APP_VER)+".html";
-    if(!confirm(`Sostituire ${UPD_FILE} nella cartella «${dir.name}» con la versione ${UPD.info?UPD.info.versione:"nuova"}?\n\nLa versione attuale resta nella copia ${bak}, nella stessa cartella. Tutto il file viene riscritto, comprese curve e tabelle: se le hai modificate con «Gestione curve» andranno perse. I dati dei moduli non salvati con «Salva» andranno persi al ricaricamento.`)){ updSay("Sostituzione annullata."); return; }
+    const vecchio=await (await fh.getFile()).text(), mv=vecchio.match(/APP_VER="([^"]+)"/), vv=mv?mv[1]:null, marcatore="const "+"FUS_"+"DB=";
+    if(!vv||vecchio.indexOf(marcatore)<0){ updSay(`«${fh.name}» non è «Calcoli elettrici»: ripeti scegliendo il file aperto in questa pagina.`,true); return; }
     updSay("Scaricamento in corso…");
-    const f=await updText();   // prima lo scaricamento: se non riesce, nella cartella non è stato toccato nulla
-    let w=await (await dir.getFileHandle(bak,{create:true})).createWritable(); await w.write(vecchio); await w.close();
-    w=await fh.createWritable(); await w.write(f.t); await w.close();
-    updSay(`File sostituito con la versione ${f.v}, copia della ${vv||APP_VER} in ${bak}: ricarico la pagina…`);
-    setTimeout(()=>location.reload(),900);
+    const f=await updText();   // prima lo scaricamento: se non riesce, il file non è stato toccato
+    if(updCmp(f.v,vv)<=0){ updSay(`Il file scelto, «${fh.name}», è già alla versione ${vv}: ricarica la pagina.`,true); return; }
+    const bak=fh.name.replace(/\.html?$/i,"")+"_bak_"+vv+".html";
+    UPD.rep={fh,vecchio,vv,f,bak}; $("updOk").hidden=false;
+    updSay(`Versione ${f.v} pronta per «${fh.name}»`+(vv!==APP_VER?`, che è la versione ${vv} e non la ${APP_VER} aperta qui`:"")+`. Premi «Conferma la sostituzione»: il browser chiede il permesso di salvare le modifiche, `+
+      `la versione attuale viene scaricata come ${bak} nella cartella dei download e la pagina si ricarica. Tutto il file viene riscritto, comprese curve e tabelle: `+
+      `se le hai modificate con «Gestione curve» andranno perse. I dati dei moduli non salvati con «Salva» andranno persi al ricaricamento.`);
+  }catch(e){ updSay("Sostituzione non riuscita ("+((e&&e.message)||e)+"): usa «Scarica» e sostituisci il file a mano.",true); }
+}
+async function updConfirm(){
+  const r=UPD.rep; if(!r) return;
+  try{
+    if(r.fh.requestPermission&&(await r.fh.requestPermission({mode:"readwrite"}))!=="granted"){ updSay(`Il browser non ha consentito la scrittura di «${r.fh.name}»: ripeti la conferma oppure usa «Scarica» e sostituisci il file a mano.`,true); return; }
+    await _saveFile(r.bak,r.vecchio,"text/html;charset=utf-8");   // prima la copia, poi la scrittura
+    const w=await r.fh.createWritable(); await w.write(r.f.t); await w.close();
+    UPD.rep=null; $("updOk").hidden=true;
+    updSay(`File sostituito con la versione ${r.f.v}; copia della ${r.vv} scaricata come ${r.bak}: ricarico la pagina…`);
+    setTimeout(()=>location.reload(),1500);
   }catch(e){ const na=e&&e.name==="NotAllowedError";
-    updSay(na?`Il browser non ha consentito la scrittura nella cartella «${dir.name}»: usa «Scarica» e sostituisci il file a mano.`
+    updSay(na?`Il browser non ha consentito la scrittura di «${r.fh.name}»: ripeti la conferma oppure usa «Scarica» e sostituisci il file a mano.`
              :"Sostituzione non riuscita ("+((e&&e.message)||e)+"): usa «Scarica» e sostituisci il file a mano.",true); }
 }
 async function updDownload(){
@@ -8183,8 +8191,8 @@ fusInit();
  recompute();
 (function(){
   $("edGet").addEventListener("click",updEditor);
-  $("updNow").addEventListener("click",updCheck); $("updGet").addEventListener("click",updDownload); $("updPut").addEventListener("click",updReplace);
-  $("updSkip").addEventListener("click",()=>{ $("updBar").hidden=true; updSay(""); });
+  $("updNow").addEventListener("click",updCheck); $("updGet").addEventListener("click",updDownload); $("updPut").addEventListener("click",updReplace); $("updOk").addEventListener("click",updConfirm);
+  $("updSkip").addEventListener("click",()=>{ $("updBar").hidden=true; UPD.rep=null; $("updOk").hidden=true; updSay(""); });
 })();
 ttInit();
 document.addEventListener("dblclick",ev=>{
