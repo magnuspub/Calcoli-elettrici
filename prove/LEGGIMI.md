@@ -4,7 +4,7 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 149 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+- `casi/` — 152 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
   45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
@@ -38,6 +38,11 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   Dalla 0.2.44 il sezionatore generale di un quadro si sceglie dalla banca dati `SW_DB` (campo `sTipo` del quadro): i casi `sz…` provano
   un tipo manuale a 4 poli e un motorizzato con la sola Icw a tempo breve, accanto a un quadro con i dati scritti a mano. La tabella
   `SW_DB` entra nell'impronta della banca dati.
+  Dalla 0.2.45 per le sbarre principali e derivate di un quadro si sceglie un ripartitore dalla banca dati `RP_DB` (campi `bTipo`, `d1Tipo`…):
+  i casi `rp…` provano un compatto sulle principali con una morsettiera e un kit (picco n·Icw) sulle derivate, e a 690 V un ripartitore
+  oltre la sua tensione e sotto la corrente del quadro, accanto a un Unifix H e a un quadro con i dati scritti a mano. Il caso `rp03` prova la corrente
+  nominale dei ripartitori delle sbarre derivate rispetto al dispositivo a monte. Anche `RP_DB`
+  entra nell'impronta della banca dati.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.

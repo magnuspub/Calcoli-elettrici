@@ -4779,6 +4779,7 @@
 "MAT": "28a3594b",
 "PMT_CUR": "63c35bcd",
 "PMT_MOD": "7de0c90a",
+"RP_DB": "afaf85b4",
 "SW_DB": "044d4256",
 "TR_TYP": "28da1a94",
 "TR_WTH": "4bc13e5d",
@@ -92829,6 +92830,157 @@
 "verifiche": []
 }
 },
+"rp01_sbarre_principali_e_derivate_con_ripartitori_dalla_banca_dati": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "7b7726ed",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Cortocircuito nel punto P223,2 kA",
+"Picco presunto47,3 kA",
+"Picco sulle sbarre principali47,3 kA",
+"Tenuta termica richiesta4,4 kA per 1 s"
+],
+"tabelle": [],
+"verifiche": [
+"Generale (Interruttore A, NZMN4-AE1000): potere di interruzione ≥ 23,2 kA — scelto 50,0 kA — Deve interrompere la corrente presunta ai terminali di entrata (9.3.2) → ✓ ok",
+"Generale: corrente nominale ≥ InA 400 A — scelta 1000 A → ✓ ok",
+"Sbarre principali: Ipk ≥ 47,3 kA — scelta 66,0 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
+"Sbarre principali: Icw ≥ 4,4 kA per 1 s — scelta 25,0 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 19,00 MA²s. Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✓ ok",
+"Sbarre principali: coerenza di targa, Ipk 66,0 kA ≥ n·Icw 52,5 kA — Fattore n = 2,1 dalla tabella 7 → ✓ ok",
+"Sbarre principali, RPU3015: tensione fino a 1000 V ≥ 400 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Sbarre principali, RPU3015: corrente nominale ≥ InA 400 A — scelta 400 A → ✓ ok",
+"Sbarre derivate 1: Ipk ≥ 13,7 kA — scelta 22,0 kA — Picco lasciato passare dal fusibile A. Picco limitato entro 17 kA: per questo circuito la verifica di tenuta non è richiesta (10.11.2 b) → ✓ ok",
+"Sbarre derivate 1: Icw ≥ 0,4 kA per 1 s — scelta 9,0 kA per 1 s — Energia lasciata passare dal fusibile A: I²t = 156,74 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Sbarre derivate 1: coerenza di targa, Ipk 22,0 kA ≥ n·Icw 15,3 kA — Fattore n = 1,7 dalla tabella 7 → ✓ ok",
+"Sbarre derivate 1, RPQ1018: tensione fino a 1000 V ≥ 400 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Sbarre derivate 1, RPQ1018: corrente nominale ≥ quella del fusibile A 160 A — scelta 160 A — Il ripartitore deve portare la corrente del dispositivo che lo alimenta → ✓ ok",
+"Sbarre derivate 2: Ipk ≥ 47,3 kA — scelta 30,0 kA — Picco presunto: nessun dispositivo lo limita. Alimentate direttamente dalle sbarre principali: stessa tenuta (8.6.1) → ✗ no",
+"Sbarre derivate 2: Icw ≥ 4,4 kA per 1 s — scelta 15,0 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 19,00 MA²s. Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✓ ok",
+"Sbarre derivate 2: coerenza di targa, Ipk 30,0 kA ≥ n·Icw 30,0 kA — Fattore n = 2 dalla tabella 7 → ✓ ok",
+"Sbarre derivate 2, PSP1040: corrente nominale ≥ quella del generale 1000 A — scelta 400 A — Il ripartitore deve portare la corrente del dispositivo che lo alimenta → ✗ no",
+"Targa minima del quadro: Icc ≥ 23,2 kA con il generale indicato — Entrata con dispositivo di protezione: si dichiara la massima corrente presunta ai terminali di entrata (9.3.2) → minimo"
+]
+}
+},
+"rp02_ripartitore_ABB_a_690_V_oltre_la_sua_tensione_e_sotto_la_corrente_del_quadro": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "ead110e4",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Quadro 690 V · Cortocircuito nel punto P28,7 kA",
+"Quadro 690 V · Picco presunto15,4 kA",
+"Quadro 690 V · Picco sulle sbarre principali15,4 kA",
+"Quadro 690 V · Tenuta termica richiesta6,2 kA per 1 s",
+"Quadro con Unifix · Cortocircuito nel punto P28,7 kA",
+"Quadro con Unifix · Picco presunto15,4 kA",
+"Quadro con Unifix · Picco sulle sbarre principali15,4 kA",
+"Quadro con Unifix · Tenuta termica richiesta6,2 kA per 1 s",
+"Quadro con dati a mano · Cortocircuito nel punto P28,7 kA",
+"Quadro con dati a mano · Picco presunto15,4 kA",
+"Quadro con dati a mano · Picco sulle sbarre principali15,4 kA",
+"Quadro con dati a mano · Tenuta termica richiesta6,2 kA per 1 s"
+],
+"tabelle": [],
+"verifiche": [
+"Quadro 690 V · Sbarre principali: Ipk ≥ 15,4 kA — scelta 30,0 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
+"Quadro 690 V · Sbarre principali: Icw ≥ 6,2 kA per 1 s — scelta 15,0 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,5 s (Ith 8,8 kA). Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Quadro 690 V · Sbarre principali: coerenza di targa, Ipk 30,0 kA ≥ n·Icw 30,0 kA — Fattore n = 2 dalla tabella 7 → ✓ ok",
+"Quadro 690 V · Sbarre principali, AD1034: tensione fino a 500 V ≥ 690 V — valori di targa del catalogo validi fino a quella tensione → ✗ no",
+"Quadro 690 V · Sbarre principali, AD1034: corrente nominale ≥ InA 315 A — scelta 250 A → ✗ no",
+"Quadro 690 V · Targa minima del quadro: Icw ≥ 6,2 kA per 1 s e Ipk ≥ 15,4 kA — Entrata senza dispositivo di protezione (9.3.2). Con Icw o Icc dichiarata fino a 10 kA la verifica di tenuta non è richiesta (10.11.2 a) → minimo",
+"Quadro con Unifix · Sbarre principali: Ipk ≥ 15,4 kA — scelta 52,5 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
+"Quadro con Unifix · Sbarre principali: Icw ≥ 6,2 kA per 1 s — scelta 25,0 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,5 s (Ith 8,8 kA). Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Quadro con Unifix · Sbarre principali: coerenza di targa, Ipk 52,5 kA ≥ n·Icw 52,5 kA — Fattore n = 2,1 dalla tabella 7 → ✓ ok",
+"Quadro con Unifix · Sbarre principali, Unifix H: tensione fino a 690 V ≥ 690 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Quadro con Unifix · Sbarre principali, Unifix H: corrente nominale ≥ InA 315 A — scelta 400 A → ✓ ok",
+"Quadro con Unifix · Targa minima del quadro: Icw ≥ 6,2 kA per 1 s e Ipk ≥ 15,4 kA — Entrata senza dispositivo di protezione (9.3.2). Con Icw o Icc dichiarata fino a 10 kA la verifica di tenuta non è richiesta (10.11.2 a) → minimo",
+"Quadro con dati a mano · Sbarre principali: Ipk ≥ 15,4 kA — scelta 52,5 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
+"Quadro con dati a mano · Sbarre principali: Icw ≥ 6,2 kA per 1 s — scelta 25,0 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,5 s (Ith 8,8 kA). Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Quadro con dati a mano · Sbarre principali: coerenza di targa, Ipk 52,5 kA ≥ n·Icw 52,5 kA — Fattore n = 2,1 dalla tabella 7 → ✓ ok",
+"Quadro con dati a mano · Targa minima del quadro: Icw ≥ 6,2 kA per 1 s e Ipk ≥ 15,4 kA — Entrata senza dispositivo di protezione (9.3.2). Con Icw o Icc dichiarata fino a 10 kA la verifica di tenuta non è richiesta (10.11.2 a) → minimo"
+]
+}
+},
+"rp03_corrente_nominale_dei_ripartitori_delle_sbarre_derivate_sul_dispositivo_a_monte": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modVK": {
+"aspetto": {
+"grafici": [],
+"legende": []
+},
+"esportazioni": {
+"excel": "0b20f9a9",
+"pdf": "3527f1f2",
+"righe": 26
+},
+"excel_ricalcolato": {},
+"note": [],
+"riquadri": [
+"Cortocircuito nel punto P223,2 kA",
+"Picco presunto47,3 kA",
+"Picco sulle sbarre principali47,3 kA",
+"Tenuta termica richiesta16,6 kA per 1 s"
+],
+"tabelle": [],
+"verifiche": [
+"Sbarre principali: Ipk ≥ 47,3 kA — scelta 51,0 kA — Picco presunto: nessun dispositivo lo limita → ✓ ok",
+"Sbarre principali: Icw ≥ 16,6 kA per 1 s — scelta 21,0 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,5 s (Ith 23,5 kA). Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✓ ok",
+"Sbarre principali: coerenza di targa, Ipk 51,0 kA ≥ n·Icw 44,1 kA — Fattore n = 2,1 dalla tabella 7 → ✓ ok",
+"Sbarre principali, RPU3010: tensione fino a 1000 V ≥ 400 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Sbarre principali, RPU3010: corrente nominale ≥ InA 250 A — scelta 250 A → ✓ ok",
+"Sbarre derivate 1: Ipk ≥ 15,7 kA — scelta 20,0 kA — Picco lasciato passare dall'interruttore A. Picco limitato entro 17 kA: per questo circuito la verifica di tenuta non è richiesta (10.11.2 b) → ✓ ok",
+"Sbarre derivate 1: Icw ≥ 0,8 kA per 1 s — scelta 4,5 kA per 1 s — Energia lasciata passare dall'interruttore A: I²t = 623,63 kA²s. Taglia proposta: Icw 10 kA per 1 s, Ipk 17 kA (n = 1,7) → ✓ ok",
+"Sbarre derivate 1: coerenza di targa, Ipk 20,0 kA ≥ n·Icw 6,8 kA — Fattore n = 1,5 dalla tabella 7 → ✓ ok",
+"Sbarre derivate 1, RPB0995: tensione fino a 1000 V ≥ 400 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Sbarre derivate 1, RPB0995: corrente nominale ≥ quella dell'interruttore A 100 A — scelta 80 A — Il ripartitore deve portare la corrente del dispositivo che lo alimenta → ✗ no",
+"Sbarre derivate 2: Ipk ≥ 47,3 kA — scelta 51,0 kA — Picco presunto: nessun dispositivo lo limita. Alimentate direttamente dalle sbarre principali: stessa tenuta (8.6.1) → ✓ ok",
+"Sbarre derivate 2: Icw ≥ 16,6 kA per 1 s — scelta 21,0 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,5 s (Ith 23,5 kA). Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✓ ok",
+"Sbarre derivate 2: coerenza di targa, Ipk 51,0 kA ≥ n·Icw 44,1 kA — Fattore n = 2,1 dalla tabella 7 → ✓ ok",
+"Sbarre derivate 2, RPU3010: tensione fino a 1000 V ≥ 400 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Sbarre derivate 2, RPU3010: corrente nominale ≥ InA 250 A — scelta 250 A → ✓ ok",
+"Sbarre derivate 3: Ipk ≥ 47,3 kA — scelta 22,0 kA — Picco presunto: nessun dispositivo lo limita. Scegliere il dispositivo: per ora valgono i minimi delle sbarre principali → ✗ no",
+"Sbarre derivate 3: Icw ≥ 16,6 kA per 1 s — scelta 9,0 kA per 1 s — Nessun dispositivo dello schema protegge questa parte: I″k per il tempo di guasto Tk = 0,5 s (Ith 23,5 kA). Taglia proposta: Icw 25 kA per 1 s, Ipk 52,5 kA (n = 2,1) → ✗ no",
+"Sbarre derivate 3: coerenza di targa, Ipk 22,0 kA ≥ n·Icw 15,3 kA — Fattore n = 1,7 dalla tabella 7 → ✓ ok",
+"Sbarre derivate 3, RPQ1015: tensione fino a 1000 V ≥ 400 V — valori di targa del catalogo validi fino a quella tensione → ✓ ok",
+"Targa minima del quadro: Icw ≥ 16,6 kA per 1 s e Ipk ≥ 47,3 kA — Entrata senza dispositivo di protezione (9.3.2) → minimo"
+]
+}
+},
 "sz01_quadro_con_sezionatore_scelto_dalla_banca_dati": {
 "apertura": {
 "mancanti": [],
@@ -98345,6 +98497,6 @@
 }
 }
 },
-"programma": "0.2.44",
-"riferimento_scritto_il": "29/11/2026"
+"programma": "0.2.45",
+"riferimento_scritto_il": "30/11/2026"
 }
