@@ -620,7 +620,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.47</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.48</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -804,7 +804,7 @@ details.adv>.in{margin-top:10px}
       <label class="f">Frequenza <span class="u">(Hz)</span>
         <input type="number" id="freq" value="50" step="any">
       </label>
-      <label class="f">Picco in rete magliata<span class="tip" tabindex="0" data-tip="Metodo per il picco i_p quando più rami sono in parallelo (IEC 60909-0). B: i_p=1,15·κ·√2·I″k, conservativo (limitato a 1,8 BT/2,0 MT); il fattore 1,15 è applicato solo se almeno un ramo in parallelo ha R/X ≥ 0,3, come prevede la norma. C: frequenza equivalente (reattanze a 20 Hz), più accurato, di solito dà un picco più basso. In rete radiale i due metodi coincidono.">i</span>
+      <label class="f">Picco in rete magliata<span class="tip" tabindex="0" data-tip="Metodo per il picco i_p quando più rami sono in parallelo (IEC 60909-0). B: i_p=1,15·κ·√2·I″k, conservativo (limitato a 1,8 BT/2,0 MT); il fattore 1,15 è applicato solo se almeno un ramo in parallelo ha R/X ≥ 0,3, come prevede la norma. C: frequenza equivalente (reattanze a 20 Hz), più accurato, di solito dà un picco più basso. In rete radiale i due metodi coincidono. Con rami in parallelo uguali il guasto è alimentato da una sola parte (IEC 60909-0:2026, 8.1): vale κ dalla formula, senza 1,15 e senza metodo.">i</span>
         <select id="ipMethod">
           <option value="B" selected>Metodo B — κ da R/X, con 1,15 se serve</option>
           <option value="C">Metodo C — frequenza equivalente</option>
@@ -1369,7 +1369,7 @@ details.adv>.in{margin-top:10px}
       <p>κ = 1,02 + 0,98·e<sup>−3R/X</sup>; i<sub>p</sub> = κ·√2·I″<sub>k</sub>.</p>
       <p>I<sub>b</sub> = I<sub>k</sub> = I″<sub>k</sub> per la parte di rete (guasto lontano dal generatore); i motori aggiungono μ·q·I″<sub>kM</sub> a I<sub>b</sub> e nulla a I<sub>k</sub> a regime.</p>
       <p>I<sub>th</sub> = I″<sub>k</sub>·√(m+n), con m = [e<sup>4fT<sub>k</sub>ln(κ−1)</sup>−1]/[2fT<sub>k</sub>·ln(κ−1)], n = 1.</p>
-      <p>Picco rete magliata: B) i<sub>p</sub> = 1,15·κ·√2·I″<sub>k</sub> (limitato a 1,8 BT / 2,0 MT), con il fattore 1,15 solo se un ramo in parallelo ha R/X ≥ 0,3; C) frequenza equivalente f<sub>c</sub> = 20 Hz: reattanze ×0,4, R/X = (R<sub>c</sub>/X<sub>c</sub>)·(f<sub>c</sub>/f), poi κ<sub>c</sub> dalla formula di κ.</p>
+      <p>Picco rete magliata: B) i<sub>p</sub> = 1,15·κ·√2·I″<sub>k</sub> (limitato a 1,8 BT / 2,0 MT), con il fattore 1,15 solo se un ramo in parallelo ha R/X ≥ 0,3; C) frequenza equivalente f<sub>c</sub> = 20 Hz: reattanze ×0,4, R/X = (R<sub>c</sub>/X<sub>c</sub>)·(f<sub>c</sub>/f), poi κ<sub>c</sub> dalla formula di κ. Il metodo vale con rami in parallelo di impedenze diverse; con rami uguali il guasto è alimentato da una sola parte e vale κ dalla formula con R/X nel punto (IEC 60909-0:2026, 8.1 e 8.2). Dentro un ramo (morsetti secondari di un trasformatore in parallelo) i percorsi sono diversi e il metodo vale sempre. I<sub>th</sub>: fattore m dal κ della formula nel punto, senza 1,15 (art. 14).</p>
       <p>Fattore di tensione c (Tab. 1): BT c<sub>max</sub> 1,05 / c<sub>min</sub> 0,95; MT c<sub>max</sub> 1,10 / c<sub>min</sub> 1,00.</p>
     </div>
     <div class="fblk">
@@ -1461,7 +1461,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.47 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.48 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1502,7 +1502,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.47";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.48";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -2503,6 +2503,8 @@ function readTransformers(isMin,opt){ const noKT=isMin;   // opt.noHv / opt.noLv
     zlist.push({R:RT,X:XT}); rowsOk.push(row); comp.push(cp);
   });
   const rxMax=zlist.reduce((m,z)=>Math.max(m,z.X>0?z.R/z.X:Infinity),0);
+  // rami in parallelo uguali (stessa R e stessa X entro l'1 per mille): per la IEC 60909-0:2026, 8.1 il guasto resta «alimentato da una sola parte»
+  const same=zlist.length>1&&zlist.every(z=>{ const t=1e-3*Math.hypot(zlist[0].R,zlist[0].X); return Math.abs(z.R-zlist[0].R)<=t&&Math.abs(z.X-zlist[0].X)<=t; });
   const eq=parallelZ(zlist);
   // combinazione a frequenza equivalente fc (reattanze ×0,4) per il metodo C
   const eqc=parallelZ(zlist.map(z=>({R:z.R,X:z.X*0.4})));
@@ -2510,7 +2512,7 @@ function readTransformers(isMin,opt){ const noKT=isMin;   // opt.noHv / opt.noLv
   // ripartizione della corrente tra i rami in parallelo (partitore tra impedenze complesse): s = quota del ramo per un guasto sulle sbarre,
   // b = quota che rientra dagli altri rami attraverso il dispositivo di questo ramo per un guasto a monte di esso (1 − Zeq/Zi)
   const br=zlist.map((z,i)=>{ const d2=z.R*z.R+z.X*z.X, re=d2>0?(eq.R*z.R+eq.X*z.X)/d2:1, im=d2>0?(eq.X*z.R-eq.R*z.X)/d2:0; return zlist.length<2?{row:rowsOk[i],s:1,b:0}:{row:rowsOk[i],s:Math.hypot(re,im),b:Math.hypot(1-re,im)}; });
-  return {R:eq.R,X:eq.X,Rc:eqc.R,Xc:eqc.X,R0:eq0.R,X0:eq0.X,n:zlist.length,anyCab,hasN,hvAny,lvAny,rxMax,z0ok:z0list.length>0,noRet,R0n:eq0n.R,X0n:eq0n.X,z0okN:z0nlist.length>0,noRetN,br,comp};
+  return {R:eq.R,X:eq.X,Rc:eqc.R,Xc:eqc.X,R0:eq0.R,X0:eq0.X,n:zlist.length,anyCab,hasN,hvAny,lvAny,rxMax,z0ok:z0list.length>0,noRet,R0n:eq0n.R,X0n:eq0n.X,z0okN:z0nlist.length>0,noRetN,br,comp,same};
 }
 // cavo a monte dedicato del primo trasformatore valido, alla tensione del primario (punto ai morsetti primari)
 function trHvCable(isMin,st){   // st: lo stadio (senza: il primo trasformatore valido)
@@ -2724,22 +2726,22 @@ function ccCore(sy,c,withMot,pt){
       Rk+=Ru; Xk+=Xu; RcAcc+=Ru; XcAcc+=Xu*FC; rows.push({name:"Linee a monte dei trasformatori",R:Ru,X:Xu}); }
   }
   // --- stadi di trasformazione interi a monte del punto, con le linee che li seguono: riportati al punto con i rapporti degli stadi interposti ---
-  let upMesh=false, upRx=0;
+  let upMesh=false, upRx=0, upPar=false, upRxAll=0;   // upMesh: un parallelo di rami diversi a monte; upPar: un parallelo qualsiasi a monte
   for(let j=1;j<L;j++){ const kj=kUp(j), t=readTransformers(isMin,{st:C.S[j-1].st});
     if(t.n>0){ const R1=t.R*kj, X1=t.X*kj; Rk+=R1; Xk+=X1; RcAcc+=t.Rc*kj; XcAcc+=t.Xc*kj;
-      rows.push({name:"Trasf. a monte "+trNames(C.S[j-1].rows)+(t.anyCab?" con i cavi":""),R:R1,X:X1}); if(t.n>1){ upMesh=true; upRx=Math.max(upRx,t.rxMax); } }
+      rows.push({name:"Trasf. a monte "+trNames(C.S[j-1].rows)+(t.anyCab?" con i cavi":""),R:R1,X:X1}); if(t.n>1){ upPar=true; upRxAll=Math.max(upRxAll,t.rxMax); if(!t.same){ upMesh=true; upRx=Math.max(upRx,t.rxMax); } } }
     if($("onCab").checked){ const q=readCables(isMin,null,j); if(q.R>0||q.X>0){ const R1=q.R*kj, X1=q.X*kj; Rk+=R1; Xk+=X1; RcAcc+=R1; XcAcc+=X1*FC; rows.push({name:"Linee dopo "+trNames(C.S[j-1].rows),R:R1,X:X1}); } } }
   if(pt.hv){   // morsetti primari del trasformatore: anche il suo cavo a monte dedicato, alla tensione del primario
     const h=trHvCable(isMin,C.S[L]?C.S[L].st:null); if(h){ Rk+=h.R; Xk+=h.X; RcAcc+=h.R; XcAcc+=h.X*FC; rows.push({name:"Cavo a monte del trasformatore",R:h.R,X:h.X}); }
   }
   // --- trafo (uno o più in parallelo): lo stadio che alimenta il livello del punto ---
-  let trN=0, trR0=0, trX0=0, trHasN=false, trCab=false, trRx=0, trZ0ok=false, trR0n=0, trX0n=0, trZ0okN=false;
+  let trN=0, trR0=0, trX0=0, trHasN=false, trCab=false, trRx=0, trZ0ok=false, trR0n=0, trX0n=0, trZ0okN=false, trSame=false;
   if(onTr){
     const o=L>0?{st:C.S[L-1].st}:{}; if(pt.noLv) o.noLv=true;   // morsetti secondari: senza il cavo di ramo
     const tr=readTransformers(isMin,o);
     if(tr.n>0){
       Rk+=tr.R; Xk+=tr.X; RcAcc+=tr.Rc; XcAcc+=tr.Xc; trN=tr.n;
-      trR0=tr.R0; trX0=tr.X0; trHasN=tr.hasN; trCab=tr.anyCab; trRx=tr.rxMax; trZ0ok=tr.z0ok; trR0n=tr.R0n; trX0n=tr.X0n; trZ0okN=tr.z0okN;
+      trR0=tr.R0; trX0=tr.X0; trHasN=tr.hasN; trCab=tr.anyCab; trRx=tr.rxMax; trSame=tr.same; trZ0ok=tr.z0ok; trR0n=tr.R0n; trX0n=tr.X0n; trZ0okN=tr.z0okN;
       let nm = tr.n>1 ? (tr.anyCab?`Rami trafo+cavo (${tr.n}× ∥)`:`Trasformatori (${tr.n}× ∥)`)
                       : (tr.anyCab?"Trasformatore + cavo ramo":"Trasformatore");
       rows.push({name:nm,R:tr.R,X:tr.X});
@@ -2759,12 +2761,14 @@ function ccCore(sy,c,withMot,pt){
 
   // correnti parte di rete
   let IkNet = Zk>0 ? c*Un/(SQ3*Zk) : 0;   // A
-  // picco: in rete magliata (più rami in parallelo) si applica il fattore 1,15·κ (metodo B, IEC 60909-0, 8.1.2 b),
-  // ma solo se almeno un ramo ha R/X ≥ 0,3: sotto questo valore in tutti i rami la norma non lo richiede.
-  // con il prodotto limitato a 1,8 in BT e 2,0 in MT
+  // picco: con rami in parallelo di impedenze diverse il guasto è «alimentato da più parti» (IEC 60909-0:2026, 8.2) e si applica il metodo scelto:
+  // B = 1,15·κ, ma solo se almeno un ramo ha R/X ≥ 0,3 (sotto questo valore in tutti i rami la norma non lo richiede), con il prodotto limitato
+  // a 1,8 in BT e 2,0 in MT; C = frequenza equivalente. Con rami in parallelo uguali il guasto resta «alimentato da una sola parte» (8.1):
+  // vale κ della Formula (60) con R/X nel punto, senza 1,15 e senza metodo.
   // monofase se è attiva la connessione CEI 0-21 monofase, altrimenti trifase
   const monoFault = gridMono() && sysLvl==="BT";
-  const meshed = trN>1 || upMesh;   // anche un parallelo più a monte rende la rete magliata
+  const meshed = (trN>1&&!trSame) || upMesh;   // anche un parallelo di rami diversi più a monte rende la rete magliata
+  const eqPar = !meshed && (trN>1||upPar), rxAll=Math.max(trN>1?trRx:0,upRxAll);   // eqPar: ci sono rami in parallelo, ma tutti uguali
   if(upMesh) trRx=Math.max(trN>1?trRx:0,upRx);
   const method = $("ipMethod") ? $("ipMethod").value : "B";
   // metodo C (frequenza equivalente): R/X per il picco = (Rc/Xc)·(fc/f)
@@ -2776,6 +2780,8 @@ function ccCore(sy,c,withMot,pt){
     else if(trRx>=0.3){ kappaIp=Math.min(1.15*kappa, sysLvl==="BT"?1.8:2.0); meshNote="B"; }
     else { kappaIp=kappa; meshNote="B0"; }
   }
+  // fattore di picco che varrebbe trattando i rami come diversi: serve ai punti dentro un ramo (morsetti secondari), dove i percorsi sono diversi anche con rami uguali
+  const kMesh = method==="C" ? kappaC : (rxAll>=0.3 ? Math.min(1.15*kappa, sysLvl==="BT"?1.8:2.0) : kappa);
   let ipNet = kappaIp*SQ2*IkNet;
   let IbNet = IkNet, IkStNet = IkNet;      // lontano dal generatore
 
@@ -2844,7 +2850,7 @@ function ccCore(sy,c,withMot,pt){
       ln={ok:true,Ik1,ip1:k1*SQ2*Ik1,k1,R0:3*Rl-2*Rk,X0:3*Xl-2*Xk,mot:false,rete:true}; }
     le={ok:false,why:"tt"};
   }
-  return {c,monoFault,meshed,meshNote,trRx,kappaC,kappaIp,onGrid,onTr,onCab,onMot,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,le,ln,
+  return {c,monoFault,meshed,meshNote,eqPar,kMesh,trRx,kappaC,kappaIp,onGrid,onTr,onCab,onMot,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,le,ln,
     oRows,oRk,oXk,oZk,oRx,oKappa,oIk,oIp,oIb,oIkSt,oIth};
 }
 // dettaglio di un punto: riquadri, tabella delle impedenze e note (senza argomento: il punto scelto nella tabella)
@@ -2910,7 +2916,7 @@ function ccWaveDraw(A){ const h=$("cc_wave"); if(!h) return; const r=ccWaveSVG(A
 function ccRender(p){
   p=p||CC_ST.pts[ccSelIdx()];
   const A=p.max, B=p.min;
-  const {monoFault,meshed,meshNote,trRx,kappaC,kappaIp,onTr,onCab,onMot,onGrid,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,oRows,oRk,oXk,oZk,oRx,oKappa,oIk,oIp,oIb,oIkSt,oIth}=A;
+  const {monoFault,meshed,meshNote,eqPar,trRx,kappaC,kappaIp,onTr,onCab,onMot,onGrid,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,oRows,oRk,oXk,oZk,oRx,oKappa,oIk,oIp,oIb,oIkSt,oIth}=A;
   const sysLvl=p.lvl, mA=x=>p.last?kA(x)+" kA":fmtAs(x);   // contributo dei motori: ai morsetti in kA come sempre, a monte anche in ampere quando è piccolo
   if($("pillFault")) $("pillFault").textContent = "guasto "+(monoFault?"monofase":"trifase")+" "+sysLvl;
   $("ccDet").innerHTML=`Dettaglio del punto <b>${p.id} · ${escH(p.name)}</b> — ${fusNum(p.Un)} V · ${sysLvl}`;
@@ -2953,6 +2959,9 @@ function ccRender(p){
       : (meshNote==="B0")
       ? `Rete magliata (rami in parallelo): picco col <b>metodo B</b> senza il fattore 1,15, perché R/X è sotto 0,3 in tutti i rami (massimo ${fmt(trRx,2)}) → κ = <b>${fmt(kappaIp,3)}</b> (IEC 60909-0, 8.1.2 b).`
       : `Rete magliata (rami in parallelo): picco col <b>metodo B</b> (1,15·κ = <b>${fmt(kappaIp,3)}</b>, IEC 60909-0), limitato a 1,8 (BT) / 2,0 (MT). Il fattore 1,15 serve perché un ramo ha R/X = ${fmt(trRx,2)}, non sotto 0,3.`;
+  } else if(eqPar && !monoFault){
+    $("warnMesh").style.display="block";
+    $("warnMesh").innerHTML = `Rami in parallelo <b>uguali</b>: il guasto è alimentato da una sola parte, quindi il picco usa κ = <b>${fmt(kappaIp,3)}</b> dalla formula con R/X nel punto, senza il fattore 1,15 e senza metodo B o C (IEC 60909-0:2026, 8.1). Con rami diversi vale il metodo scelto.`;
   } else $("warnMesh").style.display="none";
 
   // tabella Z
@@ -3041,16 +3050,18 @@ function ccBranches(sy,P){ const C=trChain(); if(!C.N||!$("onTr").checked||!P.so
       const Za=sub==="hv"?cp.hv:(sub==="sec"?zAdd(cp.hv,cp.t):full[j]), Zb=sub==="hv"?zAdd(cp.t,cp.lv):(sub==="sec"?cp.lv:{R:0,X:0}), den=zAdd(zAdd(Za,Zo),Zb), Zk=zAdd(zq(A),zDiv(zMul(Za,zAdd(Zo,Zb)),den));
       const It=c*bus.Un/Math.sqrt(3)/zAbs(Zk), rx=Zk.X>0?Zk.R/Zk.X:0;
       return {It, Ia:It*zAbs(zDiv(zAdd(Zo,Zb),den)), Ib:It*zAbs(zDiv(Za,den)), kap:1.02+0.98*Math.exp(-3*rx)}; };
-    const mk=(T,A,isMax,j,sub)=>{ const mo=isMax&&A.onMot&&!A.monoFault, IkM=mo?A.IkMot:0, ipM=mo?A.ipMot:0, q=T.br[j]; let up, back, tot;
+    const mk=(T,A,isMax,j,sub)=>{ const mo=isMax&&A.onMot&&!A.monoFault, IkM=mo?A.IkMot:0, ipM=mo?A.ipMot:0, q=T.br[j]; let up, back, tot, kth=null;
       if(sub==="end"){ const IkN=A.oIk-IkM, ipN=A.oIp-ipM;   // stesso nodo del parallelo: quota del ramo e rientro dagli altri
         const l1=ccL1(A); up={Ik:IkN*q.s,ip:ipN*q.s,Ik1:l1?l1.Ik1*q.s:0,Ik1nm:l1?l1.nm:""}; back={Ik:IkN*q.b+IkM,ip:ipN*q.b+ipM}; tot={Ik:A.oIk,ip:A.oIp}; }
-      else { const c=isMax?bus.cmax:bus.cmin, r=solve(T,A,c,j,sub), m=sub==="sec", cp=T.comp[j];
-        // sul lato BT il fattore di picco segue il metodo scelto per la catena: si riporta quello del parallelo con il rapporto tra i κ dei due punti
-        if(m){ const r0=solve(T,A,c,j,"end"), k0=(A.oIk-IkM)>0?(A.oIp-ipM)/(s2*(A.oIk-IkM)):r0.kap; r.kap=Math.min(2,r.kap*k0/r0.kap); }
+      else { const c=isMax?bus.cmax:bus.cmin, r=solve(T,A,c,j,sub), m=sub==="sec", cp=T.comp[j]; kth=r.kap;   // kth: κ della Formula (60) nel punto, per il fattore m di Ith
+        // sul lato BT il fattore di picco segue il metodo scelto per la catena: si riporta quello del parallelo con il rapporto tra i κ dei due punti.
+        // Con rami uguali il parallelo non usa il metodo (guasto alimentato da una sola parte), ma dentro un ramo i due percorsi sono diversi: lì il metodo vale.
+        if(m){ const r0=solve(T,A,c,j,"end"), k0=A.eqPar?A.kMesh:((A.oIk-IkM)>0?(A.oIp-ipM)/(s2*(A.oIk-IkM)):r0.kap); r.kap=Math.min(2,r.kap*k0/r0.kap); }
         // punto sul primario: corrente alla tensione del primario, con il fattore c del livello a monte
         const cM=upP?(isMax?upP.cmax:upP.cmin):(isMax?(UnQ>1000?1.10:1.05):(UnQ>1000?1.00:0.95)), f=sub==="hv"?(cM*UnQ)/(c*bus.Un*cp.tr*cp.tr):1, kp=r.kap*s2;
         up={Ik:r.Ia*f,ip:kp*r.Ia*f,Ik1:0}; back={Ik:r.Ib*f+(m?IkM:0),ip:kp*r.Ib*f+(m?ipM:0)}; tot={Ik:r.It*f+(m?IkM:0),ip:kp*r.It*f+(m?ipM:0)}; }
-      return {oIk:tot.Ik,oIp:tot.ip,oIth:A.oIk>0?A.oIth*tot.Ik/A.oIk:0,oIb:tot.Ik,oIkSt:tot.Ik,up,back,share:q.s,monoFault:false,onMot:false,IkMot:0,ipMot:0,IbMot:0,le:null,Tk:A.Tk}; };
+      // Ith: sul nodo del parallelo è quella del punto; dentro il ramo il fattore m viene dal κ del punto stesso (IEC 60909-0, art. 14 e 8.1), non da quello delle sbarre
+      return {oIk:tot.Ik,oIp:tot.ip,oIth:kth==null?(A.oIk>0?A.oIth*tot.Ik/A.oIk:0):tot.Ik*Math.sqrt(quadM(A.Tk,kth,num("freq")||50)+1),oIb:tot.Ik,oIkSt:tot.Ik,up,back,share:q.s,monoFault:false,onMot:false,IkMot:0,ipMot:0,IbMot:0,le:null,Tk:A.Tk}; };
     TX.br.forEach((q,j)=>{ const cp=TX.comp[j], n=q.row+1; let k=0;
       const add=(sub,name,hv)=>{ const b={kind:"br",sub,br:q.row,j,i:CC_BR0+out.length,id:"R"+(nb+j+1)+"."+(++k),name,tr:!hv,Un:hv?(upP?upP.Un:UnQ):bus.Un,lvl:hv?(upP?upP.lvl:"MT"):bus.lvl,
         max:mk(TX,bus.max,true,j,sub),min:mk(TN,bus.min,false,j,sub)}; if(bus.lev!=null){ b.lev=hv?L-1:L; b.stg=L; } out.push(b); };
@@ -7399,7 +7410,8 @@ function xlsCC(){
   const Rk=S.calc('Rk',_sum(Rp),'Ω','',9), Xk=S.calc('Xk',_sum(Xp),'Ω','',9), Zk=S.calc('Zk',`SQRT(${Rk}^2+${Xk}^2)`,'Ω','',9);
   S.calc('Rk',`${Rk}*1000`,'mΩ'); S.calc('Xk',`${Xk}*1000`,'mΩ'); S.calc('Zk',`${Zk}*1000`,'mΩ');
   const rxt=S.calc('R/X',`IF(${Xk}>0,${Rk}/${Xk},0)`,''), kap=S.calc('Fattore di picco κ',`1.02+0.98*EXP(-3*${rxt})`,'','IEC 60909-0 §8');
-  const meshed = tr && tr.n>1;
+  const meshed = tr && tr.n>1 && !readTransformers(false,{}).same;   // rami uguali: guasto alimentato da una sola parte, κ dalla formula
+  if(tr && tr.n>1 && !meshed) S.inp('Rami in parallelo uguali',1,'','guasto alimentato da una sola parte: κ dalla formula, senza metodo B o C (IEC 60909-0:2026, 8.1)');
   let kip=kap;
   if(meshed){
     const lim=sysLvl==="BT"?1.8:2.0;
