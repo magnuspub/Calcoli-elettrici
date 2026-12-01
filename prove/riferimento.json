@@ -4777,8 +4777,9 @@
 "INRUSH": "87193c1d",
 "LP_EX": "754b9e96",
 "MAT": "28a3594b",
-"PMT_CUR": "63c35bcd",
-"PMT_MOD": "7de0c90a",
+"PMT_CAP": "5e1d3d87",
+"PMT_CUR": "dd7893dc",
+"PMT_MOD": "71a80e45",
 "RP_DB": "afaf85b4",
 "SW_DB": "044d4256",
 "TR_TYP": "28da1a94",
@@ -83218,7 +83219,7 @@
 },
 "esportazioni": {
 "excel": "7c6bfc1c",
-"pdf": "b6d22834",
+"pdf": "7557557f",
 "righe": 140
 },
 "excel_ricalcolato": {},
@@ -84505,11 +84506,13 @@
 "800 A · estinzione 120 ms · fascia 780 A–820 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
+"Fuori dalle possibilità del relè ABB REF615 — I>>: curva «ANSI molto inversa» non prevista.",
 "REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
 "60,0 A · 633 ms a 5 × soglia · fascia 58,5 A–61,5 A",
 "200 A · 1,76 s a 5 × soglia · fascia 195 A–205 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
+"Fuori dalle possibilità del relè ABB REF615 — I>>: curva «ANSI moderatamente inversa» non prevista.",
 "REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
 "50,0 A · 1,1 s a 5 × soglia · fascia 48,8 A–51,2 A",
 "150 A · 3,01 s a 5 × soglia · fascia 146 A–154 A",
@@ -89376,7 +89379,7 @@
 },
 "esportazioni": {
 "excel": "8389683a",
-"pdf": "d934f47d",
+"pdf": "47c0206e",
 "righe": 50
 },
 "excel_ricalcolato": {},
@@ -89386,6 +89389,7 @@
 "600 A · estinzione 120 ms · fascia 570 A–630 A",
 "2,00 A · estinzione 450 ms · fascia 1,82 A–2,18 A",
 "56,0 A · estinzione 170 ms · fascia 51,0 A–61,0 A",
+"Fuori dalle possibilità del relè Thytronic NA016 — I>: curva «IEC inversa a tempo breve» non prevista.",
 "NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn). Non ha soglie direzionali. Precisione dal manuale: soglie ±4 % ±1 % In, tempi 5 % o ±10 ms."
 ],
 "riquadri": [],
@@ -90553,7 +90557,7 @@
 },
 "esportazioni": {
 "excel": "3a8652b7",
-"pdf": "3755f2ac",
+"pdf": "6ec0995f",
 "righe": 108
 },
 "excel_ricalcolato": {},
@@ -90865,7 +90869,7 @@
 },
 "esportazioni": {
 "excel": "a7f06a80",
-"pdf": "b2e60e8f",
+"pdf": "964fc9be",
 "righe": 108
 },
 "excel_ricalcolato": {},
@@ -93928,6 +93932,1697 @@
 "Icc efficacecos φn = Ipk/I ≤ 5 kA0,71,5 5 – 10 kA0,51,7 10 – 20 kA0,32,0 20 – 50 kA0,252,1 > 50 kA0,22,2"
 ],
 "verifiche": []
+}
+},
+"rf01_REF610_generale_con_curva_IEEE_e_terra_IEC": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modPMT": {
+"aspetto": {
+"grafici": [
+"pm_chartF linee 32a03f9e scritte 23839c9c",
+"pm_chartE linee 611bd049 scritte e870e0b4",
+"pm_chart67 linee ead4b5fe scritte 948bdccf"
+],
+"legende": [
+"PG REF610fasce di tolleranza (relè, TA)limite del distributoreinserzione totale (1 trasformatore, cresta 267 A)",
+"PG REF610fasce di tolleranza (relè, TO)limite del distributore",
+"taratura richiesta dal distributore · 67N.S1: I0 2,00 A, U0 433,01 V primari, settore 60°–250°, estinzione entro 450 mstaratura richiesta dal distributore · 67N.S2: I0 2,00 A, U0 173,21 V primari, settore 60°–120°, estinzione entro 170 msguasto a terra interno all'impianto, neutro compensato: angolo atteso tra 90° e 240° secondo la compensazione, tipico 180° (campo indicativo, ampiezza non rappresentata)barra a destra: consenso di tensione U0 in volt primari, dalla soglia di ogni protezione in su; la linea verde è la tensione residua per guasto franco a terra (8660 V)U0 è in alto a 0°; l'angolo è il ritardo di I0 rispetto a U0 e cresce in senso orario. Raggio in scala logaritmica, ampere primari."
+]
+},
+"esportazioni": {
+"excel": "8bfefd38",
+"pdf": "9843feb1",
+"righe": 108
+},
+"excel_ricalcolato": {},
+"note": [
+"80,0 A · 1,56 s a 5 × soglia · fascia 76,8 A–83,2 A",
+"250 A · estinzione 500 ms · fascia 240 A–260 A",
+"600 A · estinzione 120 ms · fascia 576 A–624 A",
+"2,00 A · 775 ms a 5 × soglia · fascia 1,84 A–2,16 A",
+"56,0 A · estinzione 170 ms · fascia 51,5 A–60,5 A",
+"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>."
+],
+"riquadri": [],
+"tabelle": [],
+"valori": {
+"IF": 40,
+"Ibt": 0,
+"IbtMin": 0,
+"Ik": 12500,
+"IkMin": 0,
+"cb": null,
+"checks": [
+{
+"extra": "valori inseriti: I&gt;&gt; a 430 ms: ±34 ms &gt; 3…#433b89f3",
+"l": "PG REF610 · precisione del relè (CEI 0-16): <b>oltre i limiti della norma</b>",
+"ok": false,
+"tip": "La CEI 0-16 (C.2.4.1 per la fase, C.2.4.2 per la t…#6e1bb6c7",
+"warn": true
+},
+{
+"extra": "soglie e tempi di estinzione entro i valori comuni…#f697c26c",
+"l": "PG REF610 · limiti del distributore (fase): <b>curva sotto il limite</b>",
+"ok": true,
+"tip": "Le regolazioni comunicate dal distributore sono il…#68e9079b"
+},
+{
+"extra": "la protezione generale deve intervenire a correnti…#4e94d0a4",
+"l": "PG REF610 · limiti del distributore (terra): a <b>…#689905a0",
+"ok": false,
+"tip": "Le regolazioni comunicate dal distributore sono il…#68e9079b"
+},
+{
+"extra": "anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione",
+"l": "PG REF610 · inserzione totale (cresta 267 A): margine minimo <b>×3,32</b> a 24,8 ms",
+"ok": true,
+"tip": "Confronto, istante per istante, tra la corrente ch…#80190ffc"
+}
+],
+"d67": {
+"IC": 0,
+"Iint": 40,
+"dirs": [],
+"dso": [
+{
+"I": 2,
+"T": 0.45,
+"U": 433.01,
+"k": "D1",
+"lab": "67N.S1",
+"sec": [
+60,
+250
+]
+},
+{
+"I": 2,
+"T": 0.17,
+"U": 173.21,
+"k": "D2",
+"lab": "67N.S2",
+"sec": [
+60,
+120
+]
+}
+],
+"iso": false
+},
+"dso": {
+"E": {
+"log": 19.21019151,
+"n": 10,
+"somma": 10417.24
+},
+"F": {
+"log": 37.11614827,
+"n": 10,
+"somma": 27951.24
+}
+},
+"dsoAlt": null,
+"dsoNit": false,
+"fus": null,
+"inr": {
+"c": {
+"log": 111.8639228,
+"n": 102,
+"somma": 6546.582836
+},
+"n": 1,
+"peak": 266.7358244,
+"tEnd": 0.6153965048
+},
+"prot": [
+{
+"bmax": {
+"E": {
+"log": 444.9802511,
+"n": 348,
+"somma": 13610.30949
+},
+"F": {
+"log": 530.7387237,
+"n": 134,
+"somma": 41714.81348
+}
+},
+"bmin": {
+"E": {
+"log": 388.5946522,
+"n": 340,
+"somma": 13171.47447
+},
+"F": {
+"log": 506.9984772,
+"n": 130,
+"somma": 40231.49075
+}
+},
+"cv": {
+"E": {
+"log": 417.4738763,
+"n": 344,
+"somma": 13388.53106
+},
+"F": {
+"log": 512.0531424,
+"n": 130,
+"somma": 40710.10523
+}
+},
+"desc": "PG REF610",
+"dg": true,
+"h2": false,
+"ienp": 100,
+"inp": 100,
+"mod": {
+"add": 0.03,
+"ei": 3,
+"et": 2,
+"etm": 25,
+"h": "REF610: I> a tempo indipendente o dipendente (0,30…#1dfee1e3",
+"m0": 1.01,
+"n": "ABB REF610",
+"sat": 20,
+"satC": {
+"I6_EI": "Infinity",
+"I6_I": "Infinity",
+"I6_VI": "Infinity",
+"RD": 40,
+"RI": "Infinity"
+},
+"satIn": 50,
+"satInE": 20,
+"tmin": 0
+},
+"modK": "ref610",
+"mult": true,
+"op": {
+"F": {
+"log": 503.5578881,
+"n": 130,
+"somma": 40227.01075
+}
+},
+"tcb": 0.07,
+"th": {
+"D1": {
+"Is": 2,
+"a": "60–250",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D1",
+"lab": "67N.S1",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 5
+},
+"D2": {
+"Is": 2,
+"a": "60–120",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D2",
+"lab": "67N.S2",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 2
+},
+"E1": {
+"Is": 2,
+"a": "",
+"base": 100,
+"c": "IEC_VI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E1",
+"lab": "I<sub>0</sub>&gt;",
+"on": true,
+"sf": "",
+"t": 0.2,
+"u": 0
+},
+"E2": {
+"Is": 56,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E2",
+"lab": "I<sub>0</sub>&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I1": {
+"Is": 80,
+"a": "",
+"base": 100,
+"c": "I6_EI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I1",
+"lab": "I&gt;",
+"on": true,
+"sf": "",
+"t": 5,
+"u": 0
+},
+"I2": {
+"Is": 250,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I2",
+"lab": "I&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.43,
+"u": 0
+},
+"I3": {
+"Is": 600,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I3",
+"lab": "I&gt;&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.05,
+"u": 0
+}
+},
+"tol": {
+"eE": 0.08,
+"eF": 0.04,
+"ei": 3,
+"et": 0.02,
+"eta": 1,
+"etm": 25,
+"eto": 5,
+"etp": 2,
+"tm": 0.025
+}
+}
+],
+"tolOn": true,
+"wth": null
+},
+"verifiche": [
+"PG REF610 · precisione del relè (CEI 0-16): oltre i limiti della norma valori inseriti: I>> a 430 ms: ±34 ms > 33 ms · I>>> a 50 ms: ±26 ms > 22 ms · I0>> a 100 ms: ±27 ms > 23 ms. Controllare la dichiarazione di conformità del relè alla CEI 0-16, che riporta gli errori provati. → verifica",
+"PG REF610 · limiti del distributore (fase): curva sotto il limite soglie e tempi di estinzione entro i valori comunicati dal distributoreCon le tolleranze (errori ±4 % sulle soglie (relè e TA), ±2 % ± 25 ms sui tempi) il bordo più lento della fascia esce dal limite: a 250 A l'estinzione può arrivare a 4,32 s, oltre i 500 ms del limite. La norma lo ammette: le tarature sono conformi se uguali o minori dei valori comunicati, e le prove del relè si valutano al netto delle tolleranze (CEI 0-16, C.2.4.1). Per restare sotto il limite anche nel caso peggiore: I>> ≤ 240 A con ritardo del relè ≤ 397 ms · I>>> ≤ 577 A con ritardo del relè ≤ 24,5 ms (apertura 70 ms). → ✓ ok",
+"PG REF610 · limiti del distributore (terra): a 2,00 A estinzione assente > 450 ms la protezione generale deve intervenire a correnti uguali o minori e in tempi uguali o minori di quelli comunicati → ✗ no",
+"PG REF610 · inserzione totale (cresta 267 A): margine minimo ×3,32 a 24,8 ms anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione → ✓ ok"
+]
+}
+},
+"rf02_REF610_due_protezioni_curve_RI_RD_IEEE_e_IEC": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modPMT": {
+"aspetto": {
+"grafici": [
+"pm_chartF linee 09b2f2ce scritte e32955d6",
+"pm_chartE linee 26c81bbc scritte e870e0b4",
+"pm_chart67 linee ead4b5fe scritte 948bdccf"
+],
+"legende": [
+"Arrivo REF610Partenza REF610Riserva REF610fasce di tolleranza (relè, TA)limite del distributoreinserzione totale (1 trasformatore, cresta 267 A)",
+"Arrivo REF610Partenza REF610Riserva REF610fasce di tolleranza (relè, TO)limite del distributore",
+"taratura richiesta dal distributore · 67N.S1: I0 2,00 A, U0 433,01 V primari, settore 60°–250°, estinzione entro 450 mstaratura richiesta dal distributore · 67N.S2: I0 2,00 A, U0 173,21 V primari, settore 60°–120°, estinzione entro 170 msguasto a terra interno all'impianto, neutro compensato: angolo atteso tra 90° e 240° secondo la compensazione, tipico 180° (campo indicativo, ampiezza non rappresentata)barra a destra: consenso di tensione U0 in volt primari, dalla soglia di ogni protezione in su; la linea verde è la tensione residua per guasto franco a terra (8660 V)U0 è in alto a 0°; l'angolo è il ritardo di I0 rispetto a U0 e cresce in senso orario. Raggio in scala logaritmica, ampere primari."
+]
+},
+"esportazioni": {
+"excel": "bb9bf495",
+"pdf": "4cc2b99a",
+"righe": 143
+},
+"excel_ricalcolato": {},
+"note": [
+"100 A · 1,13 s a 5 × soglia · fascia 96,0 A–104 A",
+"400 A · estinzione 370 ms · fascia 384 A–416 A",
+"1,00 kA · estinzione 120 ms · fascia 960 A–1,04 kA",
+"3,00 A · 3,04 s a 5 × soglia · fascia 2,76 A–3,24 A",
+"60,0 A · estinzione 220 ms · fascia 55,2 A–64,8 A",
+"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.",
+"30,0 A · 528 ms a 5 × soglia · fascia 28,8 A–31,2 A",
+"150 A · estinzione 170 ms · fascia 144 A–156 A",
+"2,00 A · 385 ms a 5 × soglia · fascia 1,84 A–2,16 A",
+"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.",
+"40,0 A · 663 ms a 5 × soglia · fascia 38,4 A–41,6 A",
+"1,50 A · 1,6 s a 5 × soglia · fascia 1,38 A–1,62 A",
+"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>."
+],
+"riquadri": [],
+"tabelle": [],
+"valori": {
+"IF": 40,
+"Ibt": 0,
+"IbtMin": 0,
+"Ik": 12500,
+"IkMin": 0,
+"cb": null,
+"checks": [
+{
+"extra": "valori inseriti: I&gt;&gt; a 300 ms: ±31 ms &gt; 2…#8797e489",
+"l": "Arrivo REF610 · precisione del relè (CEI 0-16): <b>oltre i limiti della norma</b>",
+"ok": false,
+"tip": "La CEI 0-16 (C.2.4.1 per la fase, C.2.4.2 per la t…#6e1bb6c7",
+"warn": true
+},
+{
+"extra": "la protezione generale deve intervenire a correnti…#4e94d0a4",
+"l": "Arrivo REF610 · limiti del distributore (fase): a …#c5c8fcc1",
+"ok": false,
+"tip": "Le regolazioni comunicate dal distributore sono il…#68e9079b"
+},
+{
+"extra": "la protezione generale deve intervenire a correnti…#4e94d0a4",
+"l": "Arrivo REF610 · limiti del distributore (terra): a…#f8222988",
+"ok": false,
+"tip": "Le regolazioni comunicate dal distributore sono il…#68e9079b"
+},
+{
+"extra": "anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione",
+"l": "Arrivo REF610 · inserzione totale (cresta 267 A): margine minimo <b>×5,01</b> a 270 ms",
+"ok": true,
+"tip": "Confronto, istante per istante, tra la corrente ch…#80190ffc"
+},
+{
+"extra": "l'inviluppo di inserzione incrocia la curva: risch…#5f36d567",
+"l": "Partenza REF610 · inserzione totale (cresta 267 A): margine minimo <b>×0,99</b> a 78,4 ms",
+"ok": false,
+"tip": "Confronto, istante per istante, tra la corrente ch…#80190ffc"
+},
+{
+"extra": "margine inferiore a 0,15 s: selettività cronometri…#4f85fb79",
+"l": "Selettività Arrivo REF610 → Partenza REF610 (fase): margine minimo <b>-0,17 s</b> a 960 A",
+"ok": false,
+"tip": "Per ogni corrente fino alla massima considerata: t…#3e13ced8",
+"warn": true
+},
+{
+"extra": "margine inferiore a 0,15 s: selettività cronometri…#4f85fb79",
+"l": "Selettività Arrivo REF610 → Partenza REF610 (terra…#5c1ec8d1",
+"ok": false,
+"tip": "Per ogni corrente fino alla massima considerata: t…#3e13ced8",
+"warn": true
+},
+{
+"extra": "anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione",
+"l": "Riserva REF610 · inserzione totale (cresta 267 A): margine minimo <b>×6,49</b> a 522 ms",
+"ok": true,
+"tip": "Confronto, istante per istante, tra la corrente ch…#80190ffc"
+},
+{
+"extra": "margine inferiore a 0,15 s: selettività cronometri…#c7879686",
+"l": "Selettività Partenza REF610 → Riserva REF610 (fase…#da9bb7cd",
+"ok": false,
+"tip": "Per ogni corrente fino alla massima considerata: t…#3e13ced8",
+"warn": true
+},
+{
+"extra": "margine inferiore a 0,15 s: selettività cronometri…#4f85fb79",
+"l": "Selettività Partenza REF610 → Riserva REF610 (terr…#523f154a",
+"ok": false,
+"tip": "Per ogni corrente fino alla massima considerata: t…#3e13ced8",
+"warn": true
+}
+],
+"d67": {
+"IC": 0,
+"Iint": 40,
+"dirs": [],
+"dso": [
+{
+"I": 2,
+"T": 0.45,
+"U": 433.01,
+"k": "D1",
+"lab": "67N.S1",
+"sec": [
+60,
+250
+]
+},
+{
+"I": 2,
+"T": 0.17,
+"U": 173.21,
+"k": "D2",
+"lab": "67N.S2",
+"sec": [
+60,
+120
+]
+}
+],
+"iso": false
+},
+"dso": {
+"E": {
+"log": 19.21019151,
+"n": 10,
+"somma": 10417.24
+},
+"F": {
+"log": 37.11614827,
+"n": 10,
+"somma": 27951.24
+}
+},
+"dsoAlt": null,
+"dsoNit": false,
+"fus": null,
+"inr": {
+"c": {
+"log": 111.8639228,
+"n": 102,
+"somma": 6546.582836
+},
+"n": 1,
+"peak": 266.7358244,
+"tEnd": 0.6153965048
+},
+"prot": [
+{
+"bmax": {
+"E": {
+"log": 722.4491594,
+"n": 378,
+"somma": 14850.07984
+},
+"F": {
+"log": 492.7065073,
+"n": 166,
+"somma": 46900.02808
+}
+},
+"bmin": {
+"E": {
+"log": 659.8459749,
+"n": 366,
+"somma": 14121.68392
+},
+"F": {
+"log": 467.7017404,
+"n": 162,
+"somma": 44750.64787
+}
+},
+"cv": {
+"E": {
+"log": 687.2207548,
+"n": 370,
+"somma": 14418.0327
+},
+"F": {
+"log": 474.1473051,
+"n": 162,
+"somma": 45413.0991
+}
+},
+"desc": "Arrivo REF610",
+"dg": true,
+"h2": false,
+"ienp": 100,
+"inp": 100,
+"mod": {
+"add": 0.03,
+"ei": 3,
+"et": 2,
+"etm": 25,
+"h": "REF610: I> a tempo indipendente o dipendente (0,30…#1dfee1e3",
+"m0": 1.01,
+"n": "ABB REF610",
+"sat": 20,
+"satC": {
+"I6_EI": "Infinity",
+"I6_I": "Infinity",
+"I6_VI": "Infinity",
+"RD": 40,
+"RI": "Infinity"
+},
+"satIn": 50,
+"satInE": 20,
+"tmin": 0
+},
+"modK": "ref610",
+"mult": true,
+"op": {
+"F": {
+"log": 460.770354,
+"n": 162,
+"somma": 44745.04787
+}
+},
+"tcb": 0.07,
+"th": {
+"D1": {
+"Is": 2,
+"a": "60–250",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D1",
+"lab": "67N.S1",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 5
+},
+"D2": {
+"Is": 2,
+"a": "60–120",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D2",
+"lab": "67N.S2",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 2
+},
+"E1": {
+"Is": 3,
+"a": "",
+"base": 100,
+"c": "RD",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E1",
+"lab": "I<sub>0</sub>&gt;",
+"on": true,
+"sf": "",
+"t": 0.6,
+"u": 0
+},
+"E2": {
+"Is": 60,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E2",
+"lab": "I<sub>0</sub>&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.15,
+"u": 0
+},
+"I1": {
+"Is": 100,
+"a": "",
+"base": 100,
+"c": "RI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I1",
+"lab": "I&gt;",
+"on": true,
+"sf": "",
+"t": 0.3,
+"u": 0
+},
+"I2": {
+"Is": 400,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I2",
+"lab": "I&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.3,
+"u": 0
+},
+"I3": {
+"Is": 1000,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I3",
+"lab": "I&gt;&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.05,
+"u": 0
+}
+},
+"tol": {
+"eE": 0.08,
+"eF": 0.04,
+"ei": 3,
+"et": 0.02,
+"eta": 1,
+"etm": 25,
+"eto": 5,
+"etp": 2,
+"tm": 0.025
+}
+},
+{
+"bmax": {
+"E": {
+"log": 725.7186356,
+"n": 568,
+"somma": 27967.63259
+},
+"F": {
+"log": 350.8517094,
+"n": 150,
+"somma": 32268.00379
+}
+},
+"bmin": {
+"E": {
+"log": 640.085292,
+"n": 568,
+"somma": 27386.65574
+},
+"F": {
+"log": 337.8586584,
+"n": 150,
+"somma": 31872.67207
+}
+},
+"cv": {
+"E": {
+"log": 685.2210323,
+"n": 568,
+"somma": 27683.73121
+},
+"F": {
+"log": 344.5249363,
+"n": 150,
+"somma": 32070.88033
+}
+},
+"desc": "Partenza REF610",
+"dg": false,
+"h2": false,
+"ienp": 100,
+"inp": 50,
+"mod": {
+"add": 0.03,
+"ei": 3,
+"et": 2,
+"etm": 25,
+"h": "REF610: I> a tempo indipendente o dipendente (0,30…#1dfee1e3",
+"m0": 1.01,
+"n": "ABB REF610",
+"sat": 20,
+"satC": "(già visto)",
+"satIn": 50,
+"satInE": 20,
+"tmin": 0
+},
+"modK": "ref610",
+"mult": true,
+"op": {
+"F": {
+"log": 330.7583624,
+"n": 150,
+"somma": 31867.49207
+}
+},
+"tcb": 0.07,
+"th": {
+"D1": {
+"Is": 2,
+"a": "60–250",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D1",
+"lab": "67N.S1",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 5
+},
+"D2": {
+"Is": 2,
+"a": "60–120",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D2",
+"lab": "67N.S2",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 2
+},
+"E1": {
+"Is": 2,
+"a": "",
+"base": 100,
+"c": "I6_VI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E1",
+"lab": "I<sub>0</sub>&gt;",
+"on": true,
+"sf": "",
+"t": 1.5,
+"u": 0
+},
+"E2": {
+"Is": 56,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E2",
+"lab": "I<sub>0</sub>&gt;&gt;",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I1": {
+"Is": 30,
+"a": "",
+"base": 50,
+"c": "IEC_NI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I1",
+"lab": "I&gt;",
+"on": true,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I2": {
+"Is": 150,
+"a": "",
+"base": 50,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I2",
+"lab": "I&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I3": {
+"Is": 300,
+"a": "",
+"base": 50,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I3",
+"lab": "I&gt;&gt;&gt;",
+"on": false,
+"sf": "",
+"t": 0.05,
+"u": 0
+}
+},
+"tol": {
+"eE": 0.08,
+"eF": 0.04,
+"ei": 3,
+"et": 0.02,
+"eta": 1,
+"etm": 25,
+"eto": 5,
+"etp": 2,
+"tm": 0.025
+}
+},
+{
+"bmax": {
+"E": {
+"log": 486.0683191,
+"n": 328,
+"somma": 13777.23074
+},
+"F": {
+"log": 1337.018663,
+"n": 460,
+"somma": 268421.8474
+}
+},
+"bmin": {
+"E": {
+"log": 431.6539563,
+"n": 316,
+"somma": 13332.18705
+},
+"F": {
+"log": 1293.523679,
+"n": 460,
+"somma": 261571.6665
+}
+},
+"cv": {
+"E": {
+"log": 461.6792945,
+"n": 324,
+"somma": 13580.77599
+},
+"F": {
+"log": 1316.00016,
+"n": 460,
+"somma": 265035.7691
+}
+},
+"desc": "Riserva REF610",
+"dg": false,
+"h2": false,
+"ienp": 100,
+"inp": 100,
+"mod": {
+"add": 0.03,
+"ei": 3,
+"et": 2,
+"etm": 25,
+"h": "REF610: I> a tempo indipendente o dipendente (0,30…#1dfee1e3",
+"m0": 1.01,
+"n": "ABB REF610",
+"sat": 20,
+"satC": "(già visto)",
+"satIn": 50,
+"satInE": 20,
+"tmin": 0
+},
+"modK": "ref610",
+"mult": false,
+"op": {
+"F": {
+"log": 1256.033501,
+"n": 460,
+"somma": 261555.6365
+}
+},
+"tcb": 0.07,
+"th": {
+"D1": {
+"Is": 0.02,
+"a": "60–250",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D1",
+"lab": "67N.S1",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 5
+},
+"D2": {
+"Is": 0.02,
+"a": "60–120",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D2",
+"lab": "67N.S2",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 2
+},
+"E1": {
+"Is": 1.5,
+"a": "",
+"base": 100,
+"c": "IEC_LTI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E1",
+"lab": "I<sub>0</sub>&gt;",
+"on": true,
+"sf": "",
+"t": 0.05,
+"u": 0
+},
+"E2": {
+"Is": 0.56,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E2",
+"lab": "I<sub>0</sub>&gt;&gt;",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I1": {
+"Is": 40,
+"a": "",
+"base": 100,
+"c": "I6_I",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I1",
+"lab": "I&gt;",
+"on": true,
+"sf": "",
+"t": 2,
+"u": 0
+},
+"I2": {
+"Is": 2.5,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I2",
+"lab": "I&gt;&gt;",
+"on": false,
+"sf": "",
+"t": 0.43,
+"u": 0
+},
+"I3": {
+"Is": 6,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I3",
+"lab": "I&gt;&gt;&gt;",
+"on": false,
+"sf": "",
+"t": 0.05,
+"u": 0
+}
+},
+"tol": {
+"eE": 0.08,
+"eF": 0.04,
+"ei": 3,
+"et": 0.02,
+"eta": 1,
+"etm": 25,
+"eto": 5,
+"etp": 2,
+"tm": 0.025
+}
+}
+],
+"tolOn": true,
+"wth": null
+},
+"verifiche": [
+"Arrivo REF610 · precisione del relè (CEI 0-16): oltre i limiti della norma valori inseriti: I>> a 300 ms: ±31 ms > 29 ms · I>>> a 50 ms: ±26 ms > 22 ms · I0>> a 150 ms: ±28 ms > 25 ms. Controllare la dichiarazione di conformità del relè alla CEI 0-16, che riporta gli errori provati. → verifica",
+"Arrivo REF610 · limiti del distributore (fase): a 250 A estinzione 1,33 s > 500 ms la protezione generale deve intervenire a correnti uguali o minori e in tempi uguali o minori di quelli comunicati → ✗ no",
+"Arrivo REF610 · limiti del distributore (terra): a 2,00 A estinzione assente > 450 ms la protezione generale deve intervenire a correnti uguali o minori e in tempi uguali o minori di quelli comunicati → ✗ no",
+"Arrivo REF610 · inserzione totale (cresta 267 A): margine minimo ×5,01 a 270 ms anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione → ✓ ok",
+"Partenza REF610 · inserzione totale (cresta 267 A): margine minimo ×0,99 a 78,4 ms l'inviluppo di inserzione incrocia la curva: rischio di scatto alla messa in tensione (ridurre i trasformatori inseriti insieme o usare il blocco di seconda armonica) → ✗ no",
+"Selettività Arrivo REF610 → Partenza REF610 (fase): margine minimo -0,17 s a 960 A margine inferiore a 0,15 s: selettività cronometrica non garantita a quella corrente (valutare la selettività logica) → verifica",
+"Selettività Arrivo REF610 → Partenza REF610 (terra): margine minimo -1,80 s a 2,79 A margine inferiore a 0,15 s: selettività cronometrica non garantita a quella corrente (valutare la selettività logica) → verifica",
+"Riserva REF610 · inserzione totale (cresta 267 A): margine minimo ×6,49 a 522 ms anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione → ✓ ok",
+"Selettività Partenza REF610 → Riserva REF610 (fase): margine minimo -86,50 s a 42,0 A margine inferiore a 0,15 s: selettività cronometrica non garantita a quella corrente (valutare la selettività logica) · la soglia più bassa a monte non supera quella a valle → verifica",
+"Selettività Partenza REF610 → Riserva REF610 (terra): margine minimo -7,34 s a 2,21 A margine inferiore a 0,15 s: selettività cronometrica non garantita a quella corrente (valutare la selettività logica) → verifica"
+]
+}
+},
+"rf03_REF610_regolazioni_fuori_campo_e_non_previste_dal_rele": {
+"apertura": {
+"mancanti": [],
+"nota": null,
+"saltati": []
+},
+"errori": [],
+"modPMT": {
+"aspetto": {
+"grafici": [
+"pm_chartF linee 518701e2 scritte 40cd825d",
+"pm_chartE linee 1e280fa5 scritte 7fb226cc",
+"pm_chart67 linee 04910d68 scritte 948bdccf"
+],
+"legende": [
+"REF610 da controllareREF615 a confrontofasce di tolleranza (relè, TA)limite del distributoreinserzione totale (1 trasformatore, cresta 267 A)",
+"REF610 da controllareREF615 a confrontofasce di tolleranza (relè, TO)limite del distributore",
+"REF610 da controllare · 67N.S1: I0 oltre 2,00 A, U0 oltre 5 V al relè (433,01 V primari), settore 60°–250°, estinzione 320 mstaratura richiesta dal distributore · 67N.S1: I0 2,00 A, U0 433,01 V primari, settore 60°–250°, estinzione entro 450 mstaratura richiesta dal distributore · 67N.S2: I0 2,00 A, U0 173,21 V primari, settore 60°–120°, estinzione entro 170 msguasto a terra interno all'impianto, neutro compensato: angolo atteso tra 90° e 240° secondo la compensazione, tipico 180° (campo indicativo, ampiezza non rappresentata)barra a destra: consenso di tensione U0 in volt primari, dalla soglia di ogni protezione in su; la linea verde è la tensione residua per guasto franco a terra (8660 V)U0 è in alto a 0°; l'angolo è il ritardo di I0 rispetto a U0 e cresce in senso orario. Raggio in scala logaritmica, ampere primari."
+]
+},
+"esportazioni": {
+"excel": "1b233209",
+"pdf": "b574a098",
+"righe": 130
+},
+"excel_ricalcolato": {},
+"note": [
+"300 A · 6,85 s a 5 × soglia · fascia 288 A–312 A",
+"250 A · 956 ms a 5 × soglia · fascia 240 A–260 A",
+"4,00 kA · estinzione 90 ms · fascia 3,84 kA–4,16 kA",
+"0,50 A · estinzione 450 ms · fascia 0,46 A–0,54 A",
+"2,00 A · estinzione 320 ms · fascia 1,84 A–2,16 A · U0 5 V, 60–250°",
+"Fuori dalle possibilità del relè ABB REF610 — I>: soglia 3 × In fuori dal campo 0,3…2,5 × In delle curve dipendenti · I>: moltiplicatore 2 fuori dal campo 0,05…1 · I>>: curva «IEC normalmente inversa (tipo A)» non prevista · I>>>: soglia 40 × In fuori dal campo 0,5…35 × In · I>>>: tempo 0,02 s fuori dal campo 0,04…30 s · I0>: soglia 0,005 × In fuori dal campo 0,01…1 × In · 67N.S1: il relè non ha questa soglia.",
+"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.",
+"3,00 A · 67,6 s a 5 × soglia · fascia 2,93 A–3,07 A",
+"300 A · 351 ms a 5 × soglia · fascia 293 A–308 A",
+"80,0 A · estinzione 80 ms · fascia 78,0 A–82,0 A",
+"2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
+"Fuori dalle possibilità del relè ABB REF615 — I>: soglia 0,03 × In fuori dal campo 0,05…5 × In · I>: moltiplicatore 20 fuori dal campo 0,05…15 · I>>>: soglia 0,8 × In fuori dal campo 1…40 × In · I>>>: tempo 0,01 s fuori dal campo 0,02…200 s.",
+"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+],
+"riquadri": [],
+"tabelle": [],
+"valori": {
+"IF": 40,
+"Ibt": 0,
+"IbtMin": 0,
+"Ik": 12500,
+"IkMin": 0,
+"cb": null,
+"checks": [
+{
+"extra": "valori inseriti: I&gt;&gt;&gt; a 20 ms: ±25 ms &gt…#7ff544b8",
+"l": "REF610 da controllare · precisione del relè (CEI 0-16): <b>oltre i limiti della norma</b>",
+"ok": false,
+"tip": "La CEI 0-16 (C.2.4.1 per la fase, C.2.4.2 per la t…#6e1bb6c7",
+"warn": true
+},
+{
+"extra": "la protezione generale deve intervenire a correnti…#4e94d0a4",
+"l": "REF610 da controllare · limiti del distributore (f…#473586c5",
+"ok": false,
+"tip": "Le regolazioni comunicate dal distributore sono il…#68e9079b"
+},
+{
+"extra": "la protezione generale deve intervenire a correnti…#4e94d0a4",
+"l": "REF610 da controllare · limiti del distributore (t…#32865c12",
+"ok": false,
+"tip": "Le regolazioni comunicate dal distributore sono il…#68e9079b"
+},
+{
+"extra": "anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione",
+"l": "REF610 da controllare · inserzione totale (cresta …#e10a75c4",
+"ok": true,
+"tip": "Confronto, istante per istante, tra la corrente ch…#80190ffc"
+},
+{
+"extra": "l'inviluppo di inserzione incrocia la curva: risch…#5f36d567",
+"l": "REF615 a confronto · inserzione totale (cresta 267…#7ad7515c",
+"ok": false,
+"tip": "Confronto, istante per istante, tra la corrente ch…#80190ffc"
+},
+{
+"extra": "margine inferiore a 0,10 s: selettività cronometri…#ce5bf3d8",
+"l": "Selettività REF610 da controllare → REF615 a confr…#32bc583a",
+"ok": false,
+"tip": "Per ogni corrente fino alla massima considerata: t…#3e13ced8",
+"warn": true
+},
+{
+"extra": "margine inferiore a 0,10 s: selettività cronometri…#c3b7fb1f",
+"l": "Selettività REF610 da controllare → REF615 a confr…#d9c8e86f",
+"ok": false,
+"tip": "Per ogni corrente fino alla massima considerata: t…#3e13ced8",
+"warn": true
+},
+{
+"extra": "richiesta: I<sub>0</sub> fino a 2,00 A, U<sub>0</s…#9fd00c54",
+"l": "REF610 da controllare · 67N.S1 · taratura richiesta dal distributore: <b>rispettata</b>",
+"ok": true,
+"tip": "Le regolazioni della direzionale di terra comunica…#6b055cd4"
+},
+{
+"extra": "campo indicativo: l'angolo dipende dal grado di co…#db2a1d51",
+"l": "REF610 da controllare · guasto a terra interno all…#33f79395",
+"ok": true,
+"tip": "Convenzione della CEI 0-16: l'angolo è il ritardo …#09e7e978",
+"warn": false
+}
+],
+"d67": {
+"IC": 0,
+"Iint": 40,
+"dirs": [
+{
+"i": 0,
+"k": "D1",
+"p": {
+"bmax": {
+"E": {
+"log": 11.66518851,
+"n": 10,
+"somma": 10307.0652
+},
+"F": {
+"log": 1430.192033,
+"n": 386,
+"somma": 298488.0207
+}
+},
+"bmin": {
+"E": {
+"log": 10.35742713,
+"n": 10,
+"somma": 10306.0148
+},
+"F": {
+"log": 1369.503681,
+"n": 378,
+"somma": 271267.4963
+}
+},
+"cv": {
+"E": {
+"log": 11.03823889,
+"n": 10,
+"somma": 10306.54
+},
+"F": {
+"log": 1399.863991,
+"n": 382,
+"somma": 284697.0115
+}
+},
+"desc": "REF610 da controllare",
+"dg": true,
+"h2": false,
+"ienp": 100,
+"inp": 100,
+"mod": {
+"add": 0.03,
+"ei": 3,
+"et": 2,
+"etm": 25,
+"h": "REF610: I> a tempo indipendente o dipendente (0,30…#1dfee1e3",
+"m0": 1.01,
+"n": "ABB REF610",
+"sat": 20,
+"satC": {
+"I6_EI": "Infinity",
+"I6_I": "Infinity",
+"I6_VI": "Infinity",
+"RD": 40,
+"RI": "Infinity"
+},
+"satIn": 50,
+"satInE": 20,
+"tmin": 0
+},
+"modK": "ref610",
+"mult": true,
+"op": {
+"F": {
+"log": 1352.68769,
+"n": 378,
+"somma": 271254.3363
+}
+},
+"tcb": 0.07,
+"th": {
+"D1": {
+"Is": 2,
+"a": "60–250",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D1",
+"lab": "67N.S1",
+"on": true,
+"sf": "",
+"t": 0.25,
+"u": 5
+},
+"D2": {
+"Is": 2,
+"a": "60–120",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D2",
+"lab": "67N.S2",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 2
+},
+"E1": {
+"Is": 0.5,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E1",
+"lab": "I<sub>0</sub>&gt;",
+"on": true,
+"sf": "",
+"t": 0.38,
+"u": 0
+},
+"E2": {
+"Is": 56,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E2",
+"lab": "I<sub>0</sub>&gt;&gt;",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I1": {
+"Is": 300,
+"a": "",
+"base": 100,
+"c": "IEC_VI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I1",
+"lab": "I&gt;",
+"on": true,
+"sf": "",
+"t": 2,
+"u": 0
+},
+"I2": {
+"Is": 250,
+"a": "",
+"base": 100,
+"c": "IEC_NI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I2",
+"lab": "I&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.2,
+"u": 0
+},
+"I3": {
+"Is": 4000,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I3",
+"lab": "I&gt;&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.02,
+"u": 0
+}
+},
+"tol": {
+"eE": 0.08,
+"eF": 0.04,
+"ei": 3,
+"et": 0.02,
+"eta": 1,
+"etm": 25,
+"eto": 5,
+"etp": 2,
+"tm": 0.025
+}
+},
+"sec": [
+60,
+250
+],
+"t": "(già visto)"
+}
+],
+"dso": [
+{
+"I": 2,
+"T": 0.45,
+"U": 433.01,
+"k": "D1",
+"lab": "67N.S1",
+"sec": [
+60,
+250
+]
+},
+{
+"I": 2,
+"T": 0.17,
+"U": 173.21,
+"k": "D2",
+"lab": "67N.S2",
+"sec": [
+60,
+120
+]
+}
+],
+"iso": false
+},
+"dso": {
+"E": {
+"log": 19.21019151,
+"n": 10,
+"somma": 10417.24
+},
+"F": {
+"log": 37.11614827,
+"n": 10,
+"somma": 27951.24
+}
+},
+"dsoAlt": null,
+"dsoNit": false,
+"fus": null,
+"inr": {
+"c": {
+"log": 111.8639228,
+"n": 102,
+"somma": 6546.582836
+},
+"n": 1,
+"peak": 266.7358244,
+"tEnd": 0.6153965048
+},
+"prot": [
+"(già visto)",
+{
+"bmax": {
+"E": {
+"log": 19.79811611,
+"n": 10,
+"somma": 10424.8696
+},
+"F": {
+"log": 800.8482188,
+"n": 224,
+"somma": 56928.0217
+}
+},
+"bmin": {
+"E": {
+"log": 18.56897453,
+"n": 10,
+"somma": 10409.6104
+},
+"F": {
+"log": 802.573247,
+"n": 226,
+"somma": 65980.39848
+}
+},
+"cv": {
+"E": {
+"log": 19.21019151,
+"n": 10,
+"somma": 10417.24
+},
+"F": {
+"log": 796.3873024,
+"n": 224,
+"somma": 56502.79528
+}
+},
+"desc": "REF615 a confronto",
+"dg": false,
+"h2": false,
+"ienp": 100,
+"inp": 100,
+"mod": {
+"ei": 1.5,
+"et": 1,
+"etm": 20,
+"h": "REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indip…#ba01ec9e",
+"m0": 1.01,
+"n": "ABB REF615",
+"sat": "Infinity",
+"satIn": 50,
+"tmin": 0.02
+},
+"modK": "ref615",
+"mult": true,
+"op": {
+"F": {
+"log": 798.2033059,
+"n": 226,
+"somma": 65972.55848
+}
+},
+"tcb": 0.07,
+"th": {
+"D1": {
+"Is": 2,
+"a": "60–250",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D1",
+"lab": "67N.S1",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 5
+},
+"D2": {
+"Is": 2,
+"a": "60–120",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": true,
+"dm": "",
+"fam": "E",
+"k": "D2",
+"lab": "67N.S2",
+"on": false,
+"sf": "",
+"t": 0.1,
+"u": 2
+},
+"E1": {
+"Is": 2,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E1",
+"lab": "I<sub>0</sub>&gt;",
+"on": true,
+"sf": "",
+"t": 0.38,
+"u": 0
+},
+"E2": {
+"Is": 56,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "E",
+"k": "E2",
+"lab": "I<sub>0</sub>&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.1,
+"u": 0
+},
+"I1": {
+"Is": 3,
+"a": "",
+"base": 100,
+"c": "IEC_VI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I1",
+"lab": "I&gt;",
+"on": true,
+"sf": "",
+"t": 20,
+"u": 0
+},
+"I2": {
+"Is": 300,
+"a": "",
+"base": 100,
+"c": "ANSI_NI",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I2",
+"lab": "I&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 1,
+"u": 0
+},
+"I3": {
+"Is": 80,
+"a": "",
+"base": 100,
+"c": "DT",
+"ca": 0,
+"dir": false,
+"dm": "",
+"fam": "F",
+"k": "I3",
+"lab": "I&gt;&gt;&gt;",
+"on": true,
+"sf": "",
+"t": 0.01,
+"u": 0
+}
+},
+"tol": {
+"eE": 0.065,
+"eF": 0.025,
+"ei": 1.5,
+"et": 0.01,
+"eta": 1,
+"etm": 20,
+"eto": 5,
+"etp": 1,
+"tm": 0.02
+}
+}
+],
+"tolOn": true,
+"wth": null
+},
+"verifiche": [
+"REF610 da controllare · precisione del relè (CEI 0-16): oltre i limiti della norma valori inseriti: I>>> a 20 ms: ±25 ms > 21 ms · I0> a 380 ms: ±33 ms > 31 ms · 67N.S1 a 250 ms: ±30 ms > 28 ms. Controllare la dichiarazione di conformità del relè alla CEI 0-16, che riporta gli errori provati. → verifica",
+"REF610 da controllare · limiti del distributore (fase): a 250 A estinzione assente > 500 ms la protezione generale deve intervenire a correnti uguali o minori e in tempi uguali o minori di quelli comunicati → ✗ no",
+"REF610 da controllare · limiti del distributore (terra): a 58,5 A estinzione 320 ms > 170 ms la protezione generale deve intervenire a correnti uguali o minori e in tempi uguali o minori di quelli comunicati → ✗ no",
+"REF610 da controllare · inserzione totale (cresta 267 A): margine minimo ×21,11 a 10,9 ms anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione → ✓ ok",
+"REF615 a confronto · inserzione totale (cresta 267 A): margine minimo ×0,43 a 10,9 ms l'inviluppo di inserzione incrocia la curva: rischio di scatto alla messa in tensione (ridurre i trasformatori inseriti insieme o usare il blocco di seconda armonica) → ✗ no",
+"Selettività REF610 da controllare → REF615 a confronto (fase): margine minimo -0,09 s a 3,84 kA margine inferiore a 0,10 s: selettività cronometrica non garantita a quella corrente (valutare la selettività logica) → verifica",
+"Selettività REF610 da controllare → REF615 a confronto (terra): margine minimo -0,25 s a 2,13 A margine inferiore a 0,10 s: selettività cronometrica non garantita a quella corrente (valutare la selettività logica) · la soglia più bassa a monte non supera quella a valle → verifica",
+"REF610 da controllare · 67N.S1 · taratura richiesta dal distributore: rispettata richiesta: I0 fino a 2,00 A, U0 fino a 433,01 V primari, settore 60°–250°, estinzione entro 450 ms → ✓ ok",
+"REF610 da controllare · guasto a terra interno all'impianto con neutro compensato (angolo atteso tra 90° e 240°, tipico 180°): campo coperto dalla 67N.S1 campo indicativo: l'angolo dipende dal grado di compensazione della bobina, l'ampiezza non è verificata → ✓ ok"
+]
 }
 },
 "rp01_sbarre_principali_e_derivate_con_ripartitori_dalla_banca_dati": {
@@ -101955,6 +103650,6 @@
 }
 }
 },
-"programma": "0.2.48",
+"programma": "0.2.49",
 "riferimento_scritto_il": "01/12/2026"
 }
