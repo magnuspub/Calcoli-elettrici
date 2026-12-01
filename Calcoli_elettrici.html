@@ -620,7 +620,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.50</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.51</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -1461,7 +1461,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.50 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.51 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1502,7 +1502,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.50";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.51";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -5452,13 +5452,18 @@ const PMT_MOD={gen:{n:"Generico",m0:1.03,sat:20,tmin:0,ei:5,et:3,etm:20,h:""},
   na016:{n:"Thytronic NA016",m0:1.1,sat:20,satIn:40,satInE:10,tmin:0.1,fixMin:0.1,ei:4,ein:1,et:5,etm:10,h:"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."}};
 /* possibilità di ogni relè («Generico» non ha limiti): th = soglie che il relè ha, con s = campo della soglia in multipli della corrente nominale [minimo, massimo],
    si = lo stesso con curva dipendente, t = campo del tempo indipendente (s), c = curve (assente = solo tempo indipendente) · k = campo del moltiplicatore delle curve
-   dipendenti, kc = lo stesso per le curve che fanno eccezione · dirF = soglie di fase direzionali (67) · h2 = blocco di seconda armonica · tmin = tempo minimo delle curve regolabile */
+   dipendenti, kc = lo stesso per le curve che fanno eccezione · dirF = soglie di fase direzionali (67) · h2 = blocco di seconda armonica · tmin = tempo minimo delle curve regolabile
+   ps = passo di regolazione della soglia, in multipli della corrente nominale: coppie [sotto questo valore, passo]; può stare anche nella singola soglia · pt = lo stesso per tempo e moltiplicatore.
+   Dove il passo manca (relè generico, REF610: il manuale non lo riporta) restano i passi del programma */
 const PMT_C15=["DT","IEC_NI","IEC_VI","IEC_EI","IEC_LTI","IEC_STI","ANSI_EI","ANSI_VI","ANSI_NI","ANSI_MI","LT_EI","LT_VI","LT_I","RI","RD"], PMT_C10=["DT","IEC_EI","IEC_VI","IEC_NI","IEC_LTI","RI","I6_EI","I6_VI","I6_I","RD"];
+const PMT_P5=[[5,0.005],[1e9,0.01]];   // serie 615, soglie di terra: 0,005 × In sulle funzioni fino a 5 × In, 0,01 su quelle oltre
 const PMT_CAP={
   ref610:{th:{I1:{s:[0.3,5],si:[0.3,2.5],t:[0.05,300],c:PMT_C10},I2:{s:[0.5,35],t:[0.04,300]},I3:{s:[0.5,35],t:[0.04,30]},E1:{s:[0.01,1],t:[0.05,300],c:PMT_C10},E2:{s:[0.05,8],t:[0.05,300]}},k:[0.05,1],kc:{I6_EI:[1,15],I6_VI:[1,15],I6_I:[1,15]}},
   ref615:{th:{I1:{s:[0.05,5],t:[0.04,200],c:PMT_C15},I2:{s:[0.1,40],t:[0.04,200],c:["DT","IEC_NI","IEC_VI","IEC_EI","ANSI_EI","ANSI_NI"]},I3:{s:[1,40],t:[0.02,200]},
-      E1:{s:[0.01,40],t:[0.04,200],c:PMT_C15},E2:{s:[0.01,40],t:[0.02,200],c:PMT_C15},D1:{s:[0.01,40],t:[0.04,200],c:PMT_C15},D2:{s:[0.01,40],t:[0.04,200],c:PMT_C15}},k:[0.05,15],dirF:1,h2:1,tmin:1},
-  na016:{th:{I1:{s:[0.1,2.5],c:["IEC_NI","IEC_VI","IEC_EI"]},I2:{s:[0.1,20],t:[0.03,10]},I3:{s:[0.1,20],t:[0.03,10]},E1:{s:[0.005,5],t:[0.03,180]},E2:{s:[0.005,5],t:[0.03,10]}},k:[0.02,60]}};
+      E1:{s:[0.01,40],t:[0.04,200],c:PMT_C15,ps:PMT_P5},E2:{s:[0.01,40],t:[0.02,200],c:PMT_C15,ps:PMT_P5},D1:{s:[0.01,40],t:[0.04,200],c:PMT_C15,ps:PMT_P5},D2:{s:[0.01,40],t:[0.04,200],c:PMT_C15,ps:PMT_P5}},k:[0.05,15],dirF:1,h2:1,tmin:1,ps:[[1e9,0.01]],pt:[[1e9,0.01]]},
+  na016:{th:{I1:{s:[0.1,2.5],c:["IEC_NI","IEC_VI","IEC_EI"]},I2:{s:[0.1,20],t:[0.03,10]},I3:{s:[0.1,20],t:[0.03,10]},E1:{s:[0.005,5],t:[0.03,180]},E2:{s:[0.005,5],t:[0.03,10]}},k:[0.02,60],ps:[[1,0.001],[10,0.01],[1e9,0.1]],pt:[[10,0.01],[100,0.1],[1e9,1]]}};
+const pmtStp=(L,v)=>{ for(const q of L) if(v<q[0]-1e-9) return q[1]; return L[L.length-1][1]; };   // passo del relè al valore v
+const pmtDec=x=>{ const t=String(+(+x).toPrecision(6)), i=t.indexOf("."); return i<0?0:t.length-i-1; };   // decimali di un passo
 const PMT_RG=new WeakMap();   // campi di regolazione della protezione nell'unità dei suoi campi, per le maniglie dei grafici
 const PMT_TH=[["I1","I&gt;","F"],["I2","I&gt;&gt;","F"],["I3","I&gt;&gt;&gt;","F"],["E1","I<sub>0</sub>&gt;","E"],["E2","I<sub>0</sub>&gt;&gt;","E"],["D1","67N.S1","E"],["D2","67N.S2","E"]];
 const PMT_PAL={bg:'var(--surface-1)',grid:'var(--border)',ink:'var(--text-primary)',muted:'var(--text-muted)',p:['var(--s1)','var(--s3)','var(--s4)','var(--s2)'],dso:'var(--crit)',inr:'var(--warn)',ik:'var(--crit)',imin:'var(--kmin)',ibt:'var(--good)',ie:'var(--text-secondary)',fz:'var(--text-muted)',cb:['var(--s4)','var(--s2)'],wth:'var(--trf)'};
@@ -5471,7 +5476,7 @@ function pmtRow(def={}){
   const TOL0=PMT_MOD[def.mod||"gen"]||PMT_MOD.gen, T=def.th||{}, cur=Object.keys(PMT_CUR).map(k=>`<option value="${k}">${PMT_CUR[k].n}</option>`).join("");
   let h=`<div class="pmt-head">
       <label class="f">Nome<input type="text" data-k="desc" value="${escH(def.desc||("Protezione "+id))}"></label>
-      <label class="f">Relè<span class="tip" tabindex="0" data-tip="Modello del relè. Scelto il relè, la scheda mostra solo quello che ha: le sue soglie, le curve di ogni soglia, le soglie direzionali, il blocco di seconda armonica e il tempo minimo delle curve. I campi prendono i limiti di regolazione del relè e un valore fuori campo viene segnalato sotto le soglie. Cambiando relè, le soglie che il nuovo non ha vengono spente e le curve non previste passano a tempo indipendente: la scheda dice che cosa è cambiato. «Generico» non ha limiti.">i</span><select data-k="mod">${Object.keys(PMT_MOD).map(k=>`<option value="${k}">${PMT_MOD[k].n}</option>`).join("")}</select></label>
+      <label class="f">Relè<span class="tip" tabindex="0" data-tip="Modello del relè. Scelto il relè, la scheda mostra solo quello che ha: le sue soglie, le curve di ogni soglia, le soglie direzionali, il blocco di seconda armonica e il tempo minimo delle curve. I campi prendono i limiti di regolazione del relè e un valore fuori campo viene segnalato sotto le soglie. Per NA016 e REF615 anche frecce e maniglie dei grafici seguono il passo del relè (NA016: 0,001 × In sotto 1 × In, 0,01 fino a 10, 0,1 oltre; REF615: 0,01 × In in fase, 0,005 a terra); per gli altri restano i passi del programma. Cambiando relè, le soglie che il nuovo non ha vengono spente e le curve non previste passano a tempo indipendente: la scheda dice che cosa è cambiato. «Generico» non ha limiti.">i</span><select data-k="mod">${Object.keys(PMT_MOD).map(k=>`<option value="${k}">${PMT_MOD[k].n}</option>`).join("")}</select></label>
       <label class="f">TA · primario (A)<input type="number" data-k="inp" value="${def.inp!=null?def.inp:100}" step="any"></label>
       <label class="f">TO · primario (A)<input type="number" data-k="ienp" value="${def.ienp!=null?def.ienp:100}" step="any"></label>
       <label class="f">Regolazioni in<select data-k="unit"><option value="mult">multipli di I<sub>n</sub> (TA, TO)</option><option value="amp">ampere primari</option></select></label>
@@ -5846,7 +5851,6 @@ function pmtRead(d){
   const mk=g("mod").value, cap=PMT_CAP[mk]||null;
   if(d.dataset.ms!==mk||d.querySelector("option[data-x]:not(:checked)")) pmtModSync(d,false);   // relè cambiato da un file o da un'importazione, oppure curva non prevista appena sostituita
   const m0=PMT_MOD[mk]||PMT_MOD.gen, tmn=Math.max(n("tmin")/1000,0), mod=Object.assign({},m0,{tmin:cap&&!cap.tmin?(m0.fixMin||m0.tmin||0):(m0.fixMin?Math.max(tmn,m0.fixMin):tmn)}), mult=g("unit").value==="mult", inp=n("inp"), ienp=n("ienp"), tcb=n("tcb")/1000, th={};
-  PMT_TH.forEach(([k,l,f])=>{ const e=g("v_"+k), st=mult?"0.01":(f==="F"?"1":"0.1"); if(e.step!==st) e.step=st; });
   const na=!!cap&&!cap.dirF;
   PMT_TH.forEach(([k,lab,fam])=>{ const v=n("v_"+k), dm=fam==="F"&&!na?g("dm_"+k).value:""; if(fam==="F") g("dm_"+k).closest(".pmt-xf").classList.toggle("on",!!dm);
     th[k]={k,lab:dm?`${lab} 67${dm==="rev"?"←":"→"}`:lab,fam,base:fam==="F"?inp:ienp,on:g("on_"+k).checked,c:g("c_"+k).value,t:n("t_"+k),Is:mult?v*(fam==="F"?inp:ienp):v,dir:k[0]==="D",u:k[0]==="D"?n("u_"+k):0,a:k[0]==="D"?g("a_"+k).value:"",
@@ -5856,10 +5860,13 @@ function pmtRead(d){
   const lim=[], rg={}, f6=x=>+x.toPrecision(6);
   PMT_TH.forEach(([k,lab,fam])=>{ const t=th[k], st=cap?cap.th[k]:null, eV=g("v_"+k), eT=g("t_"+k), dt=t.c==="DT", b=mult?1:t.base, uV=mult?"× I<sub>n</sub>":"A";
     eV.closest(".pmt-row").classList.toggle("nx",!!cap&&!st&&!t.on);
-    const rs=st?(dt?st.s:(st.si||st.s)).map(x=>f6(x*b)):null, rt=st?(dt?st.t:((cap.kc&&cap.kc[t.c])||cap.k))||null:null; rg[k]={s:rs,t:rt};
-    const set=(el,r,un)=>{ if(r){ el.min=r[0]; el.max=r[1]; el.title=`campo del relè: ${fusNum(r[0])}…${fusNum(r[1])}${un?" "+un:""}`; } else { el.min="0"; el.removeAttribute("max"); el.removeAttribute("title"); }
+    const rs=st?(dt?st.s:(st.si||st.s)).map(x=>f6(x*b)):null, rt=st?(dt?st.t:((cap.kc&&cap.kc[t.c])||cap.k))||null:null;
+    // passo del relè al valore scritto, nell'unità del campo; dove il relè non lo dichiara restano i passi del programma
+    const pf=e=>parseFloat(String(e.value).replace(",","."))||0, psL=st&&b>0?(st.ps||cap.ps):null, pS=psL?f6(pmtStp(psL,pf(eV)/b)*b):null, pT=st&&cap.pt?pmtStp(cap.pt,pf(eT)):null; rg[k]={s:rs,t:rt,ps:pS,pt:pT};
+    const set=(el,r,un,stp,stp0)=>{ const sv=String(stp!=null?stp:stp0); if(el.step!==sv) el.step=sv;
+      if(r){ el.min=stp!=null?f6(Math.ceil(r[0]/stp-1e-6)*stp):r[0]; el.max=r[1]; el.title=`campo del relè: ${fusNum(r[0])}…${fusNum(r[1])}${un?" "+un:""}${stp!=null?" · passo "+fusNum(stp):""}`; } else { el.min="0"; el.removeAttribute("max"); el.removeAttribute("title"); }
       const v=parseFloat(String(el.value).replace(",","."))||0, out=!!r&&t.on&&(v<r[0]*(1-1e-9)||v>r[1]*(1+1e-9)); el.classList.toggle("oor",out); return out?v:null; };
-    const oV=set(eV,rs,mult?"× In":"A"), oT=set(eT,rt,dt?"s":""), okC=!cap||!st||(st.c||["DT"]).includes(t.c); g("c_"+k).classList.toggle("oor",t.on&&!okC);
+    const oV=set(eV,rs,mult?"× In":"A",pS,mult?0.01:(fam==="F"?1:0.1)), oT=set(eT,rt,dt?"s":"",pT,0.01), okC=!cap||!st||(st.c||["DT"]).includes(t.c); g("c_"+k).classList.toggle("oor",t.on&&!okC);
     if(!t.on||!cap) return;
     if(!st){ lim.push(`${lab}: il relè non ha questa soglia`); return; }
     if(!okC) lim.push(`${lab}: curva «${PMT_CUR[t.c].n}» non prevista`);
@@ -5926,13 +5933,13 @@ function pmtChart(st,fam,pal,uid,W){
       L.forEach((o,j)=>{ const th=o.th, k=th.k, R=RG[k]||{}, eV=p.el.querySelector(`[data-k="v_${k}"]`), eT=p.el.querySelector(`[data-k="t_${k}"]`), v=parseFloat(String(eV.value).replace(",","."))||0, dt=th.c==="DT";
         const own=I=>pmtT(th,I,p.mod)+p.tcb, y0=own(o.s*1.000001); if(!isFinite(y0)||!(v>0)) return;
         const prev=j>0?pmtT(L[j-1].th,o.s,p.mod)+p.tcb:Infinity, yx=isFinite(prev)?(prev>y0?Math.sqrt(prev*y0):y0):y0*2.2;   // a metà del tratto verticale; se il tratto è sparito (stesso tempo della soglia precedente) resta sul punto di giunzione
-        const stp=p.mult?(fam==="F"?0.05:0.01):(fam==="F"?(v>=100?5:1):(v>=10?0.5:0.1)), dec=stp<0.1?2:(stp<1?1:0);
+        const stp=R.ps||(p.mult?(fam==="F"?0.05:0.01):(fam==="F"?(v>=100?5:1):(v>=10?0.5:0.1))), dec=R.ps?pmtDec(stp):(stp<0.1?2:(stp<1?1:0));   // passo del relè, se lo dichiara
         { HD_EL["pm"+i+"v"+k]=()=>eV; hd.push({key:"pm"+i+"v"+k,ax:"x",x:o.s,y:yx,k:o.s/v,step:stp,min:stp,dec,un:p.mult?"× In":"A",col,lab:th.lab+nm,
           lo:Math.max(j>0?L[j-1].s/(o.s/v)+stp:0,R.s?R.s[0]:0), hi:Math.min(L[j+1]?L[j+1].s/(o.s/v)-stp:Infinity,R.s?R.s[1]:Infinity)}); }   // tra la soglia precedente e la successiva
         const nx=L[j+1], xe=nx?nx.s:Math.max(Ie,o.s*3);   // anche se il tratto è cortissimo la maniglia resta: il grafico la scosta dalle vicine
         const xm=Math.sqrt(o.s*xe)*(dt||nx?1:0.8), ym=own(xm);
         if(!isFinite(ym)||PMT_CUR[th.c]&&PMT_CUR[th.c].rd||(!dt&&!(th.t>0))) return;
-        HD_EL["pm"+i+"t"+k]=()=>eT; hd.push({key:"pm"+i+"t"+k,ax:"y",x:xm,y:ym,k:dt?1:(ym-p.tcb)/th.t,off:p.tcb,step:0.01,min:dt?0:0.01,dec:2,un:dt?"s":"",col,lab:(dt?"t ":"moltiplicatore ")+th.lab+nm,
+        HD_EL["pm"+i+"t"+k]=()=>eT; hd.push({key:"pm"+i+"t"+k,ax:"y",x:xm,y:ym,k:dt?1:(ym-p.tcb)/th.t,off:p.tcb,step:R.pt||0.01,min:dt?0:(R.pt||0.01),dec:R.pt?Math.max(pmtDec(R.pt),0):2,un:dt?"s":"",col,lab:(dt?"t ":"moltiplicatore ")+th.lab+nm,
           // tempo indipendente: non sotto il tempo della soglia successiva né sotto il minimo del relè, non sopra il tempo della soglia precedente in quel punto
           lo:Math.max(dt?Math.max(L[j+1]?pmtT(L[j+1].th,L[j+1].s*1.000001,p.mod):0,p.mod.tmin||0,0.01):0,R.t?R.t[0]:0), hi:Math.min(dt&&isFinite(prev)?prev-p.tcb:Infinity,R.t?R.t[1]:Infinity)}); }); } });
   if(st.dso[fam]) add(st.dso[fam],pal.dso,"8 4",1.8);

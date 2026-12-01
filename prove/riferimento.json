@@ -4777,7 +4777,7 @@
 "INRUSH": "87193c1d",
 "LP_EX": "754b9e96",
 "MAT": "28a3594b",
-"PMT_CAP": "5e1d3d87",
+"PMT_CAP": "9350c8df",
 "PMT_CUR": "dd7893dc",
 "PMT_MOD": "29f55d81",
 "RP_DB": "afaf85b4",
@@ -105638,6 +105638,6 @@
 }
 }
 },
-"programma": "0.2.50",
+"programma": "0.2.51",
 "riferimento_scritto_il": "01/12/2026"
 }
