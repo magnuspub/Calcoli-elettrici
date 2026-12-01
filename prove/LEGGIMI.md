@@ -4,7 +4,7 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 158 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+- `casi/` — 161 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
   45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
@@ -50,6 +50,9 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   i casi `rf…` provano il relè ABB REF610 con le sue curve IEEE, RI e RD, i 30 ms sommati alle curve dipendenti e, nel caso `rf03`, un file con
   regolazioni fuori campo o che il relè non ha (curva non prevista, soglia 67N, direzione, seconda armonica, tempo minimo): i valori non vengono
   toccati e sono segnalati sotto le soglie. Per lo stesso motivo i casi `pm04` e `pm10`, scritti prima, ora riportano la nota sulla curva non prevista.
+  Dalla 0.2.50 l'NA016 segue il manuale anche nel limite di misura (40 In) e nella quota fissa dell'errore sulle soglie (1 % di In): i casi `na…`
+  provano la curva che si ferma a 40 In, la fascia e la verifica di precisione con la quota fissa, e la quota azzerata o messa su un relè generico.
+  I casi `pm02`, `pm10`, `pm14` e `pm15`, scritti prima e senza quel campo, prendono la quota fissa del relè: la loro fascia è più larga di prima.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
