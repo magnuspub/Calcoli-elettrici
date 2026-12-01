@@ -276,6 +276,26 @@ async def main():
         ccm(s)['trasformatori'] = [tr(desc='T1', S=250, uk=4, pcu=3.25), tr(desc='T2', S=250, uk=4, pcu=3.25)]
         campi(s, 'modCC', onKT=True, ipMethod='B')
 
+    # Rami in parallelo uguali o diversi (dalla 0.2.48, IEC 60909-0:2026, 8.1 e 8.2): con rami uguali il guasto è alimentato da una sola parte e il picco
+    # usa κ dalla formula, senza 1,15 e senza metodo; con rami diversi vale il metodo scelto. Nei punti di ramo Ith usa il fattore m del punto.
+    @caso('ru01_due_rami_uguali_con_cavi_metodo_B_guasto_breve', ['modCC'])
+    def _(s):
+        T = dict(S=250, uk=4, pcu=3.25, hvcab=True, hvS=50, hvL=300, hascab=True, cS=150, cL=15, cSn=150)
+        ccm(s)['trasformatori'] = [tr(desc='T1', **T), tr(desc='T2', **T)]
+        campi(s, 'modCC', onKT=True, ipMethod='B', ccTk=0.1)
+
+    @caso('ru02_due_rami_diversi_solo_per_il_cavo_metodo_B_con_1_15', ['modCC'])
+    def _(s):
+        T = dict(S=250, uk=4, pcu=3.25, hvcab=True, hvS=50, hvL=300, hascab=True, cS=150, cSn=150)
+        ccm(s)['trasformatori'] = [tr(desc='T1', cL=15, **T), tr(desc='T2', cL=25, **T)]
+        campi(s, 'modCC', onKT=True, ipMethod='B', ccTk=0.1)
+
+    @caso('ru03_due_rami_uguali_con_cavi_metodo_C', ['modCC'])
+    def _(s):
+        T = dict(S=250, uk=4, pcu=3.25, hvcab=True, hvS=50, hvL=300, hascab=True, cS=150, cL=15, cSn=150)
+        ccm(s)['trasformatori'] = [tr(desc='T1', **T), tr(desc='T2', **T)]
+        campi(s, 'modCC', onKT=True, ipMethod='C', ccTk=0.5)
+
     # Cavi di ramo con il conduttore di ritorno a sezione piena e ridotta, più motori nel fase-terra
     @caso('cc40_cavo_di_ramo_con_ritorno_e_motori_nel_fase_terra', ['modCC'])
     def _(s):
