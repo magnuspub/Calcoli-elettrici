@@ -975,6 +975,23 @@ async def main():
                                     mod='ref610', tmin=50, ei=3, et=2, etm=25, h2=True),
                                prot(desc='REF615 a confronto', dg=False, on_I1=True, v_I1=0.03, c_I1='IEC_VI', t_I1=20, on_I2=True, v_I2=3, c_I2='ANSI_NI', t_I2=1, on_I3=True, v_I3=0.8, t_I3=0.01)]
 
+    # ---- NA016 secondo il manuale: misura fino a 40 In con i TA tradizionali e quota fissa dell'errore sulle soglie (1 % di In)
+    @caso('na01_NA016_soglia_oltre_2_In_curva_ferma_a_40_In', ['modPMT'])
+    def _(s):
+        pm(s)['protezioni'] = [prot(**dict(NA016, desc='NA016 I> a 2,5 In', dg=False, ein=1, on_I1=True, v_I1=2.5, c_I1='IEC_EI', t_I1=1, on_I2=False, on_I3=False)),
+                               prot(**dict(NA016, desc='NA016 I> a 2,2 In', dg=False, ein=1, inp=100, on_I1=True, v_I1=2.2, c_I1='IEC_VI', t_I1=0.3, on_I2=False, on_I3=False)),
+                               prot(**dict(NA016, desc='NA016 I> a 2 In', dg=False, ein=1, inp=50, on_I1=True, v_I1=2, c_I1='IEC_NI', t_I1=0.1, on_I2=False, on_I3=False))]
+
+    @caso('na02_NA016_generale_con_quota_fissa_dell_errore_e_limiti_del_distributore', ['modPMT'])
+    def _(s):
+        pm(s)['protezioni'] = [prot(**dict(NA016, ein=1)), prot(**dict(NA016, desc='Partenza NA016', dg=False, ein=1, inp=100, v_I2=0.5, t_I2=0.1, v_I3=3, t_I3=0.05))]
+        campi(s, 'modPMT', **DSO_I1)
+
+    @caso('na03_NA016_quota_fissa_azzerata_e_rele_generico_con_quota_fissa', ['modPMT'])
+    def _(s):
+        pm(s)['protezioni'] = [prot(**dict(NA016, ein=0)), prot(desc='Generico con quota fissa', mod='gen', tmin=0, ei=5, et=3, etm=20, dg=False, ein=2, on_I1=True, v_I1=0.4, c_I1='IEC_VI', t_I1=0.2)]
+        campi(s, 'modPMT', **DSO_I1)
+
     @caso('qd03_quadri_sul_parallelo_generale_da_scegliere_e_arrivo_diretto', ['modVK'])
     def _(s):
         M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=630), tr(S=630, desc='Trasf. 2')]

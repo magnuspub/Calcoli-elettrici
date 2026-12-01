@@ -245,7 +245,7 @@ body.lvsrc #cabFixed .cable-row[data-kd="rete"] .cab-le{display:block}
 @media (max-width:860px){.pmt-imp tr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;padding:6px 0;border-top:1px solid var(--grid)}.pmt-imp td{border:0;padding:0}.pmt-imp td:nth-child(n+3){grid-column:2}}
 .pmt-xf{display:contents}.pmt-prot.no67 .pmt-xf{display:none}.pmt-row.nx{display:none!important}.pmt-th .oor{border-color:var(--warn)}.pmt-head .del{grid-column-end:-1}.pmt-xf:not(.on) .pmt-ang{display:none}
 .pmt-dirF{display:grid;grid-template-columns:1.6fr 0.8fr 0.8fr;gap:6px;margin-top:4px}.pmt-xf:not(.on) .pmt-dirF{grid-template-columns:1fr}
-.pmt-tol{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;margin-top:10px}
+.pmt-tol{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin-top:10px}
 .pmt-th input[type=number],.pmt-th select,.pmt-th input[type=text]{width:100%}
 .pmt-th .o{color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .pmt-prot .del{background:none;border:1px solid var(--border);border-radius:7px;color:var(--crit);cursor:pointer;padding:7px 10px;font-size:14px;height:36px}
@@ -620,7 +620,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.49</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.50</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -1461,7 +1461,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.49 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.50 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1502,7 +1502,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.49";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.50";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -5445,10 +5445,11 @@ const PMT_CUR={DT:{n:"Tempo indipendente"},
 //          satIn = come sat, ma in multipli della corrente nominale del relè (TA o TO) · tmin = tempo minimo predefinito delle curve dipendenti (s),
 //          regolabile in ogni protezione · fixMin = tempo minimo fisso del relè, sotto il quale la regolazione non scende
 //          satC = come sat, per le curve che fanno eccezione · satInE = come satIn, per l'ingresso di terra · add = tempo da sommare a quello calcolato dalle curve dipendenti (s)
+//          ein = quota fissa dell'errore sulle soglie, in % della corrente nominale (si somma all'errore in % della soglia)
 const PMT_MOD={gen:{n:"Generico",m0:1.03,sat:20,tmin:0,ei:5,et:3,etm:20,h:""},
   ref610:{n:"ABB REF610",m0:1.01,sat:20,satC:{RD:40,RI:Infinity,I6_EI:Infinity,I6_VI:Infinity,I6_I:Infinity},satIn:50,satInE:20,add:0.03,tmin:0,ei:3,et:2,etm:25,h:"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>."},
   ref615:{n:"ABB REF615",m0:1.01,sat:Infinity,satIn:50,tmin:0.02,ei:1.5,et:1,etm:20,h:"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."},
-  na016:{n:"Thytronic NA016",m0:1.1,sat:20,tmin:0.1,fixMin:0.1,ei:4,et:5,etm:10,h:"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn). Non ha soglie direzionali. Precisione dal manuale: soglie ±4 % ±1 % In, tempi 5 % o ±10 ms."}};
+  na016:{n:"Thytronic NA016",m0:1.1,sat:20,satIn:40,satInE:10,tmin:0.1,fixMin:0.1,ei:4,ein:1,et:5,etm:10,h:"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."}};
 /* possibilità di ogni relè («Generico» non ha limiti): th = soglie che il relè ha, con s = campo della soglia in multipli della corrente nominale [minimo, massimo],
    si = lo stesso con curva dipendente, t = campo del tempo indipendente (s), c = curve (assente = solo tempo indipendente) · k = campo del moltiplicatore delle curve
    dipendenti, kc = lo stesso per le curve che fanno eccezione · dirF = soglie di fase direzionali (67) · h2 = blocco di seconda armonica · tmin = tempo minimo delle curve regolabile */
@@ -5484,7 +5485,8 @@ function pmtRow(def={}){
     <p class="mini" data-o="imp" style="margin:6px 0 0" hidden></p>
     <button type="button" class="pmt-tolh" data-a="tol" aria-expanded="false">Errori del relè, del TA e del TO</button>
     <div class="pmt-tol">
-      <label class="f">Errore del relè sulle soglie (± %)<span class="tip" tabindex="0" data-tip="Errori usati per la fascia di tolleranza. Soglie: errore del relè più errore del TA (fase) o del TO (terra), sommati. Tempi: percentuale del tempo più una quota fissa. Valori proposti. Relè generico: limiti della CEI 0-16 per la protezione generale (5 %, 3 % ± 20 ms). REF615: 1,5 % e 1 % ± 20 ms (5 % sulle curve a tempo dipendente). REF610: 3 % e 2 % ± 25 ms. NA016: 4 % (più 1 % di In secondo il manuale) e 5 % ± 10 ms. Cambiando relè vengono riproposti i suoi valori.">i</span><input type="number" data-k="ei" value="${def.ei!=null?def.ei:TOL0.ei}" step="0.01" min="0"></label>
+      <label class="f">Errore del relè sulle soglie (± %)<span class="tip" tabindex="0" data-tip="Errori usati per la fascia di tolleranza. Soglie: errore del relè più errore del TA (fase) o del TO (terra), sommati. Tempi: percentuale del tempo più una quota fissa. Valori proposti. Relè generico: limiti della CEI 0-16 per la protezione generale (5 %, 3 % ± 20 ms). REF615: 1,5 % e 1 % ± 20 ms (5 % sulle curve a tempo dipendente). REF610: 3 % e 2 % ± 25 ms. NA016: 4 % più 1 % di In, e 5 % ± 10 ms. Cambiando relè vengono riproposti i suoi valori.">i</span><input type="number" data-k="ei" value="${def.ei!=null?def.ei:TOL0.ei}" step="0.01" min="0"></label>
+      <label class="f">Quota fissa sulle soglie (± % di I<sub>n</sub>)<span class="tip" tabindex="0" data-tip="Parte dell'errore del relè sulle soglie che non dipende dalla taratura: una percentuale della corrente nominale (primario del TA per la fase, del TO per la terra), che si somma all'errore in percentuale della soglia. Pesa sulle soglie basse: con 1 % di In, una soglia a 0,5 In ha 2 % in più, una soglia di terra a 0,02 In ha 50 % in più. NA016: 1 %, dal manuale. Gli altri relè: 0.">i</span><input type="number" data-k="ein" value="${def.ein!=null?def.ein:0}" step="0.01" min="0"></label>
       <label class="f">Errore del TA (± %)<span class="tip" tabindex="0" data-tip="TA di protezione classe 5P: errore di rapporto ±1 % alla corrente nominale, errore composto 5 % alla corrente limite di precisione (CEI EN 61869-2). La CEI 0-16 considera idonei senza verifica i TA 300/5 da 10 VA, 5P30.">i</span><input type="number" data-k="eta" value="${def.eta!=null?def.eta:1}" step="0.01" min="0"></label>
       <label class="f">Errore del TO (± %)<span class="tip" tabindex="0" data-tip="Toroide omopolare 100/1 A secondo la CEI 0-16 (tabella degli errori del TO): errore di rapporto ±5 % all'1 % della corrente nominale, ±1 % dal 5 % alla corrente nominale, ±5 % a 20 volte la corrente nominale. Con soglie di pochi ampere vale il valore più alto.">i</span><input type="number" data-k="eto" value="${def.eto!=null?def.eto:5}" step="0.01" min="0"></label>
       <label class="f">Errore sui tempi (± %)<input type="number" data-k="et" value="${def.et!=null?def.et:TOL0.et}" step="0.01" min="0"></label>
@@ -5837,7 +5839,7 @@ function pmtPcmApply(d,x,sg){
   recompute();
 }
 // precisione dichiarata del relè scelto, proposta nei campi delle tolleranze
-function pmtTolDef(d){ const m=PMT_MOD[d.querySelector('[data-k=mod]').value]||PMT_MOD.gen; ["ei","et","etm"].forEach(k=>{ d.querySelector(`[data-k=${k}]`).value=m[k]; }); }
+function pmtTolDef(d){ const m=PMT_MOD[d.querySelector('[data-k=mod]').value]||PMT_MOD.gen; ["ei","et","etm"].forEach(k=>{ d.querySelector(`[data-k=${k}]`).value=m[k]; }); d.querySelector("[data-k=ein]").value=m.ein||0; }
 // legge una protezione dalla riga: soglie in ampere primari
 function pmtRead(d){
   const g=k=>d.querySelector(`[data-k=${k}]`), n=k=>parseFloat(String(g(k).value).replace(",","."))||0;
@@ -5849,7 +5851,7 @@ function pmtRead(d){
   PMT_TH.forEach(([k,lab,fam])=>{ const v=n("v_"+k), dm=fam==="F"&&!na?g("dm_"+k).value:""; if(fam==="F") g("dm_"+k).closest(".pmt-xf").classList.toggle("on",!!dm);
     th[k]={k,lab:dm?`${lab} 67${dm==="rev"?"←":"→"}`:lab,fam,base:fam==="F"?inp:ienp,on:g("on_"+k).checked,c:g("c_"+k).value,t:n("t_"+k),Is:mult?v*(fam==="F"?inp:ienp):v,dir:k[0]==="D",u:k[0]==="D"?n("u_"+k):0,a:k[0]==="D"?g("a_"+k).value:"",
       dm,ca:dm?n("ca_"+k):0,sf:dm?g("sf_"+k).value:""}; });
-  const pc=k=>Math.min(Math.max(n(k),0),90)/100, tol={ei:n("ei"),eta:n("eta"),eto:n("eto"),etp:n("et"),etm:n("etm"),eF:Math.min(pc("ei")+pc("eta"),0.9),eE:Math.min(pc("ei")+pc("eto"),0.9),et:pc("et"),tm:Math.max(n("etm"),0)/1000};
+  const pc=k=>Math.min(Math.max(n(k),0),90)/100, tol={ei:n("ei"),ein:Math.max(n("ein"),0),en:pc("ein"),eta:n("eta"),eto:n("eto"),etp:n("et"),etm:n("etm"),eF:Math.min(pc("ei")+pc("eta"),0.9),eE:Math.min(pc("ei")+pc("eto"),0.9),et:pc("et"),tm:Math.max(n("etm"),0)/1000};
   // campi di regolazione del relè: limiti dei campi, soglie che il relè non ha (nascoste, se spente) e segnalazione di quello che esce dalle sue possibilità
   const lim=[], rg={}, f6=x=>+x.toPrecision(6);
   PMT_TH.forEach(([k,lab,fam])=>{ const t=th[k], st=cap?cap.th[k]:null, eV=g("v_"+k), eT=g("t_"+k), dt=t.c==="DT", b=mult?1:t.base, uV=mult?"× I<sub>n</sub>":"A";
@@ -5878,8 +5880,8 @@ function pmtT(th,I,mod){
 function pmtTime(pr,fam,I){ let m=Infinity; PMT_TH.forEach(([k,l,f])=>{ if(f===fam) m=Math.min(m,pmtT(pr.th[k],I,pr.mod)); }); return m; }
 // tempo di intervento al bordo della fascia di tolleranza: sg = +1 intervento più lento (soglie più alte, tempi più lunghi), −1 più rapido
 function pmtTimeB(pr,fam,I,sg){
-  const e=fam==="F"?pr.tol.eF:pr.tol.eE; let m=Infinity;
-  PMT_TH.forEach(([k,l,f])=>{ if(f!==fam) return; const th=pr.th[k], t=pmtT(Object.assign({},th,{Is:th.Is*(1+sg*e)}),I,pr.mod); if(isFinite(t)) m=Math.min(m,Math.max(t*(1+sg*pr.tol.et)+sg*pr.tol.tm,0.01)); });
+  let m=Infinity;
+  PMT_TH.forEach(([k,l,f])=>{ if(f!==fam) return; const th=pr.th[k], t=pmtT(Object.assign({},th,{Is:th.Is*(1+sg*pmtE(pr,th))}),I,pr.mod); if(isFinite(t)) m=Math.min(m,Math.max(t*(1+sg*pr.tol.et)+sg*pr.tol.tm,0.01)); });
   return m;
 }
 // curva composta [I,t,…] con tempi decrescenti: T(I) = funzione tempo, starts = correnti di inizio delle soglie, add = tempo da aggiungere (apertura)
@@ -5894,6 +5896,8 @@ function pmtCurve(T,starts,add,Imax){
   push(I0,T(I0)); xs.forEach(x=>{ push(x,T(x*(1-1e-9))); push(x,T(x)); });
   return out.length>=4?out:null;
 }
+function pmtE(pr,th){ const e=pr.tol["e"+th.fam]; return pr.tol.en>0&&th.base>0&&th.Is>0?Math.min(e+pr.tol.en*th.base/th.Is,0.9):e; }
+function pmtStartsB(pr,fam,sg){ return PMT_TH.filter(q=>q[2]===fam&&pr.th[q[0]].on&&pr.th[q[0]].Is>0).map(q=>{ const th=pr.th[q[0]]; return th.Is*(th.c==="DT"?1:pr.mod.m0)*(1+sg*pmtE(pr,th)); }); }   // partenze delle soglie al bordo della fascia
 function pmtStarts(pr,fam){ return PMT_TH.filter(q=>q[2]===fam&&pr.th[q[0]].on&&pr.th[q[0]].Is>0).map(q=>pr.th[q[0]].Is*(pr.th[q[0]].c==="DT"?1:pr.mod.m0)); }
 const TR_WTH=[[25,2],[11.3,10],[6.3,30],[4.75,60],[3,300],[2,1800]];
    // sovraccarico ammesso dai trasformatori in olio: multipli di In, secondi (ANSI C57.92, dal Quaderno ABB n. 2)
@@ -6063,10 +6067,10 @@ function computePMT(){
   const tUp=(u,fam,I)=>tolOn?pmtTimeB(u,fam,I,-1):pmtTime(u,fam,I), tDn=(p,fam,I)=>(tolOn?pmtTimeB(p,fam,I,1):pmtTime(p,fam,I))+p.tcb;
   prot.forEach(p=>{ p.cv={F:pmtCurve(I=>pmtTime(p,"F",I),pmtStarts(p,"F"),p.tcb,Imax), E:pmtCurve(I=>pmtTime(p,"E",I),pmtStarts(p,"E"),p.tcb,Math.max(IF*3,300))};
     p.op={F:pmtCurve(I=>pmtTime(p,"F",I),pmtStarts(p,"F"),0,Imax)}; p.bmax=p.bmin=null;
-    if(tolOn){ const mk=(fam,sg,add,Im)=>pmtCurve(I=>pmtTimeB(p,fam,I,sg),pmtStarts(p,fam).map(x=>x*(1+sg*p.tol["e"+fam])),add,Im);
+    if(tolOn){ const mk=(fam,sg,add,Im)=>pmtCurve(I=>pmtTimeB(p,fam,I,sg),pmtStartsB(p,fam,sg),add,Im);
       p.bmax={F:mk("F",1,p.tcb,Imax),E:mk("E",1,p.tcb,ImaxE)}; p.bmin={F:mk("F",-1,p.tcb,Imax),E:mk("E",-1,p.tcb,ImaxE)}; p.op={F:mk("F",-1,0,Imax)}; }
     PMT_TH.forEach(([k])=>{ const t=p.th[k], o=p.el.querySelector(`[data-o="${k}"]`);
-      o.innerHTML=!t.on?"—":`<b>${fmtAs(t.Is)}</b> · `+(t.c==="DT"?`estinzione ${fusFmtT(t.t+p.tcb)}`:`${fusFmtT(Math.min(pmtT(t,t.Is*5,p.mod),1e4)+p.tcb)} a 5 × soglia`)+(tolOn?` · fascia ${fmtAs(t.Is*(1-p.tol["e"+t.fam]))}–${fmtAs(t.Is*(1+p.tol["e"+t.fam]))}`:"")+(t.dir?` · U<sub>0</sub> ${fusNum(t.u)} V, ${escH(t.a)}°`:"")+(t.dm?` · 67 ${t.dm==="rev"?"← indietro":"→ avanti"}, ${fusNum(t.ca)}° ${escH(t.sf)}°`:""); });
+      o.innerHTML=!t.on?"—":`<b>${fmtAs(t.Is)}</b> · `+(t.c==="DT"?`estinzione ${fusFmtT(t.t+p.tcb)}`:`${fusFmtT(Math.min(pmtT(t,t.Is*5,p.mod),1e4)+p.tcb)} a 5 × soglia`)+(tolOn?` · fascia ${fmtAs(t.Is*(1-pmtE(p,t)))}–${fmtAs(t.Is*(1+pmtE(p,t)))}`:"")+(t.dir?` · U<sub>0</sub> ${fusNum(t.u)} V, ${escH(t.a)}°`:"")+(t.dm?` · 67 ${t.dm==="rev"?"← indietro":"→ avanti"}, ${fusNum(t.ca)}° ${escH(t.sf)}°`:""); });
     p.el.querySelector('[data-o="hint"]').textContent=p.mod.h; });
   // curva limite del distributore (tempi di estinzione)
   const lim=(a,b)=>{ const ths=a.filter(x=>x[0]>0&&x[1]>0); return ths.length?pmtCurve(I=>{ let m=Infinity; ths.forEach(x=>{ if(I>=x[0]) m=Math.min(m,x[1]); }); return m; },ths.map(x=>x[0]),0,b):null; };
@@ -6115,11 +6119,11 @@ function computePMT(){
   // gli errori del relè e dei trasduttori sono limiti di precisione dell'apparecchiatura (C.2.4.1: soglie ≤ 5 %, tempi ≤ 3 % ± 20 ms) e le prove
   // si valutano al netto di essi. Il caso peggiore della fascia è quindi un'informazione, con le tarature che lo terrebbero sotto il limite.
   const dsoVal={F:[["I&gt;&gt;","pm_L2","pm_T2"],["I&gt;&gt;&gt;","pm_L3","pm_T3"]],E:[["I<sub>0</sub>&gt;","pm_L0","pm_T0"],["I<sub>0</sub>&gt;&gt;","pm_L00","pm_T00"]]};
-  const tolInfo=(p,fam,bad)=>{ const e=p.tol["e"+fam], tr=p.tol.et, tm=p.tol.tm, err=`errori ±${fusNum(+(e*100).toFixed(2))} % sulle soglie (relè e ${fam==="F"?"TA":"TO"}), ±${fusNum(p.tol.etp)} % ± ${fusNum(p.tol.etm)} ms sui tempi`;
+  const tolInfo=(p,fam,bad)=>{ const e=p.tol["e"+fam], qf=p.tol.en*(fam==="F"?p.inp:p.ienp), tr=p.tol.et, tm=p.tol.tm, err=`errori ±${fusNum(+(e*100).toFixed(2))} % sulle soglie (relè e ${fam==="F"?"TA":"TO"})${p.tol.en>0?` più ${fusNum(p.tol.ein)} % di I<sub>n</sub>`:""}, ±${fusNum(p.tol.etp)} % ± ${fusNum(p.tol.etm)} ms sui tempi`;
     if(!bad) return `<br>Con le tolleranze (${err}) anche il bordo più lento della fascia resta sotto il limite.`;
     const sug=dsoVal[fam].filter(([l,a,b])=>num(a)>0&&num(b)>0).map(([l,a,b])=>{ const t=(num(b)-p.tcb-tm)/(1+tr);
-      return `${l} ≤ ${fmtAs(num(a)/(1+e))} con ritardo del relè ≤ ${t>0?fusFmtT(t):"— (apertura troppo lunga)"}`; }).join(" · ");
-    const thUp=PMT_TH.filter(([k,l,f])=>f===fam&&p.th[k].on&&p.th[k].Is>0&&p.th[k].Is<=bad.I*1.0001&&p.th[k].Is*(1+e)>bad.I).map(([k])=>p.th[k].Is*(1+e))[0];
+      return `${l} ≤ ${fmtAs(Math.max(num(a)-qf,0)/(1+e))} con ritardo del relè ≤ ${t>0?fusFmtT(t):"— (apertura troppo lunga)"}`; }).join(" · ");
+    const thUp=PMT_TH.filter(([k,l,f])=>f===fam&&p.th[k].on&&p.th[k].Is>0&&p.th[k].Is<=bad.I*1.0001&&p.th[k].Is*(1+pmtE(p,p.th[k]))>bad.I).map(([k])=>p.th[k].Is*(1+pmtE(p,p.th[k])))[0];
     const dove=isFinite(bad.ta)?`a <b>${fmtAs(bad.I)}</b> l'estinzione può arrivare a ${fusFmtT(bad.ta)}, oltre i ${fusFmtT(bad.tb)} del limite`
       :`a <b>${fmtAs(bad.I)}</b> la protezione può non intervenire${thUp?`, perché con l'errore la soglia può salire a ${fmtAs(thUp)}`:""}, mentre il limite chiede l'estinzione entro ${fusFmtT(bad.tb)}`;
     return `<br>Con le tolleranze (${err}) il bordo più lento della fascia esce dal limite: ${dove}. `+
@@ -6128,12 +6132,14 @@ function computePMT(){
   prot.forEach((p,i)=>{ const nm=escH(p.desc);
     if(p.dg){   // errori dichiarati del relè rispetto ai limiti della CEI 0-16 per la protezione generale
       const over=[]; if(p.tol.ei>5+1e-9) over.push(`soglie ±${fusNum(p.tol.ei)} % &gt; 5 %`);
+      else if(p.tol.en>0) PMT_TH.forEach(([k,lab])=>{ const t=p.th[k]; if(!t.on||!(t.Is>0)||!(t.base>0)) return; const a=p.tol.ei+p.tol.ein*t.base/t.Is;   // quota fissa: pesa sulle soglie basse
+        if(a>5+1e-9) over.push(`${lab} a ${fmtAs(t.Is)}: ±${fusNum(+a.toFixed(1))} % &gt; 5 %`); });
       PMT_TH.forEach(([k,lab])=>{ const t=p.th[k]; if(!t.on||!(t.Is>0)||t.c!=="DT"||!(t.t>0)) return; const a=p.tol.et*t.t+p.tol.tm, b=0.03*t.t+0.02;
         if(a>b+1e-9) over.push(`${lab} a ${fusFmtT(t.t)}: ±${fusNum(Math.round(a*1000))} ms &gt; ${fusNum(Math.round(b*1000))} ms`); });
       checks.push({l:`${nm} · precisione del relè (CEI 0-16): `+(over.length?"<b>oltre i limiti della norma</b>":"<b>entro i limiti</b>"),ok:!over.length,warn:!!over.length,
         extra:over.length?`valori inseriti: ${over.join(" · ")}. Controllare la dichiarazione di conformità del relè alla CEI 0-16, che riporta gli errori provati.`
-          :`soglie ±${fusNum(p.tol.ei)} % (limite 5 %) · tempi ±${fusNum(p.tol.etp)} % ± ${fusNum(p.tol.etm)} ms (limite 3 % ± 20 ms, ai tempi impostati)`,
-        tip:"La CEI 0-16 (C.2.4.1 per la fase, C.2.4.2 per la terra) fissa per la protezione generale un errore limite di 5 % sulle correnti e di 3 % ± 20 ms sui tempi; il controllo sui tempi è fatto per ogni soglia a tempo indipendente al ritardo impostato, sommando la parte percentuale e la quota fissa. I TA di fase devono essere di classe 5P e lineari fino ad almeno 9 kA primari nelle condizioni reali di installazione (C.2.1.1): l'errore del TA entra nella fascia di tolleranza ma la sua idoneità si verifica a parte."}); }
+          :`soglie ±${fusNum(p.tol.ei)} %${p.tol.en>0?` più ${fusNum(p.tol.ein)} % di I<sub>n</sub>`:""} (limite 5 %) · tempi ±${fusNum(p.tol.etp)} % ± ${fusNum(p.tol.etm)} ms (limite 3 % ± 20 ms, ai tempi impostati)`,
+        tip:"La CEI 0-16 (C.2.4.1 per la fase, C.2.4.2 per la terra) fissa per la protezione generale un errore limite di 5 % sulle correnti e di 3 % ± 20 ms sui tempi; se il relè ha anche una quota fissa in percentuale della corrente nominale, il controllo sulle correnti è fatto per ogni soglia attiva, sommando le due parti; il controllo sui tempi è fatto per ogni soglia a tempo indipendente al ritardo impostato, sommando la parte percentuale e la quota fissa. I TA di fase devono essere di classe 5P e lineari fino ad almeno 9 kA primari nelle condizioni reali di installazione (C.2.1.1): l'errore del TA entra nella fascia di tolleranza ma la sua idoneità si verifica a parte."}); }
     if(p.dg&&pmtDirF(p).length) checks.push({l:`${nm} · soglie di fase direzionali nella protezione generale`,ok:false,warn:true,
       extra:`${pmtDirTxt(p)}: la CEI 0-16 chiede per la protezione generale la massima corrente di fase 50/51 non direzionale (la direzionale è prevista solo per la terra, 67N). Le verifiche sui limiti del distributore sono fatte come se le soglie intervenissero sempre.`,
       tip:"Una soglia direzionale non interviene per i guasti nel verso opposto: come protezione generale lascerebbe senza protezione una parte dei guasti. Se il relè è davvero la protezione generale, impostare le soglie di fase non direzionali."});
@@ -6144,7 +6150,7 @@ function computePMT(){
       const scan=fL=>{ for(const I of grid){ const b=fL(I); if(!isFinite(b)) continue; const a=tPG(I); if(!(a<=b*(1+1e-9)+1e-6)) return {I,ta:a,tb:b}; } return null; };
       const bA=scan(I=>Math.min(tDT(dtF,I),nit(I)+p.tcb)), bB=(dtAlt&&dtAlt.length)?scan(I=>tDT(dtAlt,I)):undefined, ok=!bA||bB===null, r=(bB===undefined||(p.th.I1.on&&p.th.I1.c!=="DT"))?bA:bB;
       let wInfo="";   // caso peggiore della fascia, con lo stesso criterio scelto per la curva nominale
-      if(tolOn){ const tW=I=>pmtTimeB(p,"F",I,1)+p.tcb, g2=grid.concat(PMT_TH.filter(([k,l,f])=>f==="F"&&p.th[k].on&&p.th[k].Is>0).map(([k])=>p.th[k].Is*(1+p.tol.eF)*1.0001)).sort((a,b)=>a-b);
+      if(tolOn){ const tW=I=>pmtTimeB(p,"F",I,1)+p.tcb, g2=grid.concat(PMT_TH.filter(([k,l,f])=>f==="F"&&p.th[k].on&&p.th[k].Is>0).map(([k])=>p.th[k].Is*(1+pmtE(p,p.th[k]))*1.0001)).sort((a,b)=>a-b);
         const scanW=fL=>{ for(const I of g2){ const b=fL(I); if(!isFinite(b)) continue; const a=tW(I); if(!(a<=b*(1+1e-9)+1e-6)) return {I,ta:a,tb:b}; } return null; };
         const wA=scanW(I=>Math.min(tDT(dtF,I),nit(I)+p.tcb)), wB=(dtAlt&&dtAlt.length)?scanW(I=>tDT(dtAlt,I)):undefined, wOk=!wA||wB===null;
         wInfo=tolInfo(p,"F",wOk?null:((wB===undefined||(p.th.I1.on&&p.th.I1.c!=="DT"))?wA:wB)); }
@@ -6166,8 +6172,8 @@ function computePMT(){
           tip:"Confronto, istante per istante, tra la corrente che fa intervenire il relè entro quel tempo e l'inviluppo efficace della corrente di inserzione totale. La CEI 0-16 (8.5.14) limita la potenza dei trasformatori inseriti contemporaneamente e ammette il blocco delle soglie basato sulla seconda armonica."}); } }
     if(i>0){ const u=prot[i-1]; ["F","E"].forEach(fam=>{ const su=pmtStarts(u,fam), sd=pmtStarts(p,fam); if(!su.length||!sd.length) return;
         const a=Math.min(...sd), b=fam==="F"?Math.max(Ik,Math.max(...su)*3):Math.max(IF,Math.max(...su)*3); let worst=Infinity, at=0;
-        const pts=[], eu=u.tol["e"+fam], ed=p.tol["e"+fam]; for(let k=0;k<=200;k++) pts.push(a*Math.pow(b/a,k/200));
-        su.concat(sd,tolOn?su.map(x=>x*(1-eu)).concat(sd.map(x=>x*(1+ed))):[]).forEach(x=>{ if(x>=a&&x<=b) pts.push(x,x*1.0001); }); pts.sort((x,y)=>x-y);
+        const pts=[]; for(let k=0;k<=200;k++) pts.push(a*Math.pow(b/a,k/200));
+        su.concat(sd,tolOn?pmtStartsB(u,fam,-1).concat(pmtStartsB(p,fam,1)):[]).forEach(x=>{ if(x>=a&&x<=b) pts.push(x,x*1.0001); }); pts.sort((x,y)=>x-y);
         pts.forEach(I=>{ const td=tDn(p,fam,I), tu=tUp(u,fam,I); if(!isFinite(td)||!isFinite(tu)) return; const m=tu-td; if(m<worst){worst=m;at=I;} });
         const amp=Math.min(...su)>Math.min(...sd);
         if(!isFinite(worst)) checks.push({l:`Selettività ${escH(u.desc)} → ${nm} (${fam==="F"?"fase":"terra"})`,ok:true,extra:"nel campo di correnti considerato la protezione a monte non interviene"});
@@ -6182,7 +6188,7 @@ function computePMT(){
       if(!su.length){ checks.push({l:nm,dis:true,disTxt:"nessuna soglia",extra:"la protezione MT non ha soglie di fase attive"}); return; }
       const a=q.max[0], b=Ibt>0?Ibt:q.max[q.max.length-2], pts=[]; let worst=Infinity, at=0;
       if(b>a) for(let j=0;j<=240;j++) pts.push(a*Math.pow(b/a,j/240));
-      for(let j=0;j<q.max.length;j+=2) pts.push(q.max[j],q.max[j]*1.0001); su.concat(tolOn?su.map(x=>x*(1-u.tol.eF)):[]).forEach(x=>pts.push(x,x*1.0001)); pts.push(b); pts.sort((x,y)=>x-y);   // in ordine crescente: a parità di margine si indica la corrente più bassa
+      for(let j=0;j<q.max.length;j+=2) pts.push(q.max[j],q.max[j]*1.0001); su.concat(tolOn?pmtStartsB(u,"F",-1):[]).forEach(x=>pts.push(x,x*1.0001)); pts.push(b); pts.sort((x,y)=>x-y);   // in ordine crescente: a parità di margine si indica la corrente più bassa
       pts.forEach(I=>{ if(!(I>=a&&I<=b)) return; const tu=tUp(u,"F",I), r=fusTime(q.max,I); if(!isFinite(tu)||r.st==="none") return; const m=tu-r.t; if(m<worst){worst=m;at=I;} });
       const campo=Ibt>0?"":" · campo esteso a tutta la curva dell'interruttore: indicare il guasto sulle sbarre BT riportato al primario per limitarlo";
       if(!isFinite(worst)) checks.push({l:nm,ok:true,extra:"per i guasti in bassa tensione considerati la protezione MT non interviene"+campo,tip});
@@ -6259,7 +6265,7 @@ function pmtExportHTML(){
   let h=`<div style="font-size:11px;font-weight:600;margin:0 0 2px">Massima corrente di fase</div>`+pmtChart(st,"F",PMT_PAL_PRINT,"ppf",720)+`<div style="font-size:10px;color:#555;margin:-4px 0 8px">${pmtLegend(st,"F",PMT_PAL_PRINT)}</div>`+
     `<div style="break-inside:avoid"><div style="font-size:11px;font-weight:600;margin:0 0 2px">Guasto a terra</div>`+pmtChart(st,"E",PMT_PAL_PRINT,"ppe",720)+`<div style="font-size:10px;color:#555;margin:-4px 0 8px">${pmtLegend(st,"E",PMT_PAL_PRINT)}</div></div>`;
   if(st.d67&&(st.d67.dirs.length||st.d67.dso.length)) h+=`<div style="break-inside:avoid"><div style="font-size:11px;font-weight:600;margin:0 0 2px">Direzionale di terra 67N — settori di intervento</div>`+pmt67Chart(st,PMT_PAL_PRINT)+`<div style="font-size:10px;color:#555;margin:2px 0 8px;display:flex;flex-direction:column;gap:2px">${pmt67Legend(st,PMT_PAL_PRINT)}</div></div>`;
-  st.prot.forEach(p=>{ h+=`<div style="break-inside:avoid;margin:8px 0"><div style="font-size:11px;font-weight:600">${escH(p.desc)} — ${p.mod.n} · TA ${fusNum(p.inp)} A · TO ${fusNum(p.ienp)} A · apertura ${fusNum(p.tcb*1000)} ms · tempo minimo curve dipendenti ${fusNum(p.mod.tmin*1000)} ms${st.tolOn?` · tolleranze: soglie ±${fusNum(p.tol.ei)} % relè, ±${fusNum(p.tol.eta)} % TA, ±${fusNum(p.tol.eto)} % TO; tempi ±${fusNum(p.tol.etp)} % ±${fusNum(p.tol.etm)} ms`:""}${p.dg?" · protezione generale":""}${p.h2?" · blocco 2ª armonica":""}</div>
+  st.prot.forEach(p=>{ h+=`<div style="break-inside:avoid;margin:8px 0"><div style="font-size:11px;font-weight:600">${escH(p.desc)} — ${p.mod.n} · TA ${fusNum(p.inp)} A · TO ${fusNum(p.ienp)} A · apertura ${fusNum(p.tcb*1000)} ms · tempo minimo curve dipendenti ${fusNum(p.mod.tmin*1000)} ms${st.tolOn?` · tolleranze: soglie ±${fusNum(p.tol.ei)} % relè${p.tol.en>0?` più ${fusNum(p.tol.ein)} % di I<sub>n</sub>`:""}, ±${fusNum(p.tol.eta)} % TA, ±${fusNum(p.tol.eto)} % TO; tempi ±${fusNum(p.tol.etp)} % ±${fusNum(p.tol.etm)} ms`:""}${p.dg?" · protezione generale":""}${p.h2?" · blocco 2ª armonica":""}</div>
       <table style="border-collapse:collapse;margin-top:3px"><tr>${["Soglia","Valore (A primari)","Curva","Tempo o k","Estinzione","Note"].map(x=>`<th ${td}>${x}</th>`).join("")}</tr>`+
       PMT_TH.filter(q=>p.th[q[0]].on).map(q=>{ const t=p.th[q[0]]; return `<tr><td ${td}>${t.lab}</td><td ${td}>${fmtAs(t.Is)}</td><td ${td}>${PMT_CUR[t.c].n}</td><td ${td}>${fusNum(t.t)}</td><td ${td}>${t.c==="DT"?fusFmtT(t.t+p.tcb):"secondo curva"}</td><td ${td}>${t.dir?`U0 ${fusNum(t.u)} V · settore ${escH(t.a)}°`:(t.dm?`direzionale ${t.dm==="rev"?"all'indietro":"in avanti"} · ${fusNum(t.ca)}° ${escH(t.sf)}°`:"")}</td></tr>`; }).join("")+`</table></div>`; });
   return h;
@@ -7826,7 +7832,7 @@ function xlsPMT(){
   [['I> corrente massima (0 = non richiesta)',num("pm_L1"),'A'],['I> K',num("pm_K1"),''],['I> α',num("pm_A1"),''],['I> β',num("pm_B1"),''],['I>> senza la I> corrente massima (0 = non indicata)',num("pm_L2p"),'A'],['I>> corrente massima',num("pm_L2"),'A'],['I>> estinzione massima',num("pm_T2"),'s'],['I>>> corrente massima',num("pm_L3"),'A'],['I>>> estinzione massima',num("pm_T3"),'s'],['I0> corrente massima',num("pm_L0"),'A'],['I0> estinzione massima',num("pm_T0"),'s'],['I0>> corrente massima',num("pm_L00"),'A'],['I0>> estinzione massima',num("pm_T00"),'s'],['67N.S1 I0 massima',num("pm_DcI"),'A'],['67N.S1 U0 massima',num("pm_DcU"),'V primari'],['67N.S1 settore',$("pm_DcA").value,'°'],['67N.S1 estinzione massima',num("pm_DcT"),'s'],['67N.S2 I0 massima',num("pm_DiI"),'A'],['67N.S2 U0 massima',num("pm_DiU"),'V primari'],['67N.S2 settore',$("pm_DiA").value,'°'],['67N.S2 estinzione massima',num("pm_DiT"),'s'],
    ['I″k massima lato MT',st.Ik,'A'],['I″k minima lato MT',st.IkMin,'A'],['Guasto BT riportato al primario',st.Ibt,'A'],['Guasto BT minimo riportato al primario',st.IbtMin,'A'],['Corrente di guasto a terra',st.IF,'A'],['Contributo capacitivo della rete MT dell\'utente',st.d67.IC,'A']].forEach(r=>S.row([{v:r[0]},{v:r[1],s:11},{v:r[2]}]));
   st.prot.forEach(p=>{ S.head(p.desc+' — '+p.mod.n); S.row([{v:'TA primario'},{v:p.inp,s:11},{v:'A'}]); S.row([{v:'TO primario'},{v:p.ienp,s:11},{v:'A'}]); S.row([{v:'Apertura interruttore'},{v:p.tcb,s:11},{v:'s'}]); S.row([{v:'Tempo minimo delle curve dipendenti'},{v:p.mod.tmin,s:11},{v:'s'}]);
-    if(st.tolOn) [['Errore del relè sulle soglie',p.tol.ei,'%'],['Errore del TA',p.tol.eta,'%'],['Errore del TO',p.tol.eto,'%'],['Errore sui tempi',p.tol.etp,'%'],['Errore sui tempi (quota fissa)',p.tol.etm,'ms']].forEach(r=>S.row([{v:r[0]},{v:r[1],s:11},{v:r[2]}]));
+    if(st.tolOn) [['Errore del relè sulle soglie',p.tol.ei,'%']].concat(p.tol.en>0?[['Errore del relè sulle soglie (quota fissa)',p.tol.ein,'% di In']]:[],[['Errore del TA',p.tol.eta,'%'],['Errore del TO',p.tol.eto,'%'],['Errore sui tempi',p.tol.etp,'%'],['Errore sui tempi (quota fissa)',p.tol.etm,'ms']]).forEach(r=>S.row([{v:r[0]},{v:r[1],s:11},{v:r[2]}]));
     S.thead(['Soglia','Valore (A primari)','Curva','Tempo (s) o k','Estinzione (s)']);
     PMT_TH.forEach(q=>{ const t=p.th[q[0]]; if(!t.on) return; S.row([{v:q[1].replace(/&gt;/g,'>').replace(/<[^>]+>/g,'')},{v:t.Is,s:11},{v:PMT_CUR[t.c].n},{v:t.t,s:11},t.c==="DT"?{v:t.t+p.tcb,s:11}:{v:'secondo curva'}]); }); });
   if(st.inr){ S.head('Inserzione totale dei trasformatori'); S.thead(['Tempo (s)','Corrente efficace (A)']); for(let k=0;k<st.inr.c.length;k+=2) S.row([{v:st.inr.c[k+1],s:11},{v:st.inr.c[k],s:11}]); }
@@ -7947,6 +7953,7 @@ function allApply(d){ drawerClose(true);
   if(M.modFUS) DEV.fu.forEach(x=>allSetFus(x,M.modFUS[x],rep));
   if(M.modCB) DEV.cb.forEach(x=>allSetCb(x,M.modCB[x],rep));
   if(M.modPMT){ allSetRows(M.modPMT.protezioni,"pmtList",()=>pmtRow(),rep); pmtImpList();
+    if(Array.isArray(M.modPMT.protezioni)) [...$("pmtList").children].forEach((d,i)=>{ const r=M.modPMT.protezioni[i], m=r&&PMT_MOD[r.mod]; if(m&&m.ein&&r.ein==null) d.querySelector("[data-k=ein]").value=m.ein; });   // file scritti prima della quota fissa: vale quella del relè
     if(Array.isArray(M.modPMT.protezioni)) document.querySelectorAll("#pmtList .pmt-prot").forEach((d,i)=>{ const r=M.modPMT.protezioni[i]; if(r&&r.ei==null) pmtTolDef(d); });   /* file senza tolleranze: valori del relè */
     PMT_EXC.clear(); const rows=document.querySelectorAll("#trList .tr-branch"); (M.modPMT.trasformatoriEsclusi||[]).forEach(i=>{ if(rows[i]) PMT_EXC.add(rows[i].dataset.id); }); $("pm_trChk").dataset.h=""; }
   magFillSel();
