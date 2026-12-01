@@ -951,6 +951,30 @@ async def main():
                                       d1t='dev', d1d='cb:A', d1Tipo='RPB0995', d1Icw=4.5, d1tcw=1, d1Ipk=20, d2t='dir', d2Tipo='RPU3010', d2Icw=21, d2tcw=1, d2Ipk=51,
                                       d3t='dev', d3Tipo='RPQ1015', d3Icw=9, d3tcw=1, d3Ipk=22)]
 
+    # ---- relè ABB REF610: curve proprie, 30 ms sommati alle curve dipendenti, regolazioni che il relè non ha
+    R610 = dict(mod='ref610', tmin=0, ei=3, et=2, etm=25)
+    @caso('rf01_REF610_generale_con_curva_IEEE_e_terra_IEC', ['modPMT'])
+    def _(s):
+        pm(s)['protezioni'] = [prot(desc='PG REF610', on_I1=True, v_I1=0.8, c_I1='I6_EI', t_I1=5, v_I2=2.5, t_I2=0.43, v_I3=6, t_I3=0.05,
+                                    on_E1=True, v_E1=0.02, c_E1='IEC_VI', t_E1=0.2, v_E2=0.56, t_E2=0.1, **R610)]
+
+    @caso('rf02_REF610_due_protezioni_curve_RI_RD_IEEE_e_IEC', ['modPMT'])
+    def _(s):
+        pm(s)['protezioni'] = [prot(desc='Arrivo REF610', on_I1=True, v_I1=1, c_I1='RI', t_I1=0.3, v_I2=4, t_I2=0.3, v_I3=10, t_I3=0.05,
+                                    on_E1=True, v_E1=0.03, c_E1='RD', t_E1=0.6, on_E2=True, v_E2=0.6, t_E2=0.15, **R610),
+                               prot(desc='Partenza REF610', dg=False, inp=50, on_I1=True, v_I1=0.6, c_I1='IEC_NI', t_I1=0.1, on_I2=True, v_I2=3, t_I2=0.1, on_I3=False,
+                                    on_E1=True, v_E1=0.02, c_E1='I6_VI', t_E1=1.5, on_E2=False, **R610),
+                               prot(desc='Riserva REF610', dg=False, unit='amp', on_I1=True, v_I1=40, c_I1='I6_I', t_I1=2, on_I2=False, on_I3=False,
+                                    on_E1=True, v_E1=1.5, c_E1='IEC_LTI', t_E1=0.05, on_E2=False, **R610)]
+        campi(s, 'modPMT', pm_dt=0.15)
+
+    @caso('rf03_REF610_regolazioni_fuori_campo_e_non_previste_dal_rele', ['modPMT'])
+    def _(s):
+        pm(s)['protezioni'] = [prot(desc='REF610 da controllare', on_I1=True, v_I1=3, c_I1='IEC_VI', t_I1=2, on_I2=True, v_I2=2.5, c_I2='IEC_NI', t_I2=0.2, dm_I2='fwd',
+                                    on_I3=True, v_I3=40, t_I3=0.02, on_E1=True, v_E1=0.005, t_E1=0.38, on_E2=False, on_D1=True, v_D1=0.02, t_D1=0.25, u_D1=5,
+                                    mod='ref610', tmin=50, ei=3, et=2, etm=25, h2=True),
+                               prot(desc='REF615 a confronto', dg=False, on_I1=True, v_I1=0.03, c_I1='IEC_VI', t_I1=20, on_I2=True, v_I2=3, c_I2='ANSI_NI', t_I2=1, on_I3=True, v_I3=0.8, t_I3=0.01)]
+
     @caso('qd03_quadri_sul_parallelo_generale_da_scegliere_e_arrivo_diretto', ['modVK'])
     def _(s):
         M = quadri(s); campi(s, 'modCC', onFus=False, onCb=False); ccm(s)['trasformatori'] = [tr(S=630), tr(S=630, desc='Trasf. 2')]
