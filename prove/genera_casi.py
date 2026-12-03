@@ -635,6 +635,26 @@ async def main():
         M['modCB']['elenco'] = ['A']; M['modCB']['punti'] = {'A': 1}
         M['modCOO']['campi'].update({'co_onInr': True, 'cb_onOvl': True, 'co_onMot': True, 'co_tavv': '3', 'co_tmax': '0.25'}); M['modCOO']['trasformatoriEsclusi'] = [1]; M['modCOO']['motoriEsclusi'] = [1]
 
+    # ---- avviamento diretto dei motori con il picco iniziale kp × Iavv per 20 ms (IEC 60034-12, nota 4)
+    def _spunto(s, kp, cbtipo, onFus=False):
+        M = s['moduli']
+        ccm(s)['motori'] = [mot(desc='Pompa', P=55, klr=7)]
+        campi(s, 'modCC', onMot=True)
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr(cbtipo); M['modCB']['punti'] = {'A': 1}
+        M['modFUS']['elenco'] = ['A'] if onFus else []; fu(s)['A'] = fusn('aM · Grandezza 01, 1', 125); M['modFUS']['punti'] = {'A': 1}
+        M['modCOO']['campi'].update({'co_onMot': True, 'co_tavv': '2', 'co_kpk': str(kp)})
+
+    @caso('sm01_spunto_con_picco_iniziale_predefinito', ['modCC', 'modCOO'])
+    def _(s): _spunto(s, 2, 'NZMN1-A125')
+
+    @caso('sm02_spunto_senza_picco_iniziale', ['modCC', 'modCOO'])
+    def _(s): _spunto(s, 1, 'NZMN1-A125')
+
+    @caso('sm03_spunto_con_picco_iniziale_ridotto_e_fusibile', ['modCC', 'modCOO'])
+    def _(s): _spunto(s, 1.4, 'NZMN1-A125', onFus=True)
+
     @caso('ct03_trasformatori_in_serie_ogni_dispositivo_con_quelli_che_alimenta', ['modCC', 'modCOO'])
     def _(s):
         M = s['moduli']

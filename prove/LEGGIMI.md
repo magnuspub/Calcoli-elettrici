@@ -4,7 +4,7 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 161 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+- `casi/` — 164 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
   45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
@@ -53,6 +53,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   Dalla 0.2.50 l'NA016 segue il manuale anche nel limite di misura (40 In) e nella quota fissa dell'errore sulle soglie (1 % di In): i casi `na…`
   provano la curva che si ferma a 40 In, la fascia e la verifica di precisione con la quota fissa, e la quota azzerata o messa su un relè generico.
   I casi `pm02`, `pm10`, `pm14` e `pm15`, scritti prima e senza quel campo, prendono la quota fissa del relè: la loro fascia è più larga di prima.
+  Dalla 0.2.55 la curva di avviamento dei motori ha il picco iniziale (campo «co_kpk», predefinito 2, per 20 ms): i casi `sm…` provano il picco oltre la
+  soglia magnetica, il picco tolto (k_p = 1) e un picco ridotto con un fusibile aM. I casi scritti prima con i motori prendono il valore predefinito.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
