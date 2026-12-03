@@ -6917,7 +6917,7 @@
 "esportazioni": {
 "excel": "974d9cb5",
 "excel · foglio Punti": "a87e1fca",
-"pdf": "35eac0e3",
+"pdf": "3e1a583c",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -8741,7 +8741,7 @@
 "esportazioni": {
 "excel": "5c01aa5a",
 "excel · foglio Punti": "4aac5d16",
-"pdf": "805577ba",
+"pdf": "6da9d695",
 "righe": 119
 },
 "excel_ricalcolato": {
@@ -9537,7 +9537,7 @@
 "esportazioni": {
 "excel": "cb6e37ca",
 "excel · foglio Punti": "05946f93",
-"pdf": "be972659",
+"pdf": "f81ddbd2",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -12048,7 +12048,7 @@
 "esportazioni": {
 "excel": "95c44df8",
 "excel · foglio Punti": "6c11bca8",
-"pdf": "c9f0c8e9",
+"pdf": "610d181c",
 "righe": 119
 },
 "excel_ricalcolato": {
@@ -12953,7 +12953,7 @@
 "esportazioni": {
 "excel": "d832b903",
 "excel · foglio Punti": "4139a643",
-"pdf": "c198569c",
+"pdf": "df01c5cf",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -13893,13 +13893,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 811ee496"
+"mt_chart linee b5cb409d scritte 5c01a75f"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "c23c2fee",
-"pdf": "9e513795",
+"pdf": "fc438c9b",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -13909,7 +13909,7 @@
 "16 · RE massima per il criterio C2": 4.0
 },
 "note": [
-"✔ UE ≤ UTp: verifica soddisfatta direttamente."
+"✓ ok UE ≤ UTp: verifica soddisfatta direttamente."
 ],
 "riquadri": [
 "UE · tensione totale di terra40 V",
@@ -13933,16 +13933,16 @@
 },
 "esportazioni": {
 "excel": "71281f11",
-"pdf": "1b774b18",
+"pdf": "a83f67f0",
 "righe": 107
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -14222,7 +14222,7 @@
 },
 "esportazioni": {
 "excel": "16a5471c",
-"pdf": "c9957fe1",
+"pdf": "d61f9132",
 "righe": 33
 },
 "excel_ricalcolato": {
@@ -14253,7 +14253,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "c88066bd",
+"pdf": "4bb5d815",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -14286,7 +14286,7 @@
 "esportazioni": {
 "excel": "6920d495",
 "excel · foglio Punti": "fe5b00ee",
-"pdf": "980a0b59",
+"pdf": "d4e0ece8",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -14653,7 +14653,7 @@
 "esportazioni": {
 "excel": "01fc7243",
 "excel · foglio Punti": "69ae9485",
-"pdf": "f08318f0",
+"pdf": "dbe23761",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -15020,7 +15020,7 @@
 "esportazioni": {
 "excel": "eafc5864",
 "excel · foglio Punti": "b093f9f4",
-"pdf": "d70fab92",
+"pdf": "3c5901d9",
 "righe": 107
 },
 "excel_ricalcolato": {
@@ -15522,7 +15522,7 @@
 "esportazioni": {
 "excel": "d3ff39ba",
 "excel · foglio Punti": "eb97cacd",
-"pdf": "2599fb95",
+"pdf": "b784adff",
 "righe": 111
 },
 "excel_ricalcolato": {
@@ -16024,7 +16024,7 @@
 "esportazioni": {
 "excel": "c77c1a06",
 "excel · foglio Punti": "106ebd73",
-"pdf": "02253605",
+"pdf": "acb23d38",
 "righe": 124
 },
 "excel_ricalcolato": {
@@ -16596,7 +16596,7 @@
 "esportazioni": {
 "excel": "fdb55562",
 "excel · foglio Punti": "43805755",
-"pdf": "68e1cab2",
+"pdf": "bf1b7bc9",
 "righe": 75
 },
 "excel_ricalcolato": {
@@ -16933,7 +16933,7 @@
 "esportazioni": {
 "excel": "80cf69c5",
 "excel · foglio Punti": "3d96dde1",
-"pdf": "5516a09e",
+"pdf": "057e9961",
 "righe": 105
 },
 "excel_ricalcolato": {
@@ -17439,7 +17439,7 @@
 "esportazioni": {
 "excel": "3c731080",
 "excel · foglio Punti": "9cbd0894",
-"pdf": "73945f16",
+"pdf": "7dad432f",
 "righe": 95
 },
 "excel_ricalcolato": {
@@ -18102,7 +18102,7 @@
 "esportazioni": {
 "excel": "9d26f3f0",
 "excel · foglio Punti": "95e4e99c",
-"pdf": "d55bb72f",
+"pdf": "dccb1e64",
 "righe": 104
 },
 "excel_ricalcolato": {
@@ -18819,7 +18819,7 @@
 "esportazioni": {
 "excel": "9df2ac00",
 "excel · foglio Punti": "12c8ff9a",
-"pdf": "1fe5dcc6",
+"pdf": "503b452b",
 "righe": 143
 },
 "excel_ricalcolato": {
@@ -19212,7 +19212,7 @@
 "esportazioni": {
 "excel": "d6b4c7de",
 "excel · foglio Punti": "9d6a5b99",
-"pdf": "6b903bb4",
+"pdf": "5baa8bdd",
 "righe": 102
 },
 "excel_ricalcolato": {
@@ -19754,7 +19754,7 @@
 "esportazioni": {
 "excel": "297dd874",
 "excel · foglio Punti": "91de734d",
-"pdf": "9b1b432a",
+"pdf": "38ca0535",
 "righe": 88
 },
 "excel_ricalcolato": {
@@ -20445,7 +20445,7 @@
 "esportazioni": {
 "excel": "32e7f1dd",
 "excel · foglio Punti": "4139a643",
-"pdf": "c2b4b758",
+"pdf": "119a512f",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -20812,7 +20812,7 @@
 "esportazioni": {
 "excel": "3e6d6bf1",
 "excel · foglio Punti": "4139a643",
-"pdf": "39e6714a",
+"pdf": "b37c8dd5",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -21179,7 +21179,7 @@
 "esportazioni": {
 "excel": "f13a8496",
 "excel · foglio Punti": "6c952821",
-"pdf": "3b665867",
+"pdf": "54368850",
 "righe": 61
 },
 "excel_ricalcolato": {
@@ -21495,7 +21495,7 @@
 "esportazioni": {
 "excel": "0f385bcf",
 "excel · foglio Punti": "0d2a9d0f",
-"pdf": "39eca51a",
+"pdf": "d4ba3771",
 "righe": 52
 },
 "excel_ricalcolato": {
@@ -21682,7 +21682,7 @@
 "esportazioni": {
 "excel": "b475c6e1",
 "excel · foglio Punti": "62c74f7e",
-"pdf": "481f2bba",
+"pdf": "a0db4f49",
 "righe": 43
 },
 "excel_ricalcolato": {
@@ -21989,7 +21989,7 @@
 "esportazioni": {
 "excel": "c94a0682",
 "excel · foglio Punti": "af878a6a",
-"pdf": "6bdc3641",
+"pdf": "8182acf4",
 "righe": 61
 },
 "excel_ricalcolato": {
@@ -22305,7 +22305,7 @@
 "esportazioni": {
 "excel": "aa134996",
 "excel · foglio Punti": "bfa80582",
-"pdf": "6b1f840b",
+"pdf": "94008204",
 "righe": 79
 },
 "excel_ricalcolato": {
@@ -22633,7 +22633,7 @@
 "esportazioni": {
 "excel": "91ffe642",
 "excel · foglio Punti": "9e4b343d",
-"pdf": "2fb6619f",
+"pdf": "7721f4a4",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -23000,7 +23000,7 @@
 "esportazioni": {
 "excel": "af3dd8e8",
 "excel · foglio Punti": "242e7515",
-"pdf": "5d476337",
+"pdf": "50746eba",
 "righe": 77
 },
 "excel_ricalcolato": {
@@ -23323,7 +23323,7 @@
 "esportazioni": {
 "excel": "ca5f242b",
 "excel · foglio Punti": "f8a2f1ca",
-"pdf": "3dd9a77c",
+"pdf": "29623c7d",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -23690,7 +23690,7 @@
 "esportazioni": {
 "excel": "25e0eed9",
 "excel · foglio Punti": "acc24699",
-"pdf": "38ce2b0c",
+"pdf": "2ffca61b",
 "righe": 131
 },
 "excel_ricalcolato": {
@@ -24076,7 +24076,7 @@
 "esportazioni": {
 "excel": "70d40aef",
 "excel · foglio Punti": "f54ed429",
-"pdf": "6eee2d9c",
+"pdf": "8c0ef411",
 "righe": 82
 },
 "excel_ricalcolato": {
@@ -24487,7 +24487,7 @@
 "esportazioni": {
 "excel": "72c7df3d",
 "excel · foglio Punti": "c202d56a",
-"pdf": "f937bb4e",
+"pdf": "91b7cac4",
 "righe": 176
 },
 "excel_ricalcolato": {
@@ -26122,13 +26122,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 811ee496"
+"mt_chart linee b5cb409d scritte 5c01a75f"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "c23c2fee",
-"pdf": "9e513795",
+"pdf": "fc438c9b",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -26138,7 +26138,7 @@
 "16 · RE massima per il criterio C2": 4.0
 },
 "note": [
-"✔ UE ≤ UTp: verifica soddisfatta direttamente."
+"✓ ok UE ≤ UTp: verifica soddisfatta direttamente."
 ],
 "riquadri": [
 "UE · tensione totale di terra40 V",
@@ -26162,16 +26162,16 @@
 },
 "esportazioni": {
 "excel": "3d75dfff",
-"pdf": "9e24a9e8",
+"pdf": "935a0826",
 "righe": 172
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -26607,7 +26607,7 @@
 },
 "esportazioni": {
 "excel": "16a5471c",
-"pdf": "c9957fe1",
+"pdf": "d61f9132",
 "righe": 33
 },
 "excel_ricalcolato": {
@@ -26638,7 +26638,7 @@
 },
 "esportazioni": {
 "excel": "7db213b5",
-"pdf": "fea674d2",
+"pdf": "b386ff5a",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -26671,7 +26671,7 @@
 "esportazioni": {
 "excel": "6ef50fb0",
 "excel · foglio Punti": "547285d7",
-"pdf": "d64c210a",
+"pdf": "decc4a49",
 "righe": 157
 },
 "excel_ricalcolato": {
@@ -27937,7 +27937,7 @@
 "esportazioni": {
 "excel": "f9a221c5",
 "excel · foglio Punti": "b6424484",
-"pdf": "0773efa2",
+"pdf": "0a461bf4",
 "righe": 135
 },
 "excel_ricalcolato": {
@@ -29009,7 +29009,7 @@
 "esportazioni": {
 "excel": "93578c97",
 "excel · foglio Punti": "fca958f1",
-"pdf": "78e8d3c9",
+"pdf": "44abf77e",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -29619,7 +29619,7 @@
 "esportazioni": {
 "excel": "e9c88a65",
 "excel · foglio Punti": "ebcfc7ce",
-"pdf": "77ddad3d",
+"pdf": "9765655a",
 "righe": 57
 },
 "excel_ricalcolato": {
@@ -30200,7 +30200,7 @@
 "esportazioni": {
 "excel": "e36f3eec",
 "excel · foglio Punti": "ffe1e0b1",
-"pdf": "97c58953",
+"pdf": "57a09aec",
 "righe": 116
 },
 "excel_ricalcolato": {
@@ -31076,7 +31076,7 @@
 "esportazioni": {
 "excel": "7f3a49bf",
 "excel · foglio Punti": "31bffafc",
-"pdf": "7acfa223",
+"pdf": "ad38a3e6",
 "righe": 156
 },
 "excel_ricalcolato": {
@@ -32297,7 +32297,7 @@
 "esportazioni": {
 "excel": "bc2a8fde",
 "excel · foglio Punti": "a3ea5e8c",
-"pdf": "50f48bc3",
+"pdf": "65c31865",
 "righe": 124
 },
 "excel_ricalcolato": {
@@ -33271,7 +33271,7 @@
 "esportazioni": {
 "excel": "8ed2d1a9",
 "excel · foglio Punti": "944c3577",
-"pdf": "008549ba",
+"pdf": "14859070",
 "righe": 147
 },
 "excel_ricalcolato": {
@@ -33884,7 +33884,7 @@
 "esportazioni": {
 "excel": "5106b99c",
 "excel · foglio Punti": "ed481b9b",
-"pdf": "44130e2d",
+"pdf": "afea8b62",
 "righe": 156
 },
 "excel_ricalcolato": {
@@ -35105,7 +35105,7 @@
 "esportazioni": {
 "excel": "e248fbdc",
 "excel · foglio Punti": "55cad5de",
-"pdf": "bcab27b4",
+"pdf": "f3cdb993",
 "righe": 102
 },
 "excel_ricalcolato": {
@@ -35647,7 +35647,7 @@
 "esportazioni": {
 "excel": "aecfffad",
 "excel · foglio Punti": "8385332a",
-"pdf": "01274f36",
+"pdf": "01cd8edd",
 "righe": 106
 },
 "excel_ricalcolato": {
@@ -36334,7 +36334,7 @@
 "esportazioni": {
 "excel": "1d0ef615",
 "excel · foglio Punti": "3f80d8a3",
-"pdf": "5bc6cb4e",
+"pdf": "63357b39",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -36914,7 +36914,7 @@
 "esportazioni": {
 "excel": "bf195938",
 "excel · foglio Punti": "6659fa82",
-"pdf": "72661033",
+"pdf": "67c27060",
 "righe": 107
 },
 "excel_ricalcolato": {
@@ -37416,7 +37416,7 @@
 "esportazioni": {
 "excel": "11a7d38f",
 "excel · foglio Punti": "f707c3be",
-"pdf": "761b42bf",
+"pdf": "508d86cc",
 "righe": 162
 },
 "excel_ricalcolato": {
@@ -38413,7 +38413,7 @@
 "esportazioni": {
 "excel": "2fda646a",
 "excel · foglio Punti": "f0586eb4",
-"pdf": "c4b86aa3",
+"pdf": "6af6d702",
 "righe": 122
 },
 "excel_ricalcolato": {
@@ -39212,7 +39212,7 @@
 "esportazioni": {
 "excel": "dfdaa389",
 "excel · foglio Punti": "63f9b6f8",
-"pdf": "6c715511",
+"pdf": "ae8cd9fa",
 "righe": 87
 },
 "excel_ricalcolato": {
@@ -40017,7 +40017,7 @@
 "esportazioni": {
 "excel": "36ab994b",
 "excel · foglio Punti": "e07aa2c1",
-"pdf": "219c1ee9",
+"pdf": "a3ab06ea",
 "righe": 105
 },
 "excel_ricalcolato": {
@@ -40900,7 +40900,7 @@
 "esportazioni": {
 "excel": "f8a25196",
 "excel · foglio Punti": "a6f9a588",
-"pdf": "c4c4d079",
+"pdf": "5a58891a",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -41513,16 +41513,16 @@
 },
 "esportazioni": {
 "excel": "e6b1634d",
-"pdf": "5bbf24c6",
+"pdf": "cd00177a",
 "righe": 107
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -41836,7 +41836,7 @@
 "esportazioni": {
 "excel": "2092f8fe",
 "excel · foglio Punti": "a76b2b49",
-"pdf": "39301543",
+"pdf": "e59eb8ba",
 "righe": 147
 },
 "excel_ricalcolato": {
@@ -42734,7 +42734,7 @@
 "esportazioni": {
 "excel": "5059f5df",
 "excel · foglio Punti": "677b8cef",
-"pdf": "4f1e8dfd",
+"pdf": "8e8e8a3a",
 "righe": 102
 },
 "excel_ricalcolato": {
@@ -43276,7 +43276,7 @@
 "esportazioni": {
 "excel": "14d146fc",
 "excel · foglio Punti": "7104ca89",
-"pdf": "83c056e6",
+"pdf": "b75e0fef",
 "righe": 79
 },
 "excel_ricalcolato": {
@@ -44110,7 +44110,7 @@
 "esportazioni": {
 "excel": "70865042",
 "excel · foglio Punti": "fff607dd",
-"pdf": "8a09d3aa",
+"pdf": "6d3e2443",
 "righe": 79
 },
 "excel_ricalcolato": {
@@ -45016,7 +45016,7 @@
 "esportazioni": {
 "excel": "4d3e406e",
 "excel · foglio Punti": "61bb5d6b",
-"pdf": "f4776b34",
+"pdf": "e796ae25",
 "righe": 102
 },
 "excel_ricalcolato": {
@@ -45558,7 +45558,7 @@
 "esportazioni": {
 "excel": "d832b903",
 "excel · foglio Punti": "4139a643",
-"pdf": "c198569c",
+"pdf": "df01c5cf",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -46162,7 +46162,7 @@
 "esportazioni": {
 "excel": "d832b903",
 "excel · foglio Punti": "4139a643",
-"pdf": "c198569c",
+"pdf": "df01c5cf",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -46977,7 +46977,7 @@
 "esportazioni": {
 "excel": "630a0afb",
 "excel · foglio Punti": "912c9cd8",
-"pdf": "761bf1fd",
+"pdf": "9c5f1b18",
 "righe": 86
 },
 "excel_ricalcolato": {
@@ -47938,16 +47938,16 @@
 },
 "esportazioni": {
 "excel": "9c4df211",
-"pdf": "dc3cdb91",
+"pdf": "237cf345",
 "righe": 184
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -48446,7 +48446,7 @@
 "esportazioni": {
 "excel": "d832b903",
 "excel · foglio Punti": "4139a643",
-"pdf": "c198569c",
+"pdf": "df01c5cf",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -48798,13 +48798,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 54170d5e"
+"mt_chart linee b5cb409d scritte f2b1ca59"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "20436598",
-"pdf": "e9efec4e",
+"pdf": "7a22d8da",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -48814,7 +48814,7 @@
 "16 · RE massima per il criterio C2": 6.36
 },
 "note": [
-"✔ UE ≤ UTp: verifica soddisfatta direttamente."
+"✓ ok UE ≤ UTp: verifica soddisfatta direttamente."
 ],
 "riquadri": [
 "UE · tensione totale di terra50 V",
@@ -48840,16 +48840,16 @@
 },
 "esportazioni": {
 "excel": "75099e62",
-"pdf": "1f151882",
+"pdf": "10c6735c",
 "righe": 107
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -49152,7 +49152,7 @@
 },
 "esportazioni": {
 "excel": "2f7e2416",
-"pdf": "3f9976ab",
+"pdf": "2e0799a3",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -49185,7 +49185,7 @@
 "esportazioni": {
 "excel": "51ada055",
 "excel · foglio Punti": "09646e4c",
-"pdf": "083e2fb7",
+"pdf": "ba2fb776",
 "righe": 106
 },
 "excel_ricalcolato": {
@@ -50335,7 +50335,7 @@
 "esportazioni": {
 "excel": "0ab53004",
 "excel · foglio Punti": "a9926a9c",
-"pdf": "6604894d",
+"pdf": "06a462f4",
 "righe": 76
 },
 "excel_ricalcolato": {
@@ -51071,16 +51071,16 @@
 },
 "esportazioni": {
 "excel": "a6ac3c80",
-"pdf": "e8351d63",
+"pdf": "e8688ff9",
 "righe": 111
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -51424,7 +51424,7 @@
 "esportazioni": {
 "excel": "4de7b816",
 "excel · foglio Punti": "32094531",
-"pdf": "fa7a1353",
+"pdf": "fd63a79c",
 "righe": 94
 },
 "excel_ricalcolato": {
@@ -52191,16 +52191,16 @@
 },
 "esportazioni": {
 "excel": "cbebe338",
-"pdf": "a4a597af",
+"pdf": "0533f159",
 "righe": 112
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -52552,7 +52552,7 @@
 "esportazioni": {
 "excel": "5be8cb27",
 "excel · foglio Punti": "f302823b",
-"pdf": "872e32da",
+"pdf": "70665c85",
 "righe": 94
 },
 "excel_ricalcolato": {
@@ -53320,16 +53320,16 @@
 },
 "esportazioni": {
 "excel": "a864ec07",
-"pdf": "ae1c1be9",
+"pdf": "fb2fe213",
 "righe": 113
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -53689,7 +53689,7 @@
 "esportazioni": {
 "excel": "85b5b4db",
 "excel · foglio Punti": "3a340fb8",
-"pdf": "483111eb",
+"pdf": "31ae5fd4",
 "righe": 109
 },
 "excel_ricalcolato": {
@@ -54684,7 +54684,7 @@
 },
 "esportazioni": {
 "excel": "e64b5de1",
-"pdf": "785d96c1",
+"pdf": "17baf0a9",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -54718,7 +54718,7 @@
 "esportazioni": {
 "excel": "47c345cc",
 "excel · foglio Punti": "8b5103f9",
-"pdf": "415d8fc5",
+"pdf": "f3e2004e",
 "righe": 127
 },
 "excel_ricalcolato": {
@@ -55847,7 +55847,7 @@
 },
 "esportazioni": {
 "excel": "c16eda4d",
-"pdf": "f119915b",
+"pdf": "a4f36393",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -55881,7 +55881,7 @@
 "esportazioni": {
 "excel": "f11ea2a5",
 "excel · foglio Punti": "9ca230e8",
-"pdf": "9bf56d4e",
+"pdf": "60b3a565",
 "righe": 102
 },
 "excel_ricalcolato": {
@@ -57344,7 +57344,7 @@
 },
 "esportazioni": {
 "excel": "a2cb46cb",
-"pdf": "7b52ba21",
+"pdf": "f2938c69",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -57377,7 +57377,7 @@
 "esportazioni": {
 "excel": "665f043a",
 "excel · foglio Punti": "88cda970",
-"pdf": "eea5ccfa",
+"pdf": "d25417e3",
 "righe": 111
 },
 "excel_ricalcolato": {
@@ -58534,7 +58534,7 @@
 "esportazioni": {
 "excel": "cb338f3b",
 "excel · foglio Punti": "df35a086",
-"pdf": "85567698",
+"pdf": "452fcc21",
 "righe": 104
 },
 "excel_ricalcolato": {
@@ -59728,7 +59728,7 @@
 "esportazioni": {
 "excel": "73c23d1c",
 "excel · foglio Punti": "29f9c347",
-"pdf": "50bd1ac7",
+"pdf": "146e0928",
 "righe": 104
 },
 "excel_ricalcolato": {
@@ -60809,7 +60809,7 @@
 "esportazioni": {
 "excel": "c5558538",
 "excel · foglio Punti": "63f2615f",
-"pdf": "c22f3429",
+"pdf": "71fdeae6",
 "righe": 106
 },
 "excel_ricalcolato": {
@@ -62222,7 +62222,7 @@
 "esportazioni": {
 "excel": "4fbb57f0",
 "excel · foglio Punti": "b7a2fe66",
-"pdf": "fda51d77",
+"pdf": "d3294350",
 "righe": 128
 },
 "excel_ricalcolato": {
@@ -63508,7 +63508,7 @@
 "esportazioni": {
 "excel": "e87eb784",
 "excel · foglio Punti": "efde4422",
-"pdf": "6ac236a2",
+"pdf": "9891154f",
 "righe": 159
 },
 "excel_ricalcolato": {
@@ -64563,7 +64563,7 @@
 "esportazioni": {
 "excel": "c3831467",
 "excel · foglio Punti": "bb51f9e1",
-"pdf": "9028c317",
+"pdf": "5d2619de",
 "righe": 92
 },
 "excel_ricalcolato": {
@@ -66818,7 +66818,7 @@
 "esportazioni": {
 "excel": "4629189d",
 "excel · foglio Punti": "31632165",
-"pdf": "93d58007",
+"pdf": "860cee58",
 "righe": 119
 },
 "excel_ricalcolato": {
@@ -70860,7 +70860,7 @@
 "esportazioni": {
 "excel": "bcb425f9",
 "excel · foglio Punti": "9db0202a",
-"pdf": "844bec38",
+"pdf": "10fc464b",
 "righe": 128
 },
 "excel_ricalcolato": {
@@ -72338,7 +72338,7 @@
 "esportazioni": {
 "excel": "bb920a4a",
 "excel · foglio Punti": "0a773170",
-"pdf": "eae2b13d",
+"pdf": "dc30160f",
 "righe": 170
 },
 "excel_ricalcolato": {
@@ -73504,7 +73504,7 @@
 "esportazioni": {
 "excel": "5ddb2460",
 "excel · foglio Punti": "3365ea6b",
-"pdf": "464cfa0b",
+"pdf": "37db1528",
 "righe": 63
 },
 "excel_ricalcolato": {
@@ -73949,7 +73949,7 @@
 "esportazioni": {
 "excel": "9073528f",
 "excel · foglio Punti": "267cffa7",
-"pdf": "cb826aec",
+"pdf": "05a5b841",
 "righe": 155
 },
 "excel_ricalcolato": {
@@ -77624,13 +77624,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 811ee496"
+"mt_chart linee b5cb409d scritte 5c01a75f"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "f028229f",
-"pdf": "a1c9bc95",
+"pdf": "c4088d53",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -77640,7 +77640,7 @@
 "16 · RE massima per il criterio C2": 4.0
 },
 "note": [
-"✔ C1 — l'impianto fa parte di un sistema di terra globale: le tensioni di contatto si ritengono rispettate (CEI EN 50522 §5.4.2)."
+"✓ ok C1 — l'impianto fa parte di un sistema di terra globale: le tensioni di contatto si ritengono rispettate (CEI EN 50522 §5.4.2)."
 ],
 "riquadri": [
 "UE · tensione totale di terra40 V",
@@ -77662,13 +77662,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 5acc2983"
+"mt_chart linee b5cb409d scritte dd44c93a"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "674378d0",
-"pdf": "7d6d7966",
+"pdf": "480f894e",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -77678,7 +77678,7 @@
 "16 · RE massima per il criterio C2": 2.93333333
 },
 "note": [
-"✔ C2 — UE ≤ 2·UTp: tensioni di contatto ritenute rispettate senza misure dirette (CEI EN 50522 §5.4.2)."
+"✓ ok C2 — UE ≤ 2·UTp: tensioni di contatto ritenute rispettate senza misure dirette (CEI EN 50522 §5.4.2)."
 ],
 "riquadri": [
 "UE · tensione totale di terra300 V",
@@ -77700,13 +77700,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 9cc02e71"
+"mt_chart linee b5cb409d scritte 52b367e8"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "d8011fe9",
-"pdf": "8a8b5f5f",
+"pdf": "dfe9d41d",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -77716,7 +77716,7 @@
 "16 · RE massima per il criterio C2": 6.37777778
 },
 "note": [
-"✔ UE ≤ UTp: verifica soddisfatta direttamente."
+"✓ ok UE ≤ UTp: verifica soddisfatta direttamente."
 ],
 "riquadri": [
 "UE · tensione totale di terra144 V",
@@ -77738,13 +77738,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte af70149d"
+"mt_chart linee b5cb409d scritte 20a27b5e"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "c3c47e28",
-"pdf": "d5de7737",
+"pdf": "4096fcab",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -77754,7 +77754,7 @@
 "16 · RE massima per il criterio C2": 3.2
 },
 "note": [
-"⚠ C3 — 2·UTp < UE ≤ 4·UTp: ammesso solo adottando le misure specifiche M della Tab. E.1 (es. anelli/maglie equipotenziali, pavimentazioni ad alta resistività) adeguate a UE e tF."
+"verifica C3 — 2·UTp < UE ≤ 4·UTp: ammesso solo adottando le misure specifiche M della Tab. E.1 (es. anelli/maglie equipotenziali, pavimentazioni ad alta resistività) adeguate a UE e tF."
 ],
 "riquadri": [
 "UE · tensione totale di terra175 V",
@@ -77776,13 +77776,13 @@
 "modMT": {
 "aspetto": {
 "grafici": [
-"mt_chart linee b5cb409d scritte 470a7a96"
+"mt_chart linee b5cb409d scritte e26289ef"
 ],
 "legende": []
 },
 "esportazioni": {
 "excel": "ecf1fd62",
-"pdf": "d588a13f",
+"pdf": "88c91e01",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -77792,7 +77792,7 @@
 "16 · RE massima per il criterio C2": 4.8
 },
 "note": [
-"✔ UE ≤ UTp: verifica soddisfatta direttamente."
+"✓ ok UE ≤ UTp: verifica soddisfatta direttamente."
 ],
 "riquadri": [
 "UE · tensione totale di terra102 V",
@@ -77826,23 +77826,23 @@
 },
 "esportazioni": {
 "excel": "a97b8167",
-"pdf": "b5ba5e83",
+"pdf": "1040e345",
 "righe": 142
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "375 A · 3,4 s a 5 × soglia · fascia 355 A–395 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
 "56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms.",
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "220 A · 1,08 s a 5 × soglia · fascia 208 A–232 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
 "56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms.",
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "100 A · 498 ms a 5 × soglia · fascia 94,5 A–106 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
-"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."
+"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -78576,21 +78576,21 @@
 },
 "esportazioni": {
 "excel": "c3a6e4ec",
-"pdf": "9a5db61d",
+"pdf": "c3efdff2",
 "righe": 130
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "90,0 A · estinzione 500 ms · fascia 84,0 A–96,0 A",
 "600 A · estinzione 120 ms · fascia 569 A–632 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
 "56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms.",
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "50,0 A · estinzione 170 ms · fascia 46,5 A–53,5 A",
 "300 A · estinzione 120 ms · fascia 284 A–316 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
-"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."
+"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -79147,16 +79147,17 @@
 },
 "esportazioni": {
 "excel": "0d98340f",
-"pdf": "1d6b55a1",
+"pdf": "3814370d",
 "righe": 130
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±4 % · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "90,0 A · estinzione 500 ms · fascia 85,5 A–94,5 A",
 "600 A · estinzione 120 ms · fascia 570 A–630 A",
 "2,00 A · estinzione 450 ms · fascia 1,82 A–2,18 A",
 "56,0 A · estinzione 170 ms · fascia 51,0 A–61,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms.",
+"soglie ±5 % + 2 % In · TA ±1 % · TO ±5 % · tempi ±3 % ± 20 ms",
 "40,0 A · 745 ms a 5 × soglia · fascia 35,6 A–44,4 A",
 "250 A · estinzione 500 ms · fascia 233 A–267 A",
 "600 A · estinzione 120 ms · fascia 562 A–638 A",
@@ -79709,7 +79710,7 @@
 "esportazioni": {
 "excel": "d879037a",
 "excel · foglio Punti": "b1a9a146",
-"pdf": "de0024eb",
+"pdf": "13f03600",
 "righe": 105
 },
 "excel_ricalcolato": {
@@ -81041,7 +81042,7 @@
 "esportazioni": {
 "excel": "f8fb9269",
 "excel · foglio Punti": "8afe4e21",
-"pdf": "eb5acfa1",
+"pdf": "297404ff",
 "righe": 146
 },
 "excel_ricalcolato": {
@@ -82031,7 +82032,7 @@
 "esportazioni": {
 "excel": "e7174724",
 "excel · foglio Punti": "0a8466e4",
-"pdf": "96477cb4",
+"pdf": "61d45cc5",
 "righe": 90
 },
 "excel_ricalcolato": {
@@ -82887,7 +82888,7 @@
 "esportazioni": {
 "excel": "a68e280b",
 "excel · foglio Punti": "ef50aa2b",
-"pdf": "24658a35",
+"pdf": "055e1564",
 "righe": 68
 },
 "excel_ricalcolato": {
@@ -83728,7 +83729,7 @@
 "esportazioni": {
 "excel": "32339a44",
 "excel · foglio Punti": "c6419e74",
-"pdf": "7a1fe8d2",
+"pdf": "ab12aa79",
 "righe": 80
 },
 "excel_ricalcolato": {
@@ -84819,16 +84820,16 @@
 },
 "esportazioni": {
 "excel": "7c651cee",
-"pdf": "2616db34",
+"pdf": "66afc73e",
 "righe": 107
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -85125,21 +85126,21 @@
 },
 "esportazioni": {
 "excel": "6b1f3f21",
-"pdf": "e5c829f5",
+"pdf": "61c84bd8",
 "righe": 141
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "50,0 A · 566 ms a 5 × soglia · fascia 46,5 A–53,5 A",
 "200 A · estinzione 260 ms · fascia 189 A–211 A",
 "500 A · estinzione 110 ms · fascia 474 A–526 A",
-"2,00 A · estinzione 260 ms · fascia 0,82 A–3,18 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."
+"2,00 A · estinzione 260 ms · fascia 0,82 A–3,18 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -85692,20 +85693,23 @@
 },
 "esportazioni": {
 "excel": "5b71c155",
-"pdf": "55cdc68c",
+"pdf": "4b26337b",
 "righe": 143
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±5 % · TA ±1 % · TO ±5 % · tempi ±3 % ± 20 ms",
 "120 A · 926 ms a 5 × soglia · fascia 113 A–127 A",
 "250 A · estinzione 500 ms · fascia 235 A–265 A",
 "600 A · estinzione 120 ms · fascia 564 A–636 A",
 "2,00 A · estinzione 450 ms · fascia 1,80 A–2,20 A",
 "56,0 A · estinzione 170 ms · fascia 50,4 A–61,6 A",
+"soglie ±5 % · TA ±1 % · TO ±5 % · tempi ±3 % ± 20 ms",
 "60,0 A · 1,07 s a 5 × soglia · fascia 56,4 A–63,6 A",
 "200 A · estinzione 270 ms · fascia 188 A–212 A",
 "500 A · estinzione 100 ms · fascia 470 A–530 A",
 "1,50 A · estinzione 270 ms · fascia 1,35 A–1,65 A",
+"soglie ±5 % · TA ±1 % · TO ±5 % · tempi ±3 % ± 20 ms",
 "40,0 A · 3,07 s a 5 × soglia · fascia 37,6 A–42,4 A",
 "150 A · 296 ms a 5 × soglia · fascia 141 A–159 A"
 ],
@@ -86415,24 +86419,25 @@
 },
 "esportazioni": {
 "excel": "22378f87",
-"pdf": "e390900d",
+"pdf": "674dce05",
 "righe": 147
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "80,0 A · 1,37 s a 5 × soglia · fascia 78,0 A–82,0 A",
 "300 A · 724 ms a 5 × soglia · fascia 293 A–308 A",
 "800 A · estinzione 120 ms · fascia 780 A–820 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
 "Fuori dalle possibilità del relè ABB REF615 — I>>: curva «ANSI molto inversa» non prevista.",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "60,0 A · 633 ms a 5 × soglia · fascia 58,5 A–61,5 A",
 "200 A · 1,76 s a 5 × soglia · fascia 195 A–205 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
 "Fuori dalle possibilità del relè ABB REF615 — I>>: curva «ANSI moderatamente inversa» non prevista.",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "50,0 A · 1,1 s a 5 × soglia · fascia 48,8 A–51,2 A",
 "150 A · 3,01 s a 5 × soglia · fascia 146 A–154 A",
 "400 A · 1,02 s a 5 × soglia · fascia 390 A–410 A",
@@ -87160,17 +87165,17 @@
 },
 "esportazioni": {
 "excel": "611e1eaf",
-"pdf": "58df0af4",
+"pdf": "1d185ba1",
 "righe": 109
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "2,00 A · estinzione 320 ms · fascia 1,87 A–2,13 A · U0 5 V, 60–250°",
-"1,50 A · estinzione 190 ms · fascia 1,40 A–1,60 A · U0 2 V, 60–120°",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"1,50 A · estinzione 190 ms · fascia 1,40 A–1,60 A · U0 2 V, 60–120°"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -87502,20 +87507,20 @@
 },
 "esportazioni": {
 "excel": "36d04e25",
-"pdf": "5129310f",
+"pdf": "45abe83e",
 "righe": 115
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms",
 "600 A · estinzione 120 ms",
 "2,00 A · estinzione 450 ms",
 "56,0 A · estinzione 170 ms",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "200 A · estinzione 320 ms",
 "500 A · estinzione 120 ms",
-"2,00 A · estinzione 270 ms",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"2,00 A · estinzione 270 ms"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -88267,7 +88272,7 @@
 "esportazioni": {
 "excel": "d832b903",
 "excel · foglio Punti": "4139a643",
-"pdf": "c198569c",
+"pdf": "df01c5cf",
 "righe": 93
 },
 "excel_ricalcolato": {
@@ -88993,20 +88998,20 @@
 },
 "esportazioni": {
 "excel": "59e13557",
-"pdf": "7a7788e4",
+"pdf": "aa578391",
 "righe": 216
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "160 A · estinzione 270 ms · fascia 156 A–164 A",
 "500 A · estinzione 120 ms · fascia 488 A–513 A",
-"2,00 A · estinzione 270 ms · fascia 1,87 A–2,13 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"2,00 A · estinzione 270 ms · fascia 1,87 A–2,13 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -90084,16 +90089,16 @@
 },
 "esportazioni": {
 "excel": "bcbc4b38",
-"pdf": "bf651be4",
+"pdf": "9d4404e6",
 "righe": 108
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -90429,7 +90434,7 @@
 "esportazioni": {
 "excel": "6581699d",
 "excel · foglio Punti": "706004d1",
-"pdf": "4369e7ad",
+"pdf": "ccdd1d7a",
 "righe": 124
 },
 "excel_ricalcolato": {
@@ -90996,16 +91001,16 @@
 },
 "esportazioni": {
 "excel": "8437ff9b",
-"pdf": "dad507b2",
+"pdf": "27640c8a",
 "righe": 154
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "120 A · estinzione 370 ms · fascia 117 A–123 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -91318,18 +91323,18 @@
 },
 "esportazioni": {
 "excel": "e107c966",
-"pdf": "e81febf2",
+"pdf": "15117282",
 "righe": 51
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "100 A · 371 ms a 5 × soglia · fascia 94,0 A–106 A",
 "250 A · estinzione 500 ms · fascia 237 A–264 A",
 "600 A · estinzione 120 ms · fascia 569 A–631 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
 "56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"Fuori dalle possibilità del relè Thytronic NA016 — I>: curva «IEC inversa a tempo breve» non prevista.",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."
+"Fuori dalle possibilità del relè Thytronic NA016 — I>: curva «IEC inversa a tempo breve» non prevista."
 ],
 "riquadri": [],
 "tabelle": [],
@@ -91578,16 +91583,16 @@
 },
 "esportazioni": {
 "excel": "4759277c",
-"pdf": "264ba692",
+"pdf": "9099cfba",
 "righe": 107
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "320 A · estinzione 670 ms · fascia 312 A–328 A",
 "750 A · estinzione 170 ms · fascia 731 A–769 A",
 "4,00 A · estinzione 570 ms · fascia 3,74 A–4,26 A",
-"90,0 A · estinzione 270 ms · fascia 84,2 A–95,9 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"90,0 A · estinzione 270 ms · fascia 84,2 A–95,9 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -91881,16 +91886,16 @@
 },
 "esportazioni": {
 "excel": "1299ae73",
-"pdf": "afebcfdd",
+"pdf": "2d9dae63",
 "righe": 110
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
-"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -92205,16 +92210,16 @@
 },
 "esportazioni": {
 "excel": "a4e291b7",
-"pdf": "9c71b320",
+"pdf": "3ce81e3e",
 "righe": 105
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "240 A · estinzione 570 ms",
 "600 A · estinzione 190 ms",
 "2,00 A · estinzione 450 ms",
-"56,0 A · estinzione 170 ms",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"56,0 A · estinzione 170 ms"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -92507,16 +92512,16 @@
 },
 "esportazioni": {
 "excel": "2e22389c",
-"pdf": "c0785bd6",
+"pdf": "25731780",
 "righe": 109
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "90,0 A · estinzione 500 ms · fascia 84,0 A–96,0 A",
 "600 A · estinzione 120 ms · fascia 569 A–632 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
-"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."
+"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -92824,16 +92829,16 @@
 },
 "esportazioni": {
 "excel": "b77bc349",
-"pdf": "227ed6aa",
+"pdf": "3320b8c8",
 "righe": 109
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±4 % + 1 % In · TA ±1 % · TO ±5 % · tempi ±5 % ± 10 ms",
 "240 A · estinzione 500 ms · fascia 227 A–253 A",
 "600 A · estinzione 120 ms · fascia 569 A–632 A",
 "2,00 A · estinzione 450 ms · fascia 0,82 A–3,18 A",
-"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A",
-"NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms."
+"56,0 A · estinzione 170 ms · fascia 50,0 A–62,0 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -93141,11 +93146,12 @@
 },
 "esportazioni": {
 "excel": "2ce4ac72",
-"pdf": "6698e6f7",
+"pdf": "a5b2b965",
 "righe": 109
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±5 % · TA ±1 % · TO ±5 % · tempi ±3 % ± 20 ms",
 "59,0 A · 584 ms a 5 × soglia · fascia 55,5 A–62,5 A",
 "250 A · estinzione 500 ms · fascia 235 A–265 A",
 "600 A · estinzione 120 ms · fascia 564 A–636 A",
@@ -93450,11 +93456,12 @@
 },
 "esportazioni": {
 "excel": "6d0eb5db",
-"pdf": "1d5e7ecf",
+"pdf": "a157cadd",
 "righe": 109
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±5 % · TA ±1 % · TO ±5 % · tempi ±3 % ± 20 ms",
 "59,0 A · 926 ms a 5 × soglia · fascia 55,5 A–62,5 A",
 "250 A · estinzione 500 ms · fascia 235 A–265 A",
 "600 A · estinzione 120 ms · fascia 564 A–636 A",
@@ -93761,18 +93768,18 @@
 },
 "esportazioni": {
 "excel": "59e99188",
-"pdf": "8a1f4b53",
+"pdf": "47af1bac",
 "righe": 113
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A · U0 5 V, 60–250°",
-"2,00 A · estinzione 170 ms · fascia 1,87 A–2,13 A · U0 2 V, 60–120°",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"2,00 A · estinzione 170 ms · fascia 1,87 A–2,13 A · U0 2 V, 60–120°"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -94126,23 +94133,23 @@
 },
 "esportazioni": {
 "excel": "721bf178",
-"pdf": "edd765f7",
+"pdf": "f440132f",
 "righe": 133
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A · U0 5 V, 60–300°",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"2,00 A · estinzione 170 ms · fascia 1,87 A–2,13 A · U0 2 V, settore°",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"2,00 A · estinzione 170 ms · fascia 1,87 A–2,13 A · U0 2 V, settore°"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -94716,18 +94723,18 @@
 },
 "esportazioni": {
 "excel": "8a47369d",
-"pdf": "1d3ddb12",
+"pdf": "1380ac1d",
 "righe": 112
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
 "3,00 A · estinzione 570 ms · fascia 2,81 A–3,20 A · U0 6 V, 60–250°",
-"2,00 A · estinzione 170 ms · fascia 1,87 A–2,13 A · U0 2 V, 60–130°",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"2,00 A · estinzione 170 ms · fascia 1,87 A–2,13 A · U0 2 V, 60–130°"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -95098,20 +95105,20 @@
 },
 "esportazioni": {
 "excel": "10d83300",
-"pdf": "48171523",
+"pdf": "327622da",
 "righe": 126
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "250 A · estinzione 500 ms · fascia 244 A–256 A · 67 → avanti, 60° ±80°",
 "600 A · estinzione 120 ms · fascia 585 A–615 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "300 A · estinzione 670 ms · fascia 293 A–308 A · 67 → avanti, 30° ±88°",
 "600 A · estinzione 270 ms · fascia 585 A–615 A · 67 ← indietro, 30° ±88°",
-"2,00 A · estinzione 270 ms · fascia 1,87 A–2,13 A",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"2,00 A · estinzione 270 ms · fascia 1,87 A–2,13 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -95653,7 +95660,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "c71692b9",
+"pdf": "9882cae1",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -95693,7 +95700,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "11dcb1ff",
+"pdf": "c5b65847",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -95730,7 +95737,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "a9706da2",
+"pdf": "842bb77a",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -95771,7 +95778,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "495a87a6",
+"pdf": "7d0c890e",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -95807,7 +95814,7 @@
 },
 "esportazioni": {
 "excel": "3673143f",
-"pdf": "cdf26eda",
+"pdf": "cdd7f42f",
 "righe": 33
 },
 "excel_ricalcolato": {
@@ -95846,7 +95853,7 @@
 },
 "esportazioni": {
 "excel": "2ae40d0a",
-"pdf": "a6e7ec72",
+"pdf": "4f323966",
 "righe": 33
 },
 "excel_ricalcolato": {
@@ -95885,7 +95892,7 @@
 },
 "esportazioni": {
 "excel": "ae155364",
-"pdf": "adf5570a",
+"pdf": "c229c7ad",
 "righe": 33
 },
 "excel_ricalcolato": {
@@ -95932,17 +95939,17 @@
 },
 "esportazioni": {
 "excel": "8bfefd38",
-"pdf": "0c38cbac",
+"pdf": "86696803",
 "righe": 108
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±3 % · TA ±1 % · TO ±5 % · tempi ±2 % ± 25 ms",
 "80,0 A · 1,56 s a 5 × soglia · fascia 76,8 A–83,2 A",
 "250 A · estinzione 500 ms · fascia 240 A–260 A",
 "600 A · estinzione 120 ms · fascia 576 A–624 A",
 "2,00 A · 775 ms a 5 × soglia · fascia 1,84 A–2,16 A",
-"56,0 A · estinzione 170 ms · fascia 51,5 A–60,5 A",
-"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>."
+"56,0 A · estinzione 170 ms · fascia 51,5 A–60,5 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -96270,24 +96277,24 @@
 },
 "esportazioni": {
 "excel": "bb9bf495",
-"pdf": "c0799b03",
+"pdf": "99d4955e",
 "righe": 143
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±3 % · TA ±1 % · TO ±5 % · tempi ±2 % ± 25 ms",
 "100 A · 1,13 s a 5 × soglia · fascia 96,0 A–104 A",
 "400 A · estinzione 370 ms · fascia 384 A–416 A",
 "1,00 kA · estinzione 120 ms · fascia 960 A–1,04 kA",
 "3,00 A · 3,04 s a 5 × soglia · fascia 2,76 A–3,24 A",
 "60,0 A · estinzione 220 ms · fascia 55,2 A–64,8 A",
-"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.",
+"soglie ±3 % · TA ±1 % · TO ±5 % · tempi ±2 % ± 25 ms",
 "30,0 A · 528 ms a 5 × soglia · fascia 28,8 A–31,2 A",
 "150 A · estinzione 170 ms · fascia 144 A–156 A",
 "2,00 A · 385 ms a 5 × soglia · fascia 1,84 A–2,16 A",
-"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.",
+"soglie ±3 % · TA ±1 % · TO ±5 % · tempi ±2 % ± 25 ms",
 "40,0 A · 663 ms a 5 × soglia · fascia 38,4 A–41,6 A",
-"1,50 A · 1,6 s a 5 × soglia · fascia 1,38 A–1,62 A",
-"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>."
+"1,50 A · 1,6 s a 5 × soglia · fascia 1,38 A–1,62 A"
 ],
 "riquadri": [],
 "tabelle": [],
@@ -97049,25 +97056,25 @@
 },
 "esportazioni": {
 "excel": "1b233209",
-"pdf": "f06adc64",
+"pdf": "c95908bf",
 "righe": 130
 },
 "excel_ricalcolato": {},
 "note": [
+"soglie ±3 % · TA ±1 % · TO ±5 % · tempi ±2 % ± 25 ms",
 "300 A · 6,85 s a 5 × soglia · fascia 288 A–312 A",
 "250 A · 956 ms a 5 × soglia · fascia 240 A–260 A",
 "4,00 kA · estinzione 90 ms · fascia 3,84 kA–4,16 kA",
 "0,50 A · estinzione 450 ms · fascia 0,46 A–0,54 A",
 "2,00 A · estinzione 320 ms · fascia 1,84 A–2,16 A · U0 5 V, 60–250°",
 "Fuori dalle possibilità del relè ABB REF610 — I>: soglia 3 × In fuori dal campo 0,3…2,5 × In delle curve dipendenti · I>: moltiplicatore 2 fuori dal campo 0,05…1 · I>>: curva «IEC normalmente inversa (tipo A)» non prevista · I>>>: soglia 40 × In fuori dal campo 0,5…35 × In · I>>>: tempo 0,02 s fuori dal campo 0,04…30 s · I0>: soglia 0,005 × In fuori dal campo 0,01…1 × In · 67N.S1: il relè non ha questa soglia.",
-"REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.",
+"soglie ±1,5 % · TA ±1 % · TO ±5 % · tempi ±1 % ± 20 ms",
 "3,00 A · 67,6 s a 5 × soglia · fascia 2,93 A–3,07 A",
 "300 A · 351 ms a 5 × soglia · fascia 293 A–308 A",
 "80,0 A · estinzione 80 ms · fascia 78,0 A–82,0 A",
 "2,00 A · estinzione 450 ms · fascia 1,87 A–2,13 A",
 "56,0 A · estinzione 170 ms · fascia 52,4 A–59,6 A",
-"Fuori dalle possibilità del relè ABB REF615 — I>: soglia 0,03 × In fuori dal campo 0,05…5 × In · I>: moltiplicatore 20 fuori dal campo 0,05…15 · I>>>: soglia 0,8 × In fuori dal campo 1…40 × In · I>>>: tempo 0,01 s fuori dal campo 0,02…200 s.",
-"REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp)."
+"Fuori dalle possibilità del relè ABB REF615 — I>: soglia 0,03 × In fuori dal campo 0,05…5 × In · I>: moltiplicatore 20 fuori dal campo 0,05…15 · I>>>: soglia 0,8 × In fuori dal campo 1…40 × In · I>>>: tempo 0,01 s fuori dal campo 0,02…200 s."
 ],
 "riquadri": [],
 "tabelle": [],
@@ -97627,7 +97634,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "7b7726ed",
+"pdf": "ade403b5",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -97674,7 +97681,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "ead110e4",
+"pdf": "1a64b66c",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -97728,7 +97735,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "3527f1f2",
+"pdf": "d69c7bba",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -97781,7 +97788,7 @@
 "esportazioni": {
 "excel": "7cfff0b6",
 "excel · foglio Punti": "afcf37ce",
-"pdf": "0dcebab3",
+"pdf": "07d093f0",
 "righe": 111
 },
 "excel_ricalcolato": {
@@ -98527,7 +98534,7 @@
 "esportazioni": {
 "excel": "23d51a67",
 "excel · foglio Punti": "6c8ed12c",
-"pdf": "911569b1",
+"pdf": "b925d31e",
 "righe": 115
 },
 "excel_ricalcolato": {
@@ -99273,7 +99280,7 @@
 "esportazioni": {
 "excel": "69111382",
 "excel · foglio Punti": "80d11db8",
-"pdf": "4d38d766",
+"pdf": "a8e6ed20",
 "righe": 111
 },
 "excel_ricalcolato": {
@@ -100016,7 +100023,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "71777fe1",
+"pdf": "1e597c19",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -100054,7 +100061,7 @@
 },
 "esportazioni": {
 "excel": "0b20f9a9",
-"pdf": "fc316557",
+"pdf": "ed34ce4f",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -100106,7 +100113,7 @@
 "esportazioni": {
 "excel": "7dd67662",
 "excel · foglio Punti": "27d34794",
-"pdf": "e4afa93e",
+"pdf": "af9aa6d7",
 "righe": 83
 },
 "excel_ricalcolato": {
@@ -101450,7 +101457,7 @@
 "esportazioni": {
 "excel": "42b0996b",
 "excel · foglio Punti": "607e97d1",
-"pdf": "5133fb0b",
+"pdf": "c96ae949",
 "righe": 119
 },
 "excel_ricalcolato": {
@@ -102943,7 +102950,7 @@
 "esportazioni": {
 "excel": "1187525a",
 "excel · foglio Punti": "2fcc80d0",
-"pdf": "f2e16d8b",
+"pdf": "3b611256",
 "righe": 106
 },
 "excel_ricalcolato": {
@@ -104279,7 +104286,7 @@
 "esportazioni": {
 "excel": "4d2763a4",
 "excel · foglio Punti": "8731927b",
-"pdf": "e61aed8d",
+"pdf": "c2c707f4",
 "righe": 96
 },
 "excel_ricalcolato": {
@@ -105528,7 +105535,7 @@
 },
 "esportazioni": {
 "excel": "164a74e3",
-"pdf": "d23dc5c7",
+"pdf": "4c2bf50f",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -105559,7 +105566,7 @@
 },
 "esportazioni": {
 "excel": "398fca8b",
-"pdf": "82289346",
+"pdf": "4bf8ebee",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -105590,7 +105597,7 @@
 },
 "esportazioni": {
 "excel": "8870cbc1",
-"pdf": "a8482aa8",
+"pdf": "40a353a0",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -105621,7 +105628,7 @@
 },
 "esportazioni": {
 "excel": "cdd2efc1",
-"pdf": "4ca878a3",
+"pdf": "8639d73b",
 "righe": 26
 },
 "excel_ricalcolato": {},
@@ -105638,6 +105645,6 @@
 }
 }
 },
-"programma": "0.2.51",
-"riferimento_scritto_il": "01/12/2026"
+"programma": "0.2.54",
+"riferimento_scritto_il": "03/12/2026"
 }

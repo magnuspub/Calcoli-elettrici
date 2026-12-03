@@ -298,7 +298,8 @@ body.lvsrc #cabFixed .cable-row[data-kd="rete"] .cab-le{display:block}
 .res-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 2px}
 @media (max-width:430px){.res-main{grid-template-columns:minmax(0,1fr)}}
 .kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:11px 13px}
-.kpi .k{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:5px}
+.kpi .k{font-size:11.5px;color:var(--text-muted);letter-spacing:.01em;display:block}
+.kpi .k>.tip{margin-left:5px;vertical-align:1px}   /* etichetta in linea: i pedici restano attaccati alla lettera */
 .kpi .v{font-size:23px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
 .kpi .v small{font-size:13px;font-weight:500;color:var(--text-secondary)}
 .kpi.accent{border-color:var(--accent)}
@@ -306,7 +307,7 @@ body.lvsrc #cabFixed .cable-row[data-kd="rete"] .cab-le{display:block}
 table.z{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;font-variant-numeric:tabular-nums}
 table.z th,table.z td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--grid)}
 table.z th:first-child,table.z td:first-child{text-align:left;color:var(--text-secondary)}
-table.z thead th{color:var(--text-muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+table.z thead th{color:var(--text-muted);font-weight:600;font-size:11.5px;letter-spacing:.01em}
 table.z tfoot td{font-weight:650;border-top:2px solid var(--border);border-bottom:none}
 /* correnti nei punti della catena: la riga scelta è quella mostrata nel dettaglio */
 .ptwrap{overflow-x:auto;margin:0 0 4px}
@@ -427,7 +428,7 @@ main{counter-reset:mod}
 }
 /* schema dell'impianto nella barra: oggetti con il loro simbolo, punti di guasto, cambio di tensione */
 .rail .schd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.scht{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;cursor:help}
+.scht{font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--text-muted);white-space:nowrap;cursor:help}
 .rail #schAdd{width:auto;flex-direction:row;min-height:32px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font:600 12.5px system-ui;cursor:pointer}
 .schmenu{position:absolute;left:0;top:calc(100% + 4px);z-index:65;width:244px;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .rail .schmenu button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-height:40px;padding:0 12px;border:0;border-bottom:1px solid var(--grid);border-radius:0;background:none;color:var(--text-primary);font:400 13px system-ui;text-align:left;cursor:pointer}
@@ -554,7 +555,7 @@ details.help table td,details.help table th{border:1px solid var(--grid);padding
 .foot{max-width:1360px;margin:0 auto;padding:0 24px 40px;color:var(--text-muted);font-size:12px;line-height:1.55}
 .foot a{color:var(--accent)}
 hr.sep{border:none;border-top:1px solid var(--grid);margin:14px 0}
-.subh{font-size:12px;font-weight:650;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.03em;margin:14px 0 8px}
+.subh{font-size:12.5px;font-weight:650;color:var(--text-secondary);letter-spacing:.01em;margin:14px 0 8px}
 /* tooltip */
 .tip{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--axis);color:var(--text-muted);font-size:9px;font-style:normal;font-weight:700;cursor:help;position:relative;margin-left:5px;vertical-align:middle;flex:0 0 auto;user-select:none}
 .tip:hover,.tip:focus{border-color:var(--accent);color:var(--accent);outline:none}
@@ -603,6 +604,52 @@ details.adv{margin-top:10px;border-top:1px solid var(--grid);padding-top:10px}
 details.adv>summary{cursor:pointer;color:var(--accent);font-size:12.5px;font-weight:600}
 details.adv>.in{margin-top:10px}
 @media print{#printArea th{border:1px solid #bbb;padding:3px 7px;text-align:left;vertical-align:top;background:#eee;font-weight:600}#printArea .pv{font-size:13px;font-weight:700;margin:8px 0}}
+
+/* ---------- regole comuni di aspetto (0.2.54): valgono per tutti i moduli ---------- */
+/* campi, menù e pulsanti della stessa altezza, così le righe restano allineate */
+input[type=number],input[type=text],select{box-sizing:border-box;height:26px}
+.rowbtn{padding:4px 10px;line-height:16px;min-height:26px;box-sizing:border-box}
+.expbtns button,#modLP .expbtns select{min-height:26px;box-sizing:border-box}
+@media (pointer:coarse){ input[type=number],input[type=text],select{height:34px} .rowbtn,.expbtns button,#modLP .expbtns select{min-height:32px} }
+/* una sola levetta, della stessa misura dappertutto */
+.brcab-tgl input{width:34px;height:19px;border-radius:19px}
+.brcab-tgl input::after{width:15px;height:15px}
+.brcab-tgl input:checked::after{left:17px}
+.brcab-tgl{font-size:12px}
+.lp-chips{gap:8px 18px}
+/* sezioni che si aprono e chiudono: tutte come i sottotitoli, con ▸ e ▾ (le spiegazioni restano link blu) */
+details.adv>summary,.cab-ext>summary{list-style:none;color:var(--text-secondary);font-size:12.5px;font-weight:650;letter-spacing:.01em}
+details.adv>summary::-webkit-details-marker,.cab-ext>summary::-webkit-details-marker{display:none}
+details.adv>summary::before,.cab-ext>summary::before{content:"▸";display:inline-block;width:1.15em;color:var(--text-muted)}
+details.adv[open]>summary::before,.cab-ext[open]>summary::before{content:"▾"}
+details.adv>summary small,.cab-ext>summary small,details.adv>summary span,.cab-ext>summary span{font-weight:400}
+.pmt-tolh{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;width:100%;margin-top:10px;padding:8px 2px;background:none;border:0;border-top:1px solid var(--grid);color:var(--text-secondary);font:inherit;font-size:12.5px;font-weight:650;letter-spacing:.01em;text-align:left;cursor:pointer}
+.pmt-tolh::before{content:"▸";color:var(--text-muted);width:1.15em}
+.pmt-prot.tol-open .pmt-tolh::before{content:"▾"}
+.pmt-prot:not(.tol-open) .pmt-tol{display:none}
+.pmt-prot.tol-open .pmt-tol{margin-top:2px}
+.pmt-tolh .tolsum{font-weight:400;color:var(--text-muted);margin-left:6px}
+.pmt-prot.tol-open .pmt-tolh .tolsum{display:none}
+/* Protezioni MT: soglia spenta su una riga sola; direzione accanto al suo nome, non sotto */
+@media (min-width:861px){
+  .pmt-row.off>:not(.c-l):not(.c-on):not(.c-o){display:none}
+  .pmt-row.off>.c-o{grid-column:3/-1;color:var(--text-muted)}
+  .pmt-row.off>.c-l{color:var(--text-muted)}
+  .pmt-th .c-d{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .pmt-th .c-d .pmt-dirF{flex:1 1 auto;margin-top:0;white-space:normal}
+  .pmt-th .c-d .pmt-u0{flex:1 1 auto;margin-top:0!important}
+}
+/* Relazioni: il risultato si legge nel riquadro, il campo calcolato non si ripete */
+#modREL label.f:has(>input:disabled){display:none}
+#mt_verdict{color:var(--text-primary);line-height:1.6}
+/* moduli che non usano lo schema dell'impianto: niente schema a sinistra né in basso */
+body.norail #rail{display:none!important}
+@media (min-width:901px){ body.norail{padding-left:0} body.norail header.top{margin-left:0} }
+@media (max-width:900px){ body.norail{padding-bottom:0} }
+/* riga di stato: le conferme spariscono da sole */
+#allMsg[hidden]{display:none}
+/* schermi stretti: sfumatura a destra quando ci sono altre schede */
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
 </style>
 </head>
 <body>
@@ -625,7 +672,7 @@ details.adv>.in{margin-top:10px}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.53</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.54</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -648,7 +695,7 @@ details.adv>.in{margin-top:10px}
     <div class="body">
     <p class="hint">Potenza o corrente di cortocircuito della rete nel punto di consegna. L'impedenza usa il fattore c del livello di tensione della rete (vedi «Sistema e fattore di tensione» nel modulo Cortocircuito) ed è riferita alla tensione del punto di guasto.</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:12px">
-      <button type="button" id="src_dsoImp" class="rowbtn" title="Legge il report «Tarature Impianti» in PDF del distributore e compila qui tensione e correnti di cortocircuito della rete; nel modulo Progettazione protezioni MT compila stato del neutro, guasto a terra e limiti delle soglie. Legge solo i dati tecnici: il file resta sul computer">⭳ importa il report del distributore (PDF)</button>
+      <button type="button" id="src_dsoImp" class="rowbtn" title="Legge il report «Tarature Impianti» in PDF del distributore e compila qui tensione e correnti di cortocircuito della rete; nel modulo Protezioni MT compila stato del neutro, guasto a terra e limiti delle soglie. Legge solo i dati tecnici: il file resta sul computer">⭳ importa il report del distributore (PDF)</button>
       <span class="mini" id="src_dsoMsg" style="flex:1 1 260px"></span>
     </div>
     <label class="f" style="margin-bottom:12px">Connessione<span class="tip" tabindex="0" data-tip="Valori convenzionali di cc al punto di consegna BT (CEI 0-21 §5.1.3 e Tab. 4): monofase 6 kA/cos φ 0,7; trifase ≤33 kW 10 kA/cos φ 0,5; trifase >33 kW 15 kA/cos φ 0,3. Riferiti a trafo ≤630 kVA, Vcc 6%, Icc sbarra ≤16 kA, e includono già i cavi di collegamento. Il dispositivo generale deve avere potere di interruzione ≥ a questi valori; il DSO può comunicare valori superiori. Il preset imposta solo la scheda Sorgente (corrente I″kQ, U_nQ e R/X dal cos φ) e disattiva trasformatore e cavi a monte; non modifica la scheda Sistema. Impostare il Sistema su BT con la tensione corrispondente (400 V trifase, 230 V monofase).">i</span>
@@ -792,7 +839,7 @@ details.adv>.in{margin-top:10px}
 
 <!-- ===================== MODULO CORTOCIRCUITO ===================== -->
 <section class="module" id="modCC">
-<div class="modhead"><span class="ttl">Calcolo corrente di cortocircuito</span><span class="pill">IEC 60909</span><span class="expbtns"><button type="button" onclick="exportModule('modCC','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modCC','xls')">↧ Excel</button></span></div>
+<div class="modhead"><span class="ttl">Cortocircuito</span><span class="pill">IEC 60909</span><span class="expbtns"><button type="button" onclick="exportModule('modCC','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modCC','xls')">↧ Excel</button></span></div>
 <div class="layout">
 
 <!-- ===================== COLONNA INGRESSI ===================== -->
@@ -811,7 +858,7 @@ details.adv>.in{margin-top:10px}
       </label>
       <label class="f">Picco in rete magliata<span class="tip" tabindex="0" data-tip="Metodo per il picco i_p quando più rami sono in parallelo (IEC 60909-0). B: i_p=1,15·κ·√2·I″k, conservativo (limitato a 1,8 BT/2,0 MT); il fattore 1,15 è applicato solo se almeno un ramo in parallelo ha R/X ≥ 0,3, come prevede la norma. C: frequenza equivalente (reattanze a 20 Hz), più accurato, di solito dà un picco più basso. In rete radiale i due metodi coincidono. Con rami in parallelo uguali il guasto è alimentato da una sola parte (IEC 60909-0:2026, 8.1): vale κ dalla formula, senza 1,15 e senza metodo.">i</span>
         <select id="ipMethod">
-          <option value="B" selected>Metodo B — κ da R/X, con 1,15 se serve</option>
+          <option value="B" selected>Metodo B — κ da R/X (× 1,15)</option>
           <option value="C">Metodo C — frequenza equivalente</option>
         </select>
       </label>
@@ -918,7 +965,7 @@ details.adv>.in{margin-top:10px}
 
 <!-- Progettazione protezioni MT: solo con fornitura in media tensione -->
 <div class="card" id="modPMT" style="max-width:1360px;margin:14px auto;border-left:3px solid var(--accent)">
-  <h2><span class="ttl">Progettazione protezioni MT</span><span class="pill">CEI 0-16 · IEC 60255-151</span><span class="expbtns"><button type="button" onclick="exportModule('modPMT','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modPMT','xls')">↧ Excel</button></span></h2>
+  <h2><span class="ttl">Protezioni MT</span><span class="pill">CEI 0-16 · IEC 60255-151</span><span class="expbtns"><button type="button" onclick="exportModule('modPMT','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modPMT','xls')">↧ Excel</button></span></h2>
   <p class="hint">Curve di intervento dei relè di massima corrente di fase (50/51) e di terra (51N, 67N) sul lato MT, con più protezioni in cascata per la verifica della selettività, la curva limite comunicata dal distributore (compresa, se richiesta, la I&gt; a tempo dipendente) e la corrente di inserzione totale dei trasformatori dell'impianto. Le soglie si inseriscono in multipli della corrente primaria del TA (o in ampere primari); i grafici sono sempre in ampere primari. I tempi disegnati sono quelli di <b>estinzione</b>: intervento del relè più apertura dell'interruttore. Attorno a ogni curva è disegnata la <b>fascia di tolleranza</b> data dagli errori di relè, TA e TO indicati in ogni protezione.</p>
 
   <div class="subfold shut" id="pm_dsoFold">
@@ -1028,19 +1075,19 @@ details.adv>.in{margin-top:10px}
 
 <!-- Verifica guasto a terra MT: solo con fornitura in media tensione -->
 <div class="card" id="modMT" style="max-width:1360px;margin:14px auto;border-left:3px solid var(--accent)">
-    <h2><span class="ttl">Verifica guasto a terra MT</span>
+    <h2><span class="ttl">Guasto a terra MT</span>
       <span class="pill">CEI 0-16 · CEI EN 50522</span><span class="expbtns"><button type="button" onclick="exportModule('modMT','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modMT','xls')">↧ Excel</button></span></h2>
     <p class="hint" style="margin:-2px 0 10px">Verifica dell'impianto di terra lato <b>media tensione</b> — quadro normativo <b>diverso</b> dal cortocircuito IEC 60909 (qui il criterio è la sicurezza delle persone, non la tenuta dei componenti). Calcola la corrente verso terra I<sub>E</sub> = r·I<sub>g</sub> e la <b>tensione totale di terra</b> U<sub>E</sub> = R<sub>E</sub>·I<sub>E</sub> = r·R<sub>E</sub>·I<sub>g</sub>, confrontandola con la tensione di contatto ammissibile U<sub>Tp</sub> (Fig. 8). La corrente di guasto a terra di rete I<sub>g</sub> è <b>comunicata dal distributore</b> (dipende dal trattamento del neutro: isolato, compensato o a terra tramite impedenza).</p>
     <label class="toggle" style="margin-bottom:10px"><input type="checkbox" id="mt_global"><span>Impianto parte di un <b>sistema di terra globale</b> (criterio C1 — verifica automaticamente soddisfatta)</span></label>
     <div class="grid3">
-      <label class="f">I<sub>g</sub> — corrente di guasto a terra di rete <span class="u">(A)</span><span class="tip" tabindex="0" data-tip="Corrente di guasto monofase a terra della rete MT nel punto di consegna, comunicata dal distributore (DSO). In Italia tipicamente 40-50 A per reti con neutro compensato, fino a qualche centinaio di A per neutro a terra tramite resistenza. La riduzione per schermi/funi di guardia si imposta nel campo r. (dato del DSO, CEI 0-16; calcolo CEI EN 50522)">i</span><input type="number" id="mt_IE" value="" step="any"></label>
-      <label class="f">t<sub>F</sub> — durata del guasto <span class="u">(s)</span><span class="tip" tabindex="0" data-tip="Tempo di eliminazione del guasto (intervento della protezione). Determina la tensione di contatto ammissibile sulla curva CEI EN 50522.">i</span><input type="number" id="mt_tF" value="" step="0.01"></label>
-      <label class="f">r — fattore di riduzione<span class="tip" tabindex="0" data-tip="Quota di corrente che NON si disperde nel terreno locale perché richiusa da schermi dei cavi, funi di guardia o terre interconnesse (IE = r·Ig). Valori indicativi Allegato I CEI EN 50522 — cavi MT 10-20 kV: XLPE Cu 95/schermo Cu 16 r≈0,5-0,6; carta Cu 95/Pb r≈0,2-0,6; carta Al 95/Al r≈0,2-0,3. r=1 senza schermo/fune di guardia a terra (conservativo). Calcolo rigoroso: EN 60909-3.">i</span><input type="number" id="mt_r" value="1" step="0.01"></label>
-      <label class="f" style="grid-column:1">R<sub>E</sub> — resistenza impianto di terra <span class="u">(Ω)</span><input type="number" id="mt_RE" value="1" step="0.01"></label>
+      <label class="f">Corrente di guasto a terra di rete I<sub>g</sub> <span class="u">(A)</span><span class="tip" tabindex="0" data-tip="Corrente di guasto monofase a terra della rete MT nel punto di consegna, comunicata dal distributore (DSO). In Italia tipicamente 40-50 A per reti con neutro compensato, fino a qualche centinaio di A per neutro a terra tramite resistenza. La riduzione per schermi/funi di guardia si imposta nel campo r. (dato del DSO, CEI 0-16; calcolo CEI EN 50522)">i</span><input type="number" id="mt_IE" value="" step="any"></label>
+      <label class="f">Durata del guasto t<sub>F</sub> <span class="u">(s)</span><span class="tip" tabindex="0" data-tip="Tempo di eliminazione del guasto (intervento della protezione). Determina la tensione di contatto ammissibile sulla curva CEI EN 50522.">i</span><input type="number" id="mt_tF" value="" step="0.01"></label>
+      <label class="f">Fattore di riduzione r<span class="tip" tabindex="0" data-tip="Quota di corrente che NON si disperde nel terreno locale perché richiusa da schermi dei cavi, funi di guardia o terre interconnesse (IE = r·Ig). Valori indicativi Allegato I CEI EN 50522 — cavi MT 10-20 kV: XLPE Cu 95/schermo Cu 16 r≈0,5-0,6; carta Cu 95/Pb r≈0,2-0,6; carta Al 95/Al r≈0,2-0,3. r=1 senza schermo/fune di guardia a terra (conservativo). Calcolo rigoroso: EN 60909-3.">i</span><input type="number" id="mt_r" value="1" step="0.01"></label>
+      <label class="f" style="grid-column:1">Resistenza dell'impianto di terra R<sub>E</sub> <span class="u">(Ω)</span><input type="number" id="mt_RE" value="1" step="0.01"></label>
     </div>
     <div class="res-main" style="margin-top:12px">
       <div class="kpi"><div class="k">U<sub>E</sub> · tensione totale di terra</div><div class="v"><span id="mt_UE">—</span> <small>V</small></div></div>
-      <div class="kpi"><div class="k">U<sub>Tp</sub> · ammissibile (tF)</div><div class="v"><span id="mt_UTpShow">—</span> <small>V</small></div></div>
+      <div class="kpi"><div class="k">U<sub>Tp</sub> · ammissibile (t<sub>F</sub>)</div><div class="v"><span id="mt_UTpShow">—</span> <small>V</small></div></div>
       <div class="kpi accent"><div class="k">R<sub>E</sub> massima con U<sub>E</sub> ≤ U<sub>Tp</sub><span class="tip" tabindex="0" data-tip="Resistenza di terra massima per cui la tensione totale di terra non supera la tensione di contatto ammissibile: R_E = U_Tp/(r·I_g). Sotto questo valore la verifica è soddisfatta direttamente, senza ricorrere ai criteri C2 e C3.">i</span></div><div class="v"><span id="mt_REmax1">—</span> <small>Ω</small></div></div>
       <div class="kpi"><div class="k">R<sub>E</sub> massima ammessa (U<sub>E</sub> ≤ 2·U<sub>Tp</sub>)<span class="tip" tabindex="0" data-tip="Resistenza di terra che porterebbe UE al limite 2·UTp: RE,max = 2·UTp/(r·Ig) = 2·UTp/IE. (criterio C2, CEI EN 50522 §5.4.2)">i</span></div><div class="v"><span id="mt_REmax">—</span> <small>Ω</small></div></div>
     </div>
@@ -1165,7 +1212,7 @@ details.adv>.in{margin-top:10px}
 
   <!-- Verifica 61439 (modulo separato) -->
   <div class="card" id="modVK" style="max-width:1360px;margin:14px auto;border-left:3px solid var(--accent)">
-    <h2><span class="ttl">Verifica cortocircuito quadri elettrici IEC 61439</span><span class="pill">IEC 61439</span><span class="expbtns"><button type="button" onclick="exportModule('modVK','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modVK','xls')">↧ Excel</button></span></h2>
+    <h2><span class="ttl">Verifica quadro</span><span class="pill">IEC 61439</span><span class="expbtns"><button type="button" onclick="exportModule('modVK','pdf')">↧ PDF</button><button type="button" onclick="exportModule('modVK','xls')">↧ Excel</button></span></h2>
     <div id="vkQuad" hidden></div>
     <label class="toggle" id="vkManT" hidden style="margin:4px 0 10px" data-tt="Oltre ai quadri dello schema, verifica un quadro che nello schema non c'è: correnti e tenute di targa scritte a mano, o prese da un punto dell'impianto."><input type="checkbox" id="vk_onMan"><span>verifica anche un quadro che non è nello schema</span></label>
     <div id="vkMan">
@@ -1203,7 +1250,7 @@ details.adv>.in{margin-top:10px}
 
 <!-- Rischio fulmini (CEI EN IEC 62305-2) -->
 <section class="module" id="modLP">
-<div class="modhead"><span class="ttl">Verifica rischio da fulmine</span><span class="pill">CEI EN IEC 62305-2</span>
+<div class="modhead"><span class="ttl">Rischio da fulmine</span><span class="pill">CEI EN IEC 62305-2</span>
   <span class="expbtns">
     <select id="lpEx" title="Carica un esempio dell'Allegato F della norma o un modello salvato">
       <option value="">Esempi e modelli…</option>
@@ -1226,13 +1273,13 @@ details.adv>.in{margin-top:10px}
     <div class="subh">Grandezze collegate: I<sub>pk</sub> ↔ I<sub>cc</sub> ↔ I<sub>cw</sub> ↔ I²t<span class="tip r" tabindex="0" data-tip="Le quattro grandezze sono legate: modificando un campo qualsiasi gli altri si aggiornano. I_pk = n·I_cc (fattore n, IEC 61439-1 Tab. 7); I²t = I_cc²·t (energia specifica passante); I_cw = √(I²t / t_cw) (tenuta di breve durata equivalente per la durata t_cw, IEC 61439-1 §9.3.2, valida fino a 3 s).">i</span></div>
     <p class="hint" style="margin:-2px 0 10px">Scrivi il valore che conosci in uno qualsiasi dei campi: gli altri vengono ricalcolati. I<sub>cc</sub> è la corrente efficace che dura per il tempo t; I<sub>cw</sub> è la tenuta termicamente equivalente riferita alla durata t<sub>cw</sub> (con t = t<sub>cw</sub> i due valori coincidono). Cambiando una durata, I<sub>cc</sub> resta ferma e si aggiornano I²t e I<sub>cw</sub>.</p>
     <div class="grid3" style="align-items:end">
-      <label class="f">I<sub>pk</sub> — picco <span class="u">(kA)</span><input type="number" id="lk_ipk" value="52.5" step="any"></label>
-      <label class="f">I<sub>cc</sub> — efficace <span class="u">(kA)</span><input type="number" id="lk_icc" value="25" step="any"></label>
+      <label class="f">Picco I<sub>pk</sub> <span class="u">(kA)</span><input type="number" id="lk_ipk" value="52.5" step="any"></label>
+      <label class="f">Corrente efficace I<sub>cc</sub> <span class="u">(kA)</span><input type="number" id="lk_icc" value="25" step="any"></label>
       <label class="f">Durata t di I<sub>cc</sub> <span class="u">(s)</span><input type="number" id="lk_t" value="1" step="any"></label>
     </div>
     <div class="grid3" style="align-items:end;margin-top:10px">
-      <label class="f">I²t <span class="u">(A²·s)</span><input type="number" id="lk_i2t" value="625000000" step="any"></label>
-      <label class="f">I<sub>cw</sub> — tenuta breve durata <span class="u">(kA)</span><input type="number" id="lk_icw" value="25" step="any"></label>
+      <label class="f">Energia specifica I²t <span class="u">(A²·s)</span><input type="number" id="lk_i2t" value="625000000" step="any"></label>
+      <label class="f">Tenuta di breve durata I<sub>cw</sub> <span class="u">(kA)</span><input type="number" id="lk_icw" value="25" step="any"></label>
       <label class="f">Durata t<sub>cw</sub> di I<sub>cw</sub> <span class="u">(s)</span><input type="number" id="lk_tcw" value="1" step="any"></label>
     </div>
     <div class="warnrow" id="lk_note" style="margin-top:8px"></div>
@@ -1242,8 +1289,8 @@ details.adv>.in{margin-top:10px}
     <div class="grid3" style="align-items:end">
       <label class="f">Calcola
         <select id="r_mode">
-          <option value="ip" selected>i_p da I″k e R/X</option>
-          <option value="ik">I″k da i_p e R/X</option>
+          <option value="ip" selected>picco ip da I″k e R/X</option>
+          <option value="ik">I″k dal picco ip e R/X</option>
         </select>
       </label>
       <label class="f">R/X<input type="number" id="r_rx" value="0.2" step="0.01"></label>
@@ -1260,8 +1307,8 @@ details.adv>.in{margin-top:10px}
     <div class="grid3" style="align-items:end">
       <label class="f">Calcola
         <select id="n_mode">
-          <option value="ipk" selected>I_pk da corrente efficace</option>
-          <option value="i">corrente efficace da I_pk</option>
+          <option value="ipk" selected>picco Ipk dalla corrente efficace</option>
+          <option value="i">corrente efficace dal picco Ipk</option>
         </select>
       </label>
       <label class="f">Corrente cc efficace <span class="u">(kA)</span><input type="number" id="n_i" value="25" step="any"></label>
@@ -1277,9 +1324,9 @@ details.adv>.in{margin-top:10px}
     <div class="grid3" style="align-items:end">
       <label class="f">Calcola
         <select id="s_mode">
-          <option value="i" selected>I ammessa da I_cw e t</option>
-          <option value="icw">I_cw (a 1 s) da I e t</option>
-          <option value="t">durata t da I_cw e I</option>
+          <option value="i" selected>corrente ammessa da Icw e t</option>
+          <option value="icw">Icw (a 1 s) da I e t</option>
+          <option value="t">durata t da Icw e I</option>
         </select>
       </label>
       <label class="f">I<sub>cw</sub> <span class="u">(kA)</span><input type="number" id="s_icw" value="25" step="any"></label>
@@ -1466,7 +1513,7 @@ details.adv>.in{margin-top:10px}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.53 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.54 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1507,7 +1554,7 @@ details.adv>.in{margin-top:10px}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.53";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.54";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -1945,7 +1992,11 @@ function schInit(){ SCH_X.cardQuad=SCH_X.quadro; document.querySelectorAll("#rai
 const TAB_KEY="ce_scheda_v1", DESC_KEY="ce_descrizioni_v1";
 const TAB_NOMI=[["modCC","Cortocircuito"],["modCOO","Coordinamento"],["modPMT","Protezioni MT"],["modMT","Guasto a terra MT"],["modVK","Verifica quadro"],["modLP","Rischio da fulmine"],["modREL","Relazioni"]];
 function tabNow(){ const b=document.querySelector("#tabs button.on"); return b?b.dataset.mod:null; }
-function tabMark(id){ document.body.classList.toggle("pg-norme",id==="norme"); document.querySelectorAll("#tabs button").forEach(b=>{ const on=b.dataset.mod===id; b.classList.toggle("on",on); b.setAttribute("aria-selected",String(on)); }); tabTools(); }
+const TAB_NORAIL=["modLP","modREL","norme"];   // moduli che non usano lo schema dell'impianto: lo schema non si vede
+function tabMark(id){ document.body.classList.toggle("pg-norme",id==="norme"); document.body.classList.toggle("norail",TAB_NORAIL.includes(id)); if(TAB_NORAIL.includes(id)){ try{ if(DR) drawerClose(); }catch(_){} } document.querySelectorAll("#tabs button").forEach(b=>{ const on=b.dataset.mod===id; b.classList.toggle("on",on); b.setAttribute("aria-selected",String(on));
+    if(on){ const tb=b.parentElement; if(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth) tb.scrollLeft=b.offsetLeft-12; } }); tabTools(); tabsMore(); }
+// schermi stretti: le schede scorrono; la sfumatura a destra dice che ce ne sono altre
+function tabsMore(){ const tb=$("tabs"); if(tb) tb.classList.toggle("more",tb.scrollLeft+tb.clientWidth<tb.scrollWidth-2); }
 function tabShow(id,quiet){ const ms=foldMods(); if(!TAB_NOMI.some(q=>q[0]===id)||!ms.some(m=>m.id===id&&!m.hidden)) id="modCC";   // i dati dell'impianto si aprono dallo schema: il modulo Impianto resta solo in «Tutti i moduli»
   document.body.classList.remove("allmods"); ms.forEach(m=>foldSet(m,m.id!==id)); tabMark(id);
   try{ localStorage.setItem(TAB_KEY,id); }catch(_){}
@@ -1976,6 +2027,7 @@ function tabsInit(){ const tb=$("tabs"), ms=foldMods();
   const setDesc=on=>{ document.body.classList.toggle("show-desc",on); $("tbDesc").setAttribute("aria-pressed",String(on)); };
   let d=false; try{ d=localStorage.getItem(DESC_KEY)==="1"; }catch(_){} setDesc(d);
   $("tbDesc").addEventListener("click",()=>{ const on=!document.body.classList.contains("show-desc"); setDesc(on); try{ localStorage.setItem(DESC_KEY,on?"1":"0"); }catch(_){} recompute(); });
+  tb.addEventListener("scroll",tabsMore,{passive:true}); window.addEventListener("resize",tabsMore);
   let t=null; try{ t=localStorage.getItem(TAB_KEY); }catch(_){} tabShow(t||"modCC"); }
 
 /* ======================== 3 · CALCOLO CONDIVISO ========================
@@ -3799,17 +3851,17 @@ function computeMT(){
   $("mt_REmax").textContent = REmax>0?fmt(REmax,2):"—";
   $("mt_REmax1").textContent= REmax>0?fmt(REmax/2,2):"—";   // limite diretto: UE ≤ UTp
   const glob=$("mt_global")&&$("mt_global").checked;
-  const v=$("mt_verdict");
+  const v=$("mt_verdict"), MT_OK='<span class="badge ok">✓ ok</span> ', MT_WA='<span class="badge wa">verifica</span> ', MT_NO='<span class="badge no">✗ no</span> ';
   let ueColor="var(--good)";
   if(glob){
-    v.style.display="block"; v.style.color="var(--good)"; ueColor="var(--good)";
-    v.innerHTML="✔ <b>C1</b> — l'impianto fa parte di un sistema di terra globale: le tensioni di contatto si ritengono rispettate (CEI EN 50522 §5.4.2).";
+    v.style.display="block"; ueColor="var(--good)";
+    v.innerHTML=MT_OK+"<b>C1</b> — l'impianto fa parte di un sistema di terra globale: le tensioni di contatto si ritengono rispettate (CEI EN 50522 §5.4.2).";
   } else if(UE>0){
     v.style.display="block";
-    if(UE<=UTp){ v.style.color="var(--good)"; ueColor="var(--good)"; v.innerHTML="✔ U<sub>E</sub> ≤ U<sub>Tp</sub>: verifica soddisfatta direttamente."; }
-    else if(UE<=2*UTp){ v.style.color="var(--good)"; ueColor="var(--good)"; v.innerHTML="✔ <b>C2</b> — U<sub>E</sub> ≤ 2·U<sub>Tp</sub>: tensioni di contatto ritenute rispettate senza misure dirette (CEI EN 50522 §5.4.2)."; }
-    else if(UE<=4*UTp){ v.style.color="var(--warn)"; ueColor="var(--warn)"; v.innerHTML="⚠ <b>C3</b> — 2·U<sub>Tp</sub> &lt; U<sub>E</sub> ≤ 4·U<sub>Tp</sub>: ammesso solo adottando le misure specifiche <b>M</b> della Tab. E.1 (es. anelli/maglie equipotenziali, pavimentazioni ad alta resistività) adeguate a U<sub>E</sub> e t<sub>F</sub>."; }
-    else { v.style.color="var(--crit)"; ueColor="var(--crit)"; v.innerHTML="✖ <b>C4</b> — U<sub>E</sub> &gt; 4·U<sub>Tp</sub>: verificare per calcolo/misura la tensione di contatto reale U<sub>T</sub> (eventuali resistenze addizionali) o migliorare l'impianto (riduzione di R<sub>E</sub>)."; }
+    if(UE<=UTp){ ueColor="var(--good)"; v.innerHTML=MT_OK+"U<sub>E</sub> ≤ U<sub>Tp</sub>: verifica soddisfatta direttamente."; }
+    else if(UE<=2*UTp){ ueColor="var(--good)"; v.innerHTML=MT_OK+"<b>C2</b> — U<sub>E</sub> ≤ 2·U<sub>Tp</sub>: tensioni di contatto ritenute rispettate senza misure dirette (CEI EN 50522 §5.4.2)."; }
+    else if(UE<=4*UTp){ ueColor="var(--warn)"; v.innerHTML=MT_WA+"<b>C3</b> — 2·U<sub>Tp</sub> &lt; U<sub>E</sub> ≤ 4·U<sub>Tp</sub>: ammesso solo adottando le misure specifiche <b>M</b> della Tab. E.1 (es. anelli/maglie equipotenziali, pavimentazioni ad alta resistività) adeguate a U<sub>E</sub> e t<sub>F</sub>."; }
+    else { ueColor="var(--crit)"; v.innerHTML=MT_NO+"<b>C4</b> — U<sub>E</sub> &gt; 4·U<sub>Tp</sub>: verificare per calcolo/misura la tensione di contatto reale U<sub>T</sub> (eventuali resistenze addizionali) o migliorare l'impianto (riduzione di R<sub>E</sub>)."; }
   } else v.style.display="none";
   drawUtpChart(tF, UTp, UE, ueColor);
 }
@@ -3827,7 +3879,7 @@ function drawUtpChart(tF, UTp, UE, ueColor){
     g+=`<line x1="${x.toFixed(1)}" y1="${T}" x2="${x.toFixed(1)}" y2="${(T+ph).toFixed(1)}" stroke="var(--border)" stroke-width="${major?1:0.5}" opacity="${major?1:0.45}"/>`; }});
   g+=`<line x1="${lx(10).toFixed(1)}" y1="${T}" x2="${lx(10).toFixed(1)}" y2="${(T+ph).toFixed(1)}" stroke="var(--border)"/>`;
   [["0,01",0.01],["0,1",0.1],["1",1],["10",10]].forEach(([s,t])=>{ g+=`<text x="${lx(t).toFixed(1)}" y="${(T+ph+16).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${s}</text>`; });
-  g+=`<text x="${(L+pw).toFixed(1)}" y="${(T+ph+30).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--text-muted)">tempo t_F (s)</text>`;
+  g+=`<text x="${(L+pw).toFixed(1)}" y="${(T+ph+30).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--text-muted)">tempo t<tspan font-size="8" dy="3">F</tspan><tspan dy="-3"> (s)</tspan></text>`;
   // griglia orizzontale + etichette V
   for(let val=0; val<=yMax+0.5; val+=ystep){ const y=ly(val);
     g+=`<line x1="${L}" y1="${y.toFixed(1)}" x2="${(L+pw).toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="0.6" opacity="${val===0?1:0.55}"/>`+
@@ -5496,7 +5548,7 @@ function pmtRow(def={}){
       <label class="brcab-tgl" style="margin-top:0"><input type="checkbox" data-k="dg" ${def.dg?"checked":""}><span>è la protezione generale: confronta con i limiti del distributore</span></label>
       <label class="brcab-tgl" style="margin-top:0"><input type="checkbox" data-k="h2" ${def.h2?"checked":""}><span>blocco di seconda armonica sulle soglie di fase</span></label></div>
     <p class="mini" data-o="imp" style="margin:6px 0 0" hidden></p>
-    <button type="button" class="pmt-tolh" data-a="tol" aria-expanded="false">Errori del relè, del TA e del TO</button>
+    <button type="button" class="pmt-tolh" data-a="tol" aria-expanded="false">Errori del relè, del TA e del TO<span class="tolsum" data-o="tolsum"></span></button>
     <div class="pmt-tol">
       <label class="f">Errore del relè sulle soglie (± %)<span class="tip" tabindex="0" data-tip="Errori usati per la fascia di tolleranza. Soglie: errore del relè più errore del TA (fase) o del TO (terra), sommati. Tempi: percentuale del tempo più una quota fissa. Valori proposti. Relè generico: limiti della CEI 0-16 per la protezione generale (5 %, 3 % ± 20 ms). REF615: 1,5 % e 1 % ± 20 ms (5 % sulle curve a tempo dipendente). REF610: 3 % e 2 % ± 25 ms. NA016: 4 % più 1 % di In, e 5 % ± 10 ms. Cambiando relè vengono riproposti i suoi valori.">i</span><input type="number" data-k="ei" value="${def.ei!=null?def.ei:TOL0.ei}" step="0.01" min="0"></label>
       <label class="f">Quota fissa sulle soglie (± % di I<sub>n</sub>)<span class="tip" tabindex="0" data-tip="Parte dell'errore del relè sulle soglie che non dipende dalla taratura: una percentuale della corrente nominale (primario del TA per la fase, del TO per la terra), che si somma all'errore in percentuale della soglia. Pesa sulle soglie basse: con 1 % di In, una soglia a 0,5 In ha 2 % in più, una soglia di terra a 0,02 In ha 50 % in più. NA016: 1 %, dal manuale. Gli altri relè: 0.">i</span><input type="number" data-k="ein" value="${def.ein!=null?def.ein:0}" step="0.01" min="0"></label>
@@ -5510,9 +5562,9 @@ function pmtRow(def={}){
       <input class="c-v" type="number" data-k="v_${k}" value="${t.v!=null?t.v:(fam==="F"?1:0.02)}" step="0.01" min="0" aria-label="Valore"><select class="c-c" data-k="c_${k}" aria-label="Curva">${cur}</select>
       <input class="c-t" type="number" data-k="t_${k}" value="${t.t!=null?t.t:0.1}" step="0.01" min="0" aria-label="Tempo o k"><span class="o c-o" data-o="${k}">—</span>`;
     if(fam==="F") h+=`<span class="pmt-xf${t.dm?" on":""}"><span class="c-x"></span><span class="c-x"></span><label class="f c-d">Direzione${k==="I1"?`<span class="tip" tabindex="0" data-tip="Soglia di massima corrente direzionale (67): interviene solo per i guasti visti nel verso scelto. Avanti = verso la linea protetta (il verso «Forward» del relè). Angolo caratteristico e semiampiezza del settore come nel relè; nel REF615 i valori di fabbrica sono 60° e ±80°. Nel grafico la soglia porta la sigla 67 e la freccia del verso.">i</span>`:""}<span class="pmt-dirF"><select data-k="dm_${k}" aria-label="Direzione"><option value="">non direzionale (50/51)</option><option value="fwd">67 → in avanti (verso la linea)</option><option value="rev">67 ← all'indietro (verso le sbarre)</option></select><input class="pmt-ang" type="number" data-k="ca_${k}" value="${t.ca!=null?t.ca:60}" step="any" title="angolo caratteristico (°)" aria-label="Angolo caratteristico (°)"><input class="pmt-ang" type="text" data-k="sf_${k}" value="${escH(t.sf||"±80")}" title="settore di intervento attorno all'angolo caratteristico (°)" aria-label="Settore (°)"></span></label><span class="c-x"></span><span class="c-x"></span></span>`;
-    if(k[0]==="D") h+=`<span class="c-x"></span><span class="c-x"></span><label class="f c-d">U<sub>0</sub> (V) e settore di intervento (°)<span style="display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin-top:4px"><input type="number" data-k="u_${k}" value="${t.u!=null?t.u:(k==="D1"?5:2)}" step="any"><input type="text" data-k="a_${k}" value="${escH(t.a||(k==="D1"?"60–250":"60–120"))}"></span></label><span class="c-x"></span><span class="c-x"></span>`;
+    if(k[0]==="D") h+=`<span class="c-x"></span><span class="c-x"></span><label class="f c-d"><span>U<sub>0</sub> (V) e settore di intervento (°)</span><span class="pmt-u0" style="display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin-top:4px"><input type="number" data-k="u_${k}" value="${t.u!=null?t.u:(k==="D1"?5:2)}" step="any"><input type="text" data-k="a_${k}" value="${escH(t.a||(k==="D1"?"60–250":"60–120"))}"></span></label><span class="c-x"></span><span class="c-x"></span>`;
     h+=`</div>`; });
-  h+=`</div><p class="mini" data-o="lim" style="margin:8px 0 0;color:var(--warn)" hidden></p><p class="mini" data-o="hint" style="margin:8px 0 0"></p>`;
+  h+=`</div><p class="mini" data-o="lim" style="margin:8px 0 0;color:var(--warn)" hidden></p><p class="mini dsc" data-o="hint" style="margin:8px 0 0"></p>`;
   d.innerHTML=h;
   d.querySelector('[data-k=mod]').value=def.mod||"gen"; d.querySelector('[data-k=unit]').value=def.unit||"mult";
   PMT_TH.forEach(([k,l,f])=>{ d.querySelector(`[data-k=c_${k}]`).value=(T[k]&&T[k].c)||"DT"; if(f==="F") d.querySelector(`[data-k=dm_${k}]`).value=(T[k]&&T[k].dm)||""; });
@@ -5864,6 +5916,7 @@ function pmtRead(d){
     th[k]={k,lab:dm?`${lab} 67${dm==="rev"?"←":"→"}`:lab,fam,base:fam==="F"?inp:ienp,on:g("on_"+k).checked,c:g("c_"+k).value,t:n("t_"+k),Is:mult?v*(fam==="F"?inp:ienp):v,dir:k[0]==="D",u:k[0]==="D"?n("u_"+k):0,a:k[0]==="D"?g("a_"+k).value:"",
       dm,ca:dm?n("ca_"+k):0,sf:dm?g("sf_"+k).value:""}; });
   const pc=k=>Math.min(Math.max(n(k),0),90)/100, tol={ei:n("ei"),ein:Math.max(n("ein"),0),en:pc("ein"),eta:n("eta"),eto:n("eto"),etp:n("et"),etm:n("etm"),eF:Math.min(pc("ei")+pc("eta"),0.9),eE:Math.min(pc("ei")+pc("eto"),0.9),et:pc("et"),tm:Math.max(n("etm"),0)/1000};
+  { const e=d.querySelector('[data-o=tolsum]'); if(e) e.textContent=`soglie ±${fusNum(tol.ei)} %${tol.ein>0?` + ${fusNum(tol.ein)} % In`:""} · TA ±${fusNum(tol.eta)} % · TO ±${fusNum(tol.eto)} % · tempi ±${fusNum(tol.etp)} % ± ${fusNum(tol.etm)} ms`; }
   // campi di regolazione del relè: limiti dei campi, soglie che il relè non ha (nascoste, se spente) e segnalazione di quello che esce dalle sue possibilità
   const lim=[], rg={}, f6=x=>+x.toPrecision(6);
   PMT_TH.forEach(([k,lab,fam])=>{ const t=th[k], st=cap?cap.th[k]:null, eV=g("v_"+k), eT=g("t_"+k), dt=t.c==="DT", b=mult?1:t.base, uV=mult?"× I<sub>n</sub>":"A";
@@ -6307,7 +6360,7 @@ function pmtInit(){
     rd.onload=()=>{ let r=null; try{ r=pmtDsoPdf(rd.result); }catch(e){ r=null; }
       if(!r){ say("Il file non è un report «Tarature Impianti» del distributore, oppure il suo testo non è leggibile: nessun valore cambiato."); return; }
       const a=srcDsoApply(r), b=pmtDsoApply(r), sa=a.length?a.join(" · "):"nessun dato della rete trovato";
-      say("Letto dal report: "+sa+". Compilati anche i limiti nel modulo Progettazione protezioni MT. Controllare i valori con il documento.",
+      say("Letto dal report: "+sa+". Compilati anche i limiti nel modulo Protezioni MT. Controllare i valori con il documento.",
           "Letto dal report: "+b.join(" · ")+". Sorgente dell'impianto: "+sa+". Controllare i valori con il documento."); recompute(); };
     rd.readAsArrayBuffer(fl); });
   $("pm_cei").addEventListener("click",()=>{ const u=pmtUkv(), iso=$("pm_neu").value==="i";
@@ -6570,7 +6623,7 @@ function fTxt(label,path){ return `<label class="f">${label}<input type="text" d
 function fSel(label,path,opts,o){ o=o||{}; const cur=+get(path);
   const idx=opts.findIndex(a=>same(a[0],cur)), cus=!!UI.custom[path]||idx<0;
   let h=`<label class="f">${label}${tip(o.tip)}<select data-p="${path}" data-t="n">`+
-    opts.map((a,i)=>`<option value="${a[0]}"${!cus&&i===idx?' selected':''}>${esc(a[1])}${o.noval?'':' — '+sig(a[0],3)}</option>`).join('')+
+    opts.map((a,i)=>`<option value="${a[0]}"${!cus&&i===idx?' selected':''}>${o.noval?'':sig(a[0],3)+' — '}${esc(a[1])}</option>`).join('')+
     `<option value="__c"${cus?' selected':''}>Altro valore…</option></select>`;
   if(cus) h+=`<input type="number" data-p="${path}" value="${isFinite(cur)?cur:''}" step="any" style="margin-top:6px">`;
   return h+'</label>'; }
@@ -6653,7 +6706,7 @@ function renderInputs(){
         <span class="lp-tg"><label class="toggle"><input type="checkbox" data-act="lo1" data-i="${i}"${z.LO1>0?' checked':''}><span>Il guasto degli impianti mette in pericolo le persone</span></label>${tip('Attiva R_C1, R_M1, R_W1, R_Z1 (ospedali, apparecchi salvavita, rischio di esplosione). Imposta L_O1 dalla Tabella C.2.')}</span>
         <span class="lp-tg"><label class="toggle"><input type="checkbox" data-act="lo2" data-i="${i}"${z.LO2>0?' checked':''}><span>Il guasto degli impianti può causare danni materiali o ambientali</span></label>${tip('Attiva R_C2, R_M2, R_W2, R_Z2 (in genere strutture con rischio di esplosione). Imposta L_O2 dalla Tabella C.2.')}</span></div>`;
     hz+=`<div class="subh">Misure contro tensioni di contatto e di passo (P<sub>am</sub>)${tip('Tabella B.1; con più misure si usa il prodotto. Efficaci solo con LPS o LPS naturale.')}</div><div class="lp-chips">`+
-      Object.keys(T.pam).map(k=>`<label class="lp-chip${z.pam&&z.pam[k]?' on':''}"><input type="checkbox" data-p="${b}pam.${k}"${z.pam&&z.pam[k]?' checked':''}>${T.pam[k][1]} (${sig(T.pam[k][0],1)})</label>`).join('')+`</div>`;
+      Object.keys(T.pam).map(k=>`<label class="toggle"><input type="checkbox" data-p="${b}pam.${k}"${z.pam&&z.pam[k]?' checked':''}><span>${T.pam[k][1]} (${sig(T.pam[k][0],1)})</span></label>`).join('')+`</div>`;
     if(S.svc.length){
       hz+=`<div class="subh">Impianti interni nella zona</div>`;
       S.svc.forEach(s=>{ const c=b+'sys.'+s.id+'.', on=z.sys[s.id]&&z.sys[s.id].on;
@@ -8015,7 +8068,9 @@ function allApply(d){ drawerClose(true);
   recompute();   // tutto di nuovo, ora che i dispositivi sono al loro posto: corrente condizionata, quadri, verifica quadro, protezioni MT
   return rep;
 }
-function allMsg(t,bad){ const m=$("allMsg"); m.hidden=false; m.textContent=t; m.style.color=bad?"var(--warn)":""; }
+function allMsg(t,bad){ const m=$("allMsg"); m.hidden=false; m.textContent=t; m.style.color=bad?"var(--warn)":""; clearTimeout(allMsg.t);
+  m.title=bad?"Clic per chiudere l'avviso":""; m.style.cursor=bad?"pointer":""; m.onclick=bad?()=>{ m.hidden=true; }:null;
+  if(!bad) allMsg.t=setTimeout(()=>{ m.hidden=true; },8000); }
 function allOpenText(txt,name){
   let d; try{ d=JSON.parse(txt); }catch(_){ allMsg("«"+name+"» non è un file .json valido: nessun dato modificato.",true); return null; }
   if(d&&!d.moduli&&d.site&&d.st){ LPUI.load(d); allMsg("«"+name+"» contiene solo il modulo Rischio da fulmine: aperto in quel modulo, gli altri non sono cambiati."); return {ok:1,skip:[],miss:[]}; }
