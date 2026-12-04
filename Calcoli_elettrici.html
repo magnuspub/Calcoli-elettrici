@@ -298,7 +298,7 @@ body.lvsrc #cabFixed .cable-row[data-kd="rete"] .cab-le{display:block}
 .res-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 2px}
 @media (max-width:430px){.res-main{grid-template-columns:minmax(0,1fr)}}
 .kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:11px 13px}
-.kpi .k{font-size:11.5px;color:var(--text-muted);letter-spacing:.01em;display:block}
+.kpi .k{font-size:11px;color:var(--text-muted);letter-spacing:.03em;display:block}
 .kpi .k>.tip{margin-left:5px;vertical-align:1px}   /* etichetta in linea: i pedici restano attaccati alla lettera */
 .kpi .v{font-size:23px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
 .kpi .v small{font-size:13px;font-weight:500;color:var(--text-secondary)}
@@ -307,7 +307,7 @@ body.lvsrc #cabFixed .cable-row[data-kd="rete"] .cab-le{display:block}
 table.z{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;font-variant-numeric:tabular-nums}
 table.z th,table.z td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--grid)}
 table.z th:first-child,table.z td:first-child{text-align:left;color:var(--text-secondary)}
-table.z thead th{color:var(--text-muted);font-weight:600;font-size:11.5px;letter-spacing:.01em}
+table.z thead th{color:var(--text-muted);font-weight:600;font-size:11px;letter-spacing:.02em}
 table.z tfoot td{font-weight:650;border-top:2px solid var(--border);border-bottom:none}
 /* correnti nei punti della catena: la riga scelta è quella mostrata nel dettaglio */
 .ptwrap{overflow-x:auto;margin:0 0 4px}
@@ -428,7 +428,7 @@ main{counter-reset:mod}
 }
 /* schema dell'impianto nella barra: oggetti con il loro simbolo, punti di guasto, cambio di tensione */
 .rail .schd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.scht{font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--text-muted);white-space:nowrap;cursor:help}
+.scht{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--text-muted);white-space:nowrap;cursor:help}
 .rail #schAdd{width:auto;flex-direction:row;min-height:32px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font:600 12.5px system-ui;cursor:pointer}
 .schmenu{position:absolute;left:0;top:calc(100% + 4px);z-index:65;width:244px;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .rail .schmenu button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-height:40px;padding:0 12px;border:0;border-bottom:1px solid var(--grid);border-radius:0;background:none;color:var(--text-primary);font:400 13px system-ui;text-align:left;cursor:pointer}
@@ -555,7 +555,7 @@ details.help table td,details.help table th{border:1px solid var(--grid);padding
 .foot{max-width:1360px;margin:0 auto;padding:0 24px 40px;color:var(--text-muted);font-size:12px;line-height:1.55}
 .foot a{color:var(--accent)}
 hr.sep{border:none;border-top:1px solid var(--grid);margin:14px 0}
-.subh{font-size:12.5px;font-weight:650;color:var(--text-secondary);letter-spacing:.01em;margin:14px 0 8px}
+.subh{font-size:12px;font-weight:650;color:var(--text-secondary);letter-spacing:.03em;margin:14px 0 8px}
 /* tooltip */
 .tip{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--axis);color:var(--text-muted);font-size:9px;font-style:normal;font-weight:700;cursor:help;position:relative;margin-left:5px;vertical-align:middle;flex:0 0 auto;user-select:none}
 .tip:hover,.tip:focus{border-color:var(--accent);color:var(--accent);outline:none}
@@ -618,17 +618,17 @@ input[type=number],input[type=text],select{box-sizing:border-box;height:26px}
 .brcab-tgl{font-size:12px}
 .lp-chips{gap:8px 18px}
 /* sezioni che si aprono e chiudono: tutte come i sottotitoli, con ▸ e ▾ (le spiegazioni restano link blu) */
-details.adv>summary,.cab-ext>summary{list-style:none;color:var(--text-secondary);font-size:12.5px;font-weight:650;letter-spacing:.01em}
+details.adv>summary,.cab-ext>summary{list-style:none;color:var(--text-secondary);font-size:12px;font-weight:650;letter-spacing:.03em}
 details.adv>summary::-webkit-details-marker,.cab-ext>summary::-webkit-details-marker{display:none}
 details.adv>summary::before,.cab-ext>summary::before{content:"▸";display:inline-block;width:1.15em;color:var(--text-muted)}
 details.adv[open]>summary::before,.cab-ext[open]>summary::before{content:"▾"}
-details.adv>summary small,.cab-ext>summary small,details.adv>summary span,.cab-ext>summary span{font-weight:400}
-.pmt-tolh{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;width:100%;margin-top:10px;padding:8px 2px;background:none;border:0;border-top:1px solid var(--grid);color:var(--text-secondary);font:inherit;font-size:12.5px;font-weight:650;letter-spacing:.01em;text-align:left;cursor:pointer}
+details.adv>summary small,.cab-ext>summary small,details.adv>summary span:not(.uc),.cab-ext>summary span:not(.uc){font-weight:400;letter-spacing:0}
+.pmt-tolh{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;width:100%;margin-top:10px;padding:8px 2px;background:none;border:0;border-top:1px solid var(--grid);color:var(--text-secondary);font:inherit;font-size:12px;font-weight:650;letter-spacing:.03em;text-align:left;cursor:pointer}
 .pmt-tolh::before{content:"▸";color:var(--text-muted);width:1.15em}
 .pmt-prot.tol-open .pmt-tolh::before{content:"▾"}
 .pmt-prot:not(.tol-open) .pmt-tol{display:none}
 .pmt-prot.tol-open .pmt-tol{margin-top:2px}
-.pmt-tolh .tolsum{font-weight:400;color:var(--text-muted);margin-left:6px}
+.pmt-tolh .tolsum{font-weight:400;letter-spacing:0;color:var(--text-muted);margin-left:6px}
 .pmt-prot.tol-open .pmt-tolh .tolsum{display:none}
 /* Protezioni MT: soglia spenta su una riga sola; direzione accanto al suo nome, non sotto */
 @media (min-width:861px){
@@ -650,6 +650,9 @@ body.norail #rail{display:none!important}
 #allMsg[hidden]{display:none}
 /* schermi stretti: sfumatura a destra quando ci sono altre schede */
 .tabs.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+
+/* titoli dei risultati, delle tabelle e delle sezioni in maiuscolo, ma solo le parole: simboli, pedici e unità restano come sono (mΩ, ip, κ, cmax) */
+.uc{text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -672,7 +675,7 @@ body.norail #rail{display:none!important}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.56</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.57</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -1512,7 +1515,7 @@ body.norail #rail{display:none!important}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.56 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.57 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1553,7 +1556,7 @@ body.norail #rail{display:none!important}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.56";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.57";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -8394,6 +8397,35 @@ $("allFile").addEventListener("change",function(){ const f=this.files[0]; if(!f)
 })();
 schInit(); tabsInit();
 
+
+/* ---------- maiuscolo dei titoli che non tocca simboli e unità ----------
+   Il maiuscolo dato dallo stile a tutto il titolo cambiava il senso dei simboli (mΩ diventava MΩ, ip IP, κ una K).
+   Qui ogni parola dei titoli finisce in uno <span class="uc">, che lo stile scrive in maiuscolo; restano fuori:
+   la lettera prima di un pedice o di un apice, le parole con lettere greche, cifre o segni (″ = · / √ ²), le unità di misura e cos, sin, ln.
+   Il testo resta quello di prima (textContent non cambia): cambia solo come si vede. */
+const UC_SEL='.kpi .k,table.z thead th,.scht,.subh,details.adv>summary,.cab-ext>summary,.pmt-tolh';
+const UC_UNIT=/^(m?Ω|kΩ|MΩ|m?A|kA|MA|[mk]?V|M?VA|kVA|k?var|k?W|MW|k?Wh|m?s|µs|μs|Hz|kHz|mm²?|cm²?|km|m²?|°C?|K|J|kJ|A²s|A²·s|%)$/;
+const UC_KEEP=/[α-ωΑ-Ω″′²³=·\/√≤≥<>±×÷\d_]|^(cos|sin|tan|ln|log|max|min|eq)$/;
+function ucToken(t,last,nextSub){ if(!/\p{Ll}/u.test(t)) return true;   // senza minuscole il maiuscolo non cambia nulla: resta nella stessa riga di parole
+  if(last&&nextSub) return false;
+  const core=t.replace(/^[(\[«"']+|[)\],;:.»"']+$/g,""); if(!core||UC_KEEP.test(core)||UC_UNIT.test(core)) return false; return true; }
+function ucNode(tn){ const tx=tn.nodeValue; if(!tx||!/\p{Ll}/u.test(tx)) return;
+  const nx=tn.nextSibling, nextSub=!!(nx&&nx.nodeType===1&&/^(SUB|SUP)$/.test(nx.tagName)&&!/\s$/.test(tx));
+  const parts=tx.split(/(\s+)/), frag=document.createDocumentFragment(); let run="", any=false, lastIdx=parts.length-1; while(lastIdx>0&&!parts[lastIdx]) lastIdx--;
+  const flush=()=>{ if(run){ const sp=document.createElement("span"); sp.className="uc"; sp.textContent=run; frag.appendChild(sp); run=""; any=true; } };
+  let plain="";
+  parts.forEach((p,i)=>{ if(!p) return; if(/^\s+$/.test(p)){ if(run) run+=p; else plain+=p; return; }
+    if(ucToken(p,i===lastIdx,nextSub)){ if(plain){ frag.appendChild(document.createTextNode(plain)); plain=""; } run+=p; }
+    else { if(run){ const m=run.match(/\s+$/); const tail=m?m[0]:""; run=run.slice(0,run.length-tail.length); flush(); plain=tail; } plain+=p; } });
+  if(run){ const m=run.match(/\s+$/); const tail=m?m[0]:""; run=run.slice(0,run.length-tail.length); flush(); plain+=tail; }
+  if(plain) frag.appendChild(document.createTextNode(plain));
+  if(any) tn.parentNode.replaceChild(frag,tn); }
+function ucEl(el){ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".uc,sub,sup,.tip,small,.tolsum,input,select,option,textarea,button:not(.pmt-tolh),svg")&&!n.parentElement.matches(".pmt-tolh")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}), L=[];
+  while(w.nextNode()) L.push(w.currentNode); L.forEach(ucNode); }
+function ucScan(root){ if(!root||root.nodeType!==1) return; if(root.matches(UC_SEL)) ucEl(root); root.querySelectorAll(UC_SEL).forEach(ucEl); const up=root.parentElement&&root.parentElement.closest(UC_SEL); if(up) ucEl(up); }
+new MutationObserver(ms=>{ const S=new Set(); ms.forEach(m=>{ const t=m.target.nodeType===1?m.target:m.target.parentElement; if(!t) return; const c=t.closest(UC_SEL); if(c) S.add(c); m.addedNodes.forEach(n=>{ if(n.nodeType===1) S.add(n); }); });
+  S.forEach(ucScan); }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.addEventListener("DOMContentLoaded",()=>ucScan(document.body));
 </script>
 </body>
 </html>
