@@ -655,6 +655,18 @@ async def main():
     @caso('sm03_spunto_con_picco_iniziale_ridotto_e_fusibile', ['modCC', 'modCOO'])
     def _(s): _spunto(s, 1.4, 'NZMN1-A125', onFus=True)
 
+    # ---- dalla 0.2.56 durata dell'avviamento e picco iniziale sono di ogni motore
+    @caso('md01_due_motori_con_durata_e_picco_diversi', ['modCC', 'modCOO'])
+    def _(s):
+        M = s['moduli']
+        ccm(s)['motori'] = [mot(desc='Pompa', P=55, klr=7, tavv=2, kp=2), mot(desc='Nastro', P=30, klr=6, tavv=8, kp=1.4)]
+        campi(s, 'modCC', onMot=True)
+        for k in ('cb_Ik', 'cb_ip', 'cb_Imin', 'fu_Ik', 'fu_ip', 'fu_Imin'):
+            for m in M.values(): (m.get('campi') or {}).pop(k, None)
+        M['modCB']['elenco'] = ['A']; cb(s)['A'] = intr('NZMN2-M200'); M['modCB']['punti'] = {'A': 1}
+        M['modFUS']['elenco'] = []
+        M['modCOO']['campi'].update({'co_onMot': True})
+
     @caso('ct03_trasformatori_in_serie_ogni_dispositivo_con_quelli_che_alimenta', ['modCC', 'modCOO'])
     def _(s):
         M = s['moduli']

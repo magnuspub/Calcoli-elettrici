@@ -4,7 +4,7 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 164 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+- `casi/` — 165 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
   45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
@@ -55,6 +55,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   I casi `pm02`, `pm10`, `pm14` e `pm15`, scritti prima e senza quel campo, prendono la quota fissa del relè: la loro fascia è più larga di prima.
   Dalla 0.2.55 la curva di avviamento dei motori ha il picco iniziale (campo «co_kpk», predefinito 2, per 20 ms): i casi `sm…` provano il picco oltre la
   soglia magnetica, il picco tolto (k_p = 1) e un picco ridotto con un fusibile aM. I casi scritti prima con i motori prendono il valore predefinito.
+  Dalla 0.2.56 durata dell'avviamento e picco iniziale sono campi di ogni motore («tavv», «kp»): il caso `md01` ha due motori con valori diversi.
+  I casi scritti prima hanno «co_tavv» e «co_kpk» nel Coordinamento (o «cb_tavv», «fu_tavv»): all'apertura passano a tutti i motori, con gli stessi risultati.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
