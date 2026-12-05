@@ -862,6 +862,19 @@ async def main():
         campi(s, 'modCB', cb_onB=True); campi(s, 'modPMT', pm_onCb=True, pm_onWth=True, pm_Ibt=605)
         pm(s)['protezioni'] = [prot(), prot(desc='Linea', dg=False, v_I2=1.6, t_I2=0.2, v_I3=5, t_I3=0.05, v_E1=0.02, t_E1=0.2, on_E2=False)]
 
+    # dalla 0.2.58: fusibili e interruttori BT riportati alla MT con il rapporto di targa del trasformatore e curve fermate alla Ik del loro punto
+    @caso('pb01_interruttori_BT_con_secondario_a_420_V_rapporto_di_targa', ['modCC', 'modCB', 'modPMT'])
+    def _(s):
+        ccm(s)['trasformatori'] = [tr(ulv=420)]
+        campi(s, 'modCB', cb_onB=True); campi(s, 'modPMT', pm_onCb=True, pm_onWth=True, pm_Ibt=640)
+        pm(s)['protezioni'] = [prot(), prot(desc='Linea', dg=False, v_I2=1.6, t_I2=0.2, v_I3=5, t_I3=0.05, v_E1=0.02, t_E1=0.2, on_E2=False)]
+
+    @caso('pb02_interruttori_BT_con_curva_di_catalogo_oltre_la_Ik_del_punto', ['modCC', 'modCB', 'modPMT'])
+    def _(s):
+        cb(s)['A'] = intr('XT4H 250 TMA 225'); cb(s)['B'] = intr('XT2N 160 Ekip Dip LSI 10')
+        campi(s, 'modCB', cb_onB=True); campi(s, 'modPMT', pm_onCb=True, pm_onWth=True)
+        pm(s)['protezioni'] = [prot(), prot(desc='Linea', dg=False, v_I2=1.6, t_I2=0.2, v_I3=5, t_I3=0.05, v_E1=0.02, t_E1=0.2, on_E2=False)]
+
     @caso('pm08_fusibile_MT_a_confronto', ['modFUS', 'modPMT'])
     def _(s): fu(s)['A'] = fusn('Un = 17,5 kV', 63); campi(s, 'modPMT', pm_onFus=True, pm_Ibt=605)
 
