@@ -675,7 +675,7 @@ body.norail #rail{display:none!important}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.58</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.59</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -1515,7 +1515,7 @@ body.norail #rail{display:none!important}
   <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.58 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.59 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1556,7 +1556,7 @@ body.norail #rail{display:none!important}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.58";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.59";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -4140,7 +4140,7 @@ function fusMainSVG(st,pal,uid,W){
   if(st.Ik>0){ vl.push({x:st.Ik,col:pal.ik,dash:"6 3",lab:"I″k"}); xs.push(st.Ik); }
   if(st.Imin>0){ vl.push({x:st.Imin,col:pal.imin,dash:"2 3",lab:"I″k min"}); xs.push(st.Imin); }
   st.res.forEach((r,i)=>{ if(r.f.Imb>0) vl.push({x:r.f.Imb,col:pal.c[i],dash:"1 3",lab:"I min interr."+(st.res.length>1?(i?" B":" A"):"")}); });
-  (st.mots||[]).forEach(m=>{ ser.push({c:motCurve(m),col:pal.mot,dash:"2 4",w:2.2}); xs.push(m.In,m.Ipk||m.Iavv); ys.push(m.tavv); });
+  (st.mots||[]).forEach(m=>{ ser.push({c:motCurve(m),col:pal.mot,dash:"2 4",w:2.2}); xs.push(m.In,m.Ipk||m.Iavv); ys.push(m.steps?m.steps[m.steps.length-1][1]:m.tavv); });
   if(st.inr){ ser.push({c:st.inr.c,col:pal.inr,dash:TR_DASH,w:2.2}); xs.push(st.inr.c[0],st.inr.c[st.inr.c.length-2]); ys.push(st.inr.c[1],st.inr.c[st.inr.c.length-1]); }
   W=W||720;
   return fusPlot({uid,pal,W,H:W<520?340:chH(W,720,400),xr:fusMM(xs),yr:fusMM(ys),xlab:"corrente presunta (A)",ylab:"tempo (s)",series:ser,vl,pts});
@@ -4178,7 +4178,7 @@ function fusLegend(st){
   if(st.Ik>0) it.push(sw(FUS_PAL.ik,"6 3")+"I″k massima");
   if(st.Imin>0) it.push(sw(FUS_PAL.imin,"2 3")+"I″k minima");
   st.res.forEach((r,i)=>{ if(r.f.Imb>0) it.push(sw(FUS_PAL.c[i],"1 3")+`corrente minima di interruzione ${fusNum(r.f.Imb)} A`+(st.res.length>1?(i?" (B)":" (A)"):"")); });
-  if(st.mot) it.push(sw(FUS_PAL.mot,"2 4")+(st.mots.length>1?`avviamento di ${st.mots.length} motori`:"avviamento motore")+(st.mot.U?` (riportato a ${fusNum(st.mot.U)} V)`:""));
+  if(st.mot) it.push(sw(FUS_PAL.mot,"2 4")+(st.mot.n>1?`avviamento contemporaneo di ${st.mot.n} motori`:"avviamento motore")+(st.mot.U?` (riportato a ${fusNum(st.mot.U)} V)`:""));
   if(st.inr) it.push(sw(FUS_PAL.inr,"9 3 2 3")+coInrLbl(st.inr));
   return it.map(s=>`<span style="white-space:nowrap">${s}</span>`).join("");
 }
@@ -4204,8 +4204,17 @@ function coInrOf(dn){ if(!coInr()||!(dn.s1||dn.s2)) return null;
    spunto Iavv fino a tavv, poi corrente nominale. Il gradino a tavv è la rappresentazione convenzionale: durante l'accelerazione
    la corrente resta vicina a quella a rotore bloccato e cala in fretta vicino alla velocità nominale */
 const MOT_TP=0.02;
-function motCurve(m){ const p=m.Ipk||m.Iavv, c=p>m.Iavv*1.0001&&m.tavv>MOT_TP?[p,1e-12,p,MOT_TP,m.Iavv,MOT_TP]:[m.Iavv,1e-12];
-  return c.concat([m.Iavv,m.tavv,m.In,m.tavv,m.In,1e12]); }
+function motCurve(m){ const p=m.Ipk||m.Iavv, st=m.steps||[[m.Iavv,m.tavv]], c=p>m.Iavv*1.0001&&m.tavv>MOT_TP?[p,1e-12,p,MOT_TP,m.Iavv,MOT_TP]:[m.Iavv,1e-12];
+  st.forEach(([I,t],j)=>{ if(j) c.push(I,st[j-1][1]); c.push(I,t); });
+  const tE=st[st.length-1][1]; return c.concat([m.In,tE,m.In,1e12]); }
+/* avviamento contemporaneo di più motori visti dallo stesso dispositivo: le correnti si sommano istante per istante.
+   Picco iniziale: somma dei picchi; poi gradini che finiscono alla durata di ciascun avviamento (chi ha finito porta la sua In).
+   Iavv e tavv sono quelli del primo gradino (tutti in avviamento); steps ha tutti i gradini [corrente, fine] */
+function motSum(ms){ if(ms.length<2) return ms; const T=[...new Set(ms.map(m=>m.tavv))].sort((a,b)=>a-b);
+  const steps=T.map(t=>[ms.reduce((a,m)=>a+(m.tavv>=t?m.Iavv:m.InM),0),t]), Iavv=steps[0][0], Ipk=ms.reduce((a,m)=>a+m.Iavv*m.kp,0);
+  return [{desc:ms.map(m=>m.desc||"motore").join(", "),n:ms.length,InM:ms.reduce((a,m)=>a+m.InM,0),Iavv,kp:Ipk/Iavv,tavv:T[0],tEnd:T[T.length-1],steps}]; }
+// gradini dopo il primo dell'avviamento contemporaneo: corrente, fine e tempo di intervento sulla curva c; ok se non interviene prima della fine
+const motLater=(m,c)=>(m.steps||[]).slice(1).map(([I,t])=>{ const tr=fusTime(c,I); return {I,t,tr,ok:tr.st==='none'||(tr.st==='ok'&&tr.t>t)}; });
 const coInrLbl=o=>o&&o.n>1?`inserzione totale di ${o.n} trasformatori`:"inserzione trasformatore";
 function fusMagData(p,s){
   // spunto dei motori riportato alla tensione del punto scelto nel modulo: i motori stanno alla fine della catena, quindi in un
@@ -4299,13 +4308,15 @@ function computeFus(){
         extra:tr.st==='none'?`a questa corrente il fusibile non interviene: da questo lato il cavo non è protetto`:`curva I²t non disponibile per ${a.f.type}`, tip:`Con i trasformatori in parallelo, un guasto nel ramo tra il trasformatore e il suo dispositivo è alimentato anche dalle sbarre: attraverso il dispositivo di ramo rientra la corrente degli altri rami, più quella dei motori. Il cavo al secondario del ramo è protetto da questo lato dal dispositivo di ramo: l'energia che lascia passare a quella corrente va confrontata con K²S² (IEC 60364-4-43).`}); }); }
   // spunto del motore: il fusibile non deve intervenire durante l'avviamento
   const mg=fusMagData("fu",a.s);
-  if(coMot()){ const ms=mg.mos.filter(m=>m.Iavv>0&&m.tavv>0);   // durata dell'avviamento e picco iniziale sono di ogni motore
+  // durata dell'avviamento e picco iniziale sono di ogni motore; con più motori accesi l'avviamento è contemporaneo: le correnti si sommano
+  if(coMot()){ const ms=motSum(mg.mos.filter(m=>m.Iavv>0&&m.tavv>0));
     if(ms.length){
-      if(!st.mots){ st.mots=ms.map(m=>({Iavv:m.Iavv,Ipk:m.Iavv*m.kp,In:m.InM,tavv:m.tavv,U:mg.kU!==1?mg.Upt:0})); st.mot=st.mots[0]; }
-      ms.forEach(m=>{ const tavv=m.tavv, kp=m.kp, tr=fusTime(a.f.t,m.Iavv), tp=kp>1?fusTime(a.f.t,m.Iavv*kp):null, okP=!tp||tp.st==='none'||(tp.st==='ok'&&tp.t>MOT_TP), nm=ms.length>1?` di «${escH(m.desc||"motore")}»`:" motore";
-      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento del fusibile in <b>${fusTimeTxt(tr)}</b>${kp>1?` · picco iniziale ${fmtA(m.Iavv*kp)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))&&okP,
-        extra:!okP&&(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))?`il fusibile interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`:tr.st==='none'?`lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento`:`il tempo di intervento alla corrente di spunto deve superare la durata dell'avviamento`,
-        tip:`Il fusibile non deve intervenire durante l'avviamento: alla corrente di spunto il tempo di intervento deve essere maggiore della durata dell'avviamento, con margine per la tolleranza della curva, e al picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve essere maggiore di ${fusFmtT(MOT_TP)}. Corrente nominale e di spunto dai dati dei motori dell'impianto.`});
+      if(!st.mots){ st.mots=ms.map(m=>({Iavv:m.Iavv,Ipk:m.Iavv*m.kp,In:m.InM,tavv:m.tavv,...(m.n>1?{n:m.n,steps:m.steps}:{}),U:mg.kU!==1?mg.Upt:0})); st.mot=st.mots[0]; }
+      ms.forEach(m=>{ const tavv=m.tavv, kp=m.kp, tr=fusTime(a.f.t,m.Iavv), tp=kp>1?fusTime(a.f.t,m.Iavv*kp):null, okP=!tp||tp.st==='none'||(tp.st==='ok'&&tp.t>MOT_TP), nm=m.n>1?` contemporaneo di ${m.n} motori`:" motore";
+      const ok1=tr.st==='none'||(tr.st==='ok'&&tr.t>tavv), L=motLater(m,a.f.t), bad=L.find(x=>!x.ok);
+      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento del fusibile in <b>${fusTimeTxt(tr)}</b>${L.map(x=>` · poi ${fmtA(x.I)} fino a ${fusFmtT(x.t)}: <b>${fusTimeTxt(x.tr)}</b>`).join("")}${kp>1?` · picco iniziale ${fmtA(m.Iavv*kp)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:ok1&&okP&&!bad,
+        extra:(m.n>1?`avviamento contemporaneo di ${escH(m.desc)} · `:"")+(ok1&&okP&&bad?`con ${fmtA(bad.I)} fino a ${fusFmtT(bad.t)} (motori ancora in avviamento) il fusibile interviene prima`:!okP&&ok1?`il fusibile interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`:tr.st==='none'?`lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento`:`il tempo di intervento alla corrente di spunto deve superare la durata dell'avviamento`),
+        tip:`Il fusibile non deve intervenire durante l'avviamento: alla corrente di spunto il tempo di intervento deve essere maggiore della durata dell'avviamento, con margine per la tolleranza della curva, e al picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve essere maggiore di ${fusFmtT(MOT_TP)}. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento.`});
       });
     }
   }
@@ -4350,7 +4361,7 @@ function fusExportHTML(){
   if(st.Ik>0) it.push(`I″k massima ${kA(st.Ik)} kA`);
   if(st.Imin>0) it.push(`I″k minima ${fmtA(st.Imin)}`);
   st.res.forEach(r=>{ if(r.f.Imb>0) it.push(`corrente minima di interruzione di ${r.f.type}: ${fusNum(r.f.Imb)} A (punteggiata fine)`); });
-  if(st.mot) it.push((st.mots.length>1?`spunto di ${st.mots.length} motori`:"spunto motore")+(st.mot.Ipk>st.mot.Iavv*1.0001?` con picco iniziale ${fusNum(+(st.mot.Ipk/st.mot.Iavv).toFixed(2))} × per ${fusFmtT(MOT_TP)}`:"")+" (punteggiata"+(st.mot.U?`, riportato a ${fusNum(st.mot.U)} V`:"")+")");
+  if(st.mot) it.push((st.mot.n>1?`spunto contemporaneo di ${st.mot.n} motori`:"spunto motore")+(st.mot.Ipk>st.mot.Iavv*1.0001?` con picco iniziale ${fusNum(+(st.mot.Ipk/st.mot.Iavv).toFixed(2))} × per ${fusFmtT(MOT_TP)}`:"")+" (punteggiata"+(st.mot.U?`, riportato a ${fusNum(st.mot.U)} V`:"")+")");
   if(st.inr) it.push(coInrLbl(st.inr)+" (tratto‑punto)");
   // sotto il grafico tempo-corrente: limitazione e I²t affiancati, come nella scheda
   const box=(t,svg,no)=>`<div style="flex:1 1 0;min-width:0"><div style="font-size:11px;font-weight:600;margin:0 0 2px">${t}</div>${svg||`<div style="font-size:10px;color:#555">${no}</div>`}</div>`;
@@ -4634,7 +4645,7 @@ function cbMainSVG(st,pal,uid,W){
   if(st.fus){ const c=st.fus.t; ser.push({c:c,col:pal.fz,dash:FUS_DASH[0]}); xs.push(c[0],c[c.length-2]); ys.push(c[1],c[c.length-1]); }
   if(st.Ik>0){ vl.push({x:st.Ik,col:pal.ik,dash:"6 3",lab:"I″k"}); xs.push(st.Ik); }
   if(st.Imin>0){ vl.push({x:st.Imin,col:pal.imin,dash:"2 3",lab:"I″k min"}); xs.push(st.Imin); }
-  (st.mots||[]).forEach(m=>{ ser.push({c:motCurve(m),col:pal.mot,dash:"2 4",w:2.2}); xs.push(m.In,m.Ipk||m.Iavv); ys.push(m.tavv); });
+  (st.mots||[]).forEach(m=>{ ser.push({c:motCurve(m),col:pal.mot,dash:"2 4",w:2.2}); xs.push(m.In,m.Ipk||m.Iavv); ys.push(m.steps?m.steps[m.steps.length-1][1]:m.tavv); });
   if(st.inr){ const c=st.inr.c; ser.push({c:c,col:pal.inr,dash:TR_DASH,w:2.2}); xs.push(c[0],c[c.length-2]); ys.push(c[1],c[c.length-1]); }
   if(st.ovl){ const o=st.ovl; if(o.c){ ser.push({c:o.c,col:pal.wth,dash:TR_DASH,w:1.6}); xs.push(o.c[0]); ys.push(o.c[1]); }
     pts.push({x:o.Ikt,y:2,col:pal.wth,lab:"tenuta 2 s"}); xs.push(o.Ikt); ys.push(2); vl.push({x:o.In,col:pal.wth,dash:TR_DASH,lab:"In trasf."}); xs.push(o.In); }
@@ -4676,7 +4687,7 @@ function cbLegend(st){
   if(st.fus) it.push(sw(FUS_PAL.fz,FUS_DASH[0])+`fusibile ${st.fus.type} (${fusNum(st.fus.In)} A ${st.fus.ch})`+(st.fus.refK?` riportato al lato BT (× ${fmt(st.fus.refK,1)}, guasto trifase)`:(st.fus.noRef?` — MT: correnti non riportate al lato BT`:"")));
   if(st.Ik>0) it.push(sw(FUS_PAL.ik,"6 3")+"I″k massima");
   if(st.Imin>0) it.push(sw(FUS_PAL.imin,"2 3")+"I″k minima");
-  if(st.mot) it.push(sw(FUS_PAL.mot,"2 4")+(st.mots.length>1?`avviamento di ${st.mots.length} motori`:"avviamento motore")+(st.mot.U?` (riportato a ${fusNum(st.mot.U)} V)`:""));
+  if(st.mot) it.push(sw(FUS_PAL.mot,"2 4")+(st.mot.n>1?`avviamento contemporaneo di ${st.mot.n} motori`:"avviamento motore")+(st.mot.U?` (riportato a ${fusNum(st.mot.U)} V)`:""));
   if(st.inr) it.push(sw(FUS_PAL.inr,"9 3 2 3")+coInrLbl(st.inr));
   if(st.ovl) it.push(sw(FUS_PAL.wth,TR_DASH)+`${escH(st.ovl.desc||"trasformatore")}: I<sub>n</sub> ${fmtA(st.ovl.In)} al ${st.ovl.lato}, tenuta ${fmtA(st.ovl.Ikt)} per 2 s`+(st.ovl.c?" e sovraccarico ammesso (ANSI C57.92)":""));
   return it.map(s=>`<span>${s}</span>`).join("");
@@ -4770,15 +4781,17 @@ function computeCb(){
         extra:`a questa corrente l'intervento non è garantito: da questo lato il cavo non è protetto`, tip:`Con i trasformatori in parallelo, un guasto nel ramo tra il trasformatore e il suo dispositivo è alimentato anche dalle sbarre: attraverso il dispositivo di ramo rientra la corrente degli altri rami, più quella dei motori. Il cavo al secondario del ramo è protetto da questo lato dal dispositivo di ramo: l'energia che lascia passare a quella corrente va confrontata con K²S² (IEC 60364-4-43).`}); }); }
   // spunto del motore: l'interruttore non deve intervenire durante l'avviamento (banda minima)
   const mg=fusMagData("cb",a.s), lo=a.b.min||a.b.max;
-  if(coMot()){ const ms=mg.mos.filter(m=>m.Iavv>0&&m.tavv>0);   // durata dell'avviamento e picco iniziale sono di ogni motore
+  // durata dell'avviamento e picco iniziale sono di ogni motore; con più motori accesi l'avviamento è contemporaneo: le correnti si sommano
+  if(coMot()){ const ms=motSum(mg.mos.filter(m=>m.Iavv>0&&m.tavv>0));
     if(ms.length){
-      if(!st.mots){ st.mots=ms.map(m=>({Iavv:m.Iavv,Ipk:m.Iavv*m.kp,In:m.InM,tavv:m.tavv,U:mg.kU!==1?mg.Upt:0})); st.mot=st.mots[0]; }
-      ms.forEach(m=>{ const tavv=m.tavv, kp=m.kp, tr=fusTime(lo,m.Iavv), Ip=m.Iavv*kp, tp=kp>1?fusTime(lo,Ip):null, nm=ms.length>1?` di «${escH(m.desc||"motore")}»`:" motore";
+      if(!st.mots){ st.mots=ms.map(m=>({Iavv:m.Iavv,Ipk:m.Iavv*m.kp,In:m.InM,tavv:m.tavv,...(m.n>1?{n:m.n,steps:m.steps}:{}),U:mg.kU!==1?mg.Upt:0})); st.mot=st.mots[0]; }
+      ms.forEach(m=>{ const tavv=m.tavv, kp=m.kp, tr=fusTime(lo,m.Iavv), Ip=m.Iavv*kp, tp=kp>1?fusTime(lo,Ip):null, nm=m.n>1?` contemporaneo di ${m.n} motori`:" motore";
       const okP=kp<=1||(!(a.b.thMin>0&&Ip>=a.b.thMin)&&(!tp||tp.st==='none'||(tp.st==='ok'&&tp.t>MOT_TP)));
       const tT=x=>x.st==='none'?"nessun intervento":(x.t<=0.03?"istantaneo":fusFmtT(x.t));
-      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento più rapido in <b>${tT(tr)}</b>${kp>1?` · picco iniziale ${fmtA(Ip)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))&&okP,
-        extra:!okP&&!(a.b.thMin>0&&m.Iavv>=a.b.thMin)&&(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))?(a.b.thMin>0&&Ip>=a.b.thMin?`il picco iniziale (${fmtA(Ip)}) raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto nei primi istanti dell'avviamento`:`l'interruttore interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`):tr.st==='none'?`lo spunto è sotto l'inizio della banda: nessun intervento all'avviamento`:(a.b.thMin>0&&m.Iavv>=a.b.thMin?`lo spunto raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto all'avviamento`:a.b.lsi&&a.b.lsi.thS&&m.Iavv>=a.b.lsi.thS[0]?`lo spunto raggiunge la soglia di corto ritardo minima (${fmtA(a.b.lsi.thS[0])}): rischio di scatto all'avviamento`:`il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento`),
-        tip:`L'interruttore non deve intervenire durante l'avviamento: alla corrente di spunto il tempo minimo della banda deve superare la durata dell'avviamento, e il picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve restare sotto la soglia magnetica o istantanea minima. Corrente nominale e di spunto dai dati dei motori dell'impianto.`});
+      const ok1=tr.st==='none'||(tr.st==='ok'&&tr.t>tavv), L=motLater(m,lo), bad=L.find(x=>!x.ok);
+      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento più rapido in <b>${tT(tr)}</b>${L.map(x=>` · poi ${fmtA(x.I)} fino a ${fusFmtT(x.t)}: <b>${tT(x.tr)}</b>`).join("")}${kp>1?` · picco iniziale ${fmtA(Ip)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:ok1&&okP&&!bad,
+        extra:(m.n>1?`avviamento contemporaneo di ${escH(m.desc)} · `:"")+(ok1&&okP&&bad?`con ${fmtA(bad.I)} fino a ${fusFmtT(bad.t)} (motori ancora in avviamento) l'interruttore interviene prima`:!okP&&!(a.b.thMin>0&&m.Iavv>=a.b.thMin)&&(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))?(a.b.thMin>0&&Ip>=a.b.thMin?`il picco iniziale (${fmtA(Ip)}) raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto nei primi istanti dell'avviamento`:`l'interruttore interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`):tr.st==='none'?`lo spunto è sotto l'inizio della banda: nessun intervento all'avviamento`:(a.b.thMin>0&&m.Iavv>=a.b.thMin?`lo spunto raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto all'avviamento`:a.b.lsi&&a.b.lsi.thS&&m.Iavv>=a.b.lsi.thS[0]?`lo spunto raggiunge la soglia di corto ritardo minima (${fmtA(a.b.lsi.thS[0])}): rischio di scatto all'avviamento`:`il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento`)),
+        tip:`L'interruttore non deve intervenire durante l'avviamento: alla corrente di spunto il tempo minimo della banda deve superare la durata dell'avviamento, e il picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve restare sotto la soglia magnetica o istantanea minima. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento.`});
       });
     }
   }
@@ -4848,7 +4861,7 @@ function cbExportHTML(){
   if(st.fus) it.push(`linea continua viola: fusibile ${st.fus.type}`+(st.fus.refK?` riportato al lato BT (× ${fmt(st.fus.refK,1)})`:(st.fus.noRef?` (MT, non riportato al lato BT)`:"")));
   if(st.Ik>0) it.push(`I″k massima ${kA(st.Ik)} kA`);
   if(st.Imin>0) it.push(`I″k minima ${fmtA(st.Imin)}`);
-  if(st.mot) it.push((st.mots.length>1?`spunto di ${st.mots.length} motori`:"spunto motore")+(st.mot.Ipk>st.mot.Iavv*1.0001?` con picco iniziale ${fusNum(+(st.mot.Ipk/st.mot.Iavv).toFixed(2))} × per ${fusFmtT(MOT_TP)}`:"")+" (punteggiata"+(st.mot.U?`, riportato a ${fusNum(st.mot.U)} V`:"")+")");
+  if(st.mot) it.push((st.mot.n>1?`spunto contemporaneo di ${st.mot.n} motori`:"spunto motore")+(st.mot.Ipk>st.mot.Iavv*1.0001?` con picco iniziale ${fusNum(+(st.mot.Ipk/st.mot.Iavv).toFixed(2))} × per ${fusFmtT(MOT_TP)}`:"")+" (punteggiata"+(st.mot.U?`, riportato a ${fusNum(st.mot.U)} V`:"")+")");
   if(st.inr) it.push(coInrLbl(st.inr)+" (tratto‑punto)");
   if(st.ovl) it.push(`linea-punto magenta: tenuta del trasformatore, ${fmtA(st.ovl.Ikt)} per 2 s`+(st.ovl.c?" e sovraccarico ammesso (ANSI C57.92)":"")+`; In ${fmtA(st.ovl.In)} al ${st.ovl.lato}`);
   // sotto il grafico tempo-corrente: limitazione e I²t affiancati, come nella scheda
@@ -4966,7 +4979,7 @@ function cooMainSVG(pal,uid,W){
       if(r.f.Imb>0) vl.push({x:r.f.Imb*x.k,col,dash:"1 3",lab:"I min interr."+(q.F.length>1?" "+r.s:"")}); } });
   cooLines(pal,vl,xs,true);
   const inr=q.inr;
-  (q.mots||[]).forEach(mo=>{ ser.push({c:motCurve(mo),col:pal.mot,dash:"2 4",w:2.2}); xs.push(mo.In,mo.Ipk||mo.Iavv); ys.push(mo.tavv); });
+  (q.mots||[]).forEach(mo=>{ ser.push({c:motCurve(mo),col:pal.mot,dash:"2 4",w:2.2}); xs.push(mo.In,mo.Ipk||mo.Iavv); ys.push(mo.steps?mo.steps[mo.steps.length-1][1]:mo.tavv); });
   if(inr){ ser.push({c:inr,col:pal.inr,dash:TR_DASH,w:2.2}); xs.push(inr[0],inr[inr.length-2]); ys.push(inr[1],inr[inr.length-1]); }
   if(q.onC&&CB_ST.ovl){ const o=CB_ST.ovl; if(o.c){ ser.push({c:o.c,col:pal.wth,dash:TR_DASH,w:1.6}); xs.push(o.c[0]); ys.push(o.c[1]); }
     pts.push({x:o.Ikt,y:2,col:pal.wth,lab:"tenuta 2 s"}); xs.push(o.Ikt); ys.push(2); vl.push({x:o.In,col:pal.wth,dash:TR_DASH,lab:"In trasf."}); xs.push(o.In); }
@@ -5013,7 +5026,7 @@ function cooLegendItems(pal,txt){
     else it.push(sw(x.col,x.dash)+`fusibile ${r.s}${devNm("fu",r.s)?" «"+escH(devNm("fu",r.s))+"»":""} · ${r.f.type} (${fusNum(r.f.In)} A ${r.f.ch})`+rip(x)); });
   if(items.some(x=>x.r.Ik>0)) it.push(sw(pal.ik,"6 3")+"I″k massima"); if(items.some(x=>x.r.Imin>0)) it.push(sw(pal.imin,"2 3")+"I″k minima");
   items.forEach(x=>{ if(x.fam==="fu"&&x.r.f.Imb>0) it.push(sw(x.col,"1 3")+`corrente minima di interruzione ${fusNum(x.r.f.Imb)} A`+(q.F.length>1?` (${x.r.s})`:"")); });
-  if(q.mot) it.push(sw(pal.mot,"2 4")+(q.mots.length>1?`avviamento di ${q.mots.length} motori`:"avviamento motore")+(q.mot.U?` (riportato a ${fusNum(q.mot.U)} V)`:""));
+  if(q.mot) it.push(sw(pal.mot,"2 4")+(q.mot.n>1?`avviamento contemporaneo di ${q.mot.n} motori`:"avviamento motore")+(q.mot.U?` (riportato a ${fusNum(q.mot.U)} V)`:""));
   if(q.inr) it.push(sw(pal.inr,"9 3 2 3")+coInrLbl(q.inrO));
   if(q.onC&&CB_ST.ovl){ const o=CB_ST.ovl; it.push(sw(pal.wth,TR_DASH)+`${escH(o.desc||"trasformatore")}: I<sub>n</sub> ${fmtA(o.In)} al ${o.lato}, tenuta ${fmtA(o.Ikt)} per 2 s`+(o.c?" e sovraccarico ammesso (ANSI C57.92)":"")); }
   return it;
@@ -5028,7 +5041,7 @@ function computeCoo(){ cabLinesUi(); clearTimeout(SCH_TO); SCH_TO=setTimeout(sch
   const q={onF:F.length>0,onC:C.length>0,F,C,Uref,k:kOf,kf:F.length?kOf(F[0]):1,mot:null,inr:null};
   // spunto del motore e inserzione del trasformatore: dalla famiglia degli interruttori, altrimenti da quella dei fusibili (primo dispositivo)
   const kc=q.onC?kOf(C[0]):1;
-  { const sc=(L,k)=>L.map(m=>({Iavv:m.Iavv*k,Ipk:(m.Ipk||m.Iavv)*k,In:m.In*k,tavv:m.tavv,U:m.U}));
+  { const sc=(L,k)=>L.map(m=>({Iavv:m.Iavv*k,Ipk:(m.Ipk||m.Iavv)*k,In:m.In*k,tavv:m.tavv,...(m.n>1?{n:m.n,steps:m.steps.map(([I,t])=>[I*k,t])}:{}),U:m.U}));
     if(q.onC&&CB_ST.mot) q.mots=sc(CB_ST.mots,kc); else if(q.onF&&FUS_ST.mot) q.mots=sc(FUS_ST.mots,q.kf); q.mot=q.mots?q.mots[0]:null; }
   if(q.onC&&CB_ST.inr){ q.inr=cooSc(CB_ST.inr.c,kc); q.inrO=CB_ST.inr; } else if(q.onF&&FUS_ST.inr){ q.inr=cooSc(FUS_ST.inr.c,q.kf); q.inrO=FUS_ST.inr; }
   COO_ST=q;

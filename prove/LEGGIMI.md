@@ -60,6 +60,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   Dalla 0.2.58 in Protezioni MT fusibili e interruttori a valle di un trasformatore sono riportati alla MT con il suo rapporto di targa e le loro curve
   si fermano alla corrente di cortocircuito massima del punto: il caso `pb01` ha il secondario a 420 V, il caso `pb02` due interruttori con la curva di
   catalogo oltre la Ik del punto. Nei casi `pm07`, `pm08` e `co04`, scritti prima, cambiano solo la fine delle curve e la legenda.
+  Dalla 0.2.59 con più motori accesi l'avviamento è contemporaneo: i casi `md01` e `ct02`, scritti prima, ora hanno una sola curva somma
+  (in `md01` con due gradini, per le due durate di avviamento).
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
