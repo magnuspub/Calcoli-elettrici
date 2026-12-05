@@ -64272,16 +64272,16 @@
 "modCOO": {
 "aspetto": {
 "grafici": [
-"co_chart linee f177c141 scritte 47284af8",
+"co_chart linee 28942399 scritte 1b5e9b8d",
 "co_chartL linee be889d2b scritte 248837b8",
 "co_chartE linee 5087495f scritte 18b9b292"
 ],
 "legende": [
-"interruttore A · NZMN2-A250 (250 A, Ir 250 A, Ii 2500 A) · banda min–maxfusibile A · FMT 24kV 1902040 (40 A back‑up) riportato a 400 VI″k massimaI″k minimacorrente minima di interruzione 140 Aavviamento di 2 motoriinserzione totale di 2 trasformatoriT1: In 909 A al secondario, tenuta 22,73 kA per 2 s e sovraccarico ammesso (ANSI C57.92)"
+"interruttore A · NZMN2-A250 (250 A, Ir 250 A, Ii 2500 A) · banda min–maxfusibile A · FMT 24kV 1902040 (40 A back‑up) riportato a 400 VI″k massimaI″k minimacorrente minima di interruzione 140 Aavviamento contemporaneo di 2 motoriinserzione totale di 2 trasformatoriT1: In 909 A al secondario, tenuta 22,73 kA per 2 s e sovraccarico ammesso (ANSI C57.92)"
 ]
 },
 "esportazioni": {
-"pdf": "8b93db4a"
+"pdf": "34a307f1"
 },
 "note": [],
 "riquadri": [
@@ -64523,21 +64523,21 @@
 },
 "kf": 37.5,
 "mot": {
-"Iavv": 694.6245426,
-"In": 99.23207752,
-"Ipk": 1389.249085,
+"Iavv": 1885.409473,
+"In": 297.6962326,
+"Ipk": 3770.818946,
 "U": 0,
+"n": 2,
+"steps": [
+[
+1885.409473,
+3
+]
+],
 "tavv": 3
 },
 "mots": [
-"(già visto)",
-{
-"Iavv": 1190.78493,
-"In": 198.464155,
-"Ipk": 2381.56986,
-"U": 0,
-"tavv": 3
-}
+"(già visto)"
 ],
 "onC": true,
 "onF": true
@@ -64553,8 +64553,7 @@
 "Linea «Tratto 2» 95 mm² rame EPR/XLPE: sezione consigliata 185 mm² la sezione scelta è insufficiente · senza Ib la caduta di tensione non è considerata · corrente a fondo linea stimata per ogni sezione → ✗ no",
 "Cavo «Tratto 2» 95 mm² rame EPR/XLPE a I″k: I²t = 831,29 kA²s ≤ K²S² 184,55 MA²s curva I²t di catalogo a 415 V → ✓ ok",
 "Cavo «Tratto 2» 95 mm² rame EPR/XLPE a I″k min: I²t = 806,26 kA²s ≤ K²S² 184,55 MA²s curva I²t di catalogo a 415 V → ✓ ok",
-"Spunto di «Pompa» 695 A per 3 s: intervento più rapido in 30,5 s · picco iniziale 1,39 kA per 20 ms: nessun intervento il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento → ✓ ok",
-"Spunto di «Compressore» 1,19 kA per 3 s: intervento più rapido in 6,82 s · picco iniziale 2,38 kA per 20 ms: intervento il picco iniziale (2,38 kA) raggiunge la soglia magnetica minima (2,00 kA): rischio di scatto nei primi istanti dell'avviamento → ✗ no",
+"Spunto contemporaneo di 2 motori 1,89 kA per 3 s: intervento più rapido in 2,89 s · picco iniziale 3,77 kA per 20 ms: intervento avviamento contemporaneo di Pompa, Compressore · il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento → ✗ no",
 "Inserzione totale di 2 trasformatori (cresta 22,99 kA): margine minimo ×0,13 a 10 ms l'inviluppo di inserzione incrocia la banda: rischio di scatto all'inserzione → ✗ no",
 "«T1» · Sovraccarico del trasformatore (In 909 A al secondario): Ir = 250 A ≤ In non intervento certo fino a 262 A (29 % di In), intervento certo da 272 A (30 % di In): tra i due valori il sovraccarico può durare a lungo → ✓ ok",
 "«T1» · Sovraccarico ammesso dal trasformatore (ANSI C57.92): margine minimo ×90,69 a 2,97 kA la banda massima dell'interruttore resta sotto la curva di sovraccarico ammesso, da 2 × In a 22,73 kA → ✓ ok",
@@ -64564,8 +64563,7 @@
 "«T3» · Tenuta termica del trasformatore (24,06 kA per 2 s): a 59,60 kA intervento in 10 ms ≤ 2 s corrente I″k massima nel punto di installazione · tempo massimo della banda → ✓ ok",
 "I″k = 12,6 kA ≤ Icn 63 kA potere di interruzione del fusibile FMT 24kV 1902040 → ✓ ok",
 "I″k min 10,80 kA ≥ corrente minima di interruzione 140 A il fusibile interrompe da solo questa corrente (fusione in < 10 ms) → ✓ ok",
-"Spunto di «Pompa» 19 A riportato a 15.000 V per 3 s: intervento del fusibile in non interviene · picco iniziale 37 A per 20 ms: nessun intervento lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento → ✓ ok",
-"Spunto di «Compressore» 32 A riportato a 15.000 V per 3 s: intervento del fusibile in non interviene · picco iniziale 64 A per 20 ms: nessun intervento lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento → ✓ ok",
+"Spunto contemporaneo di 2 motori 50 A riportato a 15.000 V per 3 s: intervento del fusibile in non interviene · picco iniziale 101 A per 20 ms: nessun intervento avviamento contemporaneo di Pompa, Compressore · lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento → ✓ ok",
 "Inserzione totale di 2 trasformatori (cresta 613 A): margine minimo ×1,01 a 78,4 ms la curva del fusibile resta sopra l'inviluppo di inserzione → ✓ ok"
 ]
 }
@@ -78028,16 +78026,16 @@
 "modCOO": {
 "aspetto": {
 "grafici": [
-"co_chart linee 419dbed0 scritte 4c228c9d",
+"co_chart linee e7d8f6f1 scritte bed7490e",
 "co_chartL linee 4b315bb4 scritte 1e68b680",
 "co_chartE linee 8c366fd5 scritte 8841fb00"
 ],
 "legende": [
-"interruttore A · NZMN2-M200 (200 A, Ir 200 A, Ii 2800 A) · banda min–maxI″k massimaI″k minimaavviamento di 2 motori"
+"interruttore A · NZMN2-M200 (200 A, Ir 200 A, Ii 2800 A) · banda min–maxI″k massimaI″k minimaavviamento contemporaneo di 2 motori"
 ]
 },
 "esportazioni": {
-"pdf": "1f84c710"
+"pdf": "21619c9c"
 },
 "note": [],
 "riquadri": [
@@ -78174,21 +78172,25 @@
 "inr": null,
 "kf": 1,
 "mot": {
-"Iavv": 694.6245426,
-"In": 99.23207752,
-"Ipk": 1389.249085,
+"Iavv": 1019.384069,
+"In": 153.3586653,
+"Ipk": 1843.912422,
 "U": 0,
+"n": 2,
+"steps": [
+[
+1019.384069,
+2
+],
+[
+423.9916039,
+8
+]
+],
 "tavv": 2
 },
 "mots": [
-"(già visto)",
-{
-"Iavv": 324.7595264,
-"In": 54.12658774,
-"Ipk": 454.663337,
-"U": 0,
-"tavv": 8
-}
+"(già visto)"
 ],
 "onC": true,
 "onF": false
@@ -78197,8 +78199,7 @@
 "I″k = 24,3 kA ≤ Icu 50 kA potere di interruzione di NZMN2-M200 a 415 V → ✓ ok",
 "Intervento a I″k min 21,20 kA: ≤ 10 ms ≤ 5 s interviene lo sganciatore magnetico (soglia massima 3,36 kA) → ✓ ok",
 "Picco lasciato passare 15,39 kA ≤ 17 kA l'interruttore limita: picco presunto 49,2 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
-"Spunto di «Pompa» 695 A per 2 s: intervento più rapido in 15,2 s · picco iniziale 1,39 kA per 20 ms: nessun intervento il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento → ✓ ok",
-"Spunto di «Nastro» 325 A per 8 s: intervento più rapido in 235 s · picco iniziale 455 A per 20 ms: nessun intervento il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento → ✓ ok"
+"Spunto contemporaneo di 2 motori 1,02 kA per 2 s: intervento più rapido in 6,46 s · poi 424 A fino a 8 s: 72 s · picco iniziale 1,84 kA per 20 ms: nessun intervento avviamento contemporaneo di Pompa, Nastro · il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento → ✓ ok"
 ]
 }
 },
@@ -111596,6 +111597,6 @@
 }
 }
 },
-"programma": "0.2.58",
+"programma": "0.2.59",
 "riferimento_scritto_il": "05/12/2026"
 }
