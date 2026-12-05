@@ -4,8 +4,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 165 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
-  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 21 di protezioni MT,
+- `casi/` — 167 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 23 di protezioni MT,
   4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
   I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
   i file vecchi danno gli stessi risultati.
@@ -57,6 +57,9 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   soglia magnetica, il picco tolto (k_p = 1) e un picco ridotto con un fusibile aM. I casi scritti prima con i motori prendono il valore predefinito.
   Dalla 0.2.56 durata dell'avviamento e picco iniziale sono campi di ogni motore («tavv», «kp»): il caso `md01` ha due motori con valori diversi.
   I casi scritti prima hanno «co_tavv» e «co_kpk» nel Coordinamento (o «cb_tavv», «fu_tavv»): all'apertura passano a tutti i motori, con gli stessi risultati.
+  Dalla 0.2.58 in Protezioni MT fusibili e interruttori a valle di un trasformatore sono riportati alla MT con il suo rapporto di targa e le loro curve
+  si fermano alla corrente di cortocircuito massima del punto: il caso `pb01` ha il secondario a 420 V, il caso `pb02` due interruttori con la curva di
+  catalogo oltre la Ik del punto. Nei casi `pm07`, `pm08` e `co04`, scritti prima, cambiano solo la fine delle curve e la legenda.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
