@@ -10,7 +10,7 @@ gli schermi stretti.
     python3 prove/fumetti.py                                   larghezze abituali, stato predefinito del programma
     python3 prove/fumetti.py altro.html                        controlla un altro file
     python3 prove/fumetti.py --largh 390                       solo una larghezza
-    python3 prove/fumetti.py --caso prove/casi/cc40_....json   apre prima un caso, per avere più campi a video
+    python3 prove/fumetti.py --caso prove/casi/cc26_....json   apre prima un caso, per avere più campi a video
     python3 prove/fumetti.py --salva /tmp/fumetti              salva l'immagine dei fumetti che non vanno
 
 Con un caso di prova compaiono anche i fumetti delle righe aggiunte (trasformatori, cavi, motori): conviene usarne

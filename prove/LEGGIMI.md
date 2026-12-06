@@ -4,11 +4,19 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
 
 ## Cosa c'è
 
-- `casi/` — 167 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
-  45 di cortocircuito, 4 di linee a monte dei trasformatori, 4 di trasformatori in serie, 4 di fattori di tensione per livello, 5 di neutro e PE separati, 11 di fusibili, 13 di interruttori, 19 di coordinamento delle protezioni, 23 di protezioni MT,
-  4 di verifica quadro, 4 di quadri elettrici, 2 di sezionatori dalla banca dati, 5 di guasto a terra MT, 3 di relazioni tra grandezze, 5 di rischio da fulmine.
-  I primi 77 sono stati salvati con la versione 0.1.15: riaperti dalle versioni successive provano anche che
+- `casi/` — 97 casi campione nel formato di «Salva» (si possono aprire anche a mano con «Apri»):
+  20 di cortocircuito (16 `cc`, 3 `ru` e 1 `pr`), 4 di linee a monte dei trasformatori, 2 di trasformatori in serie, 1 di fattori di tensione per livello, 4 di neutro e PE (3 `np` e 1 `nm`), 3 di fusibili, 5 di interruttori,
+  20 di coordinamento delle protezioni (`co`, `ct`, `sm`, `md`, `ma`), 20 di protezioni MT (`pm`, `pb`, `rf`, `na`), 1 di verifica quadro, 3 di quadri elettrici, 1 di sezionatori dalla banca dati, 3 di ripartitori,
+  4 di guasto a terra MT (`mt`, `ut`), 3 di relazioni tra grandezze, 3 di rischio da fulmine.
+  32 sono ancora quelli salvati con le versioni dalla 0.1.14 alla 0.1.16: riaperti dalle versioni successive provano anche che
   i file vecchi danno gli stessi risultati.
+  Fino alla 0.2.59 i casi erano 172 (167 pubblicati, più cinque scritti per la 0.2.60). Nella 0.2.60 ne sono stati tolti 75 che non aggiungevano codice
+  eseguito: misurando con il profiler di Chromium quale parte del programma esegue ogni caso (apertura e raccolta dei risultati, a blocchi), i 97 rimasti
+  eseguono tutto il codice che eseguivano i 172. Sono stati tenuti comunque, anche se il loro codice è già coperto, i casi che fissano una regola o un
+  confronto con la norma: `ru01`, `ru02`, `ru03`, `md01`, `nm01`, `pb01`, `na02` e `cc38`. I casi tolti restano nella storia del repository.
+  Un caso nuovo va aggiunto quando esegue codice nuovo o fissa una regola, non per ripetere con altri numeri un calcolo già provato.
+  Le note che seguono raccontano i gruppi di casi versione per versione: alcuni dei casi che citano o descrivono (`cc01`, `cc39`, `cc40`, `cc42`, `co10`,
+  `np01`, `np02`, `pm02`, `pm14`, `ts01`, `ts04`, `ut01`) sono tra quelli tolti.
   Dalla 0.1.25 il guasto fase-terra si calcola dalla sezione N/PE e dal rapporto X0/X dei cavi: i casi con cavi e
   fase-terra sono stati riscritti con quei campi, mentre `cc42` resta nel formato precedente, con la scheda «Guasto fase-terra», per
   provare l'apertura dei file vecchi.
@@ -62,6 +70,24 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   catalogo oltre la Ik del punto. Nei casi `pm07`, `pm08` e `co04`, scritti prima, cambiano solo la fine delle curve e la legenda.
   Dalla 0.2.59 con più motori accesi l'avviamento è contemporaneo: i casi `md01` e `ct02`, scritti prima, ora hanno una sola curva somma
   (in `md01` con due gradini, per le due durate di avviamento).
+  Dalla 0.2.60 in Guasto a terra MT l'esito è una riga di verifica (cambiano i casi con quel modulo: gli `mt`, `cc26` e `co05`)
+  e la tensione di contatto ammissibile si può calcolare con la curva analitica al posto della tabella (campo nascosto `mt_fit`, Ctrl+clic sul grafico):
+  caso `ut02`. Dalla stessa versione l'avviamento a gradini di più motori è verificato anche con la quota di intervento accumulata
+  (somma, gradino per gradino, della durata divisa per il tempo di intervento a quella corrente; deve restare sotto il 100 %): nel caso `ma01` ogni
+  gradino da solo passa, la somma no (119 %); nel caso `md01`, scritto prima, la verifica riporta in più la quota (39 %). Nei casi `co04` e `pb02`
+  cambia solo il testo della selettività verso gli interruttori BT quando manca il guasto BT riportato al primario.
+  Dalla 0.2.60, aprendo un file, i campi che il file non contiene tornano al valore di partenza (prima restavano quelli della pagina): un caso aperto
+  dopo un altro dà gli stessi risultati di un caso aperto su una pagina nuova. Lo prova `prova.py --sporca`.
+  Dalla 0.2.60 nei punti dentro un ramo di trasformatori in parallelo (fine del cavo del primario, morsetti secondari) il metodo scelto per il picco è
+  applicato nel punto stesso (IEC 60909-0:2026, 8.1 e 8.2): con il metodo B il picco sul primario cresce del 15 % (prima era κ senza metodo), con il
+  metodo C κ viene dalla frequenza equivalente calcolata nel punto (prima era riportato dal parallelo: scarti da −0,7 a +1,3 %). Cambiano i picchi dei
+  punti di ramo nei casi `cc26`, `cc33`, `cc34`, `cc38`, `co13`, `ct01`, `lm02`, `ru01`, `ru02`, `ru03` e `ts02`; in `co11` solo
+  l'ultima cifra nel foglio «Punti». Il caso `pr01` ha i rami del secondo stadio con R/X < 0,3 e a monte un parallelo di rami diversi con un ramo
+  a R/X ≥ 0,3: con il metodo B il fattore 1,15 vale anche ai morsetti secondari.
+  Dalla 0.2.60 con il tipo «Multipolare BT» (`tipo` o `ctype` = `mult`) e i campi di neutro e PE vuoti vale la sezione della formazione del cavo:
+  uguale alla fase fino a 25 mm², l'anima ridotta da 35 mm² (35+25, 50+25, 70+35, 95+50, 120+70, 150+95, 185+95, 240+150, 300+150). Per gli altri
+  cavi resta il minimo della CEI 64-8. Il caso `nm01` ha tre linee multipolari (150, 35 e 25 mm²) e il cavo al secondario 2 × 240. Nei casi
+  `ru01`, `ru02`, `ru03` e `pr01`, con il cavo al secondario multipolare e il PE vuoto, i guasti monofase sono un po' più alti.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
@@ -94,16 +120,21 @@ Per ogni modulo del caso:
 
 ## Come si usa
 
-    python3 prove/prova.py                 confronto con il riferimento (circa 40 secondi)
+    python3 prove/prova.py                 confronto con il riferimento (circa un minuto)
     python3 prove/prova.py --excel         anche il ricalcolo dei fogli Excel
     python3 prove/prova.py altro.html      confronto di un altro file
     python3 prove/prova.py --solo cc,pm    solo i casi il cui nome inizia così
+    python3 prove/prova.py --sporca        ogni caso aperto dopo altri otto casi molto diversi (circa 3 minuti)
     python3 prove/prova.py --aggiorna --excel    riscrive il riferimento
 
 Servono Python con Playwright e Chromium; per `--excel` anche LibreOffice e openpyxl.
 
 Il comando elenca i casi diversi con il valore di riferimento e quello attuale, e termina con 1 se cambiano
 risultati o valori.
+
+Con `--sporca` la pagina non è appena caricata: prima di ogni caso vengono aperti altri otto casi (`ut02`, `pb02`, `md01`, `ts03`, `co13`, `rp03`,
+`rf02`, `np05`). Il confronto è lo stesso, con lo stesso riferimento: una differenza vuol dire che qualcosa è rimasto dal file aperto prima
+(un campo, una levetta, un elenco). Va eseguito quando si aggiunge un campo o si tocca l'apertura dei file. Non si usa con `--aggiorna`.
 
 ## Le nuvolette delle descrizioni
 
@@ -115,7 +146,7 @@ quelle che allargano la pagina.
 
     python3 prove/fumetti.py                                   larghezze abituali (da 320 a 1400 px)
     python3 prove/fumetti.py --largh 390                       solo una larghezza
-    python3 prove/fumetti.py --caso prove/casi/cc40_....json   apre prima un caso, per avere più campi a video
+    python3 prove/fumetti.py --caso prove/casi/cc26_....json   apre prima un caso, per avere più campi a video
     python3 prove/fumetti.py --salva /tmp/fumetti              salva l'immagine di quelli che non vanno
 
 Servono Python con Playwright, Chromium e Pillow. Con un caso ricco di righe (trasformatori, cavi, motori) i

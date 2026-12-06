@@ -9,6 +9,7 @@ e la confronta con prove/riferimento.json. Serve a capire se una versione nuova 
     python3 prove/prova.py --excel              ricalcola anche i fogli Excel con LibreOffice (più lento)
     python3 prove/prova.py --aggiorna           riscrive il riferimento con i risultati attuali
     python3 prove/prova.py --solo cc,pm         solo i casi il cui nome inizia così
+    python3 prove/prova.py --sporca             apre ogni caso dopo altri file molto diversi: deve dare gli stessi risultati
 
 Richiede Python con Playwright (Chromium); per --excel anche LibreOffice e openpyxl.
 Esce con 1 se cambiano risultati o valori, con 0 se cambiano solo aspetto ed esportazioni o nulla.
@@ -27,6 +28,10 @@ HTML = os.path.abspath(ARG[0]) if ARG else os.path.join(QUI, '..', 'Calcoli_elet
 RIF = os.path.join(QUI, 'riferimento.json')
 IMPRONTA = open(os.path.join(QUI, 'impronta.js'), encoding='utf-8').read()
 CON_EXCEL = '--excel' in OPZ
+# --sporca: prima di ogni caso si aprono sulla stessa pagina questi altri casi (moduli e impianti molto diversi tra loro). Il caso deve dare
+# gli stessi risultati dell'apertura su una pagina appena caricata: se cambiano, qualcosa è rimasto dal file aperto prima.
+SPORCA = '--sporca' in OPZ
+PRIMA = ('ut02', 'pb02', 'md01', 'ts03', 'co13', 'rp03', 'rf02', 'np05')
 XLS = {"modCC": "xlsCC", "modFUS": "xlsFUS", "modCB": "xlsCB", "modPMT": "xlsPMT", "modVK": "xlsVK", "modMT": "xlsMT", "modREL": "xlsREL"}
 
 # impronta della banca dati: tabelle e curve grezze, più le curve calcolate di un interruttore per serie e di tre fusibili per famiglia
@@ -52,6 +57,15 @@ def differenze(a, b, percorso=''):
     return [] if a == b else [(percorso, a, b)]
 
 
+def senza_numeri_interni(o):
+    """Con --sporca: le righe dei trasformatori hanno un numero interno che cresce a ogni file aperto («s:3» diventa «s:30»).
+    Non è un risultato: nelle posizioni dei cavi dei trasformatori si confronta solo il lato (p: primario, s: secondario)."""
+    if isinstance(o, dict): return {k: senza_numeri_interni(v) for k, v in o.items()}
+    if isinstance(o, list): return [senza_numeri_interni(v) for v in o]
+    if isinstance(o, str) and len(o) > 2 and o[0] in 'ps' and o[1] == ':' and o[2:].isdigit(): return o[:2] + '#'
+    return o
+
+
 def categoria(percorso):
     if '/aspetto' in percorso: return 'aspetto'
     if '/esportazioni' in percorso or '/excel_ricalcolato' in percorso: return 'esportazioni'
@@ -60,6 +74,7 @@ def categoria(percorso):
 
 async def esegui():
     casi = sorted(glob.glob(os.path.join(QUI, 'casi', '*.json')))
+    prima = [json.dumps(json.load(open(c, encoding='utf-8'))['stato']) for x in PRIMA for c in casi if os.path.basename(c).startswith(x)] if SPORCA else []
     if SOLO: casi = [c for c in casi if os.path.basename(c).startswith(SOLO)]
     tmp = tempfile.mkdtemp(prefix='prove_xlsx_') if CON_EXCEL else None
     ris, righe_xls = {}, {}
@@ -79,6 +94,8 @@ async def esegui():
         async def uno(f):
             async with sem:
                 c = json.load(open(f, encoding='utf-8')); p, err = await pagina()
+                for t in prima:   # pagina «sporca»: altri file aperti prima del caso
+                    await p.evaluate('([t])=>{ allOpenText(t,"prima.json"); }', [t]); await p.wait_for_timeout(120)
                 rep = await p.evaluate('([t])=>{ const r=allOpenText(t,"caso.json"); return r?{saltati:r.skip,mancanti:r.miss,nota:r.note||null}:"non aperto"; }', [json.dumps(c['stato'])])
                 await p.wait_for_timeout(350)
                 # dalla 0.2.1 i grafici di fusibili e interruttori stanno nel modulo «Coordinamento protezioni»
@@ -137,6 +154,7 @@ def main():
     if ap: print('CASI aperti con avvisi:', json.dumps(ap, ensure_ascii=False)[:1500])
     if '--aggiorna' in OPZ:
         if SOLO: sys.exit('--aggiorna va usato senza --solo')
+        if SPORCA: sys.exit('--aggiorna va usato senza --sporca: il riferimento si scrive da pagine appena caricate')
         if not CON_EXCEL and os.path.exists(RIF):   # senza --excel si conservano i ricalcoli già presenti nel riferimento
             vecchio = json.load(open(RIF, encoding='utf-8'))
             for k, v in att['casi'].items():
@@ -149,6 +167,7 @@ def main():
     if not os.path.exists(RIF): sys.exit('manca prove/riferimento.json: crearlo con --aggiorna')
     rif = json.load(open(RIF, encoding='utf-8'))
     print(f"riferimento: versione {rif.get('programma')} del {rif.get('riferimento_scritto_il')}")
+    if SPORCA: print(f"pagina sporca: prima di ogni caso sono stati aperti {len(PRIMA)} altri casi ({', '.join(PRIMA)})")
     tot = {'risultati': 0, 'aspetto': 0, 'esportazioni': 0}; cambiati = []
     for k in sorted(att['casi']):
         if k not in rif['casi']: print(f'  {k}: caso nuovo, assente nel riferimento'); continue
@@ -157,6 +176,7 @@ def main():
             a = json.loads(json.dumps(a))
             for m in a.values():
                 if isinstance(m, dict): m.pop('excel_ricalcolato', None)
+        if SPORCA: a, b = senza_numeri_interni(a), senza_numeri_interni(b)
         d = differenze(a, b)
         if not d: continue
         cat = {}
