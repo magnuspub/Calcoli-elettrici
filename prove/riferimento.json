@@ -4768,7 +4768,7 @@
 "serie": 58
 },
 "tabelle": {
-"CABLE_K": "d20e720a",
+"CABLE_K": "f6dc27ce",
 "CABLE_X": "87fdbe82",
 "CB_DB": "29890bbd",
 "FMT_TR": "f5f62ec5",
@@ -4802,8 +4802,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "c524e94f",
-"pdf": "79cd1c7f",
+"excel": "722a0ece",
+"pdf": "b853ae86",
 "righe": 164
 },
 "excel_ricalcolato": {
@@ -4816,7 +4816,7 @@
 "Intervento a I″k min≤ 13,5 ms",
 "Picco lasciato passare3,34 kA",
 "I²t passante a I″k15,81 kA²s",
-"Sezione minima protetta1,09 mm² rame PVC0,88 mm² rame EPR/XLPEenergia massima a 4,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 16 A.",
+"Sezione minima protetta1,09 mm² rame PVC, K 1150,88 mm² rame EPR/XLPE, K 143energia massima a 4,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 16 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -4969,7 +4969,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "d9b312c1"
+"pdf": "8545c783"
 },
 "note": [],
 "riquadri": [
@@ -4977,13 +4977,13 @@
 "Intervento a I″k min≤ 13,5 ms",
 "Picco lasciato passare3,34 kA",
 "I²t passante a I″k15,81 kA²s",
-"Sezione minima protetta1,09 mm² rame PVC0,88 mm² rame EPR/XLPEenergia massima a 4,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 16 A.",
+"Sezione minima protetta1,09 mm² rame PVC, K 1150,88 mm² rame EPR/XLPE, K 143energia massima a 4,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 16 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,38 mm² rame PVC2,72 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,38 mm² rame PVC, K 1152,72 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -5208,8 +5208,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "d2e4a065",
-"pdf": "6dd3b8b5",
+"excel": "93ad424a",
+"pdf": "c6f93fcc",
 "righe": 92
 },
 "excel_ricalcolato": {
@@ -5221,7 +5221,7 @@
 "Intervento a I″k minda 24,2 s a 34,6 s",
 "Picco lasciato passare—",
 "I²t passante a I″k288,00 MA²s",
-"Sezione minima protetta147,57 mm² rame PVC118,68 mm² rame EPR/XLPEenergia massima a 24,00 kAa 17,60 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1600 A.",
+"Sezione minima protetta147,57 mm² rame PVC, K 115118,68 mm² rame EPR/XLPE, K 143energia massima a 24,00 kAa 17,60 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1600 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -5414,7 +5414,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "974d9cb5",
+"excel": "f6e35eb8",
 "excel · foglio Punti": "a87e1fca",
 "pdf": "3e1a583c",
 "righe": 93
@@ -5427,8 +5427,8 @@
 "55 · Ith · termica equivalente": 24.1474997,
 "58 · I″k2 · bifase iniziale": 20.7091415,
 "59 · ip2 · picco bifase": 46.9255414,
-"68 · I″k1 · fase-terra iniziale": 24.7306031,
-"69 · ip1 · picco fase-terra": 56.0379066,
+"68 · I″k1 · fase-PE iniziale": 24.7306031,
+"69 · ip1 · picco fase-PE": 56.0379066,
 "91 · Corrente di inserzione — primario": 384.900179,
 "92 · Corrente a vuoto I0 — primario": 0.577350269,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -5777,7 +5777,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "8378ed7c"
+"pdf": "795f9a4e"
 },
 "note": [],
 "riquadri": [
@@ -5785,13 +5785,13 @@
 "Intervento a I″k minda 24,2 s a 34,6 s",
 "Picco lasciato passare—",
 "I²t passante a I″k288,00 MA²s",
-"Sezione minima protetta147,57 mm² rame PVC118,68 mm² rame EPR/XLPEenergia massima a 24,00 kAa 17,60 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1600 A.",
+"Sezione minima protetta147,57 mm² rame PVC, K 115118,68 mm² rame EPR/XLPE, K 143energia massima a 24,00 kAa 17,60 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1600 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,42 mm² rame PVC2,75 mm² rame EPR/XLPEenergia massima a 22,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,42 mm² rame PVC, K 1152,75 mm² rame EPR/XLPE, K 143energia massima a 22,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -6052,8 +6052,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "8f1f9bb7",
-"pdf": "2161da9f",
+"excel": "b47bdfaa",
+"pdf": "d5977c82",
 "righe": 128
 },
 "excel_ricalcolato": {
@@ -6066,7 +6066,7 @@
 "Intervento a I″k minda 9,48 s a 17,5 s",
 "Picco lasciato passare13,68 kA",
 "I²t passante a I″k896,23 kA²s",
-"Sezione minima protetta107,06 mm² rame PVC86,10 mm² rame EPR/XLPEenergia massima a 5,53 kAa 5,49 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 630 A.",
+"Sezione minima protetta107,06 mm² rame PVC, K 11586,10 mm² rame EPR/XLPE, K 143energia massima a 5,53 kAa 5,49 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 630 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -6235,7 +6235,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "cb6e37ca",
+"excel": "1f159b8f",
 "excel · foglio Punti": "05946f93",
 "pdf": "f81ddbd2",
 "righe": 93
@@ -6248,8 +6248,8 @@
 "55 · Ith · termica equivalente": 9.95506434,
 "58 · I″k2 · bifase iniziale": 8.55837801,
 "59 · ip2 · picco bifase": 18.2525239,
-"68 · I″k1 · fase-terra iniziale": 10.1123876,
-"69 · ip1 · picco fase-terra": 21.5667732,
+"68 · I″k1 · fase-PE iniziale": 10.1123876,
+"69 · ip1 · picco fase-PE": 21.5667732,
 "91 · Corrente di inserzione — primario": 153.960072,
 "92 · Corrente a vuoto I0 — primario": 0.230940108,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -6598,7 +6598,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "e5cbdc81"
+"pdf": "1a91d975"
 },
 "note": [],
 "riquadri": [
@@ -6606,13 +6606,13 @@
 "Intervento a I″k minda 9,48 s a 17,5 s",
 "Picco lasciato passare13,68 kA",
 "I²t passante a I″k896,23 kA²s",
-"Sezione minima protetta107,06 mm² rame PVC86,10 mm² rame EPR/XLPEenergia massima a 5,53 kAa 5,49 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 630 A.",
+"Sezione minima protetta107,06 mm² rame PVC, K 11586,10 mm² rame EPR/XLPE, K 143energia massima a 5,53 kAa 5,49 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 630 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,30 mm² rame PVC2,65 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,30 mm² rame PVC, K 1152,65 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -6853,8 +6853,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "10a0e87e",
-"pdf": "5ffd933f",
+"excel": "7ed205df",
+"pdf": "8f273333",
 "righe": 99
 },
 "excel_ricalcolato": {
@@ -6867,13 +6867,13 @@
 "A · Intervento a I″k min46,3 ms",
 "A · Picco lasciato passare31,70 kA",
 "A · I²t passante a I″k2,21 MA²s",
-"A · Sezione minima protetta12,93 mm² rame PVC10,40 mm² rame EPR/XLPEenergia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"A · Sezione minima protetta12,93 mm² rame PVC, K 11510,40 mm² rame EPR/XLPE, K 143energia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 6,6 ms",
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare—",
 "B · I²t passante a I″k≤ 10,56 MA²s",
-"B · Sezione minima protetta≤ 28,26 mm² rame PVC≤ 22,72 mm² rame EPR/XLPEenergia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 3,5 A.",
+"B · Sezione minima protetta≤ 28,26 mm² rame PVC, K 115≤ 22,72 mm² rame EPR/XLPE, K 143energia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 3,5 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -7126,7 +7126,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "175f2be6"
+"pdf": "593052eb"
 },
 "note": [],
 "riquadri": [
@@ -7134,19 +7134,19 @@
 "A · Intervento a I″k min46,3 ms",
 "A · Picco lasciato passare31,70 kA",
 "A · I²t passante a I″k2,21 MA²s",
-"A · Sezione minima protetta12,93 mm² rame PVC10,40 mm² rame EPR/XLPEenergia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"A · Sezione minima protetta12,93 mm² rame PVC, K 11510,40 mm² rame EPR/XLPE, K 143energia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 6,6 ms",
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare—",
 "B · I²t passante a I″k≤ 10,56 MA²s",
-"B · Sezione minima protetta≤ 28,26 mm² rame PVC≤ 22,72 mm² rame EPR/XLPEenergia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 3,5 A.",
+"B · Sezione minima protetta≤ 28,26 mm² rame PVC, K 115≤ 22,72 mm² rame EPR/XLPE, K 143energia massima a 40,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 3,5 A.",
 "B · Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,38 mm² rame PVC2,72 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,38 mm² rame PVC, K 1152,72 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -7461,8 +7461,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "c217b3b0",
-"pdf": "70c02f31",
+"excel": "c0dadd19",
+"pdf": "61218188",
 "righe": 132
 },
 "excel_ricalcolato": {
@@ -7475,7 +7475,7 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare14,41 kA",
 "I²t passante a I″k823,56 kA²s",
-"Sezione minima protetta7,89 mm² rame PVC6,35 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta7,89 mm² rame PVC, K 1156,35 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -7633,7 +7633,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "95c44df8",
+"excel": "fec65002",
 "excel · foglio Punti": "6c11bca8",
 "pdf": "a1819330",
 "righe": 119
@@ -7650,8 +7650,8 @@
 "62 · Ith · termica equivalente": 25.1040063,
 "65 · I″k2 · bifase iniziale": 21.6099757,
 "66 · ip2 · picco bifase": 43.5756374,
-"83 · I″k1 · fase-terra iniziale": 24.9652965,
-"84 · ip1 · picco fase-terra": 50.3415054,
+"83 · I″k1 · fase-PE iniziale": 24.9652965,
+"84 · ip1 · picco fase-PE": 50.3415054,
 "Punti · P1 · Ib (kA)": 12.5162961,
 "Punti · P1 · Ib dei motori (A)": 16.2961374,
 "Punti · P1 · Ith (kA)": 12.770498,
@@ -8008,7 +8008,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "a9f0392d"
+"pdf": "1bfbbdef"
 },
 "note": [],
 "riquadri": [
@@ -8016,13 +8016,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare14,41 kA",
 "I²t passante a I″k823,56 kA²s",
-"Sezione minima protetta7,89 mm² rame PVC6,35 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta7,89 mm² rame PVC, K 1156,35 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,30 mm² rame PVC2,65 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,30 mm² rame PVC, K 1152,65 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -8249,8 +8249,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "9469046b",
-"pdf": "9a54a4a4",
+"excel": "22649b5e",
+"pdf": "2fbcb98b",
 "righe": 82
 },
 "excel_ricalcolato": {
@@ -8263,7 +8263,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,30 mm² rame PVC2,65 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,30 mm² rame PVC, K 1152,65 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -8379,7 +8379,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "01fc7243",
+"excel": "d14bac32",
 "excel · foglio Punti": "69ae9485",
 "pdf": "dbe23761",
 "righe": 93
@@ -8392,8 +8392,8 @@
 "55 · Ith · termica equivalente": 22.9109217,
 "58 · I″k2 · bifase iniziale": 19.7213904,
 "59 · ip2 · picco bifase": 40.1876356,
-"68 · I″k1 · fase-terra iniziale": 23.4766081,
-"69 · ip1 · picco fase-terra": 47.8399014,
+"68 · I″k1 · fase-PE iniziale": 23.4766081,
+"69 · ip1 · picco fase-PE": 47.8399014,
 "91 · Corrente di inserzione — primario": 266.735824,
 "92 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 13.4715063,
@@ -8734,7 +8734,7 @@
 "cc07_gruppo_senza_neutro_e_fase_terra": {
 "apertura": {
 "mancanti": [],
-"nota": "il guasto fase-terra ora si calcola indicando la sezione N/PE di ogni cavo: in questo file i campi sono vuoti, quindi è calcolato solo nei punti senza cavi tra il trasformatore e il guasto",
+"nota": "i guasti fase-neutro e fase-PE ora si calcolano indicando le sezioni di neutro e PE di ogni cavo: in questo file i campi sono vuoti, quindi sono calcolati solo nei punti senza cavi tra il trasformatore e il guasto",
 "saltati": []
 },
 "errori": [],
@@ -9694,7 +9694,7 @@
 "cc25_senza_rete_a_monte": {
 "apertura": {
 "mancanti": [],
-"nota": "il guasto fase-terra ora si calcola indicando la sezione N/PE di ogni cavo: in questo file i campi sono vuoti, quindi è calcolato solo nei punti senza cavi tra il trasformatore e il guasto",
+"nota": "i guasti fase-neutro e fase-PE ora si calcolano indicando le sezioni di neutro e PE di ogni cavo: in questo file i campi sono vuoti, quindi sono calcolati solo nei punti senza cavi tra il trasformatore e il guasto",
 "saltati": []
 },
 "errori": [],
@@ -9706,7 +9706,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "70d40aef",
+"excel": "8a229f58",
 "excel · foglio Punti": "f54ed429",
 "pdf": "8c0ef411",
 "righe": 82
@@ -9719,8 +9719,8 @@
 "45 · Ith · termica equivalente": 24.0093255,
 "48 · I″k2 · bifase iniziale": 20.671875,
 "49 · ip2 · picco bifase": 41.6915746,
-"58 · I″k1 · fase-terra iniziale": 24.2415289,
-"59 · ip1 · picco fase-terra": 48.8909453,
+"58 · I″k1 · fase-PE iniziale": 24.2415289,
+"59 · ip1 · picco fase-PE": 48.8909453,
 "80 · Corrente di inserzione — primario": 266.735824,
 "81 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 23.8698252,
@@ -9942,8 +9942,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "84bc1f48",
-"pdf": "1ac2f3e0",
+"excel": "58cd8e21",
+"pdf": "1b3decf9",
 "righe": 70
 },
 "excel_ricalcolato": {
@@ -9955,7 +9955,7 @@
 "Intervento a I″k minda 29,6 s a 59,2 s",
 "Picco lasciato passare—",
 "I²t passante a I″k≤ 31,36 MA²s",
-"Sezione minima protetta281,11 mm² rame PVC226,07 mm² rame EPR/XLPEenergia massima a 23,04 kAa 14,41 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1440 A.",
+"Sezione minima protetta281,11 mm² rame PVC, K 115226,07 mm² rame EPR/XLPE, K 143energia massima a 23,04 kAa 14,41 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1440 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -10118,14 +10118,14 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "72c7df3d",
+"excel": "e5c11663",
 "excel · foglio Punti": "2a2b99b1",
 "pdf": "7e2cf1f0",
 "righe": 176
 },
 "excel_ricalcolato": {
-"110 · I″k1 · fase-terra iniziale": 9.94625645,
-"111 · ip1 · picco fase-terra": 15.6926827,
+"110 · I″k1 · fase-PE iniziale": 9.94625645,
+"111 · ip1 · picco fase-PE": 15.6926827,
 "140 · Corrente di inserzione — primario": 384.900179,
 "141 · Corrente a vuoto I0 — primario": 0.577350269,
 "152 · Corrente di inserzione — primario": 384.900179,
@@ -10466,7 +10466,7 @@
 "up": {
 "Ik": 23241.44828,
 "Ik1": 24429.81207,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 51359.71787
 }
 },
@@ -10491,7 +10491,7 @@
 "up": {
 "Ik": 19554.22063,
 "Ik1": 19920.73962,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 42214.62776
 }
 },
@@ -10651,7 +10651,7 @@
 "up": {
 "Ik": 23067.46601,
 "Ik1": 24246.93386,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 50975.2461
 }
 },
@@ -10676,7 +10676,7 @@
 "up": {
 "Ik": 19387.99211,
 "Ik1": 19751.39535,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 41855.76533
 }
 },
@@ -11394,7 +11394,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "6218e708"
+"pdf": "a8225e4c"
 },
 "note": [],
 "riquadri": [
@@ -11402,13 +11402,13 @@
 "Intervento a I″k minda 29,6 s a 59,2 s",
 "Picco lasciato passare—",
 "I²t passante a I″k≤ 31,36 MA²s",
-"Sezione minima protetta281,11 mm² rame PVC226,07 mm² rame EPR/XLPEenergia massima a 23,04 kAa 14,41 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1440 A.",
+"Sezione minima protetta281,11 mm² rame PVC, K 115226,07 mm² rame EPR/XLPE, K 143energia massima a 23,04 kAa 14,41 kA e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 1440 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare14,54 kA",
 "I²t passante a I″k169,38 kA²s",
-"Sezione minima protetta3,58 mm² rame PVC2,88 mm² rame EPR/XLPEenergia massima a 28,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,58 mm² rame PVC, K 1152,88 mm² rame EPR/XLPE, K 143energia massima a 28,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -11640,8 +11640,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "1028ccad",
-"pdf": "0e1db510",
+"excel": "965356e4",
+"pdf": "b41e16c5",
 "righe": 82
 },
 "excel_ricalcolato": {
@@ -11654,7 +11654,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare14,54 kA",
 "I²t passante a I″k169,38 kA²s",
-"Sezione minima protetta3,58 mm² rame PVC2,88 mm² rame EPR/XLPEenergia massima a 28,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,58 mm² rame PVC, K 1152,88 mm² rame EPR/XLPE, K 143energia massima a 28,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -11798,8 +11798,8 @@
 ]
 },
 "esportazioni": {
-"excel": "c2121a4a",
-"pdf": "935a0826",
+"excel": "5bb699ae",
+"pdf": "0dbf4912",
 "righe": 173
 },
 "excel_ricalcolato": {},
@@ -11960,28 +11960,28 @@
 "extra": "estinto in 141 ms da PG — protezione generale",
 "l": "Trasformatore 1 · cavo al secondario 4 × 240 mm² r…#030f1adf",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
-"extra": "estinto in 524 ms da PG — protezione generale; con…#042f9e01",
-"l": "Trasformatore 1 · cavo al secondario 4 × 240 mm² r…#31dd6183",
+"extra": "estinto in 524 ms da PG — protezione generale; con…#ae378f36",
+"l": "Trasformatore 1 · cavo al secondario 4 × 240 mm² r…#5c4fac8a",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
 "extra": "estinto in 141 ms da PG — protezione generale",
 "l": "Trasformatore 2 · cavo al secondario 4 × 240 mm² r…#3accc6f8",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
-"extra": "estinto in 524 ms da PG — protezione generale; con…#042f9e01",
-"l": "Trasformatore 2 · cavo al secondario 4 × 240 mm² r…#8022a754",
+"extra": "estinto in 524 ms da PG — protezione generale; con…#ae378f36",
+"l": "Trasformatore 2 · cavo al secondario 4 × 240 mm² r…#a63054cb",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
@@ -12238,9 +12238,9 @@
 "Selettività PG — protezione generale → interruttore BT A · NZMN4-AX1600 (1600 A · Ir 1440 A · tr 10 s · Ii 19,20 kA): margine minimo -12,10 s a 244 A (9,14 kA in BT) margine inferiore a 0,10 s: per quel guasto in bassa tensione può aprire anche la protezione MT → verifica",
 "Tenuta termica di Trasf. 1 + Trasf. 2 (1,28 kA per 2 s): guasto sulle sbarre BT, 1,20 kA al primario, estinto in 141 ms da PG — protezione generale entro i 2 s che il trasformatore sopporta → ✓ ok",
 "Trasformatore 1 · cavo al secondario 4 × 240 mm² rame EPR/XLPE · guasto massimo sulle sbarre BT (1,20 kA al primario, 22,58 kA nel cavo): I²t = 71,66 MA²s ≤ K²S² 18.845,80 MA²s estinto in 141 ms da PG — protezione generale → ✓ ok",
-"Trasformatore 1 · cavo al secondario 4 × 240 mm² rame EPR/XLPE · guasto fase-terra minimo sulle sbarre BT (611 A al primario, 19,92 kA nel cavo): I²t = 208,06 MA²s ≤ K²S² 18.845,80 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"Trasformatore 1 · cavo al secondario 4 × 240 mm² rame EPR/XLPE · guasto fase-PE minimo sulle sbarre BT (611 A al primario, 19,92 kA nel cavo): I²t = 208,06 MA²s ≤ K²S² 18.845,80 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "Trasformatore 2 · cavo al secondario 4 × 240 mm² rame EPR/XLPE · guasto massimo sulle sbarre BT (1,20 kA al primario, 22,42 kA nel cavo): I²t = 70,59 MA²s ≤ K²S² 18.845,80 MA²s estinto in 141 ms da PG — protezione generale → ✓ ok",
-"Trasformatore 2 · cavo al secondario 4 × 240 mm² rame EPR/XLPE · guasto fase-terra minimo sulle sbarre BT (611 A al primario, 19,75 kA nel cavo): I²t = 204,54 MA²s ≤ K²S² 18.845,80 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"Trasformatore 2 · cavo al secondario 4 × 240 mm² rame EPR/XLPE · guasto fase-PE minimo sulle sbarre BT (611 A al primario, 19,75 kA nel cavo): I²t = 204,54 MA²s ≤ K²S² 18.845,80 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "PG — protezione generale · guasto sulle sbarre BT (1,20 kA al primario): estinzione in 120 msla protezione vede il guasto in bassa tensione → ✓ ok"
 ]
 },
@@ -12313,7 +12313,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "f9a221c5",
+"excel": "918cbc6c",
 "excel · foglio Punti": "b6424484",
 "pdf": "0a461bf4",
 "righe": 135
@@ -12330,8 +12330,8 @@
 "81 · Ith · termica equivalente": 16.2466277,
 "84 · I″k2 · bifase iniziale": 14.0431783,
 "85 · ip2 · picco bifase": 21.3454683,
-"94 · I″k1 · fase-terra iniziale": 8.2882936,
-"95 · ip1 · picco fase-terra": 12.5981103,
+"94 · I″k1 · fase-PE iniziale": 8.2882936,
+"95 · ip1 · picco fase-PE": 12.5981103,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -12514,7 +12514,7 @@
 "up": {
 "Ik": 19252.64108,
 "Ik1": 26707.70674,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 41350.95168
 }
 },
@@ -12539,7 +12539,7 @@
 "up": {
 "Ik": 16967.08347,
 "Ik1": 23532.19826,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35234.5613
 }
 },
@@ -12638,7 +12638,7 @@
 "up": {
 "Ik": 16371.65383,
 "Ik1": 22711.13493,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35163.14794
 }
 },
@@ -12663,7 +12663,7 @@
 "up": {
 "Ik": 13870.7289,
 "Ik1": 19237.76369,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 28804.54076
 }
 },
@@ -14576,14 +14576,14 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "7f3a49bf",
+"excel": "9bbb6ef7",
 "excel · foglio Punti": "31bffafc",
 "pdf": "7607864e",
 "righe": 156
 },
 "excel_ricalcolato": {
-"104 · I″k1 · fase-terra iniziale": 6.97488567,
-"105 · ip1 · picco fase-terra": 11.0623738,
+"104 · I″k1 · fase-PE iniziale": 6.97488567,
+"105 · ip1 · picco fase-PE": 11.0623738,
 "132 · Corrente di inserzione — primario": 266.735824,
 "133 · Corrente a vuoto I0 — primario": 0.36373067,
 "144 · Corrente di avviamento": 974.278579,
@@ -15797,7 +15797,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "bc2a8fde",
+"excel": "cfa1dd0d",
 "excel · foglio Punti": "0229e708",
 "pdf": "5ac36294",
 "righe": 124
@@ -15814,8 +15814,8 @@
 "70 · Ith · termica equivalente": 7.13941034,
 "73 · I″k2 · bifase iniziale": 6.01214389,
 "74 · ip2 · picco bifase": 8.97388586,
-"83 · I″k1 · fase-terra iniziale": 4.83187586,
-"84 · ip1 · picco fase-terra": 7.21218641,
+"83 · I″k1 · fase-PE iniziale": 4.83187586,
+"84 · ip1 · picco fase-PE": 7.21218641,
 "Punti · P1 · Ib (kA)": 10.0,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.4574397,
@@ -16039,7 +16039,7 @@
 "up": {
 "Ik": 20625.82365,
 "Ik1": 21149.60544,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 41756.45769
 }
 },
@@ -16064,7 +16064,7 @@
 "up": {
 "Ik": 18211.98137,
 "Ik1": 18450.56641,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35998.09767
 }
 },
@@ -16163,7 +16163,7 @@
 "up": {
 "Ik": 13493.70717,
 "Ik1": 13836.37267,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 27317.66848
 }
 },
@@ -16188,7 +16188,7 @@
 "up": {
 "Ik": 11934.835,
 "Ik1": 12091.18663,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 23590.58837
 }
 },
@@ -18651,7 +18651,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "2fda646a",
+"excel": "2da430f9",
 "excel · foglio Punti": "f0586eb4",
 "pdf": "6af6d702",
 "righe": 122
@@ -18668,8 +18668,8 @@
 "69 · Ith · termica equivalente": 31.7736534,
 "72 · I″k2 · bifase iniziale": 27.3609361,
 "73 · ip2 · picco bifase": 54.8198901,
-"82 · I″k1 · fase-terra iniziale": 19.9588264,
-"83 · ip1 · picco fase-terra": 39.9891533,
+"82 · I″k1 · fase-PE iniziale": 19.9588264,
+"83 · ip1 · picco fase-PE": 39.9891533,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -18869,7 +18869,7 @@
 "up": {
 "Ik": 17866.84165,
 "Ik1": 12246.89026,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 38215.71654
 }
 },
@@ -18894,7 +18894,7 @@
 "up": {
 "Ik": 15582.85088,
 "Ik1": 9738.27967,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 36298.01486
 }
 },
@@ -18993,7 +18993,7 @@
 "up": {
 "Ik": 17790.38136,
 "Ik1": 12194.48029,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 38052.17422
 }
 },
@@ -19018,7 +19018,7 @@
 "up": {
 "Ik": 15432.38086,
 "Ik1": 9644.24558,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35947.51652
 }
 },
@@ -19450,7 +19450,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "f8a25196",
+"excel": "22f32553",
 "excel · foglio Punti": "a6f9a588",
 "pdf": "5a58891a",
 "righe": 93
@@ -19463,8 +19463,8 @@
 "55 · Ith · termica equivalente": 17.4929419,
 "58 · I″k2 · bifase iniziale": 15.0595669,
 "59 · ip2 · picco bifase": 30.525504,
-"68 · I″k1 · fase-terra iniziale": 17.8254164,
-"69 · ip1 · picco fase-terra": 36.1318373,
+"68 · I″k1 · fase-PE iniziale": 17.8254164,
+"69 · ip1 · picco fase-PE": 36.1318373,
 "91 · Corrente di inserzione — primario": 266.735824,
 "92 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -19814,7 +19814,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "3be187d0"
+"pdf": "231112aa"
 },
 "note": [],
 "riquadri": [
@@ -19822,13 +19822,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,48 kA",
 "I²t passante a I″k531,92 kA²s",
-"Sezione minima protetta6,34 mm² rame PVC5,10 mm² rame EPR/XLPEenergia massima a 17,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,34 mm² rame PVC, K 1155,10 mm² rame EPR/XLPE, K 143energia massima a 17,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,40 kA",
 "I²t passante a I″k139,02 kA²s",
-"Sezione minima protetta3,24 mm² rame PVC2,61 mm² rame EPR/XLPEenergia massima a 17,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,24 mm² rame PVC, K 1152,61 mm² rame EPR/XLPE, K 143energia massima a 17,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -20386,7 +20386,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "4d3e406e",
+"excel": "de20a2d7",
 "excel · foglio Punti": "61bb5d6b",
 "pdf": "e796ae25",
 "righe": 102
@@ -20401,8 +20401,8 @@
 "63 · Ith · termica equivalente": 3.82346028,
 "66 · I″k2 · bifase iniziale": 3.30402467,
 "67 · ip2 · picco bifase": 5.14320012,
-"76 · I″k1 · fase-terra iniziale": 3.27380874,
-"77 · ip1 · picco fase-terra": 5.09616458,
+"76 · I″k1 · fase-PE iniziale": 3.27380874,
+"77 · ip1 · picco fase-PE": 5.09616458,
 "Punti · P1 · Ib (kA)": 10.0,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 10.0348389,
@@ -21448,7 +21448,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "fdca9382"
+"pdf": "65e8480e"
 },
 "note": [],
 "riquadri": [
@@ -21462,13 +21462,13 @@
 "B · Intervento a I″k min≤ 10 ms",
 "B · Picco lasciato passare12,47 kA",
 "B · I²t passante a I″k455,03 kA²s",
-"B · Sezione minima protetta5,87 mm² rame PVC4,72 mm² rame EPR/XLPEenergia massima a 14,10 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
+"B · Sezione minima protetta5,87 mm² rame PVC, K 1154,72 mm² rame EPR/XLPE, K 143energia massima a 14,10 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
 "B · Linea protettanessuna linea a valle",
 "C · Intervento a I″k≤ 6,6 ms",
 "C · Intervento a I″k min≤ 6,6 ms",
 "C · Picco lasciato passare3,91 kA",
 "C · I²t passante a I″k21,78 kA²s",
-"C · Sezione minima protetta1,72 mm² rame PVC1,39 mm² rame EPR/XLPEenergia massima a 8,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
+"C · Sezione minima protetta1,72 mm² rame PVC, K 1151,39 mm² rame EPR/XLPE, K 143energia massima a 8,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
 "C · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -22403,7 +22403,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "d832b903",
+"excel": "0133ff3a",
 "excel · foglio Punti": "4139a643",
 "pdf": "df01c5cf",
 "righe": 93
@@ -22416,8 +22416,8 @@
 "55 · Ith · termica equivalente": 22.816937,
 "58 · I″k2 · bifase iniziale": 19.6412257,
 "59 · ip2 · picco bifase": 39.9617561,
-"68 · I″k1 · fase-terra iniziale": 23.4107369,
-"69 · ip1 · picco fase-terra": 47.6311496,
+"68 · I″k1 · fase-PE iniziale": 23.4107369,
+"69 · ip1 · picco fase-PE": 47.6311496,
 "91 · Corrente di inserzione — primario": 266.735824,
 "92 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -23843,7 +23843,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "14902e36"
+"pdf": "b4373723"
 },
 "note": [],
 "riquadri": [
@@ -23863,7 +23863,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,39 kA",
 "I²t passante a I″k27,00 kA²s",
-"Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -24794,7 +24794,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "cbf5bcb9"
+"pdf": "6fb167f1"
 },
 "note": [],
 "riquadri": [
@@ -24802,13 +24802,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,46 mm² rame PVC5,19 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,46 mm² rame PVC, K 1155,19 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,39 kA",
 "I²t passante a I″k27,00 kA²s",
-"Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -25083,14 +25083,14 @@
 "extra": "estinto in 524 ms da PG — protezione generale",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#9fce37c3",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
 "extra": "estinto in 524 ms da PG — protezione generale",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#fa671f23",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
@@ -25384,7 +25384,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "4de7b816",
+"excel": "8f011f81",
 "excel · foglio Punti": "32094531",
 "pdf": "fd63a79c",
 "righe": 94
@@ -25397,8 +25397,8 @@
 "55 · Ith · termica equivalente": 21.8814656,
 "58 · I″k2 · bifase iniziale": 18.8491113,
 "59 · ip2 · picco bifase": 37.1474742,
-"68 · I″k1 · fase-terra iniziale": 21.5066195,
-"69 · ip1 · picco fase-terra": 42.3848413,
+"68 · I″k1 · fase-PE iniziale": 21.5066195,
+"69 · ip1 · picco fase-PE": 42.3848413,
 "92 · Corrente di inserzione — primario": 266.735824,
 "93 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -25913,7 +25913,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "9fb9f607"
+"pdf": "bfad0657"
 },
 "note": [],
 "riquadri": [
@@ -25921,13 +25921,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,46 mm² rame PVC5,19 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,46 mm² rame PVC, K 1155,19 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,39 kA",
 "I²t passante a I″k27,00 kA²s",
-"Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -26135,7 +26135,7 @@
 "I″k min 10,80 kA ≥ corrente minima di interruzione 140 A il fusibile interrompe da solo questa corrente (fusione in < 10 ms) → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 21,77 kA (580 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 11,1 ms; energia riportata al secondario → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 19,52 kA (520 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 16,5 ms; energia riportata al secondario → ✓ ok",
-"Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,93 kA (291 A al primario): I²t = 113,91 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 136 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario → ✓ ok"
+"Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,93 kA (291 A al primario): I²t = 113,91 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 136 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario → ✓ ok"
 ]
 },
 "modPMT": {
@@ -26152,8 +26152,8 @@
 ]
 },
 "esportazioni": {
-"excel": "cbebe338",
-"pdf": "0533f159",
+"excel": "70e2bb3f",
+"pdf": "89bb3929",
 "righe": 112
 },
 "excel_ricalcolato": {},
@@ -26203,21 +26203,21 @@
 "extra": "estinto in 524 ms da PG — protezione generale",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#9fce37c3",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
 "extra": "estinto in 524 ms da PG — protezione generale",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#87cb781e",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
-"extra": "estinto in 524 ms da PG — protezione generale; con…#4d876eae",
-"l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#d5b8d89b",
+"extra": "estinto in 524 ms da PG — protezione generale; con…#8714d623",
+"l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#9eccb570",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
@@ -26491,7 +26491,7 @@
 "PG — protezione generale · inserzione totale (cresta 267 A): margine minimo ×3,45 a 31,7 ms anche il bordo più rapido della fascia del relè resta sopra l'inviluppo di inserzione → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto massimo sulle sbarre BT (590 A al primario, 22,13 kA nel cavo): I²t = 256,65 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto minimo sulle sbarre BT (300 A al primario, 11,25 kA nel cavo): I²t = 66,36 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale → ✓ ok",
-"Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto fase-terra minimo sulle sbarre BT (291 A al primario, 18,93 kA nel cavo): I²t = 187,92 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario → ✓ ok",
+"Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto fase-PE minimo sulle sbarre BT (291 A al primario, 18,93 kA nel cavo): I²t = 187,92 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario → ✓ ok",
 "PG — protezione generale · guasto sulle sbarre BT (590 A al primario): estinzione in 500 msla protezione vede il guasto in bassa tensione → ✓ ok",
 "PG — protezione generale · guasto minimo sulle sbarre BT (300 A al primario): estinzione in 524 msla protezione vede anche il guasto più debole in bassa tensione → ✓ ok"
 ]
@@ -26512,7 +26512,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "5be8cb27",
+"excel": "6b5a51d2",
 "excel · foglio Punti": "f302823b",
 "pdf": "70665c85",
 "righe": 94
@@ -26525,8 +26525,8 @@
 "55 · Ith · termica equivalente": 21.8814656,
 "58 · I″k2 · bifase iniziale": 18.8491113,
 "59 · ip2 · picco bifase": 37.1474742,
-"68 · I″k1 · fase-terra iniziale": 7.64188121,
-"69 · ip1 · picco fase-terra": 15.0604758,
+"68 · I″k1 · fase-PE iniziale": 7.64188121,
+"69 · ip1 · picco fase-PE": 15.0604758,
 "92 · Corrente di inserzione — primario": 266.735824,
 "93 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -27041,7 +27041,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "dec6ae26"
+"pdf": "9cd7c15e"
 },
 "note": [],
 "riquadri": [
@@ -27049,13 +27049,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,46 mm² rame PVC5,19 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,46 mm² rame PVC, K 1155,19 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,39 kA",
 "I²t passante a I″k27,00 kA²s",
-"Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -27264,7 +27264,7 @@
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 21,77 kA (580 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 11,1 ms; energia riportata al secondario → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 19,52 kA (520 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 16,5 ms; energia riportata al secondario → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k2 min (bifase) a fine cavo 16,90 kA (451 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 27,5 ms; energia riportata al secondario; con il gruppo Yyn il guasto bifase arriva al primario ridotto come nel cavo → ✓ ok",
-"Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 6,86 kA (122 A al primario): I²t = 15.135,31 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 322 s; energia riportata al secondario; con il gruppo Yyn il dispositivo a monte vede 2/3 della corrente di guasto fase-terra riportata al primario → ✗ no"
+"Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 6,86 kA (122 A al primario): I²t = 15.135,31 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 322 s; energia riportata al secondario; con il gruppo Yyn il dispositivo a monte vede 2/3 della corrente di guasto fase-PE riportata al primario → ✗ no"
 ]
 },
 "modPMT": {
@@ -27281,8 +27281,8 @@
 ]
 },
 "esportazioni": {
-"excel": "a864ec07",
-"pdf": "fb2fe213",
+"excel": "2bbe8e3c",
+"pdf": "2e9a968d",
 "righe": 113
 },
 "excel_ricalcolato": {},
@@ -27332,28 +27332,28 @@
 "extra": "estinto in 524 ms da PG — protezione generale",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#9fce37c3",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
 "extra": "estinto in 524 ms da PG — protezione generale",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#87cb781e",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
 "extra": "estinto in 524 ms da PG — protezione generale; con…#94ce3d12",
 "l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#5af47bd5",
 "ok": true,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": false
 },
 {
-"extra": "il cavo al secondario non è protetto dal cortocirc…#087b4fe2",
-"l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#d6096e24",
+"extra": "il cavo al secondario non è protetto dal cortocirc…#45743127",
+"l": "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · gua…#10166137",
 "ok": false,
-"tip": "Tra i morsetti del secondario e le sbarre di norma…#6d85f29b",
+"tip": "Tra i morsetti del secondario e le sbarre di norma…#a76fbf31",
 "warn": true
 },
 {
@@ -27628,7 +27628,7 @@
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto massimo sulle sbarre BT (590 A al primario, 22,13 kA nel cavo): I²t = 256,65 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto minimo sulle sbarre BT (300 A al primario, 11,25 kA nel cavo): I²t = 66,36 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto bifase minimo sulle sbarre BT (451 A al primario, 16,90 kA nel cavo): I²t = 149,80 MA²s ≤ K²S² 1840,41 MA²s estinto in 524 ms da PG — protezione generale; con il gruppo Yyn il guasto bifase arriva al primario ridotto come nel cavo → ✓ ok",
-"Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto fase-terra minimo sulle sbarre BT (122 A al primario, 6,86 kA nel cavo): nessuna protezione MT interviene il cavo al secondario non è protetto dal cortocircuito dalle protezioni MT; con il gruppo Yyn il dispositivo a monte vede 2/3 della corrente di guasto fase-terra riportata al primario → verifica",
+"Cavo al secondario 2 × 150 mm² rame EPR/XLPE · guasto fase-PE minimo sulle sbarre BT (122 A al primario, 6,86 kA nel cavo): nessuna protezione MT interviene il cavo al secondario non è protetto dal cortocircuito dalle protezioni MT; con il gruppo Yyn il dispositivo a monte vede 2/3 della corrente di guasto fase-PE riportata al primario → verifica",
 "PG — protezione generale · guasto sulle sbarre BT (590 A al primario): estinzione in 500 msla protezione vede il guasto in bassa tensione → ✓ ok",
 "PG — protezione generale · guasto minimo sulle sbarre BT (300 A al primario): estinzione in 524 msla protezione vede anche il guasto più debole in bassa tensione → ✓ ok"
 ]
@@ -27649,7 +27649,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "47c345cc",
+"excel": "63bd16c9",
 "excel · foglio Punti": "65b40370",
 "pdf": "f3e2004e",
 "righe": 127
@@ -27668,8 +27668,8 @@
 "62 · Ith · termica equivalente": 69.4622633,
 "65 · I″k2 · bifase iniziale": 59.7520976,
 "66 · ip2 · picco bifase": 143.67985,
-"75 · I″k1 · fase-terra iniziale": 70.5505153,
-"76 · ip1 · picco fase-terra": 169.645717,
+"75 · I″k1 · fase-PE iniziale": 70.5505153,
+"76 · ip1 · picco fase-PE": 169.645717,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -27851,7 +27851,7 @@
 "up": {
 "Ik": 19372.71839,
 "Ik1": 19809.25907,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 46583.62429
 }
 },
@@ -27876,7 +27876,7 @@
 "up": {
 "Ik": 17569.19288,
 "Ik1": 17634.91747,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 40775.57048
 }
 },
@@ -27975,7 +27975,7 @@
 "up": {
 "Ik": 19372.71839,
 "Ik1": 19809.25907,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 46583.62429
 }
 },
@@ -28000,7 +28000,7 @@
 "up": {
 "Ik": 17569.19288,
 "Ik1": 17634.91747,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 40775.57048
 }
 },
@@ -28099,7 +28099,7 @@
 "up": {
 "Ik": 30347.49932,
 "Ik1": 31031.34336,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 72973.57438
 }
 },
@@ -28124,7 +28124,7 @@
 "up": {
 "Ik": 27647.18946,
 "Ik1": 27750.61482,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 64165.15147
 }
 },
@@ -28409,7 +28409,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "35a27534"
+"pdf": "27351ca5"
 },
 "note": [],
 "riquadri": [
@@ -28417,19 +28417,19 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare14,07 kA",
 "A · I²t passante a I″k558,13 kA²s",
-"A · Sezione minima protetta6,50 mm² rame PVC5,22 mm² rame EPR/XLPEenergia massima a 19,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,50 mm² rame PVC, K 1155,22 mm² rame EPR/XLPE, K 143energia massima a 19,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 10 ms",
 "B · Intervento a I″k min≤ 10 ms",
 "B · Picco lasciato passare17,51 kA",
 "B · I²t passante a I″k703,44 kA²s",
-"B · Sezione minima protetta7,29 mm² rame PVC5,87 mm² rame EPR/XLPEenergia massima a 30,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
+"B · Sezione minima protetta7,29 mm² rame PVC, K 1155,87 mm² rame EPR/XLPE, K 143energia massima a 30,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
 "B · Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare11,10 kA",
 "I²t passante a I″k121,17 kA²s",
-"Sezione minima protetta3,03 mm² rame PVC2,43 mm² rame EPR/XLPEenergia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,03 mm² rame PVC, K 1152,43 mm² rame EPR/XLPE, K 143energia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -28764,13 +28764,13 @@
 "Picco lasciato passare 11,10 kA ≤ 17 kA il fusibile limita: picco presunto 30,9 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 19,37 kA (1,84 kA al primario): I²t = 65,18 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 174 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 17,57 kA (1,67 kA al primario): I²t = 84,57 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 274 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
-"Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 17,63 kA (970 A al primario): I²t = 1106,03 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 3,56 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 17,63 kA (970 A al primario): I²t = 1106,03 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 3,56 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 19,37 kA (1,84 kA al primario): I²t = 65,18 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 174 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 17,57 kA (1,67 kA al primario): I²t = 84,57 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 274 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
-"Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 17,63 kA (970 A al primario): I²t = 1106,03 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 3,56 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 17,63 kA (970 A al primario): I²t = 1106,03 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 3,56 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k a fine cavo 30,35 kA (1,84 kA al primario): I²t = 159,95 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 174 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k min a fine cavo 27,65 kA (1,67 kA al primario): I²t = 209,41 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 274 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
-"Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 27,75 kA (970 A al primario): I²t = 2738,82 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 3,56 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok"
+"Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 27,75 kA (970 A al primario): I²t = 2738,82 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 3,56 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok"
 ]
 },
 "modVK": {
@@ -29986,7 +29986,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "9a80a3c0"
+"pdf": "7272b2de"
 },
 "note": [],
 "riquadri": [
@@ -30000,7 +30000,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare11,10 kA",
 "I²t passante a I″k121,17 kA²s",
-"Sezione minima protetta4,58 mm²alluminio PVC, K 76energia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta4,70 mm²alluminio PVC, K 74energia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettacavo MT: Iz 201 A"
 ],
 "tabelle": [],
@@ -30155,7 +30155,7 @@
 "U": 15000,
 "back": 0,
 "cab": {
-"K": 76,
+"K": 74,
 "L": 300,
 "S": 185,
 "Sn": 95,
@@ -30263,11 +30263,11 @@
 "I″k = 12,5 kA ≤ Icn 120 kA potere di interruzione del fusibile 160NHG01B → ✓ ok",
 "Intervento a I″k min 10,80 kA: < 10 ms ≤ 5 s interruzione entro il tempo massimo ammesso → ✓ ok",
 "Picco lasciato passare 11,10 kA ≤ 17 kA il fusibile limita: picco presunto 30,9 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
-"Cavo «cavo dalla sorgente» 185 mm² alluminio PVC a I″k: I²t = 121,17 kA²s ≤ K²S² 197,68 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
-"Cavo «cavo dalla sorgente» 185 mm² alluminio PVC a I″k min: I²t = 114,04 kA²s ≤ K²S² 197,68 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
+"Cavo «cavo dalla sorgente» 185 mm² alluminio PVC a I″k: I²t = 121,17 kA²s ≤ K²S² 187,42 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
+"Cavo «cavo dalla sorgente» 185 mm² alluminio PVC a I″k min: I²t = 114,04 kA²s ≤ K²S² 187,42 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 21,69 kA (578 A al primario): I²t = 13.624,96 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 29 s; energia riportata al secondario → ✗ no",
 "Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 19,44 kA (518 A al primario): I²t = 17.469,30 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 46,2 s; energia riportata al secondario → ✗ no",
-"Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,88 kA (291 A al primario): I²t = 218.307,51 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 613 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario → ✗ no"
+"Cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,88 kA (291 A al primario): I²t = 218.307,51 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 613 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario → ✗ no"
 ]
 },
 "modVK": {
@@ -30308,7 +30308,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "665f043a",
+"excel": "58cdbe57",
 "excel · foglio Punti": "d4f47ede",
 "pdf": "879c8a7f",
 "righe": 111
@@ -30323,8 +30323,8 @@
 "57 · Ith · termica equivalente": 41.7681799,
 "60 · I″k2 · bifase iniziale": 35.973633,
 "61 · ip2 · picco bifase": 71.4993115,
-"70 · I″k1 · fase-terra iniziale": 41.7083263,
-"71 · ip1 · picco fase-terra": 82.897288,
+"70 · I″k1 · fase-PE iniziale": 41.7083263,
+"71 · ip1 · picco fase-PE": 82.897288,
 "97 · Corrente di inserzione — primario": 266.735824,
 "98 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -30564,7 +30564,7 @@
 "up": {
 "Ik": 20769.38672,
 "Ik1": 20854.16317,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 41280.14676
 }
 },
@@ -30589,7 +30589,7 @@
 "up": {
 "Ik": 18713.64383,
 "Ik1": 18430.70545,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35950.81919
 }
 },
@@ -30756,7 +30756,7 @@
 "up": {
 "Ik": 20769.38672,
 "Ik1": 20854.16317,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 41280.14676
 }
 },
@@ -30781,7 +30781,7 @@
 "up": {
 "Ik": 18713.64383,
 "Ik1": 18430.70545,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35950.81919
 }
 },
@@ -31066,7 +31066,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "a604b393"
+"pdf": "0e9166aa"
 },
 "note": [],
 "riquadri": [
@@ -31074,7 +31074,7 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare14,47 kA",
 "A · I²t passante a I″k574,00 kA²s",
-"A · Sezione minima protetta6,59 mm² rame PVC5,30 mm² rame EPR/XLPEenergia massima a 20,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,59 mm² rame PVC, K 1155,30 mm² rame EPR/XLPE, K 143energia massima a 20,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 10 ms",
 "B · Intervento a I″k min≤ 10 ms",
@@ -31086,7 +31086,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,38 kA",
 "I²t passante a I″k27,00 kA²s",
-"Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,70 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,70 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -31293,7 +31293,7 @@
 "endMin": 18400,
 "endN": 0,
 "endPE": 0,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 0,
@@ -31437,7 +31437,7 @@
 "B · Picco lasciato passare 15,25 kA ≤ 17 kA l'interruttore limita: picco presunto 49,7 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: In 100 A ≤ Iz 387 A I0 300 A × 2 · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 55 °C 0,65 · corrente d'impiego Ib non inserita nella riga della linea → ✓ ok",
 "B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 562 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: guasto minimo a fondo linea 18,40 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 546,66 kA²s ≤ K²S² 1840,41 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: guasto minimo a fondo linea 18,40 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 546,66 kA²s ≤ K²S² 1840,41 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: caduta di tensioneinserire la corrente d'impiego nella riga della linea (scheda «Linee e cavi», «Portata e caduta di tensione») → manca Ib",
 "B · Cavo al secondario del trasformatore 2 2 × 150 mm² rame EPR/XLPE: sezione consigliata 2 × 16 mm² la sezione scelta è sovrabbondante: va bene, ma potrebbe essere ridotta · senza Ib la caduta di tensione non è considerata · corrente a fondo linea stimata per ogni sezione → ✓ ok",
 "B · Cavo «cavo al secondario del trasformatore 2» 2 × 150 mm² rame EPR/XLPE a I″k: I²t = 601,40 kA²s ≤ K²S² 1840,41 MA²s curva I²t di catalogo a 415 V → ✓ ok",
@@ -31446,7 +31446,7 @@
 "I″k min 10,70 kA ≥ corrente minima di interruzione 140 A il fusibile interrompe da solo questa corrente (fusione in < 10 ms) → ✓ ok",
 "Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 20,77 kA (554 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 13,2 ms; energia riportata al secondario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok",
 "Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 18,71 kA (499 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 19,2 ms; energia riportata al secondario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok",
-"Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,43 kA (284 A al primario): I²t = 113,91 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 150 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok"
+"Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,43 kA (284 A al primario): I²t = 113,91 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 150 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok"
 ]
 }
 },
@@ -31465,7 +31465,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "cb338f3b",
+"excel": "528c7232",
 "excel · foglio Punti": "df35a086",
 "pdf": "452fcc21",
 "righe": 104
@@ -31480,8 +31480,8 @@
 "64 · Ith · termica equivalente": 8.7129157,
 "67 · I″k2 · bifase iniziale": 7.53432657,
 "68 · ip2 · picco bifase": 11.0337713,
-"77 · I″k1 · fase-terra iniziale": 3.77878385,
-"78 · ip1 · picco fase-terra": 5.53390356,
+"77 · I″k1 · fase-PE iniziale": 3.77878385,
+"78 · ip1 · picco fase-PE": 5.53390356,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -32194,7 +32194,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "9a7484ed"
+"pdf": "f03e34fb"
 },
 "note": [],
 "riquadri": [
@@ -32208,13 +32208,13 @@
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare7,99 kA",
 "B · I²t passante a I″k90,03 kA²s",
-"B · Sezione minima protetta3,95 mm²alluminio PVC, K 76energia massima a 19,80 kAPer il sovraccarico vale la verifica di «Linea protetta».",
+"B · Sezione minima protetta4,05 mm²alluminio PVC, K 74energia massima a 19,80 kAPer il sovraccarico vale la verifica di «Linea protetta».",
 "B · Linea protettaIz 112 A · ΔU 1,32 % · consigliata 150 mm²",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,95 kA",
 "I²t passante a I″k146,68 kA²s",
-"Sezione minima protetta5,04 mm²alluminio PVC, K 76energia massima a 19,80 kAPer il sovraccarico vale la verifica di «Linea protetta».",
+"Sezione minima protetta5,18 mm²alluminio PVC, K 74energia massima a 19,80 kAPer il sovraccarico vale la verifica di «Linea protetta».",
 "Linea protettaIz 112 A · ΔU 1,32 % · consigliata 240 mm²"
 ],
 "tabelle": [],
@@ -32304,7 +32304,7 @@
 "endMin": 13700,
 "endN": 13700,
 "endPE": 13700,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 24000,
@@ -32434,7 +32434,7 @@
 },
 "back": 0,
 "cab": {
-"K": 76,
+"K": 74,
 "L": 60,
 "S": 95,
 "Sn": 50,
@@ -32444,7 +32444,7 @@
 "endMin": 2300,
 "endN": 2300,
 "endPE": 2300,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "PVC",
 "mat": "Al",
 "maxN": 17100,
@@ -32509,7 +32509,7 @@
 "U": 400,
 "back": 0,
 "cab": {
-"K": 76,
+"K": 74,
 "L": 60,
 "S": 95,
 "Sn": 50,
@@ -32519,7 +32519,7 @@
 "endMin": 2300,
 "endN": 2300,
 "endPE": 2300,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "PVC",
 "mat": "Al",
 "maxN": 17100,
@@ -32612,7 +32612,7 @@
 "A · Picco lasciato passare 15,11 kA ≤ 17 kA l'interruttore limita: picco presunto 47,3 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: Ib 150 A ≤ In 250 A ≤ Iz 906 A I0 607 A × 2 · k1 temperatura ambiente 0,91 · k2 raggruppamento 0,82 → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: I2 = 1,3 × 250 = 325 A ≤ 1,45·Iz 1314 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: guasto minimo a fondo linea 13,70 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 478,54 kA²s ≤ K²S² 4711,45 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: guasto minimo a fondo linea 13,70 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 478,54 kA²s ≤ K²S² 4711,45 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: neutro 2 × 120 mm², guasto fase-neutro: I²t 608,02 kA²s ≤ K²S² 1177,86 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (24,00 kA) e il minimo alla fine (13,70 kA): a 24,00 kA → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: PE 2 × 120 mm², guasto fase-PE: I²t 608,02 kA²s ≤ K²S² 1177,86 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (24,00 kA) e il minimo alla fine (13,70 kA): a 24,00 kA → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: caduta di tensione 0,13 % ≤ 4 % Ib 150 A, cos φ 0,85, 30 m · R 0,11 Ω/km a 90 °C, X 0,078 Ω/km dalla CEI-UNEL 35023 · la caduta nel trasformatore non è compresa → ✓ ok",
@@ -32622,25 +32622,25 @@
 "B · Picco lasciato passare 7,99 kA ≤ 17 kA l'interruttore limita: picco presunto 38,4 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "B · Linea «Dorsale» 95 mm² alluminio PVC: Ib 120 A ≤ In 32 A ≤ Iz 112 A I0 175 A · k1 temperatura ambiente 1,00 · k2 circuiti sullo stesso piano 0,90 · k3 profondità 1,00 · k4 resistività del terreno 0,91 · conduttori di alluminio 0,78 · la corrente d'impiego supera quella del dispositivo → ✗ no",
 "B · Linea «Dorsale» 95 mm² alluminio PVC: I2 = 1,45 × 32 = 46 A ≤ 1,45·Iz 162 A corrente convenzionale di intervento con il fattore 1,45 (CEI EN 60898) → ✓ ok",
-"B · Linea «Dorsale» 95 mm² alluminio PVC: guasto minimo a fondo linea 2,30 kA: intervento in 6,6 ms ≤ 400 ms (fino a 63 A, CEI 64-8 tab. 41.1 con U0 231 V), I²t 9,04 kA²s ≤ K²S² 52,13 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
-"B · Linea «Dorsale» 95 mm² alluminio PVC: neutro 50 mm², guasto fase-neutro: I²t 78,35 kA²s ≤ K²S² 14,44 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (17,10 kA) e il minimo alla fine (2,30 kA): a 17,10 kA → ✓ ok",
+"B · Linea «Dorsale» 95 mm² alluminio PVC: guasto minimo a fondo linea 2,30 kA: intervento in 6,6 ms ≤ 400 ms (fino a 63 A, CEI 64-8 tab. 41.1 con U0 231 V), I²t 9,04 kA²s ≤ K²S² 49,42 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
+"B · Linea «Dorsale» 95 mm² alluminio PVC: neutro 50 mm², guasto fase-neutro: I²t 78,35 kA²s ≤ K²S² 13,69 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (17,10 kA) e il minimo alla fine (2,30 kA): a 17,10 kA → ✓ ok",
 "B · Linea «Dorsale» 95 mm² alluminio PVC: PE 50 mm², guasto fase-PE: I²t 78,35 kA²s ≤ K²S² 14,44 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (17,10 kA) e il minimo alla fine (2,30 kA): a 17,10 kA → ✓ ok",
 "B · Linea «Dorsale» 95 mm² alluminio PVC: caduta di tensione 1,19 %, totale dall'origine 1,32 % ≤ 1 % Ib 120 A, cos φ 0,9, 60 m · R 0,384 Ω/km a 70 °C, X 0,08 Ω/km · R della tabella per l'isolante a 90 °C riportata a 70 °C (la CEI-UNEL 35023 non dà l'alluminio in PVC); X della riga della linea (la CEI-UNEL 35023 non dà la reattanza per questa formazione) · la caduta nel trasformatore non è compresa → ✗ no",
 "B · Linea «Dorsale» 95 mm² alluminio PVC: sezione consigliata 150 mm² la sezione scelta è insufficiente · corrente a fondo linea stimata per ogni sezione → ✗ no",
-"B · Cavo «Dorsale» 95 mm² alluminio PVC a I″k: I²t = 90,03 kA²s ≤ K²S² 52,13 MA²s curva I²t di catalogo → ✓ ok",
-"B · Cavo «Dorsale» 95 mm² alluminio PVC a I″k min: I²t = 63,50 kA²s ≤ K²S² 52,13 MA²s curva I²t di catalogo → ✓ ok",
+"B · Cavo «Dorsale» 95 mm² alluminio PVC a I″k: I²t = 90,03 kA²s ≤ K²S² 49,42 MA²s curva I²t di catalogo → ✓ ok",
+"B · Cavo «Dorsale» 95 mm² alluminio PVC a I″k min: I²t = 63,50 kA²s ≤ K²S² 49,42 MA²s curva I²t di catalogo → ✓ ok",
 "I″k = 19,8 kA ≤ Icn 120 kA potere di interruzione del fusibile 160NHG01B → ✓ ok",
 "Intervento a I″k min 13,70 kA: < 10 ms ≤ 5 s interruzione entro il tempo massimo ammesso → ✓ ok",
 "Picco lasciato passare 12,95 kA ≤ 17 kA il fusibile limita: picco presunto 38,4 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "Linea «Dorsale» 95 mm² alluminio PVC: Ib 120 A ≤ In 160 A ≤ Iz 112 A I0 175 A · k1 temperatura ambiente 1,00 · k2 circuiti sullo stesso piano 0,90 · k3 profondità 1,00 · k4 resistività del terreno 0,91 · conduttori di alluminio 0,78 → ✗ no",
 "Linea «Dorsale» 95 mm² alluminio PVC: I2 = 1,6 × 160 = 256 A ≤ 1,45·Iz 162 A corrente convenzionale di intervento con il fattore 1,6 (CEI EN 60269-2, gG) → ✗ no",
-"Linea «Dorsale» 95 mm² alluminio PVC: guasto minimo a fondo linea 2,30 kA: intervento in 57,1 ms ≤ 5 s (oltre 63 A), I²t 302,21 kA²s ≤ K²S² 52,13 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
-"Linea «Dorsale» 95 mm² alluminio PVC: neutro 50 mm², guasto fase-neutro: I²t 302,21 kA²s ≤ K²S² 14,44 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (17,10 kA) e il minimo alla fine (2,30 kA): a 2,30 kA → ✓ ok",
+"Linea «Dorsale» 95 mm² alluminio PVC: guasto minimo a fondo linea 2,30 kA: intervento in 57,1 ms ≤ 5 s (oltre 63 A), I²t 302,21 kA²s ≤ K²S² 49,42 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
+"Linea «Dorsale» 95 mm² alluminio PVC: neutro 50 mm², guasto fase-neutro: I²t 302,21 kA²s ≤ K²S² 13,69 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (17,10 kA) e il minimo alla fine (2,30 kA): a 2,30 kA → ✓ ok",
 "Linea «Dorsale» 95 mm² alluminio PVC: PE 50 mm², guasto fase-PE: I²t 302,21 kA²s ≤ K²S² 14,44 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (17,10 kA) e il minimo alla fine (2,30 kA): a 2,30 kA → ✓ ok",
 "Linea «Dorsale» 95 mm² alluminio PVC: caduta di tensione 1,19 %, totale dall'origine 1,32 % ≤ 1 % Ib 120 A, cos φ 0,9, 60 m · R 0,384 Ω/km a 70 °C, X 0,08 Ω/km · R della tabella per l'isolante a 90 °C riportata a 70 °C (la CEI-UNEL 35023 non dà l'alluminio in PVC); X della riga della linea (la CEI-UNEL 35023 non dà la reattanza per questa formazione) · la caduta nel trasformatore non è compresa → ✗ no",
 "Linea «Dorsale» 95 mm² alluminio PVC: sezione consigliata 240 mm² la sezione scelta è insufficiente · corrente a fondo linea stimata per ogni sezione → ✗ no",
-"Cavo «Dorsale» 95 mm² alluminio PVC a I″k: I²t = 146,68 kA²s ≤ K²S² 52,13 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
-"Cavo «Dorsale» 95 mm² alluminio PVC a I″k min: I²t = 125,88 kA²s ≤ K²S² 52,13 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok"
+"Cavo «Dorsale» 95 mm² alluminio PVC a I″k: I²t = 146,68 kA²s ≤ K²S² 49,42 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
+"Cavo «Dorsale» 95 mm² alluminio PVC a I″k min: I²t = 125,88 kA²s ≤ K²S² 49,42 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok"
 ]
 }
 },
@@ -32659,7 +32659,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "73c23d1c",
+"excel": "ef82ddf7",
 "excel · foglio Punti": "29f9c347",
 "pdf": "146e0928",
 "righe": 104
@@ -32674,8 +32674,8 @@
 "64 · Ith · termica equivalente": 14.7799845,
 "67 · I″k2 · bifase iniziale": 12.7299663,
 "68 · ip2 · picco bifase": 25.2610381,
-"77 · I″k1 · fase-terra iniziale": 10.6239771,
-"78 · ip1 · picco fase-terra": 21.081964,
+"77 · I″k1 · fase-PE iniziale": 10.6239771,
+"78 · ip1 · picco fase-PE": 21.081964,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -33388,7 +33388,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "bf3ffe17"
+"pdf": "aa2b1393"
 },
 "note": [],
 "riquadri": [
@@ -33492,7 +33492,7 @@
 "endMin": 12700,
 "endN": 12700,
 "endPE": 12700,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 24000,
@@ -33631,7 +33631,7 @@
 "endMin": 8600,
 "endN": 8600,
 "endPE": 8600,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 15300,
@@ -33705,7 +33705,7 @@
 "A · Picco lasciato passare 15,11 kA ≤ 17 kA l'interruttore limita: picco presunto 47,3 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "A · Linea «Montante» 400 mm² rame EPR/XLPE: Ib 900 A ≤ In 250 A ≤ Iz 247 A I0 500 A · k1 temperatura ambiente 1,07 · k2 circuiti sullo stesso piano 0,60 · k3 profondità 0,94 · k4 resistività del terreno 0,82 · sotto 10 °C la tabella non dà valori: usato il fattore di 10 °C, a favore della sicurezza; oltre 6 circuiti la tabella III non dà valori: usato quello di 6; profondità 2 m fuori dalla tabella IV (0,5…1,5 m): usato il valore estremo; resistività 3 K·m/W fuori dalla tabella V (1…2,5): usato il valore estremo · la corrente d'impiego supera quella del dispositivo → ✗ no",
 "A · Linea «Montante» 400 mm² rame EPR/XLPE: I2 = 1,3 × 250 = 325 A ≤ 1,45·Iz 359 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"A · Linea «Montante» 400 mm² rame EPR/XLPE: guasto minimo a fondo linea 12,70 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 461,31 kA²s ≤ K²S² 3271,84 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"A · Linea «Montante» 400 mm² rame EPR/XLPE: guasto minimo a fondo linea 12,70 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 461,31 kA²s ≤ K²S² 3271,84 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "A · Linea «Montante» 400 mm² rame EPR/XLPE: neutro 240 mm², guasto fase-neutro: I²t 608,02 kA²s ≤ K²S² 1177,86 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (24,00 kA) e il minimo alla fine (12,70 kA): a 24,00 kA → ✓ ok",
 "A · Linea «Montante» 400 mm² rame EPR/XLPE: PE 240 mm², guasto fase-PE: I²t 608,02 kA²s ≤ K²S² 1177,86 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (24,00 kA) e il minimo alla fine (12,70 kA): a 24,00 kA → ✓ ok",
 "A · Linea «Montante» 400 mm² rame EPR/XLPE: caduta di tensione 0,91 % ≤ 4 % Ib 900 A, cos φ 0,9, 25 m · R 0,067 Ω/km a 90 °C, X 0,076 Ω/km dalla CEI-UNEL 35023 · la caduta nel trasformatore non è compresa → ✓ ok",
@@ -33715,7 +33715,7 @@
 "B · Picco lasciato passare 14,17 kA ≤ 17 kA l'interruttore limita: picco presunto 36,4 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "B · Linea «Dorsale» 800 mm² rame EPR/XLPE: Ib 100 A ≤ In 100 A ≤ Iz 715 A I0 1100 A · k1 temperatura ambiente 0,65 · portata I0 scritta a mano → ✓ ok",
 "B · Linea «Dorsale» 800 mm² rame EPR/XLPE: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 1037 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"B · Linea «Dorsale» 800 mm² rame EPR/XLPE: guasto minimo a fondo linea 8,60 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 283,13 kA²s ≤ K²S² 13.087,36 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"B · Linea «Dorsale» 800 mm² rame EPR/XLPE: guasto minimo a fondo linea 8,60 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 283,13 kA²s ≤ K²S² 13.087,36 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "B · Linea «Dorsale» 800 mm² rame EPR/XLPE: neutro 400 mm², guasto fase-neutro: I²t 482,84 kA²s ≤ K²S² 3271,84 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (15,30 kA) e il minimo alla fine (8,60 kA): a 15,30 kA → ✓ ok",
 "B · Linea «Dorsale» 800 mm² rame EPR/XLPE: PE 400 mm², guasto fase-PE: I²t 482,84 kA²s ≤ K²S² 3271,84 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (15,30 kA) e il minimo alla fine (8,60 kA): a 15,30 kA → ✓ ok",
 "B · Linea «Dorsale» 800 mm² rame EPR/XLPE: caduta di tensione 0,11 %, totale dall'origine 1,02 % ≤ 4 % Ib 100 A, cos φ 0,9, 40 m · R 0,03 Ω/km a 90 °C, X 0,08 Ω/km · R calcolata dalla resistività a 90 °C (sezione non data dalla CEI-UNEL 35023); X della riga della linea (la CEI-UNEL 35023 non dà la reattanza per questa formazione) · la caduta nel trasformatore non è compresa → ✓ ok",
@@ -33740,7 +33740,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "c5558538",
+"excel": "662791e9",
 "excel · foglio Punti": "63f2615f",
 "pdf": "71fdeae6",
 "righe": 106
@@ -33755,8 +33755,8 @@
 "65 · Ith · termica equivalente": 3.52456218,
 "68 · I″k2 · bifase iniziale": 3.0479715,
 "69 · ip2 · picco bifase": 4.44462813,
-"78 · I″k1 · fase-terra iniziale": 1.77968814,
-"79 · ip1 · picco fase-terra": 2.59518567,
+"78 · I″k1 · fase-PE iniziale": 1.77968814,
+"79 · ip1 · picco fase-PE": 2.59518567,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -34652,7 +34652,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "43a58baa"
+"pdf": "93f9c132"
 },
 "note": [],
 "riquadri": [
@@ -34666,7 +34666,7 @@
 "B · Intervento a I″k min≤ 10 ms",
 "B · Picco lasciato passare13,12 kA",
 "B · I²t passante a I″k489,70 kA²s",
-"B · Sezione minima protetta7,44 mm²alluminio EPR/XLPE, K 94energia massima a 15,60 kAPer il sovraccarico vale la verifica di «Linea protetta».",
+"B · Sezione minima protetta7,61 mm²alluminio EPR/XLPE, K 92energia massima a 15,60 kAPer il sovraccarico vale la verifica di «Linea protetta».",
 "B · Linea protettaIz 270 A · ΔU 1,74 %",
 "C · Intervento a I″k≤ 6,6 ms",
 "C · Intervento a I″k min≤ 7,5 ms",
@@ -34762,7 +34762,7 @@
 "endMin": 4600,
 "endN": 4600,
 "endPE": 4600,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 24000,
@@ -34883,7 +34883,7 @@
 },
 "back": 0,
 "cab": {
-"K": 94,
+"K": 92,
 "L": 80,
 "S": 95,
 "Sn": 95,
@@ -34893,7 +34893,7 @@
 "endMin": 1400,
 "endN": 1400,
 "endPE": 1400,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Al",
 "maxN": 8600,
@@ -35035,7 +35035,7 @@
 "endMin": 1000,
 "endN": 1000,
 "endPE": 1000,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "PVC",
 "mat": "Cu",
 "maxN": 2500,
@@ -35112,7 +35112,7 @@
 "A · Picco lasciato passare 15,69 kA ≤ 17 kA l'interruttore limita: picco presunto 47,3 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "A · Linea «Montante» 50 mm² rame EPR/XLPE: Ib 100 A ≤ In 100 A ≤ Iz 157 A I0 192 A · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 70 °C 0,82 → ✓ ok",
 "A · Linea «Montante» 50 mm² rame EPR/XLPE: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 227 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"A · Linea «Montante» 50 mm² rame EPR/XLPE: guasto minimo a fondo linea 4,60 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 136,33 kA²s ≤ K²S² 51,12 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"A · Linea «Montante» 50 mm² rame EPR/XLPE: guasto minimo a fondo linea 4,60 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 136,33 kA²s ≤ K²S² 51,12 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "A · Linea «Montante» 50 mm² rame EPR/XLPE: neutro 25 mm², guasto fase-neutro: I²t 634,54 kA²s ≤ K²S² 12,78 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (24,00 kA) e il minimo alla fine (4,60 kA): a 24,00 kA → ✓ ok",
 "A · Linea «Montante» 50 mm² rame EPR/XLPE: PE 25 mm², guasto fase-PE: I²t 634,54 kA²s ≤ K²S² 12,78 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (24,00 kA) e il minimo alla fine (4,60 kA): a 24,00 kA → ✓ ok",
 "A · Linea «Montante» 50 mm² rame EPR/XLPE: caduta di tensione 0,39 % ≤ 4 % Ib 100 A, cos φ 0,9, 20 m · R 0,46 Ω/km a 70 °C (temperatura massima di lavoro impostata), X 0,071 Ω/km dalla CEI-UNEL 35023 · la caduta nel trasformatore non è compresa → ✓ ok",
@@ -35122,15 +35122,15 @@
 "B · Picco lasciato passare 13,12 kA ≤ 17 kA l'interruttore limita: picco presunto 24,1 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: Ib 80 A ≤ In 100 A ≤ Iz 270 A I0 300 A · fattore aggiuntivo 0,90 · portata I0 scritta a mano → ✓ ok",
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 392 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: guasto minimo a fondo linea 1,40 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 19,48 kA²s ≤ K²S² 79,74 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: guasto minimo a fondo linea 1,40 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 19,48 kA²s ≤ K²S² 76,39 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: caduta di tensione 1,35 %, totale dall'origine 1,74 % ≤ 4 % Ib 80 A, cos φ 0,9, 80 m · R 0,396 Ω/km a 90 °C, X 0,3 Ω/km · la CEI-UNEL 35023 vale per i cavi fino a 1 kV: R calcolata dalla resistività e X scritta nei dati del cavo · la caduta nel trasformatore non è compresa → ✓ ok",
 "B · Linea «Aerea» 95 mm² alluminio EPR/XLPE: sezione consigliatala sezione consigliata è calcolata solo per i cavi di bassa tensione delle tabelle CEI-UNEL 35024/1 e 35026 → non calcolata",
-"B · Cavo «Aerea» 95 mm² alluminio EPR/XLPE a I″k: I²t = 489,70 kA²s ≤ K²S² 79,74 MA²s curva I²t di catalogo a 415 V → ✓ ok",
-"B · Cavo «Aerea» 95 mm² alluminio EPR/XLPE a I″k min: I²t = 136,33 kA²s ≤ K²S² 79,74 MA²s curva I²t di catalogo a 415 V → ✓ ok",
+"B · Cavo «Aerea» 95 mm² alluminio EPR/XLPE a I″k: I²t = 489,70 kA²s ≤ K²S² 76,39 MA²s curva I²t di catalogo a 415 V → ✓ ok",
+"B · Cavo «Aerea» 95 mm² alluminio EPR/XLPE a I″k min: I²t = 136,33 kA²s ≤ K²S² 76,39 MA²s curva I²t di catalogo a 415 V → ✓ ok",
 "C · Picco lasciato passare 3,86 kA ≤ 17 kA l'interruttore limita: picco presunto 7,4 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "C · Linea «Speciale» 25 mm² rame PVC: Ib 50 A ≤ In 32 A ≤ Iz 110 A I0 110 A · k1 temperatura ambiente 1,00 · la corrente d'impiego supera quella del dispositivo → ✗ no",
 "C · Linea «Speciale» 25 mm² rame PVC: I2 = 1,45 × 32 = 46 A ≤ 1,45·Iz 160 A corrente convenzionale di intervento con il fattore 1,45 (CEI EN 60898) → ✓ ok",
-"C · Linea «Speciale» 25 mm² rame PVC: guasto minimo a fondo linea 1,00 kA: intervento in 8,8 ms ≤ 400 ms (fino a 63 A, CEI 64-8 tab. 41.1 con U0 231 V), I²t 3,40 kA²s ≤ K²S² 8,27 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"C · Linea «Speciale» 25 mm² rame PVC: guasto minimo a fondo linea 1,00 kA: intervento in 8,8 ms ≤ 400 ms (fino a 63 A, CEI 64-8 tab. 41.1 con U0 231 V), I²t 3,40 kA²s ≤ K²S² 8,27 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "C · Linea «Speciale» 25 mm² rame PVC: caduta di tensione 0,57 %, totale dall'origine 2,31 % ≤ 4 % Ib 50 A, cos φ 0,9, 30 m · R 0,93 Ω/km a 70 °C, X 0,097 Ω/km dalla CEI-UNEL 35023 · la caduta nel trasformatore non è compresa → ✓ ok",
 "C · Linea «Speciale» 25 mm² rame PVC: sezione consigliata 10 mm² la sezione scelta è sovrabbondante: va bene, ma potrebbe essere ridotta · corrente a fondo linea stimata per ogni sezione → ✓ ok",
 "C · Cavo «Speciale» 25 mm² rame PVC a I″k: I²t = 21,30 kA²s ≤ K²S² 8,27 MA²s curva I²t di catalogo → ✓ ok",
@@ -35153,7 +35153,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "4fbb57f0",
+"excel": "285857af",
 "excel · foglio Punti": "8f13a4b2",
 "pdf": "6e266775",
 "righe": 128
@@ -35172,8 +35172,8 @@
 "62 · Ith · termica equivalente": 62.4073509,
 "65 · I″k2 · bifase iniziale": 53.6693101,
 "66 · ip2 · picco bifase": 130.231179,
-"75 · I″k1 · fase-terra iniziale": 63.3600752,
-"76 · ip1 · picco fase-terra": 153.74629,
+"75 · I″k1 · fase-PE iniziale": 63.3600752,
+"76 · ip1 · picco fase-PE": 153.74629,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -35423,7 +35423,7 @@
 "up": {
 "Ik": 20196.23094,
 "Ik1": 20648.60096,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 49007.13225
 }
 },
@@ -35448,7 +35448,7 @@
 "up": {
 "Ik": 17904.19457,
 "Ik1": 17996.57854,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 42052.26522
 }
 },
@@ -35547,7 +35547,7 @@
 "up": {
 "Ik": 20203.53662,
 "Ik1": 20656.07028,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 49024.85984
 }
 },
@@ -35572,7 +35572,7 @@
 "up": {
 "Ik": 17912.88153,
 "Ik1": 18005.31033,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 42072.66862
 }
 },
@@ -35671,7 +35671,7 @@
 "up": {
 "Ik": 21791.8486,
 "Ik1": 22279.95844,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 52878.97576
 }
 },
@@ -35696,7 +35696,7 @@
 "up": {
 "Ik": 19275.84936,
 "Ik1": 19375.31094,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 45273.92319
 }
 },
@@ -35980,7 +35980,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "0d96200f"
+"pdf": "841c40a7"
 },
 "note": [],
 "riquadri": [
@@ -35988,25 +35988,25 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare14,30 kA",
 "A · I²t passante a I″k567,28 kA²s",
-"A · Sezione minima protetta6,55 mm² rame PVC5,27 mm² rame EPR/XLPEenergia massima a 20,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,55 mm² rame PVC, K 1155,27 mm² rame EPR/XLPE, K 143energia massima a 20,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 10 ms",
 "B · Intervento a I″k min≤ 10 ms",
 "B · Picco lasciato passare22,73 kA",
 "B · I²t passante a I″k854,88 kA²s",
-"B · Sezione minima protetta8,04 mm² rame PVC6,47 mm² rame EPR/XLPEenergia massima a 62,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
+"B · Sezione minima protetta8,04 mm² rame PVC, K 1156,47 mm² rame EPR/XLPE, K 143energia massima a 62,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
 "B · Linea protettanessuna linea a valle",
 "A · Intervento a I″k< 10 ms",
 "A · Intervento a I″k min< 10 ms",
 "A · Picco lasciato passare4,39 kA",
 "A · I²t passante a I″k27,00 kA²s",
-"A · Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"A · Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k< 10 ms",
 "B · Intervento a I″k min< 10 ms",
 "B · Picco lasciato passare4,38 kA",
 "B · I²t passante a I″k27,00 kA²s",
-"B · Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,70 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"B · Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,70 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -36409,17 +36409,17 @@
 "B · I″k min 10,70 kA ≥ corrente minima di interruzione 140 A il fusibile interrompe da solo questa corrente (fusione in < 10 ms) → ✓ ok",
 "A · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 20,20 kA (1,66 kA al primario): I²t = 4,00 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "A · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 17,90 kA (1,47 kA al primario): I²t = 4,01 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
-"A · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,00 kA (853 A al primario): I²t = 12,03 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"A · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,00 kA (853 A al primario): I²t = 12,03 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "A · Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 20,20 kA (1,66 kA al primario): I²t = 4,01 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "A · Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 17,91 kA (1,47 kA al primario): I²t = 4,01 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
-"A · Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,01 kA (853 A al primario): I²t = 12,04 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"A · Trasformatore 2 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,01 kA (853 A al primario): I²t = 12,04 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "A · Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k a fine cavo 21,79 kA (1,66 kA al primario): I²t = 4,66 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "A · Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k min a fine cavo 19,28 kA (1,47 kA al primario): I²t = 4,65 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
-"A · Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 19,38 kA (853 A al primario): I²t = 13,94 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
+"A · Trasformatore 3 · cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 19,38 kA (853 A al primario): I²t = 13,94 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in < 10 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo passa la quota del ramo, il dispositivo a monte vede la somma dei rami → ✓ ok",
 "A · Inserzione totale di 3 trasformatori (cresta 880 A): margine minimo ×0,71 a 78,4 ms l'inviluppo di inserzione incrocia la curva: rischio di intervento all'inserzione → ✗ no",
 "B · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k a fine cavo 20,20 kA (539 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 14,6 ms; energia riportata al secondario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok",
 "B · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k min a fine cavo 17,90 kA (477 A al primario): I²t = 37,97 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 22,4 ms; energia riportata al secondario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok",
-"B · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,00 kA (277 A al primario): I²t = 113,91 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 166 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok",
+"B · Trasformatore 1 · cavo al secondario 2 × 150 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,00 kA (277 A al primario): I²t = 113,91 MA²s ≤ K²S² 1840,41 MA²s intervento del fusibile in 166 ms; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario; nel cavo e nel dispositivo passa la quota di questo ramo → ✓ ok",
 "B · Inserzione totale di 3 trasformatori (cresta 880 A): margine minimo ×0,71 a 78,4 ms l'inviluppo di inserzione incrocia la curva: rischio di intervento all'inserzione → ✗ no"
 ]
 }
@@ -36622,7 +36622,7 @@
 "up": {
 "Ik": 21379.08213,
 "Ik1": 23244.5639,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 51834.05787
 }
 },
@@ -36647,7 +36647,7 @@
 "up": {
 "Ik": 19146.1672,
 "Ik1": 20180.37805,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 46289.69523
 }
 },
@@ -36685,7 +36685,7 @@
 "up": {
 "Ik": 13553.8507,
 "Ik1": 14736.52362,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 32861.61106
 }
 },
@@ -36710,7 +36710,7 @@
 "up": {
 "Ik": 12156.29664,
 "Ik1": 12812.93844,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 29390.28268
 }
 },
@@ -36748,7 +36748,7 @@
 "up": {
 "Ik": 22904.64413,
 "Ik1": 24903.24238,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 55532.81671
 }
 },
@@ -36773,7 +36773,7 @@
 "up": {
 "Ik": 20260.4944,
 "Ik1": 21354.89741,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 48983.80447
 }
 },
@@ -37192,7 +37192,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "34a307f1"
+"pdf": "83d2477a"
 },
 "note": [],
 "riquadri": [
@@ -37206,7 +37206,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare4,41 kA",
 "I²t passante a I″k27,00 kA²s",
-"Sezione minima protetta1,43 mm² rame PVC1,15 mm² rame EPR/XLPEenergia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
+"Sezione minima protetta1,43 mm² rame PVC, K 1151,15 mm² rame EPR/XLPE, K 143energia massima a 10,80 kAPer il sovraccarico serve anche Iz del cavo ≥ 40 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -37494,7 +37494,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "c3831467",
+"excel": "a3c5289e",
 "excel · foglio Punti": "bb51f9e1",
 "pdf": "5d2619de",
 "righe": 92
@@ -37505,8 +37505,8 @@
 "40 · Ib · interruzione": 37.4228925,
 "41 · Ik · regime": 37.4228925,
 "42 · Ith · termica equivalente": 37.6307317,
-"43 · I″k1 · fase-terra iniziale": 32.1397442,
-"44 · ip1 · picco fase-terra": 63.9729078,
+"43 · I″k1 · fase-PE iniziale": 32.1397442,
+"44 · ip1 · picco fase-PE": 63.9729078,
 "45 · I″k1 · fase-neutro iniziale": 32.1397442,
 "46 · ip1 · picco fase-neutro": 63.9729078,
 "66 · Corrente di inserzione — primario": 1399.63702,
@@ -37669,7 +37669,7 @@
 "up": {
 "Ik": 23132.57663,
 "Ik1": 24430.21574,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 49417.71036
 }
 },
@@ -37694,7 +37694,7 @@
 "up": {
 "Ik": 20103.08605,
 "Ik1": 21248.8921,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 42165.95377
 }
 },
@@ -37734,7 +37734,7 @@
 "up": {
 "Ik": 21598.14319,
 "Ik1": 22809.70712,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 46139.72761
 }
 },
@@ -37759,7 +37759,7 @@
 "up": {
 "Ik": 18997.41631,
 "Ik1": 20080.20303,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 39846.82631
 }
 },
@@ -38477,7 +38477,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "7074eaea"
+"pdf": "b95d910b"
 },
 "note": [],
 "riquadri": [
@@ -38491,13 +38491,13 @@
 "B · Intervento a I″k min≤ 10 ms",
 "B · Picco lasciato passare18,98 kA",
 "B · I²t passante a I″k756,46 kA²s",
-"B · Sezione minima protetta7,56 mm² rame PVC6,08 mm² rame EPR/XLPEenergia massima a 37,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
+"B · Sezione minima protetta7,56 mm² rame PVC, K 1156,08 mm² rame EPR/XLPE, K 143energia massima a 37,40 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
 "B · Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare7,28 kA",
 "I²t passante a I″k202,00 kA²s",
-"Sezione minima protetta3,91 mm² rame PVC3,14 mm² rame EPR/XLPEenergia massima a 5,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
+"Sezione minima protetta3,91 mm² rame PVC, K 1153,14 mm² rame EPR/XLPE, K 143energia massima a 5,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 100 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -38587,7 +38587,7 @@
 "endMin": 25100,
 "endN": 25100,
 "endPE": 25100,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 47200,
@@ -38853,7 +38853,7 @@
 "A · Picco lasciato passare 19,16 kA ≤ 17 kA l'interruttore limita: picco presunto 95,4 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → verifica",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: In 250 A ≤ Iz 633 A I0 490 A × 2 · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 55 °C 0,65 · corrente d'impiego Ib non inserita nella riga della linea → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: I2 = 1,3 × 250 = 325 A ≤ 1,45·Iz 917 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✓ ok",
-"A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: guasto minimo a fondo linea 25,10 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 619,09 kA²s ≤ K²S² 4711,45 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: guasto minimo a fondo linea 25,10 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 619,09 kA²s ≤ K²S² 4711,45 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: neutro 2 × 120 mm², guasto fase-neutro: I²t 774,37 kA²s ≤ K²S² 1177,86 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (47,20 kA) e il minimo alla fine (25,10 kA): a 47,20 kA → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: PE 2 × 120 mm², guasto fase-PE: I²t 774,37 kA²s ≤ K²S² 1177,86 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (47,20 kA) e il minimo alla fine (25,10 kA): a 47,20 kA → ✓ ok",
 "A · Linea «Montante» 2 × 240 mm² rame EPR/XLPE: caduta di tensioneinserire la corrente d'impiego nella riga della linea (scheda «Linee e cavi», «Portata e caduta di tensione») → manca Ib",
@@ -38893,7 +38893,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "413e741f"
+"pdf": "37c57d11"
 },
 "note": [],
 "riquadri": [
@@ -38901,13 +38901,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,61 mm² rame PVC5,32 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,61 mm² rame PVC, K 1155,32 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 4 ms",
 "Intervento a I″k min148 ms",
 "Picco lasciato passare18,99 kA",
 "I²t passante a I″k—",
-"Sezione minima protetta10,02 mm² rame PVC8,06 mm² rame EPR/XLPEenergia massima a 3,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 289 A.",
+"Sezione minima protetta10,02 mm² rame PVC, K 1158,06 mm² rame EPR/XLPE, K 143energia massima a 3,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 289 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -39125,8 +39125,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "bbec3145",
-"pdf": "bcb3d83d",
+"excel": "eef8ccd8",
+"pdf": "f3792d7c",
 "righe": 92
 },
 "excel_ricalcolato": {
@@ -39139,7 +39139,7 @@
 "Intervento a I″k min148 ms",
 "Picco lasciato passare18,99 kA",
 "I²t passante a I″k—",
-"Sezione minima protetta10,02 mm² rame PVC8,06 mm² rame EPR/XLPEenergia massima a 3,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 289 A.",
+"Sezione minima protetta10,02 mm² rame PVC, K 1158,06 mm² rame EPR/XLPE, K 143energia massima a 3,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 289 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -39248,7 +39248,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "298d2813"
+"pdf": "e888ae6e"
 },
 "note": [],
 "riquadri": [
@@ -39256,19 +39256,19 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,61 mm² rame PVC5,32 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,61 mm² rame PVC, K 1155,32 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "A · Intervento a I″k< 0,1 ms",
 "A · Intervento a I″k min0,17 ms",
 "A · Picco lasciato passare2,92 kA",
 "A · I²t passante a I″k2,25 kA²s",
-"A · Sezione minima protetta0,41 mm² rame PVC0,33 mm² rame EPR/XLPEenergia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"A · Sezione minima protetta0,41 mm² rame PVC, K 1150,33 mm² rame EPR/XLPE, K 143energia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k< 0,1 ms",
 "B · Intervento a I″k min< 0,1 ms",
 "B · Picco lasciato passare3,86 kA",
 "B · I²t passante a I″k54 A²s",
-"B · Sezione minima protetta0,06 mm² rame PVC0,05 mm² rame EPR/XLPEenergia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 20 A.",
+"B · Sezione minima protetta0,06 mm² rame PVC, K 1150,05 mm² rame EPR/XLPE, K 143energia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 20 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -39561,8 +39561,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "6cb693de",
-"pdf": "c7d3f9b1",
+"excel": "81e263dd",
+"pdf": "e715f89b",
 "righe": 82
 },
 "excel_ricalcolato": {
@@ -39575,13 +39575,13 @@
 "A · Intervento a I″k min0,17 ms",
 "A · Picco lasciato passare2,92 kA",
 "A · I²t passante a I″k2,25 kA²s",
-"A · Sezione minima protetta0,41 mm² rame PVC0,33 mm² rame EPR/XLPEenergia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"A · Sezione minima protetta0,41 mm² rame PVC, K 1150,33 mm² rame EPR/XLPE, K 143energia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k< 0,1 ms",
 "B · Intervento a I″k min< 0,1 ms",
 "B · Picco lasciato passare3,86 kA",
 "B · I²t passante a I″k54 A²s",
-"B · Sezione minima protetta0,06 mm² rame PVC0,05 mm² rame EPR/XLPEenergia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 20 A.",
+"B · Sezione minima protetta0,06 mm² rame PVC, K 1150,05 mm² rame EPR/XLPE, K 143energia massima a 30,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 20 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -39767,7 +39767,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "00ea886b"
+"pdf": "f309f49d"
 },
 "note": [],
 "riquadri": [
@@ -39775,13 +39775,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,61 mm² rame PVC5,32 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,61 mm² rame PVC, K 1155,32 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 4 ms",
 "Intervento a I″k minnon interviene",
 "Picco lasciato passare6,28 kA",
 "I²t passante a I″k4,70 kA²s",
-"Sezione minima protetta2,49 mm² rame PVC2,00 mm² rame EPR/XLPEenergia massima a 138 Aa 132 A e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 35 A.",
+"Sezione minima protetta2,49 mm² rame PVC, K 1152,00 mm² rame EPR/XLPE, K 143energia massima a 138 Aa 132 A e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 35 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -39998,8 +39998,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "64a9c208",
-"pdf": "301bc81f",
+"excel": "e8743967",
+"pdf": "48333d7e",
 "righe": 86
 },
 "excel_ricalcolato": {
@@ -40012,7 +40012,7 @@
 "Intervento a I″k minnon interviene",
 "Picco lasciato passare6,28 kA",
 "I²t passante a I″k4,70 kA²s",
-"Sezione minima protetta2,49 mm² rame PVC2,00 mm² rame EPR/XLPEenergia massima a 138 Aa 132 A e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 35 A.",
+"Sezione minima protetta2,49 mm² rame PVC, K 1152,00 mm² rame EPR/XLPE, K 143energia massima a 138 Aa 132 A e sotto interviene oltre 5 s: lì protegge il sovraccarico. Per il sovraccarico serve anche Iz del cavo ≥ 35 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -40118,7 +40118,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "bcb425f9",
+"excel": "1f6b42c8",
 "excel · foglio Punti": "9db0202a",
 "pdf": "10fc464b",
 "righe": 128
@@ -40133,8 +40133,8 @@
 "83 · Ith · termica equivalente": 13.0453914,
 "86 · I″k2 · bifase iniziale": 11.2699999,
 "87 · ip2 · picco bifase": 18.0185421,
-"96 · I″k1 · fase-terra iniziale": 7.12139639,
-"97 · ip1 · picco fase-terra": 11.3857304,
+"96 · I″k1 · fase-PE iniziale": 7.12139639,
+"97 · ip1 · picco fase-PE": 11.3857304,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -41596,14 +41596,14 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "bb920a4a",
+"excel": "e19c17d6",
 "excel · foglio Punti": "5473a784",
 "pdf": "7db06017",
 "righe": 170
 },
 "excel_ricalcolato": {
-"105 · I″k1 · fase-terra iniziale": 26.9175646,
-"106 · ip1 · picco fase-terra": 51.1891842,
+"105 · I″k1 · fase-PE iniziale": 26.9175646,
+"106 · ip1 · picco fase-PE": 51.1891842,
 "134 · Corrente di inserzione — primario": 423.390197,
 "135 · Corrente a vuoto I0 — primario": 0.577350269,
 "146 · Corrente di inserzione — primario": 266.735824,
@@ -41940,7 +41940,7 @@
 "up": {
 "Ik": 21178.79454,
 "Ik1": 20117.34851,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 42364.11754
 }
 },
@@ -41965,7 +41965,7 @@
 "up": {
 "Ik": 18308.54976,
 "Ik1": 16047.13131,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 34295.23755
 }
 },
@@ -42064,7 +42064,7 @@
 "up": {
 "Ik": 17726.90107,
 "Ik1": 16838.45821,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 35459.26654
 }
 },
@@ -42089,7 +42089,7 @@
 "up": {
 "Ik": 15325.09591,
 "Ik1": 13432.18494,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 28706.68686
 }
 },
@@ -43207,14 +43207,14 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "9073528f",
+"excel": "920d47d1",
 "excel · foglio Punti": "267cffa7",
 "pdf": "370307d5",
 "righe": 155
 },
 "excel_ricalcolato": {
-"104 · I″k1 · fase-terra iniziale": 7.43554911,
-"105 · ip1 · picco fase-terra": 12.0278655,
+"104 · I″k1 · fase-PE iniziale": 7.43554911,
+"105 · ip1 · picco fase-PE": 12.0278655,
 "131 · Corrente di inserzione — primario": 266.735824,
 "132 · Corrente a vuoto I0 — primario": 0.36373067,
 "143 · Corrente di avviamento": 1876.38837,
@@ -45942,7 +45942,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "36045bc8",
+"excel": "f99e8956",
 "excel · foglio Punti": "d6522c77",
 "pdf": "7296ffe6",
 "righe": 131
@@ -45961,8 +45961,8 @@
 "63 · Ith · termica equivalente": 24.4479698,
 "66 · I″k2 · bifase iniziale": 21.0451398,
 "67 · ip2 · picco bifase": 42.6424984,
-"84 · I″k1 · fase-terra iniziale": 24.7330993,
-"85 · ip1 · picco fase-terra": 50.1151884,
+"84 · I″k1 · fase-PE iniziale": 24.7330993,
+"85 · ip1 · picco fase-PE": 50.1151884,
 "Punti · P1 · Ib (kA)": 12.5033931,
 "Punti · P1 · Ib dei motori (A)": 3.39311142,
 "Punti · P1 · Ith (kA)": 12.7406429,
@@ -46324,7 +46324,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "2ac8fc41"
+"pdf": "50b137d0"
 },
 "note": [],
 "riquadri": [
@@ -46332,7 +46332,7 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare15,39 kA",
 "I²t passante a I″k611,07 kA²s",
-"Sezione minima protetta6,80 mm² rame PVC5,47 mm² rame EPR/XLPEenergia massima a 24,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 200 A.",
+"Sezione minima protetta6,80 mm² rame PVC, K 1155,47 mm² rame EPR/XLPE, K 143energia massima a 24,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 200 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -46507,7 +46507,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "36045bc8",
+"excel": "f99e8956",
 "excel · foglio Punti": "d6522c77",
 "pdf": "979b279c",
 "righe": 131
@@ -46526,8 +46526,8 @@
 "63 · Ith · termica equivalente": 24.4479698,
 "66 · I″k2 · bifase iniziale": 21.0451398,
 "67 · ip2 · picco bifase": 42.6424984,
-"84 · I″k1 · fase-terra iniziale": 24.7330993,
-"85 · ip1 · picco fase-terra": 50.1151884,
+"84 · I″k1 · fase-PE iniziale": 24.7330993,
+"85 · ip1 · picco fase-PE": 50.1151884,
 "Punti · P1 · Ib (kA)": 12.5033931,
 "Punti · P1 · Ib dei motori (A)": 3.39311142,
 "Punti · P1 · Ith (kA)": 12.7406429,
@@ -46889,7 +46889,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "c07347db"
+"pdf": "aa509370"
 },
 "note": [],
 "riquadri": [
@@ -46897,7 +46897,7 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare15,39 kA",
 "I²t passante a I″k611,07 kA²s",
-"Sezione minima protetta6,80 mm² rame PVC5,47 mm² rame EPR/XLPEenergia massima a 24,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 200 A.",
+"Sezione minima protetta6,80 mm² rame PVC, K 1155,47 mm² rame EPR/XLPE, K 143energia massima a 24,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 200 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -47763,7 +47763,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "8699d658",
+"excel": "aac45883",
 "excel · foglio Punti": "a15a4a31",
 "pdf": "7b79093b",
 "righe": 107
@@ -47778,8 +47778,8 @@
 "65 · Ith · termica equivalente": 7.25617982,
 "68 · I″k2 · bifase iniziale": 6.2756113,
 "69 · ip2 · picco bifase": 9.08970165,
-"78 · I″k1 · fase-terra iniziale": 3.64683688,
-"79 · ip1 · picco fase-terra": 5.28214028,
+"78 · I″k1 · fase-PE iniziale": 3.64683688,
+"79 · ip1 · picco fase-PE": 5.28214028,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 12.7115015,
@@ -48841,7 +48841,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "bf947411"
+"pdf": "58062c14"
 },
 "note": [],
 "riquadri": [
@@ -48861,7 +48861,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare11,10 kA",
 "I²t passante a I″k121,17 kA²s",
-"Sezione minima protetta3,03 mm² rame PVC2,43 mm² rame EPR/XLPEenergia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,03 mm² rame PVC, K 1152,43 mm² rame EPR/XLPE, K 143energia massima a 12,50 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -48951,7 +48951,7 @@
 "endMin": 7000,
 "endN": 7000,
 "endPE": 7000,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "EPR/XLPE",
 "mat": "Cu",
 "maxN": 21300,
@@ -49092,7 +49092,7 @@
 "endMin": 3200,
 "endN": 3200,
 "endPE": 3200,
-"endTxt": "fase-terra",
+"endTxt": "fase-PE",
 "iso": "PVC",
 "mat": "Cu",
 "maxN": 10900,
@@ -49237,7 +49237,7 @@
 "A · Picco lasciato passare 14,79 kA ≤ 17 kA l'interruttore limita: picco presunto 43,6 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "A · Linea «Dorsale» 150 mm² rame EPR/XLPE: In 250 A ≤ Iz 194 A I0 300 A · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 55 °C 0,65 · corrente d'impiego Ib non inserita nella riga della linea → ✗ no",
 "A · Linea «Dorsale» 150 mm² rame EPR/XLPE: I2 = 1,3 × 250 = 325 A ≤ 1,45·Iz 281 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✗ no",
-"A · Linea «Dorsale» 150 mm² rame EPR/XLPE: guasto minimo a fondo linea 7,00 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 336,06 kA²s ≤ K²S² 460,10 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"A · Linea «Dorsale» 150 mm² rame EPR/XLPE: guasto minimo a fondo linea 7,00 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 336,06 kA²s ≤ K²S² 460,10 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "A · Linea «Dorsale» 150 mm² rame EPR/XLPE: neutro 95 mm², guasto fase-neutro: I²t 579,51 kA²s ≤ K²S² 184,55 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (21,30 kA) e il minimo alla fine (7,00 kA): a 21,30 kA → ✓ ok",
 "A · Linea «Dorsale» 150 mm² rame EPR/XLPE: PE 95 mm², guasto fase-PE: I²t 579,51 kA²s ≤ K²S² 184,55 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (21,30 kA) e il minimo alla fine (7,00 kA): a 21,30 kA → ✓ ok",
 "A · Linea «Dorsale» 150 mm² rame EPR/XLPE: caduta di tensioneinserire la corrente d'impiego nella riga della linea (scheda «Linee e cavi», «Portata e caduta di tensione») → manca Ib",
@@ -49247,7 +49247,7 @@
 "B · Picco lasciato passare 13,20 kA ≤ 17 kA l'interruttore limita: picco presunto 26,7 kA · curva a 415 V · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "B · Linea «Derivazione» 35 mm² rame PVC: In 100 A ≤ Iz 78 A I0 99 A · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 55 °C 0,79 · corrente d'impiego Ib non inserita nella riga della linea → ✗ no",
 "B · Linea «Derivazione» 35 mm² rame PVC: I2 = 1,3 × 100 = 130 A ≤ 1,45·Iz 113 A corrente convenzionale di intervento con il fattore 1,3 (CEI EN 60947-2) → ✗ no",
-"B · Linea «Derivazione» 35 mm² rame PVC: guasto minimo a fondo linea 3,20 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 89,23 kA²s ≤ K²S² 16,20 MA²s corrente di guasto più bassa alla fine della linea (fase-terra) → ✓ ok",
+"B · Linea «Derivazione» 35 mm² rame PVC: guasto minimo a fondo linea 3,20 kA: intervento in 10 ms ≤ 5 s (oltre 63 A), I²t 89,23 kA²s ≤ K²S² 16,20 MA²s corrente di guasto più bassa alla fine della linea (fase-PE) → ✓ ok",
 "B · Linea «Derivazione» 35 mm² rame PVC: neutro 25 mm², guasto fase-neutro: I²t 365,82 kA²s ≤ K²S² 8,27 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (10,90 kA) e il minimo alla fine (3,20 kA): a 10,90 kA → ✓ ok",
 "B · Linea «Derivazione» 35 mm² rame PVC: PE 25 mm², guasto fase-PE: I²t 365,82 kA²s ≤ K²S² 8,27 MA²s energia più alta tra il guasto fase-PE massimo all'inizio della linea (10,90 kA) e il minimo alla fine (3,20 kA): a 10,90 kA → ✓ ok",
 "B · Linea «Derivazione» 35 mm² rame PVC: caduta di tensioneinserire la corrente d'impiego nella riga della linea (scheda «Linee e cavi», «Portata e caduta di tensione») → manca Ib",
@@ -49259,7 +49259,7 @@
 "Picco lasciato passare 11,10 kA ≤ 17 kA il fusibile limita: picco presunto 30,9 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "Cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k a fine cavo 21,98 kA (586 A al primario): I²t = 13.217,63 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 27,4 s; energia riportata al secondario → ✗ no",
 "Cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k min a fine cavo 19,29 kA (515 A al primario): I²t = 17.761,57 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 47,7 s; energia riportata al secondario → ✗ no",
-"Cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k1 min (fase-terra) a fine cavo 18,20 kA (280 A al primario): I²t = 261.047,86 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 788 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-terra riportata al primario → ✗ no"
+"Cavo al secondario 2 × 240 mm² rame EPR/XLPE, I″k1 min (fase-PE) a fine cavo 18,20 kA (280 A al primario): I²t = 261.047,86 MA²s ≤ K²S² 4711,45 MA²s intervento del fusibile in 788 s; energia riportata al secondario; con il gruppo Dyn il dispositivo a monte vede 1/√3 della corrente di guasto fase-PE riportata al primario → ✗ no"
 ]
 }
 },
@@ -50673,7 +50673,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "8399a498"
+"pdf": "d9132b64"
 },
 "note": [],
 "riquadri": [
@@ -50687,7 +50687,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare10,30 kA",
 "I²t passante a I″k110,45 kA²s",
-"Sezione minima protetta3,54 mm²alluminio EPR/XLPE, K 94energia massima a 10,00 kAPer il sovraccarico vale la verifica di «Linea protetta».",
+"Sezione minima protetta3,61 mm²alluminio EPR/XLPE, K 92energia massima a 10,00 kAPer il sovraccarico vale la verifica di «Linea protetta».",
 "Linea protettaIz 73 A · consigliata 150 mm²"
 ],
 "tabelle": [],
@@ -50842,7 +50842,7 @@
 "U": 400,
 "back": 0,
 "cab": {
-"K": 94,
+"K": 92,
 "L": 25,
 "S": 35,
 "Sn": 25,
@@ -50951,12 +50951,12 @@
 "Picco lasciato passare 10,30 kA ≤ 17 kA il fusibile limita: picco presunto 16,9 kA · soglia dell'esenzione dalla verifica di cc del quadro → ✓ ok",
 "Linea «Montante» 35 mm² alluminio EPR/XLPE: In 160 A ≤ Iz 73 A I0 144 A · k1 temperatura ambiente 1,00 · temperatura massima di lavoro 55 °C 0,65 · conduttori di alluminio 0,78 · corrente d'impiego Ib non inserita nella riga della linea → ✗ no",
 "Linea «Montante» 35 mm² alluminio EPR/XLPE: I2 = 1,6 × 160 = 256 A ≤ 1,45·Iz 105 A corrente convenzionale di intervento con il fattore 1,6 (CEI EN 60269-2, gG) → ✗ no",
-"Linea «Montante» 35 mm² alluminio EPR/XLPE: guasto minimo a fondo linea 1,70 kA: intervento in 255 ms ≤ 5 s (oltre 63 A), I²t 736,32 kA²s ≤ K²S² 10,82 MA²s corrente di guasto più bassa alla fine della linea (fase-neutro) → ✓ ok",
-"Linea «Montante» 35 mm² alluminio EPR/XLPE: neutro 25 mm², guasto fase-neutro: I²t 736,32 kA²s ≤ K²S² 5,52 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (6,00 kA) e il minimo alla fine (1,70 kA): a 1,70 kA → ✓ ok",
+"Linea «Montante» 35 mm² alluminio EPR/XLPE: guasto minimo a fondo linea 1,70 kA: intervento in 255 ms ≤ 5 s (oltre 63 A), I²t 736,32 kA²s ≤ K²S² 10,37 MA²s corrente di guasto più bassa alla fine della linea (fase-neutro) → ✓ ok",
+"Linea «Montante» 35 mm² alluminio EPR/XLPE: neutro 25 mm², guasto fase-neutro: I²t 736,32 kA²s ≤ K²S² 5,29 MA²s energia più alta tra il guasto fase-neutro massimo all'inizio della linea (6,00 kA) e il minimo alla fine (1,70 kA): a 1,70 kA → ✓ ok",
 "Linea «Montante» 35 mm² alluminio EPR/XLPE: caduta di tensioneinserire la corrente d'impiego nella riga della linea (scheda «Linee e cavi», «Portata e caduta di tensione») → manca Ib",
 "Linea «Montante» 35 mm² alluminio EPR/XLPE: sezione consigliata 150 mm² la sezione scelta è insufficiente · senza Ib la caduta di tensione non è considerata · corrente a fondo linea stimata per ogni sezione → ✗ no",
-"Cavo «Montante» 35 mm² alluminio EPR/XLPE a I″k: I²t = 110,45 kA²s ≤ K²S² 10,82 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
-"Cavo «Montante» 35 mm² alluminio EPR/XLPE a I″k min: I²t = 89,34 kA²s ≤ K²S² 10,82 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok"
+"Cavo «Montante» 35 mm² alluminio EPR/XLPE a I″k: I²t = 110,45 kA²s ≤ K²S² 10,37 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok",
+"Cavo «Montante» 35 mm² alluminio EPR/XLPE a I″k min: I²t = 89,34 kA²s ≤ K²S² 10,37 MA²s curva I²t di catalogo (zona di limitazione) → ✓ ok"
 ]
 }
 },
@@ -50975,7 +50975,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "32339a44",
+"excel": "77f2563f",
 "excel · foglio Punti": "c6419e74",
 "pdf": "ab12aa79",
 "righe": 80
@@ -50986,8 +50986,8 @@
 "39 · Ib · interruzione": 2.51250208,
 "40 · Ik · regime": 2.51250208,
 "41 · Ith · termica equivalente": 2.5182561,
-"42 · I″k1 · fase-terra iniziale": 1.98623207,
-"43 · ip1 · picco fase-terra": 3.12624308,
+"42 · I″k1 · fase-PE iniziale": 1.98623207,
+"43 · ip1 · picco fase-PE": 3.12624308,
 "44 · I″k1 · fase-neutro iniziale": 2.31044197,
 "45 · ip1 · picco fase-neutro": 3.6365354,
 "66 · Corrente di inserzione — primario": 338.712158,
@@ -52061,8 +52061,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "c37efc19",
-"pdf": "eb535d40",
+"excel": "fa318ab0",
+"pdf": "34006f44",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -52075,13 +52075,13 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare13,93 kA",
 "A · I²t passante a I″k551,74 kA²s",
-"A · Sezione minima protetta6,49 mm² rame PVC5,22 mm² rame EPR/XLPEenergia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,49 mm² rame PVC, K 1155,22 mm² rame EPR/XLPE, K 143energia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 6,6 ms",
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare7,81 kA",
 "B · I²t passante a I″k86,15 kA²s",
-"B · Sezione minima protetta2,58 mm² rame PVC2,07 mm² rame EPR/XLPEenergia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
+"B · Sezione minima protetta2,58 mm² rame PVC, K 1152,07 mm² rame EPR/XLPE, K 143energia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -52351,7 +52351,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "0d9091bb",
+"excel": "88e4d65a",
 "excel · foglio Punti": "719ffcf2",
 "pdf": "2a1ddd01",
 "righe": 93
@@ -52364,8 +52364,8 @@
 "55 · Ith · termica equivalente": 21.1983091,
 "58 · I″k2 · bifase iniziale": 18.2477884,
 "59 · ip2 · picco bifase": 37.13466,
-"68 · I″k1 · fase-terra iniziale": 21.7585531,
-"69 · ip1 · picco fase-terra": 44.2791453,
+"68 · I″k1 · fase-PE iniziale": 21.7585531,
+"69 · ip1 · picco fase-PE": 44.2791453,
 "91 · Corrente di inserzione — primario": 266.735824,
 "92 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -52714,7 +52714,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "b17a68ab"
+"pdf": "88739712"
 },
 "note": [],
 "riquadri": [
@@ -52722,19 +52722,19 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare13,93 kA",
 "A · I²t passante a I″k551,74 kA²s",
-"A · Sezione minima protetta6,49 mm² rame PVC5,22 mm² rame EPR/XLPEenergia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,49 mm² rame PVC, K 1155,22 mm² rame EPR/XLPE, K 143energia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 6,6 ms",
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare7,81 kA",
 "B · I²t passante a I″k86,15 kA²s",
-"B · Sezione minima protetta2,58 mm² rame PVC2,07 mm² rame EPR/XLPEenergia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
+"B · Sezione minima protetta2,58 mm² rame PVC, K 1152,07 mm² rame EPR/XLPE, K 143energia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
 "B · Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,31 mm² rame PVC2,66 mm² rame EPR/XLPEenergia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,31 mm² rame PVC, K 1152,66 mm² rame EPR/XLPE, K 143energia massima a 19,30 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -53853,8 +53853,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "3c9150c1",
-"pdf": "fdc7a3f5",
+"excel": "a6fcf090",
+"pdf": "811d34bb",
 "righe": 137
 },
 "excel_ricalcolato": {
@@ -53867,13 +53867,13 @@
 "A · Intervento a I″k min≤ 15,5 ms",
 "A · Picco lasciato passare16,87 kA",
 "A · I²t passante a I″k659,16 kA²s",
-"A · Sezione minima protetta7,13 mm² rame PVC5,73 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 225 A.",
+"A · Sezione minima protetta7,13 mm² rame PVC, K 1155,73 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 225 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″kda istantaneo a 40 ms",
 "B · Intervento a I″k minda istantaneo a 40 ms",
 "B · Picco lasciato passare14,38 kA",
 "B · I²t passante a I″k444,70 kA²s",
-"B · Sezione minima protetta5,83 mm² rame PVC4,68 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 10 A.",
+"B · Sezione minima protetta5,83 mm² rame PVC, K 1154,68 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 10 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -54164,7 +54164,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "6920d495",
+"excel": "f94f52a8",
 "excel · foglio Punti": "fe5b00ee",
 "pdf": "d4e0ece8",
 "righe": 93
@@ -54177,8 +54177,8 @@
 "55 · Ith · termica equivalente": 23.3711358,
 "58 · I″k2 · bifase iniziale": 20.1181867,
 "59 · ip2 · picco bifase": 40.9409626,
-"68 · I″k1 · fase-terra iniziale": 23.9888048,
-"69 · ip1 · picco fase-terra": 48.8177576,
+"68 · I″k1 · fase-PE iniziale": 23.9888048,
+"69 · ip1 · picco fase-PE": 48.8177576,
 "91 · Corrente di inserzione — primario": 266.735824,
 "92 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -54527,7 +54527,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "ca4d7b94"
+"pdf": "6f7bfd59"
 },
 "note": [],
 "riquadri": [
@@ -54535,19 +54535,19 @@
 "A · Intervento a I″k min≤ 15,5 ms",
 "A · Picco lasciato passare16,87 kA",
 "A · I²t passante a I″k659,16 kA²s",
-"A · Sezione minima protetta7,13 mm² rame PVC5,73 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 225 A.",
+"A · Sezione minima protetta7,13 mm² rame PVC, K 1155,73 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 225 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″kda istantaneo a 40 ms",
 "B · Intervento a I″k minda istantaneo a 40 ms",
 "B · Picco lasciato passare14,38 kA",
 "B · I²t passante a I″k444,70 kA²s",
-"B · Sezione minima protetta5,83 mm² rame PVC4,68 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 10 A.",
+"B · Sezione minima protetta5,83 mm² rame PVC, K 1154,68 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 10 A.",
 "B · Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,38 mm² rame PVC2,72 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,38 mm² rame PVC, K 1152,72 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -57652,8 +57652,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "1c637b29",
-"pdf": "eda4cf8e",
+"excel": "6f563b20",
+"pdf": "a272c7ca",
 "righe": 134
 },
 "excel_ricalcolato": {
@@ -57666,13 +57666,13 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare13,93 kA",
 "A · I²t passante a I″k551,74 kA²s",
-"A · Sezione minima protetta6,61 mm² rame PVC5,32 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,61 mm² rame PVC, K 1155,32 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 6,6 ms",
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare7,81 kA",
 "B · I²t passante a I″k86,15 kA²s",
-"B · Sezione minima protetta2,69 mm² rame PVC2,17 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
+"B · Sezione minima protetta2,69 mm² rame PVC, K 1152,17 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
 "B · Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -57942,7 +57942,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "d832b903",
+"excel": "0133ff3a",
 "excel · foglio Punti": "4139a643",
 "pdf": "df01c5cf",
 "righe": 93
@@ -57955,8 +57955,8 @@
 "55 · Ith · termica equivalente": 22.816937,
 "58 · I″k2 · bifase iniziale": 19.6412257,
 "59 · ip2 · picco bifase": 39.9617561,
-"68 · I″k1 · fase-terra iniziale": 23.4107369,
-"69 · ip1 · picco fase-terra": 47.6311496,
+"68 · I″k1 · fase-PE iniziale": 23.4107369,
+"69 · ip1 · picco fase-PE": 47.6311496,
 "91 · Corrente di inserzione — primario": 266.735824,
 "92 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -58305,7 +58305,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "b5e3d7c9"
+"pdf": "9105f312"
 },
 "note": [],
 "riquadri": [
@@ -58313,19 +58313,19 @@
 "A · Intervento a I″k min≤ 10 ms",
 "A · Picco lasciato passare13,93 kA",
 "A · I²t passante a I″k551,74 kA²s",
-"A · Sezione minima protetta6,61 mm² rame PVC5,32 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"A · Sezione minima protetta6,61 mm² rame PVC, K 1155,32 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "A · Linea protettanessuna linea a valle",
 "B · Intervento a I″k≤ 6,6 ms",
 "B · Intervento a I″k min≤ 6,6 ms",
 "B · Picco lasciato passare7,81 kA",
 "B · I²t passante a I″k86,15 kA²s",
-"B · Sezione minima protetta2,69 mm² rame PVC2,17 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
+"B · Sezione minima protetta2,69 mm² rame PVC, K 1152,17 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 32 A.",
 "B · Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare12,75 kA",
 "I²t passante a I″k143,87 kA²s",
-"Sezione minima protetta3,38 mm² rame PVC2,72 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
+"Sezione minima protetta3,38 mm² rame PVC, K 1152,72 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 160 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -59425,7 +59425,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "88efbc1b"
+"pdf": "e2a4284f"
 },
 "note": [],
 "riquadri": [
@@ -59433,13 +59433,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare13,93 kA",
 "I²t passante a I″k551,74 kA²s",
-"Sezione minima protetta6,61 mm² rame PVC5,32 mm² rame EPR/XLPEenergia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
+"Sezione minima protetta6,61 mm² rame PVC, K 1155,32 mm² rame EPR/XLPE, K 143energia massima a 21,20 kAPer il sovraccarico serve anche Iz del cavo ≥ 250 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare6,95 kA",
 "I²t passante a I″k70,00 kA²s",
-"Sezione minima protetta2,30 mm² rame PVC1,85 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 63 A.",
+"Sezione minima protetta2,30 mm² rame PVC, K 1151,85 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 63 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -59653,8 +59653,8 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "1627e81a",
-"pdf": "855e8b47",
+"excel": "2c1cdcf7",
+"pdf": "ce0caaca",
 "righe": 98
 },
 "excel_ricalcolato": {
@@ -59667,7 +59667,7 @@
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare6,95 kA",
 "I²t passante a I″k70,00 kA²s",
-"Sezione minima protetta2,30 mm² rame PVC1,85 mm² rame EPR/XLPEenergia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 63 A.",
+"Sezione minima protetta2,30 mm² rame PVC, K 1151,85 mm² rame EPR/XLPE, K 143energia massima a 18,90 kAPer il sovraccarico serve anche Iz del cavo ≥ 63 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -60112,7 +60112,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "6581699d",
+"excel": "a6dbfdf8",
 "excel · foglio Punti": "706004d1",
 "pdf": "ccdd1d7a",
 "righe": 124
@@ -60129,8 +60129,8 @@
 "62 · Ith · termica equivalente": 56.6172015,
 "65 · I″k2 · bifase iniziale": 48.6699287,
 "66 · ip2 · picco bifase": 119.668725,
-"75 · I″k1 · fase-terra iniziale": 59.4836991,
-"76 · ip1 · picco fase-terra": 146.257425,
+"75 · I″k1 · fase-PE iniziale": 59.4836991,
+"76 · ip1 · picco fase-PE": 146.257425,
 "98 · Corrente di inserzione — primario": 266.735824,
 "99 · Corrente a vuoto I0 — primario": 0.36373067,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -60252,7 +60252,7 @@
 "up": {
 "Ik": 20899.01006,
 "Ik1": 22120.43206,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 51386.10129
 }
 },
@@ -60277,7 +60277,7 @@
 "up": {
 "Ik": 19125.24815,
 "Ik1": 20174.78035,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 46954.7044
 }
 },
@@ -60315,7 +60315,7 @@
 "up": {
 "Ik": 22115.35456,
 "Ik1": 23407.86461,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 54376.82676
 }
 },
@@ -60340,7 +60340,7 @@
 "up": {
 "Ik": 20238.35783,
 "Ik1": 21348.97392,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 49687.51788
 }
 },
@@ -60378,7 +60378,7 @@
 "up": {
 "Ik": 13269.21274,
 "Ik1": 14044.71877,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 32626.09606
 }
 },
@@ -60403,7 +60403,7 @@
 "up": {
 "Ik": 12143.0147,
 "Ik1": 12809.38435,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 29812.51073
 }
 },
@@ -64397,7 +64397,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "e4121878",
+"excel": "dc07f343",
 "excel · foglio Punti": "3d44a8af",
 "pdf": "af4ba4ef",
 "righe": 104
@@ -64410,8 +64410,8 @@
 "39 · Ib · interruzione": 41.4100183,
 "40 · Ik · regime": 41.4100183,
 "41 · Ith · termica equivalente": 41.8519378,
-"42 · I″k1 · fase-terra iniziale": 48.6532327,
-"43 · ip1 · picco fase-terra": 123.850911,
+"42 · I″k1 · fase-PE iniziale": 48.6532327,
+"43 · ip1 · picco fase-PE": 123.850911,
 "44 · I″k1 · fase-neutro iniziale": 48.8006947,
 "45 · ip1 · picco fase-neutro": 124.226288,
 "66 · Corrente di inserzione — primario": 1270.17059,
@@ -64803,7 +64803,7 @@
 "up": {
 "Ik": 22825.34544,
 "Ik1": 26817.83032,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 58103.84357
 }
 },
@@ -64828,7 +64828,7 @@
 "up": {
 "Ik": 20414.56181,
 "Ik1": 23621.0148,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 51966.99032
 }
 },
@@ -64931,7 +64931,7 @@
 "up": {
 "Ik": 18585.48343,
 "Ik1": 21836.35478,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 47310.91691
 }
 },
@@ -64956,7 +64956,7 @@
 "up": {
 "Ik": 16656.13768,
 "Ik1": 19272.26645,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 42399.60445
 }
 },
@@ -67109,7 +67109,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "8317726d",
+"excel": "8be0dd64",
 "excel · foglio Punti": "5187873f",
 "pdf": "06ef967c",
 "righe": 111
@@ -67124,8 +67124,8 @@
 "57 · Ith · termica equivalente": 18.1762288,
 "60 · I″k2 · bifase iniziale": 15.0884411,
 "61 · ip2 · picco bifase": 28.2209692,
-"70 · I″k1 · fase-terra iniziale": 16.4986006,
-"71 · ip1 · picco fase-terra": 30.8584894,
+"70 · I″k1 · fase-PE iniziale": 16.4986006,
+"71 · ip1 · picco fase-PE": 30.8584894,
 "97 · Corrente di inserzione — primario": 105.847549,
 "98 · Corrente a vuoto I0 — primario": 0.144337567,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -67364,7 +67364,7 @@
 "up": {
 "Ik": 8711.315547,
 "Ik1": 8249.30032,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 16293.38419
 }
 },
@@ -67389,7 +67389,7 @@
 "up": {
 "Ik": 7548.03102,
 "Ik1": 6822.323242,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 13527.60701
 }
 },
@@ -67549,7 +67549,7 @@
 "up": {
 "Ik": 8711.315547,
 "Ik1": 8249.30032,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 16293.38419
 }
 },
@@ -67574,7 +67574,7 @@
 "up": {
 "Ik": 7548.03102,
 "Ik1": 6822.323242,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 13527.60701
 }
 },
@@ -67855,7 +67855,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "f512d45f",
+"excel": "109964d0",
 "excel · foglio Punti": "734ee3d2",
 "pdf": "c776feba",
 "righe": 115
@@ -67872,8 +67872,8 @@
 "61 · Ith · termica equivalente": 17.7677466,
 "64 · I″k2 · bifase iniziale": 14.7733146,
 "65 · ip2 · picco bifase": 31.4201607,
-"74 · I″k1 · fase-terra iniziale": 15.7599508,
-"75 · ip1 · picco fase-terra": 33.518557,
+"74 · I″k1 · fase-PE iniziale": 15.7599508,
+"75 · ip1 · picco fase-PE": 33.518557,
 "Punti · P1 · Ib (kA)": 12.5,
 "Punti · P1 · Ib dei motori (A)": 0.0,
 "Punti · P1 · Ith (kA)": 14.4713767,
@@ -68110,7 +68110,7 @@
 "up": {
 "Ik": 8719.812597,
 "Ik1": 8055.91166,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 18545.45988
 }
 },
@@ -68135,7 +68135,7 @@
 "up": {
 "Ik": 7557.83964,
 "Ik1": 6572.988681,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 15273.11611
 }
 },
@@ -68295,7 +68295,7 @@
 "up": {
 "Ik": 8340.880122,
 "Ik1": 7705.829991,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 17739.53923
 }
 },
@@ -68320,7 +68320,7 @@
 "up": {
 "Ik": 7105.596717,
 "Ik1": 6179.676868,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 14359.20962
 }
 },
@@ -68601,7 +68601,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "bd1f4d91",
+"excel": "f56d42c8",
 "excel · foglio Punti": "eaf2ac49",
 "pdf": "8566cc30",
 "righe": 111
@@ -68616,8 +68616,8 @@
 "57 · Ith · termica equivalente": 17.5759358,
 "60 · I″k2 · bifase iniziale": 15.0884411,
 "61 · ip2 · picco bifase": 28.2209692,
-"70 · I″k1 · fase-terra iniziale": 16.4986006,
-"71 · ip1 · picco fase-terra": 30.8584894,
+"70 · I″k1 · fase-PE iniziale": 16.4986006,
+"71 · ip1 · picco fase-PE": 30.8584894,
 "97 · Corrente di inserzione — primario": 105.847549,
 "98 · Corrente a vuoto I0 — primario": 0.144337567,
 "Punti · P1 · Ib (kA)": 12.5,
@@ -68856,7 +68856,7 @@
 "up": {
 "Ik": 8711.315547,
 "Ik1": 8249.30032,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 16293.38419
 }
 },
@@ -68881,7 +68881,7 @@
 "up": {
 "Ik": 7548.03102,
 "Ik1": 6822.323242,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 13527.60701
 }
 },
@@ -69041,7 +69041,7 @@
 "up": {
 "Ik": 8711.315547,
 "Ik1": 8249.30032,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 16293.38419
 }
 },
@@ -69066,7 +69066,7 @@
 "up": {
 "Ik": 7548.03102,
 "Ik1": 6822.323242,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 13527.60701
 }
 },
@@ -69347,7 +69347,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "5bd6e9ce",
+"excel": "49ba40fc",
 "excel · foglio Punti": "1d682804",
 "pdf": "23141f0d",
 "righe": 119
@@ -69364,8 +69364,8 @@
 "62 · Ith · termica equivalente": 24.1049076,
 "65 · I″k2 · bifase iniziale": 20.7498273,
 "66 · ip2 · picco bifase": 42.1004162,
-"83 · I″k1 · fase-terra iniziale": 24.4981952,
-"84 · ip1 · picco fase-terra": 49.705677,
+"83 · I″k1 · fase-PE iniziale": 24.4981952,
+"84 · ip1 · picco fase-PE": 49.705677,
 "Punti · P1 · Ib (kA)": 12.5023983,
 "Punti · P1 · Ib dei motori (A)": 2.39827162,
 "Punti · P1 · Ith (kA)": 12.731626,
@@ -69722,7 +69722,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "3c85cfdb"
+"pdf": "770dfe0a"
 },
 "note": [],
 "riquadri": [
@@ -69730,7 +69730,7 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare15,92 kA",
 "I²t passante a I″k634,54 kA²s",
-"Sezione minima protetta6,93 mm² rame PVC5,57 mm² rame EPR/XLPEenergia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"Sezione minima protetta6,93 mm² rame PVC, K 1155,57 mm² rame EPR/XLPE, K 143energia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -69894,7 +69894,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "5bd6e9ce",
+"excel": "49ba40fc",
 "excel · foglio Punti": "1d682804",
 "pdf": "2e9128ec",
 "righe": 119
@@ -69911,8 +69911,8 @@
 "62 · Ith · termica equivalente": 24.1049076,
 "65 · I″k2 · bifase iniziale": 20.7498273,
 "66 · ip2 · picco bifase": 42.1004162,
-"83 · I″k1 · fase-terra iniziale": 24.4981952,
-"84 · ip1 · picco fase-terra": 49.705677,
+"83 · I″k1 · fase-PE iniziale": 24.4981952,
+"84 · ip1 · picco fase-PE": 49.705677,
 "Punti · P1 · Ib (kA)": 12.5023983,
 "Punti · P1 · Ib dei motori (A)": 2.39827162,
 "Punti · P1 · Ith (kA)": 12.731626,
@@ -70269,7 +70269,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "f654d113"
+"pdf": "a868cf64"
 },
 "note": [],
 "riquadri": [
@@ -70277,7 +70277,7 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare15,92 kA",
 "I²t passante a I″k634,54 kA²s",
-"Sezione minima protetta6,93 mm² rame PVC5,57 mm² rame EPR/XLPEenergia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"Sezione minima protetta6,93 mm² rame PVC, K 1155,57 mm² rame EPR/XLPE, K 143energia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -70441,7 +70441,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "5bd6e9ce",
+"excel": "49ba40fc",
 "excel · foglio Punti": "1d682804",
 "pdf": "c485c30e",
 "righe": 119
@@ -70458,8 +70458,8 @@
 "62 · Ith · termica equivalente": 24.1049076,
 "65 · I″k2 · bifase iniziale": 20.7498273,
 "66 · ip2 · picco bifase": 42.1004162,
-"83 · I″k1 · fase-terra iniziale": 24.4981952,
-"84 · ip1 · picco fase-terra": 49.705677,
+"83 · I″k1 · fase-PE iniziale": 24.4981952,
+"84 · ip1 · picco fase-PE": 49.705677,
 "Punti · P1 · Ib (kA)": 12.5023983,
 "Punti · P1 · Ib dei motori (A)": 2.39827162,
 "Punti · P1 · Ith (kA)": 12.731626,
@@ -70816,7 +70816,7 @@
 ]
 },
 "esportazioni": {
-"pdf": "5bf0c8de"
+"pdf": "141e6508"
 },
 "note": [],
 "riquadri": [
@@ -70824,13 +70824,13 @@
 "Intervento a I″k min≤ 10 ms",
 "Picco lasciato passare15,92 kA",
 "I²t passante a I″k634,54 kA²s",
-"Sezione minima protetta6,93 mm² rame PVC5,57 mm² rame EPR/XLPEenergia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"Sezione minima protetta6,93 mm² rame PVC, K 1155,57 mm² rame EPR/XLPE, K 143energia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "Linea protettanessuna linea a valle",
 "Intervento a I″k< 10 ms",
 "Intervento a I″k min< 10 ms",
 "Picco lasciato passare—",
 "I²t passante a I″k103,32 kA²s",
-"Sezione minima protetta2,80 mm² rame PVC2,25 mm² rame EPR/XLPEenergia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
+"Sezione minima protetta2,80 mm² rame PVC, K 1152,25 mm² rame EPR/XLPE, K 143energia massima a 24,00 kAPer il sovraccarico serve anche Iz del cavo ≥ 125 A.",
 "Linea protettanessuna linea a valle"
 ],
 "tabelle": [],
@@ -71099,7 +71099,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "42b0996b",
+"excel": "96f227ec",
 "excel · foglio Punti": "607e97d1",
 "pdf": "86c050ab",
 "righe": 119
@@ -71114,8 +71114,8 @@
 "40 · Ib · interruzione": 16.2831323,
 "41 · Ik · regime": 15.7939439,
 "42 · Ith · termica equivalente": 18.794689,
-"43 · I″k1 · fase-terra iniziale": 7.77166164,
-"44 · ip1 · picco fase-terra": 12.2085302,
+"43 · I″k1 · fase-PE iniziale": 7.77166164,
+"44 · ip1 · picco fase-PE": 12.2085302,
 "45 · I″k1 · fase-neutro iniziale": 7.77166164,
 "46 · ip1 · picco fase-neutro": 12.2085302,
 "71 · Corrente di inserzione — primario": 1399.63702,
@@ -71447,7 +71447,7 @@
 "up": {
 "Ik": 21342.97931,
 "Ik1": 20135.23357,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 43108.45683
 }
 },
@@ -71472,7 +71472,7 @@
 "up": {
 "Ik": 18310.01543,
 "Ik1": 16066.21072,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 34707.37602
 }
 },
@@ -71575,7 +71575,7 @@
 "up": {
 "Ik": 17863.69307,
 "Ik1": 16852.83143,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 36081.00961
 }
 },
@@ -71600,7 +71600,7 @@
 "up": {
 "Ik": 15325.60837,
 "Ik1": 13447.52845,
-"Ik1nm": "fase-terra",
+"Ik1nm": "fase-PE",
 "ip": 29050.31152
 }
 },
@@ -72592,7 +72592,7 @@
 "legende": []
 },
 "esportazioni": {
-"excel": "1187525a",
+"excel": "a0b0d1c3",
 "excel · foglio Punti": "2fcc80d0",
 "pdf": "0f6e2e78",
 "righe": 106
@@ -72605,8 +72605,8 @@
 "41 · Ib · interruzione": 16.3469234,
 "42 · Ik · regime": 13.7962786,
 "43 · Ith · termica equivalente": 19.7583137,
-"44 · I″k1 · fase-terra iniziale": 16.8722542,
-"45 · ip1 · picco fase-terra": 34.9277343,
+"44 · I″k1 · fase-PE iniziale": 16.8722542,
+"45 · ip1 · picco fase-PE": 34.9277343,
 "46 · I″k1 · fase-neutro iniziale": 16.8722542,
 "47 · ip1 · picco fase-neutro": 34.9277343,
 "70 · Corrente di inserzione — primario": 1270.17059,
@@ -73984,6 +73984,6 @@
 }
 }
 },
-"programma": "0.2.60",
+"programma": "0.2.61",
 "riferimento_scritto_il": "06/12/2026"
 }

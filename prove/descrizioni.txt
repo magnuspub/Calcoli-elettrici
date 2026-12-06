@@ -1,0 +1,666 @@
+Descrizioni dei programmi · scritto da prove/descrizioni.py: non si modifica a mano.
+A ogni modifica di un calcolo, di un campo o di un nome: cercare qui le parole di ciò che è cambiato, correggere le frasi nel programma, riscrivere il file.
+
+=== Calcoli_elettrici.html · 561 descrizioni ===
+
+[nuvoletta] L'impianto in sequenza, dalla sorgente in giù. Un clic su un oggetto apre la sua finestra, a destra. Gli oggetti con i puntini si spostano trascinandoli.
+[nuvoletta] Apre l'elenco degli oggetti da aggiungere all'impianto
+[nuvoletta] Rimette nello schema la sorgente di alimentazione, esclusa con la levetta «includi» della sua scheda. I suoi dati sono rimasti come erano.
+[nuvoletta] Aggiunge un trasformatore a due avvolgimenti, ognuno con i suoi cavi. Da qui va in parallelo al primo; aggiunto su un punto dello schema va in serie in quel punto, alimentato da ciò che lo precede. Il campo Collegamento della sua finestra lo mette in parallelo o in serie con gli altri.
+[nuvoletta] Aggiunge una linea in fondo allo schema. La posizione si cambia trascinandola, oppure con il campo «Posizione».
+[nuvoletta] Aggiunge un interruttore di bassa tensione, con le sue curve e le verifiche di coordinamento.
+[nuvoletta] Aggiunge un fusibile, con le sue curve e le verifiche di coordinamento.
+[nuvoletta] Aggiunge un motore asincrono: contribuisce alla corrente di cortocircuito e ha il suo spunto all'avviamento.
+[nuvoletta] Aggiunge un quadro di bassa tensione in un punto dello schema: generale, sbarre principali e derivate. Il modulo Verifica quadro ne ricava le caratteristiche minime di cortocircuito.
+[nuvoletta] In arrivo: da solo al posto della rete, oppure in parallelo su un punto dello schema
+[nuvoletta] In arrivo: generatore di altro tipo collegato a un punto dello schema
+[nuvoletta] Apre i dati di «Sorgente» in un riquadro che resta accanto alla pagina
+[nuvoletta] Apre i dati di «Trasformatori» in un riquadro che resta accanto alla pagina
+[nuvoletta] Apre i dati di «Linee e cavi» in un riquadro che resta accanto alla pagina
+[nuvoletta] Apre i dati di «Fusibili» in un riquadro che resta accanto alla pagina
+[nuvoletta] Apre i dati di «Interruttori» in un riquadro che resta accanto alla pagina
+[nuvoletta] Apre i dati di «Motori» in un riquadro che resta accanto alla pagina
+[nuvoletta] Chiude la finestra (anche con il tasto Esc)
+[nuvoletta] Versione del programma
+[nuvoletta] Apre un file .json salvato con «Salva» e ripristina i parametri dei moduli che contiene. I campi che il file non ha tornano al valore di partenza; i moduli che il file non contiene restano come sono.
+[nuvoletta] Salva in un unico file .json i parametri di tutti i moduli
+[nuvoletta] Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.
+[nuvoletta] Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.
+[descrizione] Correnti di guasto trifase, bifase e monofase (fase-neutro e fase-PE) secondo IEC EN 60909 (con contributo dei motori), verifica dei quadri IEC EN 61439, curve di fusibili e interruttori, protezioni MT e sicurezza del guasto a terra MT (CEI 0-16 · CEI EN 50522), rischio da fulmine (CEI EN IEC 62305-2) · BT e MT · calcolo in locale, nessun dato inviato
+[descrizione] Qui si descrive la porzione di impianto in esame: la sorgente di alimentazione con la sua linea, i trasformatori, le linee e i motori, collegati in sequenza. Il calcolo del cortocircuito e gli altri moduli leggono da qui.
+[nuvoletta] Spento: gli oggetti di questa scheda restano scritti ma non contano nel calcolo e non compaiono nello schema. Si riattivano da qui, oppure con «+ Aggiungi» nello schema. (×6)
+[descrizione] Potenza o corrente di cortocircuito della rete nel punto di consegna. L'impedenza usa il fattore c del livello di tensione della rete (vedi «Sistema e fattore di tensione» nel modulo Cortocircuito) ed è riferita alla tensione del punto di guasto.
+[nuvoletta] Legge il report «Tarature Impianti» in PDF del distributore e compila qui tensione e correnti di cortocircuito della rete; nel modulo Protezioni MT compila stato del neutro, guasto a terra e limiti delle soglie. Legge solo i dati tecnici: il file resta sul computer
+[i] Valori convenzionali di cc al punto di consegna BT (CEI 0-21 §5.1.3 e Tab. 4): monofase 6 kA/cos φ 0,7; trifase ≤33 kW 10 kA/cos φ 0,5; trifase >33 kW 15 kA/cos φ 0,3. Riferiti a trafo ≤630 kVA, Vcc 6%, Icc sbarra ≤16 kA, e includono già i cavi di collegamento. Il dispositivo generale deve avere potere di interruzione ≥ a questi valori; il DSO può comunicare valori superiori. Il preset compila la scheda Sorgente (corrente I″kQ, U_nQ, R/X dal cos φ e, nelle forniture trifase, la corrente fase-neutro di 6 kA con cos φ 0,7) e spegne i trasformatori e le linee a valle, che restano scritti e si riaccendono dalle loro schede. La tensione nel punto di guasto diventa quella della fornitura (400 V trifase, 230 V monofase), con i fattori c della bassa tensione.
+[i] Potenza di cortocircuito della rete di alimentazione nel punto di consegna (dato del distributore). S″kQ = √3·UnQ·I″kQ. Valori tipici MT: 250–500 MVA. (alimentatore di rete, IEC 60909-0 §6)
+[i] Potenza di cortocircuito minima della rete, usata solo per le correnti minime (IEC 60909-0, 7.1.3: contributo minimo della rete di alimentazione). Se il campo è vuoto vale la stessa potenza usata per le massime.
+[segnaposto] come la massima (×2)
+[i] Corrente di cortocircuito minima della rete nel punto di consegna, usata solo per le correnti minime (IEC 60909-0, 7.1.3: contributo minimo della rete di alimentazione). Se il campo è vuoto vale la stessa corrente usata per le massime.
+[i] Tensione nominale della rete a monte nel punto di consegna. Con fornitura MT (a monte del trasformatore) es. 15000 o 20000 V; con fornitura BT (CEI 0-21) pari alla tensione di consegna, 400 V trifase / 230 V monofase.
+[i] Scompone il modulo dell'impedenza di rete Z_Q nelle componenti R_Q e X_Q (60909-0 Formula 24): X_Q = Z_Q/√(1+(R_Q/X_Q)²), R_Q = (R_Q/X_Q)·X_Q. Incide su κ, sul picco i_p, su I_th e sulla componente continua; sulla sola I″k l'effetto è trascurabile. Se la resistenza non è nota la norma consente R_Q/X_Q = 0,1; per alimentatori >35 kV in linea aerea si può assumere ≈0 (Z_Q≈jX_Q). Valore reale dal distributore.
+[i] Corrente di cortocircuito fase-neutro della rete nel punto di consegna, per le forniture trifase in bassa tensione. Da qui parte il guasto fase-neutro nei punti dell'impianto: l'anello della rete più, per ogni cavo, la fase e il neutro. La CEI 0-21 (5.1.3) indica per convenzione 6 kA con cos φ 0,7 nelle forniture trifase; il distributore può comunicare un valore diverso. Vuoto: il guasto fase-neutro non è calcolato. Il guasto fase-PE non si calcola: nel sistema TT si chiude attraverso il terreno.
+[segnaposto] non calcolato
+[i] Rapporto R/X dell'anello fase-neutro della rete nel punto di consegna. Con il valore convenzionale di 6 kA la CEI 0-21 (Tabella 4) indica cos φ 0,7, cioè R/X = 0,98. Vuoto: lo stesso R/X della rete.
+[segnaposto] come la rete
+[descrizione] RQ/XQ (60909-0 §6.7): 0,1 se la resistenza non è nota (default); ≈0 (XQ=ZQ) per alimentatori >35 kV in linea aerea; valore reale dal distributore. Serve per il picco ip e la componente continua.
+[i] Temperatura del conduttore a fine guasto, usata solo per le correnti minime: R = [1 + α·(θe − 20)]·R20 (IEC 60909-0, 7.1.3). Valori usuali: 250 °C per EPR e XLPE, 160 °C per il PVC. Le correnti massime sono calcolate a 20 °C, come prescrive la norma. (×4)
+[descrizione] Cavo al lato rete (tensione UnQ): se è presente il trasformatore, la sua impedenza è automaticamente riferita al punto di guasto con il rapporto reale di targa (Usecond/Uprim)² = 1/tr².
+[descrizione] Uno o più trasformatori a due avvolgimenti. Il campo Collegamento di ognuno lo mette in parallelo con altri, tra le stesse sbarre, oppure in serie, alimentato da quello che lo precede (come un trasformatore AT/MT seguito da uno MT/BT). Ogni trasformatore può avere i suoi cavi, al primario e al secondario, che si scrivono nella scheda «Linee e cavi» scegliendone la posizione: ogni ramo di un parallelo è cavo al primario + trasformatore + cavo al secondario, e i rami convergono sulle sbarre. Con rami diversi il picco segue il metodo scelto per le reti magliate (es. F1 della 60909-4); con rami uguali vale κ dalla formula, e nei punti dentro un ramo il metodo vale sempre. Cambiando la potenza, ukri e Pcui si impostano su valori tipici (olio, Ecodesign Tier 2), modificabili. La U second. è la tensione di targa del lato secondario (di guasto); la U prim. è quella di targa del lato primario. Se la sorgente ha una tensione diversa dalla targa del primario, vale la sorgente: la tensione al secondario è quella della sorgente per il rapporto di targa, e un avviso lo segnala tra i risultati. Il rapporto reale di targa tr=Uprim/Usecond viene usato per riportare l'impedenza di rete al punto di guasto secondo la Formula (25) della 60909-0 (ZNt=ZN/tr²), anziché il rapporto delle tensioni nominali.
+[i] Tensione di cortocircuito in % (targa): Z_T = u_kr·U²/S_rT. Tipica 4% ≤630 kVA, 6% ≥800 kVA. (trasformatori, IEC 60909-0 §6)
+[i] Perdite nel rame a carico (targa): R_T = P_cu·U²/S²_rT. Per chi ha u_Rr%: P_cu(kW) = u_Rr%·S_rT/100. Valori tipici precaricati per potenza. (trasformatori, IEC 60909-0 §6)
+[i] Fattore di correzione dell'impedenza dei trasformatori previsto dalla IEC 60909-0: K_T = 0,95·c_max/(1 + 0,6·x_T), dove x_T è la reattanza del trasformatore in per unità e c_max è il fattore di tensione della rete collegata al suo lato bassa tensione (6.3.3). Tiene conto del fatto che in esercizio il trasformatore non lavora a vuoto e alla tensione nominale. Riduce l'impedenza di qualche punto percentuale e quindi aumenta la corrente di cortocircuito calcolata. La norma lo prescrive per le correnti massime (6.3.3 e 7.1.2), per questo è attivo all'apertura; per le minime non si applica (7.1.3). Disattivato, si usa l'impedenza di targa.
+[nuvoletta] Riguarda le linee a valle. I cavi della sorgente e dei trasformatori seguono le loro schede.
+[descrizione] Tutti i cavi dell'impianto, ognuno con la sua Posizione: lato rete (dalla sorgente), primario o secondario di un trasformatore, linea a valle. Ogni cavo ha gli stessi dati, compresi il nome e la sezione Portata e caduta di tensione. Le linee a valle sono in serie, nell'ordine dell'elenco, fino al punto di guasto. Per le correnti massime la resistenza è calcolata a 20 °C; per le minime alla temperatura a fine guasto θe di ogni tratto (250 °C per EPR e XLPE, 160 °C per il PVC). I campi Neutro e PE sono le sezioni dei due conduttori del tratto (vuoti: vale la sezione scritta in grigio, quella della formazione del cavo per i multipolari BT e la minima della CEI 64-8 per gli altri): dove ci sono per tutti i cavi fino al trasformatore sono calcolati anche i guasti fase-neutro e fase-PE. X0/X è il rapporto tra reattanza omopolare e diretta: 4 per i cavi con il ritorno nel neutro o nel PE.
+[nuvoletta] Dove aggiungere il cavo: una linea a valle, una linea a monte dei trasformatori (quante se ne vuole), oppure una delle posizioni fisse ancora libere sul lato rete e sui trasformatori
+[descrizione] Il Tipo precompila la reattanza tipica (modificabile): multipolare BT 0,08 · unipolare BT 0,10 · unipolare MT 0,12 · tripolare MT 0,10 · linea aerea 0,30 mΩ/m (= Ω/km). Decide anche le pose proposte in «Portata e caduta di tensione»: quelle dei cavi unipolari o del cavo multipolare in bassa tensione (CEI-UNEL 35024/1 e 35026), quelle della CEI-UNEL 35027 per i cavi di media tensione isolati in gomma G7; per le linee aeree la portata si scrive a mano. Per un cavo nuovo il tipo è proposto secondo la tensione della sua posizione (unipolare MT oltre 1000 V, unipolare BT fino a 1000 V), con caduta massima 1 %, posa in tubo o canale in aria e temperatura massima di lavoro 55 °C. La resistenza dipende solo da materiale, sezione e lunghezza (uguale per BT e MT). Resistività a 20 °C: rame 1/54, alluminio 1/34 Ω·mm²/m (IEC TR 60909-2); coefficiente di temperatura 0,004/K (IEC 60909-0).
+[descrizione] Qui si aggiungono i fusibili dell'impianto: nome, posizione, tipo e taglia, tra — fusibili di catalogo BT e MT.
+[descrizione] Qui si aggiungono gli interruttori dell'impianto: nome, posizione, tipo e regolazioni, tra — interruttori BT di catalogo: modulari, salvamotori, scatolati e aperti Eaton e scatolati ABB SACE Tmax XT. Per i termomagnetici la curva è la banda di tolleranza di catalogo, tra tempo minimo e massimo; per gli sganciatori elettronici (LSI) la banda è calcolata dalle regolazioni con le tolleranze dichiarate. Per le verifiche di interruzione vale il tempo massimo, per avviamenti e inserzioni il minimo. Valori indicativi, da confermare sui dati del costruttore.
+[descrizione] Uno o più motori (o gruppi) asincroni che alimentano il guasto. Incidono soprattutto su I″k e ip; il contributo decade su Ib (fattori μ·q) ed è nullo su Ik. Il contributo mostrato nei risultati è la somma dei singoli motori. Ogni motore è collegato nel punto scelto nel campo Posizione (se non si sceglie, alla fine dell'ultima linea): negli altri punti il suo contributo passa dai cavi e dai trasformatori che lo separano dal punto ed è riportato alla tensione del punto.
+[descrizione] P = potenza nominale · cos φ·η la converte in potenza apparente · Iavv/Ir = rapporto di spunto (rotore bloccato) · tavv = durata dell'avviamento e kp = picco iniziale, per lo spunto sulle curve del Coordinamento · p = coppie polari · tmin = ritardo minimo dell'interruttore (per μ·q). R/X tipico: 0,42 gruppi BT; 0,10 (≥1 MW per coppia polare) o 0,15 (<1 MW) motori MT.
+[descrizione] Quadri di bassa tensione collegati a un punto dell'impianto. Per ognuno si indica che cosa contiene: il generale, le sbarre principali, le eventuali sbarre derivate. Il modulo Verifica quadro ricava dal punto e dai dispositivi le caratteristiche minime di cortocircuito di ogni parte (CEI EN IEC 61439-1) e le confronta con quelle scelte.
+[descrizione] InA = corrente nominale del quadro · Icw = corrente ammissibile di breve durata, con la sua durata tcw · Ipk = corrente di picco ammissibile · Icm = potere di chiusura del sezionatore. I valori «scelti» si possono lasciare vuoti: restano i minimi richiesti e le taglie proposte. Per le sbarre si può scegliere un ripartitore dalla banca dati (Teknomega, ABB): Icw per 1 s e Ipk prendono i valori di targa. Anche il sezionatore generale si può scegliere dalla banca dati (ABB OT): corrente nominale, Icw e Icm prendono i valori di targa.
+[descrizione] La tensione nel punto di guasto è la nominale della rete, ricavata dallo schema: con il trasformatore incluso è la tensione più usata vicina a quella del suo secondario (410 o 420 V: 400 V), altrimenti quella della rete a monte. La tensione della sorgente prevale su quella di targa del primario: la tensione al secondario è quella della sorgente moltiplicata per il rapporto di targa Usecond/Uprim, e vale per cavi, interruttori e motori a valle; si può imporre nel campo «Un nel punto di guasto». Il guasto è calcolato anche in ogni punto a monte (consegna, primario del trasformatore, sbarre, fine di ogni tratto): la tabella «Correnti nei punti» li elenca e mostra il dettaglio di quello scelto. Sono sempre calcolate la corrente massima (cmax) e la minima (cmin, senza il contributo dei motori e senza la correzione KT, con la rete minima se indicata e i cavi alla loro temperatura a fine guasto). I fattori c (Tab. 1 della 60909) si impostano da soli quando cambia il livello di tensione: BT 1,05 e 0,95 · MT 1,10 e 1,00. Per reti BT con tolleranza ±10% usare cmax 1,10 e cmin 0,90. Restano modificabili.
+[i] Durata del guasto usata per la corrente termica equivalente Ith = I″k·√(m+n) di questo modulo. Indipendente dal Tk del modulo Verifica quadro. (IEC 60909-0 §14, integrale di Joule)
+[i] Metodo per il picco i_p quando più rami sono in parallelo (IEC 60909-0). B: i_p=1,15·κ·√2·I″k, conservativo (limitato a 1,8 BT/2,0 MT); il fattore 1,15 è applicato solo se almeno un ramo in parallelo ha R/X ≥ 0,3, come prevede la norma. C: frequenza equivalente (reattanze a 20 Hz), più accurato, di solito dà un picco più basso. In rete radiale i due metodi coincidono. Con rami in parallelo uguali il guasto è alimentato da una sola parte (IEC 60909-0:2026, 8.1): vale κ dalla formula, senza 1,15 e senza metodo. Nei punti dentro un ramo (fine del cavo del primario, morsetti secondari) i percorsi sono due e diversi: lì il metodo vale sempre, calcolato nel punto.
+[i] Tensione nominale della rete nel punto di guasto, quella della sorgente equivalente c·Un/√3 (IEC 60909-0, 5.2.2). Lasciare vuoto: è ricavata in automatico dal secondario del trasformatore (dell'ultimo, se i trasformatori sono in serie). Se il secondario non si scosta più del 6 % da una delle tensioni più usate (230, 400, 3000, 6000, 15000, 20000 V) vale quella: 410 o 420 V danno 400 V. Altrimenti vale il secondario. Scrivere un valore solo per imporre un'altra tensione nominale, per esempio 690 V o 10000 V. La tensione di targa del trasformatore («Secondario») continua a servire per l'impedenza e per il rapporto di trasformazione.
+[segnaposto] automatica
+[descrizione] Il fattore c appartiene alla tensione nominale del punto in cui si applica (IEC 60909-0, Tab. 1): una riga per ogni livello di tensione dell'impianto, dalla rete in giù. Il fattore di un livello serve per i guasti in quel livello, per l'impedenza della rete se è il livello della sorgente (art. 6.7) e per la correzione KT del trasformatore che lo alimenta (art. 6.3.3). Nei livelli a monte dell'ultimo trasformatore un campo vuoto prende il valore di tabella indicato.
+[i] Fattore di tensione per la corrente massima (Tab. 1 IEC 60909-0): tiene conto delle variazioni di tensione, delle prese del trasformatore e delle tolleranze. BT 1,05 (reti con tolleranza ±6 %, per esempio 230/400 V) oppure 1,10 (tolleranza ±10 %) · MT 1,10. Ogni livello di tensione ha il suo fattore, quello della riga: vale per i guasti nei punti di quel livello, per l'impedenza della rete se è il livello della sorgente (art. 6.7) e per la correzione K_T del trasformatore che alimenta il livello (art. 6.3.3). Un campo vuoto prende il valore di tabella, scritto in grigio.
+[i] Fattore di tensione per la corrente minima (Tab. 1 IEC 60909-0): BT 0,95 (reti con tolleranza ±6 %) oppure 0,90 (tolleranza ±10 %) · MT 1,00. La corrente minima è calcolata senza il contributo dei motori e con i fattori di correzione dell'impedenza pari a 1, quindi senza K_T; usa la corrente minima della rete, se indicata, e la temperatura a fine guasto di ogni cavo (IEC 60909-0, 7.1.3). Ogni livello di tensione ha il suo fattore, quello della riga: vale per i guasti nei punti di quel livello, per l'impedenza della rete se è il livello della sorgente (art. 6.7) e per la correzione K_T del trasformatore che alimenta il livello (art. 6.3.3). Un campo vuoto prende il valore di tabella, scritto in grigio.
+[i] Schema dell'andamento della corrente (IEC 60909-0, Figura 1) costruito con i risultati del punto scelto: la componente alternata parte da √2·I″k e, se ci sono motori, scende fino a √2·Ik passando per √2·Ib al tempo t min; la componente continua parte da A = √2·I″k e si smorza. In verde il valore efficace della componente alternata (I″k all'inizio, Ib a t min, Ik a regime), in viola la corrente termica equivalente Ith sulla durata Tk. Lo smorzamento è scelto in modo che il primo picco sia la corrente di picco ip calcolata. È uno schema: nelle reti reali l'andamento può essere diverso.
+[i] Il guasto è calcolato in ogni punto della catena: punto di consegna, fine del cavo dalla sorgente, fine del cavo del primario e secondario del trasformatore (quando ha i suoi cavi), fine del cavo al secondario e fine di ogni tratto di cavo. Con più trasformatori in parallelo ogni ramo ha i suoi punti (fine cavo del primario, secondario, fine cavo al secondario), elencati in fondo: per ognuno la corrente nel punto e le due parti che la compongono, dal proprio trasformatore e dal parallelo. Ogni punto usa la tensione e i fattori c del suo livello, quelli del riquadro «Fattori di tensione c per livello». Ogni motore è collegato nel punto scelto nella sua riga (se non si sceglie, alla fine dell'ultima linea): negli altri punti il loro contributo arriva attraverso i cavi (e il trasformatore) che li separano dal punto, con le impedenze riportate alla tensione del punto (IEC 60909-0, 5.2 e 9.2). Nei punti intermedi il conduttore di ritorno dei guasti monofase (neutro o PE) è preso in proporzione alla lunghezza dei tratti a monte. Nell'ultima colonna, quando fase-neutro e fase-PE sono diversi, compaiono tutti e due (N e PE). L'ultimo punto è la fine della catena. Toccare una riga per vederne il dettaglio. Colonna «Ipk» — corrente di picco condizionata (limitata): a valle di un fusibile o di un interruttore limitatore il picco non è più quello presunto, ma quello che il dispositivo lascia passare alla corrente presunta del punto. Più dispositivi in serie: vale il più basso. Con i trasformatori in parallelo ogni ramo porta la sua quota, limitata dal proprio dispositivo, e sul parallelo i picchi si sommano. La parte dovuta ai motori non è limitata. «—» se a monte non c'è un dispositivo; «non limitata» se c'è ma a quella corrente non limita. La I″k resta quella presunta. Fermando il puntatore sulla cella: il dispositivo che limita e l'energia I²t lasciata passare.
+[i] I″k — corrente di cortocircuito simmetrica iniziale. Valore efficace della componente simmetrica nell'istante del guasto. È la grandezza base da cui derivano tutte le altre. (IEC 60909-0 §7)
+[i] ip — valore istantaneo massimo della corrente di cc. Determina gli sforzi elettrodinamici (verso Ipk del quadro). ip = κ·√2·I″k. (IEC 60909-0 §8)
+[i] Ib — corrente di interruzione: valore efficace all'istante di separazione dei contatti dell'interruttore. Lontano dal generatore Ib = I″k; i motori vi contribuiscono con i fattori μ·q. (IEC 60909-0 §9)
+[i] Ik — corrente di cortocircuito permanente: valore efficace a regime, dopo l'estinzione dei transitori. I motori non vi contribuiscono. (IEC 60909-0 §11)
+[i] Rapporto tra resistenza e reattanza totali al punto di guasto. Governa il fattore di picco κ e lo smorzamento della componente unidirezionale. (IEC 60909-0 §8)
+[i] Fattore di picco. κ = 1,02 + 0,98·e^(−3R/X): più alto è R/X, più basso è κ (verso 1,02). (IEC 60909-0 §8)
+[i] Corrente termica equivalente: corrente efficace che produce lo stesso effetto termico del guasto reale nella durata Tk. Ith = I″k·√(m+n). (IEC 60909-0 §14; fattori m e n: Allegato B)
+[i] Cortocircuito tra due fasi, senza terra. Lontano dal generatore (Z₂=Z₁): I″k2 = c·Un/(2·Z1) = (√3/2)·I″k3 ≈ 0,866·I″k3; i_p2 = 0,866·i_p3. (guasto bifase, IEC 60909-0 §7)
+[i] Cortocircuito tra una fase e il neutro e tra una fase e il conduttore di protezione (a terra, sistemi TN): I″k1 = √3·c·Un / |2·Z̄1 + Z̄0|. Z̄0 = Z̄0T (gruppo del trasformatore) + per ogni cavo, di ramo o di linea, Z̄1 + 3·Z̄ del conduttore di ritorno: il neutro per il guasto fase-neutro, il PE per il guasto fase-PE. Ognuno si calcola nei punti in cui tutti i cavi fino al centro stella hanno quel conduttore. Nella corrente massima, con i motori, Z̄1 è il parallelo tra la rete e il ramo dei motori (IEC 60909-0, art. 13). Il fase-neutro è la corrente di cortocircuito minima delle linee con il neutro (CEI 64-8, 533.3); il fase-PE serve per l'interruzione automatica dell'alimentazione e per la tenuta del PE. Con la fornitura trifase in bassa tensione il fase-neutro parte dalla corrente fase-neutro della rete scritta nella Sorgente. (IEC 60909-0 §7.5)
+[i] Correnti di cortocircuito minime, per la verifica dell'intervento delle protezioni: fattore c min, nessun contributo dei motori, nessuna correzione K_T dei trasformatori, corrente minima della rete (se indicata, altrimenti quella delle massime) e resistenza di ogni cavo alla sua temperatura a fine guasto (IEC 60909-0, 7.1.3). Le massime sono calcolate con i conduttori a 20 °C. Il guasto bifase è 0,866 volte il trifase.
+[descrizione] κ = 1,02 + 0,98·e−3R/X · ip = κ·√2·I″k · Ith = I″k·√(m+n). Con motori, ip e Ib sommano i contributi con i rispettivi fattori.
+[descrizione] Metodo. Tensione equivalente al punto di guasto (IEC 60909-0): I″k = c·Un/(√3·Zk), con Un tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Zk somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete ZQ = cQ·UnQ²/S″kQ (cQ: il fattore del livello di tensione della rete, Tab. 1) riportata al punto di guasto tramite il rapporto reale di targa tr=Uprim/Usecond (ZNt=ZN/tr², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione KT = 0,95·cmax/(1+0,6·xT). Con più trasformatori in parallelo ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo: se i rami sono diversi il picco è calcolato col metodo B o C delle reti magliate, se sono uguali vale κ dalla formula. I trasformatori in serie si sommano, ognuno riportato al punto con il proprio rapporto di targa. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″kM, ipM, IbM con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, i guasti monofase in BT, fase-neutro e fase-PE (dal gruppo vettoriale e dall'impedenza omopolare, con il conduttore di ritorno di ogni cavo) e, con la connessione CEI 0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, ip, Ith=I″k√(m+n), fattori μ·q dei motori) verificati sulla CEI IEC TR 60909-1 e sugli esempi della CEI IEC TR 60909-4; la verifica del quadro (Icw+Ipk oppure Icc, relazione I²t, fattore n, esenzioni) segue IEC 61439-1:2020 §5.3, §9.3, §10.11 e Tab. 7.
+[descrizione] Curve di intervento dei relè di massima corrente di fase (50/51) e di terra (51N, 67N) sul lato MT, con più protezioni in cascata per la verifica della selettività, la curva limite comunicata dal distributore (compresa, se richiesta, la I> a tempo dipendente) e la corrente di inserzione totale dei trasformatori dell'impianto. Le soglie si inseriscono in multipli della corrente primaria del TA (o in ampere primari); i grafici sono sempre in ampere primari. I tempi disegnati sono quelli di estinzione: intervento del relè più apertura dell'interruttore. Attorno a ogni curva è disegnata la fascia di tolleranza data dagli errori di relè, TA e TO indicati in ogni protezione.
+[nuvoletta] Clicca per mostrare o nascondere la rete e i limiti comunicati dal distributore
+[nuvoletta] Riporta i limiti ai valori minimi della CEI 0-16 (8.5.12.3) per la tensione e lo stato del neutro indicati
+[nuvoletta] Legge il report «Tarature Impianti» in PDF del distributore e compila tensione, stato del neutro, correnti di guasto e limiti delle soglie, comprese le 67N; compila anche la sorgente dell'impianto (tensione, I″k massima e minima). Legge solo i dati tecnici: il file resta sul computer
+[i] Lasciato vuoto, vale la tensione della sorgente dell'Impianto quando è in media tensione (oltre 1000 V). Se la sorgente è in bassa tensione il valore si scrive qui, oppure lo compila l'importazione del report del distributore. Un valore scritto a mano prevale sempre.
+[i] Prima soglia di fase a tempo dipendente (51.S1): va impostata solo se il distributore la comunica. Lasciare 0 se non è richiesta. La curva è t = K · β / ((I / I>)^α − 1): con α = 0,02 e β = 0,14 è la normalmente inversa (NIT). È un tempo del relè: nel confronto e nel grafico gli si somma il tempo di apertura dell'interruttore della protezione generale. La curva è considerata da 1,1 volte la soglia.
+[i] Valore della I>> da rispettare, con lo stesso tempo di estinzione, quando la I> a tempo dipendente non viene impostata (nelle comunicazioni del distributore è la 51.S2p). Lasciare 0 se il distributore non indica questa alternativa: in quel caso, se comunica la I>, la I> è obbligatoria.
+[i] 140 % della corrente di guasto monofase a terra comunicata dal distributore: tipicamente 70 A sulle reti a 20 kV e 56 A su quelle a 15 kV (CEI 0-16, 8.5.12.3.2).
+[i] Soglia di tensione residua come la comunica il distributore, in volt primari: 5 % (neutro compensato) e 2 % (neutro isolato) della tensione di fase, cioè 433,01 V e 173,21 V a 15 kV. Nella verifica la soglia U0 del relè, in volt al secondario con 100 V per guasto franco a terra, è riportata al primario e confrontata con questo valore. (×2)
+[nuvoletta] Clicca per mostrare o nascondere le correnti di riferimento
+[nuvoletta] Copia le correnti di cortocircuito dai risultati IEC 60909 e la corrente di guasto a terra della rete
+[i] Corrente di cortocircuito minima tra le fasi sul lato MT, al primario del trasformatore: di solito il guasto bifase minimo, I″k2 min = 0,866 × I″k min. Le protezioni di fase devono intervenire anche a questa corrente. Lasciare 0 per non mostrarla.
+[i] Tempo di eliminazione del guasto monofase a terra comunicato dal distributore. Con neutro compensato è di norma «molto maggiore di 10 s»: si indica 10,01. Serve al modulo «Guasto a terra MT» per la tensione di contatto ammessa.
+[i] Corrente capacitiva di guasto a terra data dalle linee MT dell'utente collegate in servizio, dal punto di consegna ai morsetti MT dei trasformatori (solo la rete alla tensione di consegna, non la bassa tensione). Formula empirica: IC = U (kV) × (0,003 × km di linea aerea + 0,2 × km di cavo). Per un guasto esterno all'impianto è la corrente che il toroide vede a 270°: per il toroide conta solo il tratto a valle. Se supera l'80 % della soglia I0> del distributore serve la direzionale di terra 67N (CEI 0-16). Lasciare 0 per non mostrarlo.
+[i] Corrente di cortocircuito ai morsetti BT del trasformatore vista dal lato MT: I″k BT × U2/U1. Serve a controllare quale soglia interviene per un guasto in bassa tensione. Lasciare 0 per non mostrarla.
+[i] Corrente di cortocircuito minima sulle sbarre BT vista dal lato MT: è il guasto più debole in bassa tensione, come lo vede la protezione MT. «Copia dai risultati» sceglie il più basso tra: trifase minimo × U2/U1; monofase minimo (il più basso tra fase-neutro e fase-PE) × U2/U1 ridotto a 1/√3 con il gruppo Dyn e a 2/3 con Yyn e Dzn; con Yyn e Dzn anche il bifase minimo (con Dyn il bifase dà su una fase MT la stessa corrente del trifase). Lasciare 0 per non mostrarla.
+[nuvoletta] Clicca per mostrare o nascondere l'importazione delle tarature dei relè
+[nuvoletta] Legge un progetto PCM600 esportato (.apcmp) con uno o più relè ABB REF615: si scelgono i relè da mostrare tra le protezioni e il gruppo di regolazione di ciascuno; i valori non salvati nel progetto si prendono dal manuale (valori di fabbrica)
+[nuvoletta] Legge il file delle tarature salvato dal programma di configurazione del relè Thytronic NA016 e aggiunge una protezione con TA, TO e soglie
+[nuvoletta] Clicca per mostrare o nascondere le opzioni dei grafici e delle verifiche (×2)
+[i] Differenza minima richiesta tra il tempo di intervento del relè a monte e il tempo di estinzione della protezione a valle, alla stessa corrente. Senza fasce di tolleranza copre anche gli errori dei tempi: valori usuali 0,1–0,2 s. Con le fasce attive i tempi sono già al caso peggiore e il margine copre il tempo di ricaduta e una riserva.
+[i] Con più trasformatori in serie le protezioni di media tensione lavorano su un livello di tensione: quello che alimenta i trasformatori scelti qui, di solito a 15 o 20 kV. Da quel livello vengono la tensione, le correnti copiate dai risultati IEC 60909, i cavi del contributo capacitivo e i trasformatori considerati per l'inserzione e la tenuta.
+[descrizione] Tutte le curve dei grafici (trasformatori, fusibili, interruttori) sono riportate alla tensione della rete MT del modulo a parità di potenza: una corrente letta alla tensione U vale I·U/Un; per fusibili e interruttori a valle di un trasformatore vale il suo rapporto di targa (I·U2r/U1r), e la curva si ferma alla corrente di cortocircuito massima del punto in cui sono, perché oltre quella il dispositivo non può essere percorso; con più trasformatori scelti l'inserzione e la tenuta sono la somma. Curve a tempo dipendente: t = k·(A/((I/Is)p − 1) + B), con le costanti IEC 60255-151 / IEEE C37.112 (le stesse del manuale tecnico ABB serie 615); tipo RI: t = k/(0,339 − 0,236·Is/I); tipo RD: t = 5,8 − 1,35·ln(I/(k·Is)). Il tempo resta costante oltre 20 volte la soglia (relè generico e NA016) oppure oltre 50 volte la corrente nominale del relè (REF615). Nel REF610 le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40, la misura arriva a 50 volte la corrente nominale (20 per la terra) e al tempo delle curve dipendenti sono sommati 30 ms, come indica il suo manuale; le sue tre curve IEEE hanno costanti proprie e moltiplicatore n da 1 a 15. Scelto un relè, la scheda mostra solo le soglie, le curve e le regolazioni che quel relè ha, e segnala i valori fuori dal suo campo. Il tempo minimo delle curve dipendenti è regolabile in ogni protezione (REF615: predefinito 20 ms); per l'NA016 la curva parte da 1,1 volte la soglia e il tempo minimo è fisso a 0,1 s. L'inserzione totale è la somma degli inviluppi efficaci I(t) = k·In/√2·e−t/τ dei trasformatori scelti: è prudente, perché le creste non coincidono. La fascia di tolleranza sposta le soglie di ± (errore del relè + errore del TA o del TO) e i tempi di ± (percentuale + quota fissa); il confronto con i limiti del distributore resta sui valori impostati. La tenuta del trasformatore è il punto Ik = In·100/uk per 2 s (CEI EN 60076-5). Le soglie direzionali 67N compaiono nel grafico del guasto a terra come soglie di corrente; il diagramma vettoriale mostra, tratteggiate, le tarature richieste dal distributore e, a tinta, i settori di intervento delle protezioni inserite, con U0 in alto a 0° e l'angolo di ritardo di I0 crescente in senso orario (CEI 0-16), con il raggio in scala logaritmica; la barra accanto riporta il consenso di tensione U0 in volt primari. Il guasto esterno all'impianto è il contributo capacitivo dell'utente a 270°; il guasto interno con neutro isolato è la corrente del resto della rete a 90°; con neutro compensato il campo degli angoli (da 90° a 240°, tipico 180°) è indicativo e l'ampiezza non è verificata. Le regolazioni valide sono quelle comunicate dal distributore.
+[descrizione] Verifica dell'impianto di terra lato media tensione — quadro normativo diverso dal cortocircuito IEC 60909 (qui il criterio è la sicurezza delle persone, non la tenuta dei componenti). Calcola la corrente verso terra IE = r·Ig e la tensione totale di terra UE = RE·IE = r·RE·Ig, confrontandola con la tensione di contatto ammissibile UTp (Fig. 8). La corrente di guasto a terra di rete Ig è comunicata dal distributore (dipende dal trattamento del neutro: isolato, compensato o a terra tramite impedenza).
+[i] Corrente di guasto monofase a terra della rete MT nel punto di consegna, comunicata dal distributore (DSO). In Italia tipicamente 40-50 A per reti con neutro compensato, fino a qualche centinaio di A per neutro a terra tramite resistenza. La riduzione per schermi/funi di guardia si imposta nel campo r. (dato del DSO, CEI 0-16; calcolo CEI EN 50522)
+[i] Tempo di eliminazione del guasto (intervento della protezione). Determina la tensione di contatto ammissibile sulla curva CEI EN 50522.
+[i] Quota di corrente che NON si disperde nel terreno locale perché richiusa da schermi dei cavi, funi di guardia o terre interconnesse (IE = r·Ig). Valori indicativi Allegato I CEI EN 50522 — cavi MT 10-20 kV: XLPE Cu 95/schermo Cu 16 r≈0,5-0,6; carta Cu 95/Pb r≈0,2-0,6; carta Al 95/Al r≈0,2-0,3. r=1 senza schermo/fune di guardia a terra (conservativo). Calcolo rigoroso: EN 60909-3.
+[i] Resistenza di terra massima per cui la tensione totale di terra non supera la tensione di contatto ammissibile: R_E = U_Tp/(r·I_g). Sotto questo valore la verifica è soddisfatta direttamente, senza ricorrere ai criteri C2 e C3.
+[i] Resistenza di terra che porterebbe UE al limite 2·UTp: RE,max = 2·UTp/(r·Ig) = 2·UTp/IE. (criterio C2, CEI EN 50522 §5.4.2)
+[descrizione] Criteri CEI EN 50522:2022 §5.4.2: C1 impianto in sistema di terra globale → ok; C2 UE ≤ 2·UTp → ok senza misure dirette; C3 UE ≤ 4·UTp con le misure specifiche M (Tab. E.1) → ok; C4 altrimenti provare UT per calcolo/misura. La curva UTp(tF) passa per gli otto valori della tabella B.3 della EN 50522:2010 (0,05 s→716 V · 0,1 s→654 V · 0,2 s→537 V · 0,5 s→220 V · 1 s→117 V · 2 s→96 V · 5 s→86 V · 10 s→85 V) e tra l'uno e l'altro usa i punti intermedi della propria tabella, che si modifica con «Gestione curve». La tabella B.4 dell'edizione 2022 dà gli stessi punti arrotondati a 5 V (725 · 655 · 525 · 225 · 115 · 95 · 85 · 85 V); la tabella 1 della Guida CEI 99-5 ha alcuni valori intermedi diversi (per esempio 0,15 s→638 V contro 599 V e 0,55 s→187 V contro 197 V). Per tF > 10 s si assume 80 V. Con Ctrl+clic sul grafico si usa invece la curva analitica UTp ≈ 80,9 + 298/(1 + (tF/0,376)4,26) + 407/(1 + (tF/0,163)1,39): rispetto alla tabella dà fino a 12 V in meno, ma tra 0,22 e 0,45 s dà di più (al massimo +22 V a 0,3 s: 419 V contro 397 V), quindi in quel tratto è meno severa. Il grafico mostra le due curve; la scelta si salva con il file. IE = r·Ig (Tab. 1); UE = RE·IE.
+[descrizione] Curve tempo‑corrente, di limitazione (cut‑off) e dell'energia passante I²t dei fusibili e degli interruttori dell'impianto, sugli stessi grafici e alla stessa tensione. I dispositivi si aggiungono con + Aggiungi nello schema dell'impianto; un clic sul loro nome apre la finestra accanto alle curve. Ogni dispositivo usa la tensione e le correnti di guasto della propria posizione nell'impianto.
+[nuvoletta] Mostra o nasconde le curve dei fusibili nei grafici; le verifiche restano. Per escluderli dai calcoli: «includi» nella scheda Fusibili (dalla finestra di un fusibile, «tutta la scheda»)
+[nuvoletta] Mostra o nasconde le curve degli interruttori nei grafici; le verifiche restano. Per escluderli dai calcoli: «includi» nella scheda Interruttori BT (dalla finestra di un interruttore, «tutta la scheda»)
+[i] Tempo entro cui il dispositivo deve interrompere la corrente di guasto minima del suo punto, in millisecondi. Valori della CEI 64-8 per l'interruzione automatica nei sistemi TN (411.3.2.2 e 411.3.2.3): 400 ms a 230 V verso terra per i circuiti terminali fino a 63 A con prese o fino a 32 A con soli apparecchi fissi, 5000 ms (5 s) per gli altri circuiti. Le frecce lo cambiano di 10 ms alla volta. La verifica delle linee (guasto minimo a fondo linea) sceglie invece il tempo da sola, secondo la corrente del dispositivo.
+[i] Sovrappone alle curve la corrente di inserzione, come in Protezioni MT: la somma degli inviluppi dei trasformatori accesi qui sotto, I(t) = Σ k·In/√2·e^(−t/τ). Un dispositivo a monte è confrontato con i trasformatori che alimenta; uno sui morsetti secondari o sulle sbarre con quelli a cui è collegato. Per vedere un solo trasformatore basta spegnere gli altri.
+[i] Per l'interruttore generale installato su un trasformatore: valgono i trasformatori accesi qui sotto che lavorano alla tensione dell'interruttore. Il lato (primario o secondario) è riconosciuto dalla tensione di esercizio. Sovraccarico: la regolazione termica Ir non deve superare la corrente nominale del trasformatore; tra la corrente di non intervento certo e quella di intervento certo (1,05 e 1,3 volte Ir secondo la CEI EN 60947-2) il sovraccarico può durare a lungo. Tenuta: il trasformatore sopporta la propria corrente di cortocircuito per 2 s (CEI EN 60076-5); per i trasformatori in olio si confronta anche la curva di sovraccarico ammesso ANSI C57.92.
+[i] Sovrappone alle curve lo spunto di avviamento dei motori accesi qui sotto e verifica che i dispositivi non intervengano durante l'avviamento. Con più motori l'avviamento è contemporaneo: ogni dispositivo è confrontato con la somma degli spunti dei motori che alimenta, a gradini se le durate sono diverse. Spunto, durata dell'avviamento e picco iniziale sono nella scheda di ogni motore.
+[i] Corrente di picco lasciata passare alla I″k massima, dalla curva di limitazione dell'interruttore alla tensione di esercizio. Sotto l'inizio della curva l'interruttore non limita e vale il picco presunto.
+[i] Energia specifica lasciata passare alla I″k massima. Nella zona di intervento magnetico vale la curva I²t di catalogo alla tensione di esercizio; nella zona termica, o dove la curva manca, vale I²·t con il tempo massimo di intervento.
+[i] Sezione minima del conduttore che sopporta l'energia lasciata passare dall'interruttore in cortocircuito: S min = √(I²t)/K (CEI 64-8, 434.3.2), con il valore più alto di I²t tra I″k minima e I″k massima del punto. La formula vale per interruzioni entro 5 s: le correnti a cui il dispositivo interviene più tardi sono un sovraccarico e non entrano nel calcolo. È solo la verifica al cortocircuito: per il sovraccarico la portata del cavo Iz deve essere almeno la corrente nominale o regolata del dispositivo, e di solito è questa a decidere la sezione. K è quello del cavo protetto, cioè il tratto che parte dalla posizione del dispositivo; se a valle non c'è un cavo, il valore è dato per il rame, con isolante in PVC e in EPR/XLPE, con il K scritto accanto.
+[i] Portata Iz della linea che parte dalla posizione del dispositivo (CEI-UNEL 35024/1 o 35026), caduta di tensione totale dall'origine e sezione consigliata. I dati si scrivono nella finestra della linea, alla voce «Portata e caduta di tensione»; le verifiche sono nell'elenco sotto. (×2)
+[i] Corrente di picco limitata (cut-off) alla I″k massima, dalla curva di limitazione del fusibile. È il valore da confrontare con Ipk del quadro e con la soglia di 17 kA dell'esenzione IEC 61439-1 §10.11.2.
+[i] Energia specifica lasciata passare alla I″k massima. Per tempi di intervento ≥ 10 ms vale I²·t dalla curva tempo-corrente; nella zona di limitazione (< 10 ms) si usa la curva I²t di catalogo. Si assume il maggiore dei due.
+[i] Sezione minima del conduttore che sopporta l'energia lasciata passare dal fusibile in cortocircuito: S min = √(I²t)/K (CEI 64-8, 434.3.2), con il valore più alto di I²t tra I″k minima e I″k massima del punto. La formula vale per interruzioni entro 5 s: le correnti a cui il dispositivo interviene più tardi sono un sovraccarico e non entrano nel calcolo. È solo la verifica al cortocircuito: per il sovraccarico la portata del cavo Iz deve essere almeno la corrente nominale o regolata del dispositivo, e di solito è questa a decidere la sezione. K è quello del cavo protetto, cioè il tratto che parte dalla posizione del dispositivo; se a valle non c'è un cavo, il valore è dato per il rame, con isolante in PVC e in EPR/XLPE, con il K scritto accanto.
+[descrizione] Il circuito di ogni dispositivo è ciò che sta a valle della sua posizione nell'impianto: la linea protetta è il tratto che parte da lì (sezione, materiale e isolante dalla sua riga nella scheda «Linee e cavi»; corrente d'impiego, posa e temperatura dalla stessa riga, in «Portata e caduta di tensione»), lo spunto è quello dei motori, l'inserzione riguarda i dispositivi ai capi dei trasformatori.
+[descrizione] Tempo di intervento per interpolazione lineare su assi log‑log tra i punti della curva; sotto il primo punto il fusibile non interviene in tempi utili, oltre l'ultimo il tempo è inferiore al minimo della curva (zona di limitazione). Per gli interruttori valgono le bande di catalogo, tempo massimo per l'interruzione e minimo per avviamenti e inserzioni. Fonte dei dati dei fusibili: curve di catalogo Eaton-Bussmann (BT) e catalogo Italweber «Fusibili e portafusibili media tensione» (serie FMT). Portate e cadute di tensione delle linee: CEI-UNEL 35024/1, 35026 e 35023.
+[descrizione] Fusibili MT serie FMT — fusibili limitatori di back‑up (IEC 60282‑1): interrompono le correnti comprese tra la corrente minima di interruzione e il potere di interruzione; il valore è riportato nei dati di targa e nel grafico. Il catalogo dà una sola curva tempo‑corrente e una sola retta di limitazione per taglia, valide per tutte le tensioni; potere di interruzione, corrente minima e I²t sono quelli della tabella di ogni tensione. L'I²t nella zona di limitazione è il valore totale di catalogo, assunto costante. I codici sono quelli con percussore 50N; le versioni 80N (suffisso S) hanno le stesse tabelle. La taglia 200 A (12 e 24 kV) non è inclusa: il catalogo non ne riporta la curva tempo‑corrente. Le verifiche del tempo massimo di interruzione automatica e dell'esenzione dei 17 kA riguardano la bassa tensione e non sono mostrate per questi fusibili.
+[descrizione] Per tutti gli interruttori All'apertura sono proposte le regolazioni massime. Il potere di interruzione Icu è quello dichiarato alla tensione di esercizio. Dove manca la curva I²t di catalogo, l'energia è stimata per eccesso ed è marcata «≤». Le verifiche di cavo, avviamento e inserzione sono fatte per ogni dispositivo, con ciò che sta a valle della sua posizione nell'impianto. Il cavo tra il secondario del trasformatore e le sbarre è verificato con il dispositivo a monte del trasformatore: guasto sulle sbarre riportato al primario, energia riportata al secondario. Con i trasformatori in parallelo ogni dispositivo si può mettere a fine ramo, prima delle sbarre: tempi, picco ed energia lasciati passare sono calcolati con la corrente del suo ramo; il potere di interruzione con la più alta tra questa e il rientro dagli altri rami. Le protezioni di guasto a terra (G) e ARMS non sono rappresentate.
+[nuvoletta] Oltre ai quadri dello schema, verifica un quadro che nello schema non c'è: correnti e tenute di targa scritte a mano, o prese da un punto dell'impianto.
+[descrizione] Senza quadri nello schema il modulo verifica un quadro con le tenute di targa scritte a mano; le correnti di guasto presunte si scrivono a mano o si prendono da un punto o da un dispositivo dell'impianto. Per avere le caratteristiche minime e le proposte, aggiungere il quadro dallo schema.
+[i] Dispositivo o punto dell'impianto da cui è alimentato il quadro. Scegliendo un interruttore o un fusibile, le correnti presunte sono quelle della sua posizione e il cut‑off è il picco che lascia passare; scegliendo un punto, valgono le correnti di quel punto. I campi lasciati vuoti seguono la scelta; un valore scritto a mano prevale.
+[i] Corrente di cortocircuito simmetrica iniziale presunta nel punto di installazione del quadro. Confrontata con Icw (tenuta propria). (IEC 61439-1 §9.3)
+[i] Valore di picco della corrente di guasto. Confrontato con Ipk (tenuta elettrodinamica). (IEC 61439-1 §5.3.4)
+[i] Corrente termica equivalente per la durata del guasto Tk. Confrontata con Icw·√(tcw/Tk) (tenuta termica). (IEC 61439-1 §9.3.2)
+[i] Corrente di picco lasciata passare (cut-off) dal dispositivo limitatore a monte, alla corrente di cortocircuito presunta (dalle curve del costruttore). Se ≤ 17 kA il circuito è esente dalla verifica di cc (§10.11.2). Lasciare 0 se non applicabile.
+[i] Durata reale del guasto (tempo di eliminazione dell'SCPD), usata per scalare la tenuta termica: Icw·√(tcw/Tk). Variabile propria di questo modulo, indipendente dal Tk del cortocircuito. (IEC 61439-1 §9.3.2)
+[i] Corrente ammissibile di breve durata (IEC 61439-1, 5.3.5): valore efficace che il quadro sopporta termicamente per la durata tcw, a I²t costante (fino a 3 s).
+[i] Durata associata a Icw, dichiarata dal costruttore (tipicamente 1 s). (IEC 61439-1 §5.3.5)
+[i] Corrente di picco ammissibile (IEC 61439-1, 5.3.4): massimo valore di picco che il quadro sopporta elettrodinamicamente. Deve essere ≥ ip calcolata.
+[i] Corrente condizionata di cortocircuito (IEC 61439-1, 5.3.6): corrente presunta che il quadro sopporta se protetto da un dispositivo limitatore (SCPD) a monte. Lasciare 0 se non applicabile.
+[nuvoletta] Carica un esempio dell'Allegato F della norma o un modello salvato
+[nuvoletta] Apre un file del solo modulo Rischio da fulmine
+[nuvoletta] Salva solo i dati di questo modulo
+[i] Le quattro grandezze sono legate: modificando un campo qualsiasi gli altri si aggiornano. I_pk = n·I_cc (fattore n, IEC 61439-1 Tab. 7); I²t = I_cc²·t (energia specifica passante); I_cw = √(I²t / t_cw) (tenuta di breve durata equivalente per la durata t_cw, IEC 61439-1 §9.3.2, valida fino a 3 s).
+[descrizione] Scrivi il valore che conosci in uno qualsiasi dei campi: gli altri vengono ricalcolati. Icc è la corrente efficace che dura per il tempo t; Icw è la tenuta termicamente equivalente riferita alla durata tcw (con t = tcw i due valori coincidono). Cambiando una durata, Icc resta ferma e si aggiornano I²t e Icw.
+[descrizione] Lega il picco ip (sforzo elettrodinamico, da confrontare con Ipk) alla corrente efficace I″k, senza rifare il calcolo di rete — es. da un I″k fornito dal distributore o da un'altra verifica. Serve il rapporto R/X nel punto considerato. Scegli quale grandezza ricavare.
+[descrizione] Lega il picco Ipk alla corrente di cc efficace tramite il fattore n della prova dei quadri (61439-1), quando non si conosce il R/X reale. n e cos φ sono scelti in automatico in base al valore efficace. Più conservativo del calcolo con R/X. Nell'inverso, se Ipk cade in un salto di banda, il risultato è approssimato (≈).
+[descrizione] Converte la tenuta di breve durata del quadro (Icw, riferita a 1 s) tra durate diverse mantenendo costante l'energia I²t — I = Icw·√(1/t). Es. per confrontarla con un tempo di guasto reale t ≠ 1 s (più lungo → corrente ammessa minore). Scegli quale grandezza ricavare.
+[i] Corrente efficace che il quadro sopporta termicamente per la durata t indicata, partendo dalla sua I_cw a 1 s: I = I_cw·√(1/t). Più lunga è t, minore è la corrente ammessa (stessa energia I²t). (IEC 61439-1 §9.3.2)
+[descrizione] I = Icw·√(1/t) a I²t costante, con Icw riferita a 1 s: relazione valida fino a 3 s e purché il picco non superi Ipk (IEC 61439-1, 9.3.2). La tabella n lega il valore di picco al valore efficace della corrente di prova secondo il cos φ presunto.
+[i] I²t = integrale del quadrato della corrente nel tempo (A²·s): l'energia termica specifica che attraversa un conduttore o un dispositivo durante il guasto. Serve a verificare la tenuta termica dei cavi (K²S² ≥ I²t) e il coordinamento con l'I²t lasciato passare dall'SCPD. (verifica dei cavi: CEI 64-8, 434.3.2)
+[descrizione] Calcola l'energia passante da corrente e tempo, o ricava una delle due dall'energia. Utile per la verifica termica dei cavi (K²S² ≥ I²t) e il confronto con l'I²t di targa di fusibili e interruttori limitatori.
+[norme e formule] Norme di riferimento
+[norme e formule] CEI IEC EN 60909-0 — Correnti di cortocircuito nei sistemi trifase in c.a.: calcolo delle correnti
+[norme e formule] IEC/TR 60909-1 — Fattori per il calcolo (κ, μ, q, m, n)
+[norme e formule] IEC/TR 60909-2 / 60909-4 — Dati di impedenza ed esempi di calcolo
+[norme e formule] IEC 60909-3 — Correnti verso terra e fattore di riduzione r
+[norme e formule] CEI EN IEC 61439-1 — Apparecchiature assiemate di protezione e manovra BT (tenuta al cc §5.3 e §9.3, verifica ed esenzioni §10.11)
+[norme e formule] IEC 61439-7 — Assiemi per applicazioni specifiche
+[norme e formule] CEI 0-21 — Regole di connessione alle reti BT (cc convenzionale al punto di consegna)
+[norme e formule] CEI 0-16 — Regole di connessione alle reti MT (corrente di guasto comunicata dal distributore)
+[norme e formule] CEI EN 50522 / CEI 99-3 — Messa a terra impianti > 1 kV in c.a. (UE, tensioni di contatto)
+[norme e formule] IEC 61936-1 / Guida CEI 99-5 — Impianti elettrici > 1 kV e impianti di terra delle utenze MT (curva UTp)
+[norme e formule] Guida CEI 99-4 — Cabine MT/BT dell'utente (correnti di inserzione dei trasformatori)
+[norme e formule] IEC 60076-1 — Trasformatori di potenza (dati di targa: ukr, Pcu, corrente a vuoto i0)
+[norme e formule] IEC 60364-4-41 / 4-43 — Impianti BT: interruzione automatica (sistemi TT/TN) e verifica termica dei cavi K²S² ≥ I²t
+[norme e formule] IEC 60269-1 / -2 — Fusibili BT: caratteristiche tempo‑corrente, limitazione (cut‑off) ed energia passante I²t
+[norme e formule] CEI 0-16 — Connessione alle reti MT: sistema di protezione generale, regolazioni minime (8.5.12.3), limiti sull'energizzazione dei trasformatori (8.5.14)
+[norme e formule] IEC 60255-151 — Relè di massima corrente: caratteristiche a tempo indipendente e dipendente
+[norme e formule] IEC 60282-1 (CEI 32-3) — Fusibili MT limitatori di corrente: potere di interruzione, corrente minima di interruzione dei fusibili di back‑up
+[norme e formule] IEC 60947-2 / EN 60898-1 — Interruttori BT: caratteristiche di intervento, potere di interruzione Icu/Icn, limitazione ed energia passante I²t
+[norme e formule] CEI 64-8 — Impianti utilizzatori BT: protezione dal sovraccarico (433.2), verifica termica dei cavi K²S² ≥ I²t (434.3.2 e, per il conduttore di protezione, 543.1.1), tempi di interruzione del guasto (411.3.2.2 e tabella 41.1), sezioni del neutro (524.2 e 524.3) e del conduttore di protezione (543.1)
+[norme e formule] CEI EN 60076-5 — Trasformatori di potenza: tenuta al cortocircuito (2 s alla propria corrente di cortocircuito)
+[norme e formule] CEI-UNEL 35024/1 / 35026 — Portate dei cavi BT in aria e interrati, con i fattori di correzione
+[norme e formule] CEI-UNEL 35023 — Caduta di tensione dei cavi fino a 1 kV (R e X per sezione)
+[norme e formule] CEI-UNEL 35027 — Portate dei cavi di media tensione fino a 18/30 kV, in aria e interrati
+[norme e formule] CEI EN IEC 62305-2:2024 (CEI 81-10/2) — Gestione del rischio: art. 6–9, Allegati A, B, C, E
+[norme e formule] CEI EN IEC 62305-1:2024 — Principi generali, livelli di protezione LPL
+[norme e formule] CEI EN IEC 62305-3:2024 — LPS: requisiti che rendono validi PLPS, PEB, Pam
+[norme e formule] CEI EN IEC 62305-4:2024 — SPM: requisiti che rendono validi PSPD, KS1, KS2, KS3
+[norme e formule] CEI EN IEC 62858 — Densità di fulminazione da reti LLS (origine di NG, NSG)
+[norme e formule] IEC 62793 — Sistemi di allerta temporali (PTWS)
+[norme e formule] Formule utilizzate
+[norme e formule] Impedenze (riferite al punto di guasto)
+[norme e formule] Rete: ZN = cQ·UnQ²/S″kQ (S″kQ = √3·UnQ·I″kQ), riportata al guasto con ZNt = ZN/tr² e tr=Uprim/Usecond (Formula 25); XQ = ZQ/√(1+(R/X)²), RQ = (R/X)·XQ; cQ è il fattore c del livello di tensione della rete (1,10 in media e alta tensione). Senza trasformatore (fornitura diretta): ZN = c·Un²/S″kQ.
+[norme e formule] Trasformatore: ZT = (ukr/100)·U²rTLV/SrT; RT = Pcu·U²rTLV/S²rT; XT = √(ZT²−RT²); correzione KT = 0,95·cmax/(1+0,6·xT), con xT = XT·SrT/U²rTLV.
+[norme e formule] Cavi: R = ρ(θ)·L/(n·S), X = x·L/n, con ρ(θ) = ρ20·[1+α(θ−20)]. Cavo lato rete, e cavo a monte dedicato di ogni trasformatore, riportati al lato BT con 1/tr² (rapporto reale di targa). Per trasformatori in parallelo ogni ramo = cavo a monte + trasformatore + cavo a valle, poi combinati in parallelo. Trasformatori in serie: le impedenze di ogni stadio si sommano, riportate al punto di guasto con il rapporto di targa dei trasformatori attraversati.
+[norme e formule] Parallelo: Z̄eq = (Σ 1/Z̄i)⁻¹ (somma complessa delle ammettenze).
+[norme e formule] Cortocircuito trifase (60909-0)
+[norme e formule] I″k = c·Un/(√3·|Z̄k|), con Z̄k = Rk + jXk.
+[norme e formule] κ = 1,02 + 0,98·e−3R/X; ip = κ·√2·I″k.
+[norme e formule] Ib = Ik = I″k per la parte di rete (guasto lontano dal generatore); i motori aggiungono μ·q·I″kM a Ib e nulla a Ik a regime.
+[norme e formule] Ith = I″k·√(m+n), con m = [e4fTkln(κ−1)−1]/[2fTk·ln(κ−1)], n = 1.
+[norme e formule] Picco rete magliata: B) ip = 1,15·κ·√2·I″k (limitato a 1,8 BT / 2,0 MT), con il fattore 1,15 solo se un ramo in parallelo ha R/X ≥ 0,3; C) frequenza equivalente fc = 20 Hz: reattanze ×0,4, R/X = (Rc/Xc)·(fc/f), poi κc dalla formula di κ. Il metodo vale con rami in parallelo di impedenze diverse; con rami uguali il guasto è alimentato da una sola parte e vale κ dalla formula con R/X nel punto (IEC 60909-0:2026, 8.1 e 8.2). Dentro un ramo (fine del cavo del primario e morsetti secondari di un trasformatore in parallelo) i percorsi sono due e diversi: il metodo vale sempre ed è applicato nel punto stesso. Ith: fattore m dal κ della formula nel punto, senza 1,15 (art. 14).
+[norme e formule] Fattore di tensione c (Tab. 1): BT cmax 1,05 / cmin 0,95; MT cmax 1,10 / cmin 1,00.
+[norme e formule] Guasto bifase e guasti monofase
+[norme e formule] Bifase (L-L): I″k2 = (√3/2)·I″k3 ≈ 0,866·I″k3; ip2 = 0,866·ip3.
+[norme e formule] Monofase BT (fase-neutro e fase-PE): I″k1 = √3·c·Un/|2·Z̄1 + Z̄0|.
+[norme e formule] Z̄0 = Z̄0T + Σtratti (Z̄1 + 3·Z̄N), dove per ogni cavo R0 = R + 3·RN, con RN dalla sezione del conduttore di ritorno (il neutro per il guasto fase-neutro, il PE per il guasto fase-PE), e X0 = (X0/X)·X; con il ritorno a piena sezione e X0/X = 4 è Z̄0 = 4·Z̄1 (IEC TR 60909-2). Z̄0T: rami dei trasformatori in parallelo, ciascuno con il suo cavo di ramo; trasformatore Dyn R0 = RT e X0 ≈ 0,95·XT, Dzn Z̄0 ≈ 0,10·Z̄T, Yyn ≈ 7·Z̄T.
+[norme e formule] I guasti fase-neutro e fase-PE sono calcolati, ognuno con il suo conduttore, nei punti in cui tutti i cavi fino al centro stella ne hanno la sezione (ritorno nel conduttore, sistema TN); un ramo con il cavo senza quel conduttore non entra nella sequenza zero. Campo vuoto: per i cavi multipolari BT la sezione della formazione del cavo (uguale alla fase fino a 25 mm², anima ridotta da 35 mm²); per gli altri cavi la sezione minima della CEI 64-8 (neutro: 524.2 e 524.3; PE: Tabella 54F). Con la fornitura trifase in bassa tensione il fase-neutro parte dalla corrente fase-neutro della rete nel punto di consegna (CEI 0-21, 5.1.3) e il fase-PE non si calcola (sistema TT). Con i motori Z̄1 = Z̄2 = rete ∥ motori nella corrente massima. Picco: ip1 = κ·√2·I″k1, con lo stesso κ del guasto trifase nel punto.
+[norme e formule] Monofase (fase-neutro, fornitura BT monofase): I″k = c·U/Z̄anello, con Z̄anello = Z̄sorgente + 2·Z̄conduttore (fase + neutro di pari sezione); nessun √3; Zsorgente = c·UnQ/I″kQ; ip e Ith dalle stesse formule del trifase. Attivo con la connessione CEI 0-21 monofase.
+[norme e formule] Verifica quadro (61439-1, §9.3)
+[norme e formule] Picco: ip ≤ Ipk. Termica: Ith ≤ Icw·√(tcw/Tk). Scalatura della tenuta: I = Icw·√(1/t) (Icw riferita a 1 s, I²t costante).
+[norme e formule] Tenuta propria: I″k ≤ Icw; condizionata con SCPD: I″k ≤ Icc.
+[norme e formule] Fattore n (Tab. 7): Ipk = n·I, con n = 1,5/1,7/2,0/2,1/2,2 per cos φ = 0,7/0,5/0,3/0,25/0,2. Coerenza di targa: Ipk ≥ n·Icw.
+[norme e formule] Energia passante: I²t = I²·t; verifica termica cavi K²S² ≥ I²t.
+[norme e formule] Grandezze collegate: Ipk = n·Icc; I²t = Icc²·t; Icw = √(I²t/tcw) = Icc·√(t/tcw).
+[norme e formule] Esenzione dalla verifica (§10.11.2): Icw o Icc ≤ 10 kA, oppure SCPD con cut-off ≤ 17 kA di picco (più i casi dei circuiti ausiliari e dei convertitori di frequenza con protezione elettronica).
+[norme e formule] Caratteristiche minime di un quadro dell'impianto (5.3.4-5.3.6, 8.6.1, 9.3.2). Sbarre: Ipk ≥ picco lasciato passare dai dispositivi che le proteggono (quello presunto, se nessuno limita); Icw·√tcw ≥ √(I²t) lasciata passare, oppure Ith·√Tk senza protezione nota, con Ith = I″k·√(m+1). Generale: potere di interruzione ≥ I″k. Sezionatore (8.5.3): Icw e Icm sulle sollecitazioni lasciate passare da monte. Sbarre derivate: dietro il proprio dispositivo valgono le sue sollecitazioni; il tratto non protetto le usa solo fino a 3 m e secondo la tabella 4 (8.6.4). Taglia proposta: la più piccola Icw normalizzata che copre anche il picco con n·Icw. Ripartitore dalla banca dati: Icw riferita a 1 s; dove il costruttore non dichiara il picco vale n·Icw (tabella 7); corrente nominale almeno pari a InA per le sbarre principali e a quella del dispositivo a monte per le derivate.
+[norme e formule] Sicurezza — guasto a terra MT (CEI EN 50522)
+[norme e formule] Corrente verso terra: IE = r·Ig. Tensione totale di terra: UE = RE·IE = r·RE·Ig. Resistenza limite: RE,max = 2·UTp/(r·Ig).
+[norme e formule] Criteri (§5.4.2): C1 impianto in sistema di terra globale; UE ≤ UTp verifica diretta; C2 UE ≤ 2·UTp; C3 UE ≤ 4·UTp con misure M; C4 altrimenti verificare UT.
+[norme e formule] UTp(tF): tensione di contatto ammissibile della CEI EN 50522 (Fig. 8), con i valori della tabella B.3 della EN 50522:2010 e punti intermedi (tabella modificabile con «Gestione curve»); limite permanente 80 V per tF > 10 s.
+[norme e formule] Motori, magnetizzazione, fornitura BT
+[norme e formule] Motori asincroni: I″kM = c·Un/(√3·ZM), ZM = (1/(Iavv/Ir))·U²/SrM; corrente di interruzione con fattori μ (da I″kM/IrM e tmin) e q (da potenza per coppia polare): IbM = μ·q·I″kM; picco ipM = κM·√2·I″kM (60909-0 §6, §9.1.2 e §13). Più motori: contributi sommati.
+[norme e formule] Inserzione trasformatore / spunto motore: I = k·In, con In = S/(√3·U) (trafo) o P/(√3·U·cos φ·η) (motore); k da targa o da valori tipici per taglia. Avviamento diretto del motore sulle curve: picco iniziale kp·Iavv per 20 ms (componente asimmetrica; IEC 60034-12 indica un picco istantaneo da 1,8 a 2,8 volte lo spunto efficace), poi Iavv fino a tavv, poi In. Più motori: avviamento contemporaneo, con la somma delle correnti a gradini (un gradino per ogni tavv); oltre a ogni gradino si verifica la quota di intervento accumulata Σ Δt/tintervento(I) < 1. Corrente a vuoto: I0 = i0%·In. Valori riferiti a un'altra tensione: I·(U/Urif) (primario del trasformatore, tensione di fornitura del motore).
+[norme e formule] CEI 0-21 (cc convenzionale al punto di consegna BT): 6 kA mono (cos φ 0,7) · 10 kA tri ≤33 kW (0,5) · 15 kA tri >33 kW (0,3).
+[norme e formule] Curve dei fusibili (dati di catalogo)
+[norme e formule] Tempo di intervento: interpolazione lineare su assi logaritmici tra i punti della curva, ln t = ln t1 + (ln t2 − ln t1)·(ln I − ln I1)/(ln I2 − ln I1). Sotto il primo punto il fusibile non interviene in tempi utili; oltre l'ultimo il tempo è inferiore al minimo della curva.
+[norme e formule] Picco lasciato passare: curva di limitazione in funzione di I″k, limitata al picco presunto ip. Energia passante: I²t = I²·t dalla curva tempo‑corrente sui tempi della curva, curva I²t di catalogo nella zona di limitazione; si assume il valore maggiore.
+[norme e formule] Cavo protetto: K²S² ≥ I²t (K = 115 Cu/PVC · 143 Cu/EPR‑XLPE · 74 Al/PVC · 92 Al/EPR‑XLPE: valori della CEI 64-8, 434.3.2, modificabili con «Gestione curve»; la IEC 60364-4-43 indica 76 e 94 per l'alluminio. Per il conduttore di protezione vale la Tabella 54C della CEI 64-8: 115 e 143 con il rame, 76 e 94 con l'alluminio), da verificare alla corrente massima e alla minima, per interruzioni entro 5 s. Inserzione del trasformatore: inviluppo efficace indicativo I(t) = k·In/√2·e−t/τ.
+[norme e formule] Linee: portata, sovraccarico e caduta di tensione
+[norme e formule] Portata in aria (CEI-UNEL 35024/1): Iz = n·I0·k1·k2, con I0 dalle tabelle 1 e 2 a 30 °C, k1 per la temperatura ambiente, k2 per i circuiti raggruppati, n cavi in parallelo; alluminio × 0,78. Posa interrata (CEI-UNEL 35026): I0 a 20 °C, 0,8 m e 1,5 K·m/W, con i fattori per temperatura del terreno, circuiti affiancati, profondità e resistività termica. Cavi di media tensione in gomma G7 (CEI-UNEL 35027): I0 secondo la posa, la sezione e la tensione di isolamento (da 3,6/6 a 18/30 kV), a 30 °C in aria e a 20 °C, 0,8 m e 1,5 K·m/W nel terreno, con i fattori per temperatura, profondità e resistività; i circuiti vicini sono compresi nella posa; alluminio × 0,78.
+[norme e formule] Sovraccarico (CEI 64-8, 433.2): Ib ≤ In ≤ Iz e I2 ≤ 1,45·Iz, con I2 = 1,3·Ir per gli interruttori CEI EN 60947-2, 1,45·In per i modulari CEI EN 60898, 1,6·In per i fusibili gG da 16 A (1,9 sotto 16 A, 2,1 fino a 4 A).
+[norme e formule] Caduta di tensione (CEI-UNEL 35023): ΔU = k·Ib·L·(R·cos φ + X·sen φ), k = 2 monofase e 1,73 trifase, R e X di tabella alla temperatura massima dell'isolante. Temperatura di lavoro stimata: θ ≈ θa + (θmax − θa)·(Ib/Iz)². Con una θ massima di lavoro impostata la portata si riduce di √((θ − θa)/(θmax − θa)) e la resistenza diventa R(θ) = R·(1 + α(θ − 20))/(1 + α(θmax − 20)), α = 0,00393 rame e 0,00403 alluminio.
+[norme e formule] Guasto minimo a fondo linea: intervento entro il tempo della tabella 41.1 della CEI 64-8 (0,4 s a 230 V verso terra) per i dispositivi fino a 63 A, entro 5 s oltre.
+[norme e formule] Curve degli interruttori (dati di catalogo)
+[norme e formule] Banda di intervento tra tempo minimo e massimo, per punti, riferita in catalogo alle regolazioni massime. Parte termica riportata alla regolazione scelta: I′ = I·Ir/Ir,max. Soglia magnetica: Ii scelta per la tolleranza di catalogo (rapporti soglia/Ii,max della banda minima e massima).
+[norme e formule] Tempi per interpolazione log‑log sulle due curve: il tempo massimo vale per l'interruzione del guasto, il minimo per avviamenti e inserzioni. Potere di interruzione Icu alla tensione di esercizio (valore dichiarato alla tensione uguale o subito superiore).
+[norme e formule] Energia passante: curva I²t di catalogo oltre la soglia magnetica massima; nella zona termica, o dove la curva manca, I²t = I²·tmax. Picco lasciato passare: curva di limitazione, non oltre il picco presunto ip.
+[norme e formule] Sganciatori elettronici (LSI), banda calcolata: L con soglia 1,05–1,2·Ir e t = k·tr·(6·Ir/I)n (k dalle tolleranze dichiarate; n = 2, oppure 0,5 · 1 · 4 dove previsto); S a Isd(1 ± tol) con tempo costante o I²t fino a 8·Ir (aperti: tempo massimo tsd, minimo −40 %; scatolati: tsd ± 10 % + 40 ms, senza ritardo 70 ms); I a Ii(1 ± tol) con apertura entro 60 ms (aperti) o 40 ms.
+[norme e formule] ABB Ekip LSI, banda calcolata: L con soglia 1,05–1,3·I1 (Touch 1,05–1,2) e t = t1·(3·I1/I)², ± 10 % fino a 4·In (6·In per XT7 e Touch) e ± 20 % oltre, tempo minimo 0,5 s (1 s per XT7); S a I2 ± 10 % con t2 ± 20 % (XT7 e Touch: ± 10 % o ± 40 ms) oppure I²t riferito a 10·In; I a I3 ± 10 % con apertura entro 40 ms (30 ms per XT7 e Touch).
+[norme e formule] Rischio da fulmine — eventi pericolosi (62305-2 All. A)
+[norme e formule] NSG = k·NG (k = 2 se non fornito)
+[norme e formule] AD = L·W + 2·(3H)·(L+W) + π·(3H)²
+[norme e formule] ND = NSG·AD·CD·10⁻⁶
+[norme e formule] NM = (NSG/k)·AM·10⁻⁶, AM = 2·rM·(L+W) + π·rM², rM = 350/Uw
+[norme e formule] NL = NSG·40·LL·CI·CE·CT·10⁻⁶
+[norme e formule] NI = (NSG/k)·2·rI·LL·CI·CE·CT·10⁻⁶, rI = 2000/Uw1,8
+[norme e formule] NDJ = NSG·ADJ·CDJ·CT·10⁻⁶
+[norme e formule] Rischio da fulmine — probabilità di danno (All. B)
+[norme e formule] PAT = PLPS·Pam·rt·PTWS
+[norme e formule] PAD = PTWS·Pam·PO·PLPS
+[norme e formule] PB = PS·PLPS·rf·rp (PS = 1 con LPS)
+[norme e formule] PC = 1 − Π(1 − PSPD·CLD)
+[norme e formule] PM = 1 − Π(1 − PSPD·(KS1·KS2·KS3)²)
+[norme e formule] PU = Pam·PEB·PLD·PTWS·CLD·rt
+[norme e formule] PV = PEB·PLD·PTWS·CLD·rf·rp
+[norme e formule] PW = PSPD·PTWS·PLD·CLD · PZ = PSPD·PTWS·CLI
+[norme e formule] PP = tz/8760 · Pe = te/8760
+[norme e formule] Rischio da fulmine — rischio R e frequenza F (art. 6–9)
+[norme e formule] RX = NX·PX·LX (Tabella 3)
+[norme e formule] RL1 = RAT+RAD+RB1+RC1+RM1+RU+RV1+RW1+RZ1
+[norme e formule] RL2 = RB2+RC2+RM2+RV2+RW2+RZ2
+[norme e formule] R = RL1 + RL2 ≤ RT, per ciascuna zona
+[norme e formule] F = FC+FM+FW+FZ ≤ FT (Tabella 4)
+[norme e formule] FC = ND·PC·Pe · FM = NM·PM·Pe
+[norme e formule] FW = (NL+NDJ)·PW·Pe · FZ = NI·PZ·Pe
+[norme e formule] Ambiente (All. E): LBT = LB + LE
+[norme e formule] Rischio da fulmine — limiti del modulo
+[norme e formule] Gli Allegati A, B, C della norma sono informativi e riportano valori tipici: ogni valore proposto resta modificabile («Altro valore…») e la scelta spetta al progettista. PSPD usa i valori delle Tabelle B.7 e B.8; la valutazione di dettaglio dell'Allegato D (grafici) non è implementata e, se serve, il valore va inserito a mano. NM è calcolato per zona con la tenuta più bassa fra gli impianti presenti. Il motore è stato verificato sugli esempi F.2, F.3 e F.4 della norma (scostamenti entro 0,1 %, dovuti agli arrotondamenti). Strumento di supporto: non sostituisce la valutazione del progettista né il testo vigente delle norme.
+[nota] Strumento di ausilio al calcolo: i risultati vanno sempre verificati rispetto ai dati di targa, ai valori comunicati dal distributore e al testo vigente delle norme citate. Le curve e i valori tipici (UTp, fattore r, Pcu, correnti di inserzione, curve di fusibili e interruttori) sono indicativi.
+[piede] Grafici. Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina. Avvertenza. Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC EN 60909-0 (correnti di cc), IEC EN 61439-1/-2 (quadri BT), IEC 60947-1/-2 (dispositivi), CEI 0-21 §5.1.3 (valori convenzionali di cc per le forniture BT). Calcoli elettrici · versione … · Federico Magnani · GitHub · 2026 cerca aggiornamentiscarica Gestione curve È disponibile la versione
+[nuvoletta] Repository del programma: github.com/magnuspub/Calcoli-elettrici
+[nuvoletta] Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file
+[nota] L'aggiornamento sostituisce tutto il file, comprese curve e tabelle: se le hai modificate con «Gestione curve» andranno perse. «Sostituisci questo file» chiede di indicare il file aperto in questa pagina, prepara la versione nuova e, dopo la conferma, lo riscrive; la versione attuale viene scaricata in copia, col numero di versione nel nome, nella cartella dei download. «Scarica» mette il file nuovo nella cartella dei download, da spostare a mano.
+[nuvoletta] Chiede di indicare il file aperto in questa pagina e prepara la versione nuova; poi «Conferma» lo riscrive, e la versione attuale viene scaricata in copia nella cartella dei download
+[nuvoletta] Riscrive il file scelto con la versione nuova: il browser chiede il permesso di salvare le modifiche
+[modulo modCC] Correnti di cortocircuito in ogni punto dello schema secondo la IEC 60909: simmetrica iniziale I″k, picco, interruzione, permanente e termica equivalente, massime e minime, per guasto trifase, bifase e monofase (fase-neutro e fase-PE), con il contributo dei motori.
+[modulo modCOO] Curve tempo-corrente, di limitazione e dell'energia passante I²t di fusibili e interruttori, sugli stessi grafici, con le verifiche di ogni dispositivo e di ogni linea: potere di interruzione, sovraccarico, guasto minimo a fondo linea, portata, caduta di tensione, spunto dei motori, inserzione dei trasformatori.
+[modulo modPMT] Curve di intervento dei relè di massima corrente di fase (50/51) e di terra (51N, 67N) sul lato MT: più protezioni in cascata per la selettività, limiti comunicati dal distributore, inserzione e tenuta dei trasformatori.
+[modulo modMT] Verifica dell'impianto di terra sul lato di media tensione (CEI EN 50522): corrente verso terra, tensione totale di terra UE e confronto con la tensione di contatto ammissibile UTp.
+[modulo modVK] Cortocircuito dei quadri elettrici (CEI EN IEC 61439-1). Per i quadri messi nello schema: le caratteristiche minime di generale, sbarre principali e derivate, con le taglie e gli interruttori proposti. Sotto, la verifica con i dati di targa Icw, Ipk e Icc, scritti a mano o presi da un punto dell'impianto.
+[modulo modLP] Valutazione del rischio da fulmine di una struttura (CEI EN IEC 62305-2): rischio e frequenza di danno di ogni zona a confronto con i valori tollerabili, per stabilire se la protezione è necessaria.
+[modulo modREL] Relazioni rapide tra le grandezze di corrente, senza rifare il calcolo di rete: Icc, I²t e Icw; picco ip da I″k e R/X; Ipk, Icc e Icw dei quadri.
+[modulo modIMP] I dati dell'impianto in esame: sorgente, trasformatori, linee, dispositivi di protezione e motori, collegati in sequenza. Sono gli stessi che si aprono dallo schema dell'impianto.
+[campo gridMode] Il dato della rete che si conosce nel punto di consegna: la corrente I″k oppure la potenza di cortocircuito S″k. L'altro si ricava da questo.
+[campo IkQ] Corrente di cortocircuito trifase massima della rete nel punto di consegna: di solito la comunica il distributore.
+[campo tr:desc] Nome del trasformatore: compare nello schema, nei risultati e nelle relazioni.
+[campo tr:S] Potenza nominale di targa del trasformatore.
+[campo tr:uk] Tensione di cortocircuito di targa, in percento: con la potenza determina l'impedenza del trasformatore.
+[campo tr:pcu] Perdite nel rame alla corrente nominale: da qui si ricava la parte resistiva dell'impedenza.
+[campo tr:uhv] Tensione nominale di targa dell'avvolgimento primario. Il rapporto secondario/primario riporta le impedenze da un lato all'altro.
+[campo tr:ulv] Tensione nominale di targa dell'avvolgimento secondario. Il rapporto secondario/primario riporta le impedenze da un lato all'altro.
+[campo tr:vg] Gruppo vettoriale di targa: da esso dipende l'impedenza omopolare vista dal secondario, usata nei guasti fase-neutro e fase-PE.
+[campo tr:tt] Trasformatore in olio oppure a secco in resina: propone i valori tipici dell'inserzione e i limiti di tenuta.
+[campo tr:i0] Corrente a vuoto di targa, in percento della corrente nominale.
+[campo cab:desc] Nome del cavo o della linea: compare nello schema, nei risultati e nelle verifiche.
+[campo cab:tipo] Formazione del cavo o della conduttura: propone la reattanza per metro e le pose; per il multipolare BT anche le sezioni di neutro e PE a campo vuoto.
+[campo cab:mat] Materiale dei conduttori, rame o alluminio: determina la resistenza.
+[campo cab:S] Sezione del conduttore di fase.
+[campo cab:L] Lunghezza del cavo, da un capo all'altro.
+[campo cab:n] Numero di conduttori in parallelo per ogni fase: l'impedenza si divide per questo numero.
+[campo cab:x] Reattanza per metro di un conduttore: la propone il tipo di cavo, si può correggere.
+[campo cab:zcos] Fattore di potenza del carico: serve per la caduta di tensione.
+[campo cab:znc] Conduttori percorsi da corrente nel circuito: sceglie la colonna della tabella delle portate.
+[campo cab:zgr] Circuiti o cavi multipolari posati insieme: riducono la portata con il fattore di raggruppamento.
+[campo cab:zdist] Distanza tra i circuiti interrati vicini: entra nel fattore di riduzione della posa interrata.
+[campo cab:zdep] Profondità di posa dei cavi interrati: corregge la portata.
+[campo fu_grp*] Famiglia di fusibili: norma, forma e caratteristica. Filtra l'elenco delle taglie.
+[campo fu_sel*] Corrente nominale del fusibile, con le sue curve.
+[campo cb_ser*] Serie del costruttore: filtra le esecuzioni e le taglie.
+[campo cb_fam*] Versione della serie: tipo di sganciatore e potere di interruzione.
+[campo cb_sel*] Corrente nominale dell'interruttore.
+[campo cb_Ir*] Regolazione della protezione contro il sovraccarico: termica, o lungo ritardo negli sganciatori elettronici.
+[campo cb_tr*] Tempo di intervento del lungo ritardo a sei volte Ir.
+[campo cb_n*] Pendenza della curva del lungo ritardo dello sganciatore elettronico.
+[campo cb_Isd*] Soglia del corto ritardo dello sganciatore elettronico: la protezione selettiva dal cortocircuito.
+[campo cb_tsd*] Ritardo intenzionale del corto ritardo.
+[campo cb_si*] Corto ritardo a energia costante: nel primo tratto il ritardo cresce con legge I²t.
+[campo cb_Ii*] Soglia di intervento istantaneo: magnetica, o istantanea negli sganciatori elettronici.
+[campo mot:desc] Nome del motore: compare nello schema e nei risultati.
+[campo mot:P] Potenza meccanica nominale all'albero.
+[campo mot:U] Tensione nominale del motore.
+[campo mot:eta] Prodotto del fattore di potenza per il rendimento: con potenza e tensione dà la corrente nominale.
+[campo mot:klr] Rapporto tra la corrente di avviamento, a rotore bloccato, e la corrente nominale: determina il contributo al cortocircuito e lo spunto.
+[campo mot:rx] Rapporto R/X del motore. La IEC 60909-0 indica 0,42 per i gruppi di motori in bassa tensione collegati con cavi.
+[campo mot:tmin] Tempo minimo di apertura del dispositivo che interrompe il guasto: da esso dipende il contributo del motore alla corrente di interruzione.
+[campo freq] Frequenza della rete: conta per il picco e per le componenti che si smorzano nel tempo.
+[campo mt_RE] Resistenza di terra dell'impianto, misurata o di progetto: la tensione totale di terra è UE = RE·IE.
+[campo pm_neu] Stato del neutro della rete MT comunicato dal distributore: decide quali soglie di terra sono richieste.
+[campo pm_K1] Parametro K della curva a tempo dipendente che il distributore indica come limite per la soglia I>.
+[campo pm_A1] Esponente α della curva a tempo dipendente che il distributore indica come limite per la soglia I>.
+[campo pm_B1] Parametro β della curva a tempo dipendente che il distributore indica come limite per la soglia I>.
+[campo pm_L2] Valore massimo ammesso dal distributore per la soglia I>>, in ampere primari.
+[campo pm_T2] Tempo massimo ammesso per l'estinzione del guasto con la soglia I>>: intervento del relè più apertura dell'interruttore.
+[campo pm_L3] Valore massimo ammesso dal distributore per la soglia I>>>, in ampere primari.
+[campo pm_T3] Tempo massimo ammesso per l'estinzione del guasto con la soglia I>>>: intervento del relè più apertura dell'interruttore.
+[campo pm_L0] Valore massimo ammesso dal distributore per la soglia di terra I0>, in ampere primari.
+[campo pm_T0] Tempo massimo ammesso per l'estinzione del guasto a terra con la soglia I0>.
+[campo pm_T00] Tempo massimo ammesso per l'estinzione del guasto a terra con la soglia I0>>.
+[campo pm_DcI] Corrente omopolare massima ammessa per la soglia direzionale di terra 67N.S1, usata con il neutro compensato.
+[campo pm_DcA] Settore angolare di intervento richiesto per la soglia 67N.S1, con il neutro compensato.
+[campo pm_DcT] Tempo massimo ammesso per l'estinzione del guasto a terra con la soglia 67N.S1.
+[campo pm_DiI] Corrente omopolare massima ammessa per la soglia direzionale di terra 67N.S2, usata con il neutro isolato.
+[campo pm_DiA] Settore angolare di intervento richiesto per la soglia 67N.S2, con il neutro isolato.
+[campo pm_DiT] Tempo massimo ammesso per l'estinzione del guasto a terra con la soglia 67N.S2.
+[campo pm_Ik] Corrente di cortocircuito trifase massima sul lato MT: è il riferimento verticale nei grafici di fase.
+[campo pm_IF] Corrente di guasto monofase a terra della rete MT, comunicata dal distributore.
+[campo pmt:desc] Nome della protezione: compare nei grafici e nelle verifiche.
+[campo pmt:mod] Modello del relè: definisce le curve disponibili e i campi di regolazione.
+[campo pmt:inp] Corrente primaria nominale dei TA di fase: le soglie scritte in multipli si riferiscono a questa.
+[campo pmt:ienp] Corrente primaria nominale del toroide omopolare: il riferimento delle soglie di terra.
+[campo pmt:unit] Come sono scritte le soglie: in multipli della corrente primaria di TA e TO, oppure in ampere primari.
+[campo pmt:tcb] Tempo di apertura dell'interruttore: si somma al tempo del relè per avere il tempo di estinzione del guasto.
+[campo pmt:et] Errore del relè sui tempi di intervento, in percento: disegna la banda di tolleranza delle curve.
+[campo pmt:etm] Errore del relè sui tempi di intervento, in millisecondi: disegna la banda di tolleranza delle curve.
+[campo pmt:dm_*] Direzione di intervento della soglia: non direzionale (50/51), in avanti verso la linea oppure all'indietro verso le sbarre (67).
+[campo pmt:u_*] Tensione omopolare minima di consenso, in volt primari, e angoli che delimitano il settore di intervento della soglia direzionale di terra.
+[campo lk_ipk] Valore di cresta che corrisponde a Icc, con il fattore n della IEC 61439-1.
+[campo lk_icc] Corrente di cortocircuito efficace, che dura per il tempo t.
+[campo lk_t] Durata della corrente Icc.
+[campo lk_i2t] Energia specifica passante: il quadrato di Icc per la sua durata.
+[campo lk_icw] Corrente di breve durata termicamente equivalente a Icc, riferita alla durata tcw.
+[campo lk_tcw] Durata a cui è riferita la tenuta Icw: di solito un secondo.
+[campo r_mode] La grandezza da ricavare: le altre due si scrivono.
+[campo r_rx] Rapporto R/X nel punto considerato: determina il fattore di cresta κ.
+[campo r_ik] Corrente di cortocircuito simmetrica iniziale, valore efficace.
+[campo r_ip] Corrente di picco: ip = κ·√2·I″k.
+[campo n_mode] La grandezza da ricavare: l'altra si scrive.
+[campo n_i] Corrente di cortocircuito efficace: sceglie il fattore n nella tabella 7 della IEC 61439-1.
+[campo n_ipk] Valore di picco: Ipk = n·Icc.
+[campo s_mode] La grandezza da ricavare: le altre si scrivono.
+[campo s_icw] Tenuta di breve durata, valore efficace.
+[campo s_t] Durata a cui è riferita la tenuta: a energia costante, I²·t non cambia.
+[campo i2t_mode] La grandezza da ricavare: le altre due si scrivono.
+[campo i2t_I] Corrente efficace che attraversa il componente.
+[campo i2t_t] Durata della corrente.
+[campo i2t_val] Energia specifica passante: il quadrato della corrente per la durata.
+[campo Nome della valutazione] Nome della valutazione: dà il nome al file salvato e compare nella relazione.
+[campo Dato disponibile] Il dato di fulminazione che si conosce: la densità di fulmini a terra NG oppure quella dei punti d'impatto NSG.
+[campo Densità di fulmini NG] Numero di fulmini a terra per chilometro quadrato e per anno nella zona della struttura.
+[campo Densità di punti] Numero di punti d'impatto a terra per chilometro quadrato e per anno nella zona della struttura.
+[campo Lunghezza L] Lunghezza in pianta della struttura: serve per l'area di raccolta.
+[campo Larghezza W] Larghezza in pianta della struttura: serve per l'area di raccolta.
+[campo Altezza H] Altezza della struttura: serve per l'area di raccolta.
+[campo Tipo (CT)] Fattore di tipo della linea: linea in bassa tensione o di segnale, oppure linea in alta tensione con trasformatore.
+[campo Posa (CI)] Fattore di installazione della linea: aerea oppure interrata.
+[campo Ambiente (CE)] Fattore ambientale della linea: rurale, suburbano o urbano.
+[campo Posizione (CDJ)] Fattore di posizione della struttura adiacente rispetto agli oggetti che la circondano.
+[campo Lunghezza] Lunghezza del tratto di linea dalla struttura al primo nodo: se non è nota si assumono 1000 m.
+[campo LJ] Lunghezza della struttura adiacente, all'altro capo della linea.
+[campo WJ] Larghezza della struttura adiacente, all'altro capo della linea.
+[campo HJ] Altezza della struttura adiacente, all'altro capo della linea.
+[campo LT] Perdita tipica per tensioni di contatto e di passo nella zona.
+[campo LF1] Perdita tipica di persone per danno materiale (incendio, esplosione) nella zona.
+[campo LF2] Perdita tipica di beni per danno materiale (incendio, esplosione) nella zona.
+[campo LO1] Perdita tipica di persone per guasto degli impianti interni nella zona.
+[campo LO2] Perdita tipica di beni per guasto degli impianti interni nella zona.
+[campo Tipo] Tipo di linea entrante: di energia oppure di telecomunicazione e dati.
+[campo Nome] Nome che compare nei risultati e nella relazione.
+[nuvoletta] Chiude questa finestra (anche con il tasto Esc)
+[nuvoletta] ${escH(o.tt||(o.drag?
+[nuvoletta] ${escH(b.id+
+[nuvoletta] Dopo il dispositivo la corrente è la stessa del punto P${i+1}; il picco è quello che lascia passare. Un clic per aggiungere qui un altro oggetto.
+[nuvoletta] ${escH(p.name)}. Un clic per aggiungere qui un cavo, un interruttore, un fusibile o un motore; gli oggetti dello schema si possono anche trascinare qui.
+[nuvoletta] Sposta l'oggetto di un posto verso la sorgente. Si può anche trascinare nello schema.
+[nuvoletta] Sposta l'oggetto di un posto verso valle. Si può anche trascinare nello schema.
+[nuvoletta] Mostra tutta la scheda: gli altri oggetti dello stesso tipo e l'interruttore «includi»
+[i] Dove si trova il cavo. Linea a valle: in serie alle altre, nell'ordine dell'elenco. Linea a monte dei trasformatori: alla tensione della rete, tra la sorgente e i trasformatori; se ne possono mettere quante si vuole, in serie nell'ordine dell'elenco. Con più trasformatori in serie c'è anche «Linea dopo» ognuno di loro, tra un trasformatore e quello che alimenta. Scegliendo il lato rete o un trasformatore il cavo prende quel posto fisso, con i suoi dati.
+[i] Sezione del conduttore di neutro di questo tratto, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve al guasto fase-neutro: R0 = R + 3·R del neutro; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio. Cavo multipolare BT: quella della formazione del cavo, cioè uguale alla fase fino a 25 mm² e da 35 mm² l'anima ridotta (35+25, 50+25, 70+35, 95+50, 120+70, 150+95, 185+95, 240+150, 300+150). Altri cavi: quella ammessa dalla CEI 64-8 (524.2 e 524.3), uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio; oltre, la metà, ma non meno di 16 o 25 mm². Per un multipolare con le anime tutte uguali scrivere la sezione di fase. 0: neutro non distribuito, da questo tratto in giù il guasto fase-neutro non è calcolato.
+[i] Sezione del conduttore di protezione di questo tratto, dello stesso materiale delle fasi. Serve al guasto fase-PE (a terra, sistemi TN): R0 = R + 3·R del PE; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio. Cavo multipolare BT: quella della formazione del cavo, cioè uguale alla fase fino a 25 mm² e da 35 mm² l'anima ridotta (35+25, 50+25, 70+35, 95+50, 120+70, 150+95, 185+95, 240+150, 300+150). Altri cavi: la minima della Tabella 54F della CEI 64-8 (543.1.2), uguale alla fase fino a 16 mm², 16 mm² fino a 35, la metà oltre. Per un PE diverso (anima uguale alla fase, conduttore a parte) scrivere la sua sezione. 0: PE non noto, da questo tratto in giù il guasto fase-PE non è calcolato.
+[i] Rapporto tra la reattanza omopolare e la reattanza diretta del cavo, usato nei guasti fase-neutro e fase-PE: X0 = (X0/X)·X. Vale 4 per i cavi con il ritorno nel conduttore di neutro o di protezione (IEC TR 60909-2). Per le linee aeree e per i cavi di cui si conosce Z0 si indica il valore del costruttore: nell'esempio di IEC TR 60909-4 la linea aerea ha 3. Vuoto o 0: 4. (×2)
+[nuvoletta] Toglie questa linea dall'impianto
+[nuvoletta] Apre la finestra del cavo, con tutti i suoi dati.
+[nuvoletta] Aggiunge il cavo e apre la sua finestra. Il tipo è proposto secondo la tensione.
+[i] Punto dell'impianto a cui il motore è collegato. Se non si sceglie, è la fine dell'ultima linea. Nel punto in cui è collegato il motore dà tutta la sua corrente; negli altri punti contribuisce attraverso gli elementi che lo separano dal guasto, a monte o a valle.
+[i] Durata dell'avviamento di questo motore: la lunghezza del tratto di spunto sulle curve del Coordinamento. Fusibili e interruttori non devono intervenire prima che finisca.
+[i] Rapporto tra il picco iniziale e lo spunto. Nei primi istanti dell'avviamento diretto la corrente ha una componente asimmetrica e supera lo spunto efficace. La IEC 60034-12 indica un picco istantaneo da 1,8 a 2,8 volte lo spunto efficace, cioè da 1,3 a 2 volte riportato a valore efficace equivalente (diviso per √2); ABB (Quaderno tecnico n. 7) indica circa 12 volte la corrente nominale nei primissimi istanti, contro 6-8 volte dello spunto. Sul grafico il picco è un tratto di 20 ms a kp × Iavv; la verifica controlla che non raggiunga la soglia magnetica o istantanea minima e che il dispositivo non intervenga entro 20 ms. Predefinito 2, il valore alto dell'intervallo; 1 = senza picco. Vale per questo motore.
+[i] Coppie polari (non numero di poli): p = poli/2. Es. motore a 2 poli → p=1; 4 poli → p=2 (default); 6 poli → p=3. Serve per il fattore q della corrente di interruzione I_bM: q = f(potenza per coppia polare). Non influenza I″kM né il picco. (fattore q, IEC 60909-0 §9.1.2)
+[nuvoletta] Toglie questo motore dall'impianto
+[i] Come è collegato il trasformatore rispetto agli altri. In parallelo: lavora insieme a quelli indicati, tra le stesse sbarre e alle stesse tensioni. In serie: è alimentato da quello che lo precede e alimenta quello che lo segue, come un trasformatore alta/media tensione seguito da uno media/bassa. Cambiando la scelta il trasformatore si sposta, con i suoi cavi. Un trasformatore si mette in serie anche con un clic su un punto dello schema, «Aggiungi nel punto» → Trasformatore.
+[i] Rapporto tra la cresta della corrente di inserzione e la corrente nominale primaria. Proposto dalla tabella delle correnti di inserzione per potenza e tipo; modificabile con il dato del costruttore.
+[i] Costante di tempo con cui si smorza la corrente di inserzione (transitorio esaurito in circa 5τ). Proposta dalla tabella per potenza e tipo; modificabile.
+[nuvoletta] Toglie questo trasformatore dall'impianto
+[i] Cavo sul lato primario (MT) del singolo trasformatore, in serie col trasformatore. L'impedenza è riportata al lato BT con il rapporto reale t_r = primario/secondario (÷t_r²), coerente con la Formula 25 (IEC 60909-0 §6). Con più trasformatori in parallelo, ogni montante MT resta nel proprio ramo.
+[i] Sezione del neutro del cavo di ramo, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve al guasto fase-neutro: R0 = R + 3·R del neutro; la reattanza omopolare viene dal campo X0/X (a piena sezione e con X0/X = 4 è Z0 = 4·Z1, IEC TR 60909-2). Vuoto: vale la sezione proposta, quella della formazione del cavo per i multipolari BT e la minima della CEI 64-8 per gli altri. 0: neutro non distribuito, il ramo non entra nel guasto fase-neutro; se nessun trasformatore ha il neutro, il guasto fase-neutro non è calcolato in nessun punto a valle.
+[nuvoletta] ${escH(r.vis)}
+[nuvoletta] ${escH(p.name)}${on?
+[nota] Nessuna corrente da rappresentare.
+[nuvoletta] ${escH(tt)}
+[nuvoletta] Le due parti della corrente nel punto: dal proprio trasformatore e dal parallelo (altri rami e motori). Un dispositivo messo qui è attraversato dall'una o dall'altra
+[descrizione] In = S/(√3·U) per il trasformatore, In = P/(√3·U·cos φ·η) per il motore; inserzione = k·In primaria (cresta), spunto = (Iavv/Ir)·In. Il lato fornitura è il primario del primo trasformatore.
+[i] ${t}
+[nuvoletta] Apre la finestra del dispositivo: regolazioni, dati di targa e curve. (×2)
+[nuvoletta] Toglie questo quadro dall'impianto
+[nota] ${escH(q.where)}
+[nota] ${q.err}
+[verifica] Tenuta elettrodinamica: il valore di picco della corrente di guasto i_p non deve superare la corrente di picco ammissibile di targa I_pk (IEC 61439-1, 5.3.4). Verifica lo sforzo meccanico su sbarre, supporti e connessioni nel primo istante del guasto.
+[verifica] Tenuta termica: la corrente termica equivalente del guasto I_th non deve superare quella ammessa per la durata reale T_k, ottenuta scalando la I_cw di targa a energia I²t costante — I_cw·√(t_cw/T_k) (IEC 61439-1, 5.3.5 e 9.3.2; valida fino a 3 s). Verifica il riscaldamento dei conduttori durante il guasto.
+[verifica] Tenuta propria (senza limitatore): se la corrente di cortocircuito presunta non supera la I_cw dichiarata, il quadro sopporta il guasto con la sola tenuta di targa. Se la supera, serve un SCPD limitatore a monte e la verifica passa alla corrente condizionata I_cc.
+[verifica] Tenuta condizionata (con SCPD limitatore a monte): la corrente presunta deve restare entro la I_cc dichiarata (IEC 61439-1, 5.3.6). Vanno inoltre verificati che il picco e l'energia I²t lasciati passare dal dispositivo rientrino nelle tenute del quadro (I_pk e I_cw·√t_cw).
+[verifica] La corrente presunta supera la I_cw di targa: la tenuta propria non basta. Inserire la corrente condizionata I_cc dichiarata con l'SCPD limitatore coordinato per completare la verifica (IEC 61439-1, 5.3.6).
+[verifica] Coerenza dei dati di targa: il picco ammissibile I_pk deve essere almeno n·I_cw, con il fattore n (Tab. 7) corrispondente al valore di I_cw (cos φ presunto della prova). Se l'I_pk dichiarato è inferiore, i due valori di targa sono tra loro incoerenti.
+[verifica] Esenzione dalla verifica di tenuta al cortocircuito (CEI EN IEC 61439-1, 10.11.2): quadri con Icw o Icc dichiarata fino a 10 kA, oppure protetti da un dispositivo limitatore con picco lasciato passare entro 17 kA alla corrente presunta massima. Restano i casi dei circuiti ausiliari e dei convertitori di frequenza. (×2)
+[i] ${ch.tip} (×4)
+[verifica] I fusibili FMT sono di back‑up (IEC 60282-1): interrompono con sicurezza solo le correnti comprese tra la corrente minima di interruzione e il potere di interruzione. Le sovracorrenti più basse (sovraccarichi, guasti a valle del trasformatore riportati al primario) vanno affidate a un altro dispositivo, di norma l'interruttore di manovra‑sezionatore combinato con il fusibile e aperto dal percussore (IEC 62271-105).
+[verifica] Alla corrente di guasto minima il fusibile deve intervenire entro il tempo massimo ammesso per l'interruzione automatica dell'alimentazione (IEC 60364-4-41). Tempo letto sulla curva media: considerare la tolleranza.
+[verifica] Se il dispositivo limitatore a monte lascia passare un picco non superiore a 17 kA alla corrente presunta, il circuito è esente dalla verifica di tenuta al cortocircuito (IEC 61439-1 §10.11.2). Oltre 17 kA la verifica resta richiesta. (×2)
+[verifica] Verifica termica del conduttore protetto: l'energia specifica lasciata passare dal fusibile non deve superare K²S² (CEI 64-8, 434.3.2). Con i fusibili va controllata anche alla corrente di guasto minima, dove il tempo di intervento è più lungo.
+[verifica] Tra i morsetti del secondario e le sbarre di norma non c'è un dispositivo: il cavo è protetto dal cortocircuito dal dispositivo a monte del trasformatore. Il guasto considerato è quello sulle sbarre, alla fine del cavo: trifase massimo e minimo e, se calcolato, monofase minimo, il più basso tra fase-neutro e fase-PE (con Yyn e Dzn anche bifase minimo). La corrente è riportata al primario con il rapporto di targa e con il fattore del gruppo del trasformatore (monofase: 1/√3 con Dyn, 2/3 con Yyn e Dzn) per leggere il tempo sulla curva del dispositivo, e l'energia lasciata passare è riportata al secondario (× rapporto al quadrato) per il confronto con K²S² (CEI 64-8, 434.3.2). Il sovraccarico resta affidato all'interruttore generale a valle. (×4)
+[verifica] Con i trasformatori in parallelo, un guasto nel ramo tra il trasformatore e il suo dispositivo è alimentato anche dalle sbarre: attraverso il dispositivo di ramo rientra la corrente degli altri rami, più quella dei motori. Il cavo al secondario del ramo è protetto da questo lato dal dispositivo di ramo: l'energia che lascia passare a quella corrente va confrontata con K²S² (CEI 64-8, 434.3.2). (×4)
+[verifica] Il fusibile non deve intervenire durante l'avviamento: alla corrente di spunto il tempo di intervento deve essere maggiore della durata dell'avviamento, con margine per la tolleranza della curva, e al picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve essere maggiore di ${fusFmtT(MOT_TP)}. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento. Con durate diverse l'avviamento è a gradini: oltre a ogni gradino si controlla la quota di intervento accumulata, cioè la somma delle durate dei gradini divise per i tempi di intervento alle loro correnti, che deve restare sotto il 100 % (il dispositivo arriva al secondo gradino già caldo).
+[verifica] Confronto tra la curva del fusibile e l'inviluppo efficace indicativo della corrente di inserzione, I(t) = k·In/√2·e^(−t/τ), con k e τ scritti nei dati del trasformatore. Il margine è il rapporto minimo tra la corrente di intervento del fusibile e l'inviluppo allo stesso istante: deve restare ben sopra 1.
+[verifica] Tabella per la protezione dei trasformatori del catalogo Italweber (serie FMT), per tensioni di esercizio 6, 10, 15, 20 e 30 kV e potenze da 50 a 2000 kVA. È un'indicazione del costruttore: tiene conto della corrente di inserzione e va confermata con la selettività verso le protezioni a valle.
+[verifica] Il potere di interruzione estremo Icu dell'interruttore, alla tensione di esercizio, deve essere almeno pari alla corrente di cortocircuito presunta nel punto di installazione (IEC 60364-4-43). Con Icu inferiore serve una protezione di sostegno (back-up) coordinata dal costruttore.
+[verifica] Alla corrente di guasto minima l'interruttore deve intervenire entro il tempo massimo ammesso per l'interruzione automatica dell'alimentazione (IEC 60364-4-41). Si usa il tempo massimo della banda di tolleranza: di norma la corrente minima deve superare la soglia magnetica o istantanea massima.
+[verifica] Verifica termica del conduttore protetto: l'energia specifica lasciata passare dall'interruttore non deve superare K²S² (CEI 64-8, 434.3.2). Con gli interruttori il caso più gravoso è di norma la corrente massima; alla minima conta il tempo di intervento.
+[verifica] L'interruttore non deve intervenire durante l'avviamento: alla corrente di spunto il tempo minimo della banda deve superare la durata dell'avviamento, e il picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve restare sotto la soglia magnetica o istantanea minima. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento. Con durate diverse l'avviamento è a gradini: oltre a ogni gradino si controlla la quota di intervento accumulata, cioè la somma delle durate dei gradini divise per i tempi di intervento alle loro correnti, che deve restare sotto il 100 % (il dispositivo arriva al secondo gradino già caldo).
+[verifica] Confronto tra la banda minima dell'interruttore e l'inviluppo efficace indicativo della corrente di inserzione, I(t) = k·In/√2·e^(−t/τ), con k e τ scritti nei dati del trasformatore. Il margine è il rapporto minimo tra la corrente di intervento e l'inviluppo allo stesso istante: deve restare ben sopra 1.
+[verifica] La CEI EN 60947-2 impone all'interruttore di non intervenire entro il tempo convenzionale a 1,05 volte la regolazione e di intervenire entro quel tempo a 1,3 volte. Con la regolazione pari alla corrente nominale del trasformatore, questo può quindi restare sovraccaricato fino al 30 % per il tempo convenzionale. I valori indicati sono quelli della banda dell'interruttore scelto.
+[verifica] Curva indicativa del sovraccarico ammesso dai trasformatori in olio (ANSI C57.92, dal Quaderno di applicazione tecnica ABB n. 2): da 2 volte In per 1800 s a 25 volte In per 2 s. Il margine è il rapporto minimo tra il tempo ammesso e il tempo massimo di intervento dell'interruttore alla stessa corrente.
+[verifica] La CEI EN 60076-5 richiede che il trasformatore sopporti per 2 s la propria corrente di cortocircuito. L'interruttore deve quindi eliminare il guasto a valle entro quel tempo.
+[nota] ${t}
+[i] ${tipI}
+[segnaposto] dal punto (×2)
+[segnaposto] nome (facoltativo)
+[nuvoletta] Toglie questo dispositivo dall'impianto
+[i] ${tipP}
+[i] ${tipU}
+[nota] Nessun dispositivo incluso: accendere «includi» qui sopra.
+[verifica] Alla corrente di guasto più bassa, a fondo linea, il dispositivo deve intervenire entro il tempo massimo e l'energia lasciata passare non deve superare K²S² (CEI 64-8, 434.3.2). Per dispositivi fino a 63 A si usa il tempo della tabella 41.1 per i sistemi TN secondo la tensione verso terra U0 (0,4 s a 230 V; la norma lo chiede per i circuiti terminali fino a 63 A con prese e fino a 32 A con soli apparecchi fissi); oltre 63 A 5 s.
+[verifica] Caduta di tensione ΔU = √3·Ib·L·(R cos φ + X sen φ)/U in trifase (2·Ib·…/U0 con due conduttori caricati), con la resistenza e la reattanza della CEI-UNEL 35023, secondo sezione, materiale, isolante e formazione del cavo. La resistenza è alla temperatura massima dell'isolante (90 °C EPR/XLPE, 70 °C PVC), come nella norma; se nella riga della linea è impostata una temperatura massima di lavoro più bassa, è riportata a quella. È sommata a quella dei tratti a monte che hanno la corrente d'impiego nella loro riga. La CEI 64-8 (525) raccomanda di non superare il 4 % dall'origine dell'impianto.
+[verifica] La più piccola sezione delle tabelle CEI-UNEL, con la stessa posa e lo stesso isolante, per cui valgono insieme: In ≤ Iz e I2 ≤ 1,45·Iz; I²t ≤ K²S² sulla corrente di cortocircuito più gravosa; intervento entro il tempo massimo al guasto minimo a fondo linea (corrente stimata cambiando la resistenza del cavo); caduta di tensione totale entro il limite scelto. Prima con il numero di cavi in parallelo della linea; se non basta, con più cavi.
+[i] Corrente che la linea porta nel servizio ordinario, con i fattori di utilizzazione e contemporaneità (CEI 64-8, 25.4). Serve per Ib ≤ In ≤ Iz e per la caduta di tensione.
+[i] Tensione U0/U del cavo di media tensione: sceglie la tabella delle portate della CEI-UNEL 35027. Automatica: la più bassa che copre la tensione del cavo (8,7/15 kV per una rete a 15 kV; la 6/10 kV è assimilata alla 8,7/15 kV). Si indica quando il cavo ha un isolamento superiore, per esempio 12/20 kV su una rete a 15 kV.
+[i] Caduta di tensione ammessa dall'origine dell'impianto alla fine di questa linea. La CEI 64-8 (525) raccomanda il 4 %. La caduta è calcolata con resistenza e reattanza della CEI-UNEL 35023.
+[i] Metodo di installazione delle tabelle CEI-UNEL 35024/1 (in aria) e 35026 (interrati); per i cavi di media tensione quelli della CEI-UNEL 35027, con il riferimento della norma tra parentesi. Sono proposte le pose del Tipo scelto nella riga; con «Personalizzato» ci sono tutte quelle di bassa tensione. Le pose degli esempi della CEI 64-8/5, tabella 52C, si assimilano a queste.
+[i] Temperatura dell'aria (riferimento 30 °C) o del terreno (20 °C) quando i cavi non sono sotto carico. Vuoto: il valore di riferimento. Per cavi al sole la CEI-UNEL 35024/1 indica in prima approssimazione 55 °C.
+[segnaposto] riferimento
+[i] Numero di circuiti o di cavi multipolari del fascio, dello strato o dello stesso piano interrato, compreso questo. Con più cavi in parallelo per fase ogni gruppo trifase conta come un circuito.
+[i] 1,5 K·m/W per terreno compatto e umido; se non è nota la CEI-UNEL 35026 consiglia 2,0.
+[i] Moltiplica la portata: per esempio 0,8 per cavi senza guaina in ambienti a maggior rischio in caso di incendio, o i fattori per più passerelle sovrapposte (CEI-UNEL 35024/1, tabelle 5 e 6).
+[i] Portata di un cavo nelle condizioni di riferimento, dal costruttore o calcolata con la CEI 20-21. Vuoto: dalle tabelle CEI-UNEL. Serve per cavi e sezioni che le tabelle non danno; i fattori di correzione si applicano comunque (non quello dell'alluminio).
+[segnaposto] da tabella
+[i] Temperatura che il conduttore non deve superare in servizio. Vuoto: la massima dell'isolante, 90 °C per EPR/XLPE e 70 °C per PVC, come nelle tabelle. Con un valore più basso, per esempio 70 °C su un cavo EPR collegato ad apparecchi previsti per 70 °C, la portata si riduce del fattore √((θ − θa)/(θmax − θa)) e la caduta di tensione usa la resistenza a quella temperatura.
+[segnaposto] isolante
+[nota] ${m&&m.over?`a ${fmtAs(m.over.I)} e sotto interviene oltre 5 s: lì protegge il sovraccarico. `:""}${r.cab&&r.cab.start!=null&&!r.cab.mt?"Per il sovraccarico vale la verifica di «Linea protetta».":`Per il sovraccarico serve anche Iz del cavo ≥ ${fusNum(In)} A.`}
+[nota] energia massima a ${fmtAs(m.best.I)}
+[nota] ${/^al/i.test(r.cab.mat)?"alluminio":"rame"} ${r.cab.iso}, K ${r.cab.K}
+[nota] rame PVC, K ${cabKof(false,false)}
+[nota] rame EPR/XLPE, K ${cabKof(false,true)}
+[relè] REF610: I> a tempo indipendente o dipendente (0,30…5,00 × In, con curva dipendente fino a 2,50 × In), I>> e I>>> a tempo indipendente (0,50…35 × In); I0> a tempo indipendente o dipendente (1…100 % In), I0>> a tempo indipendente (5…800 % In). Curve dipendenti dal manuale tecnico (1MRS755310): quattro IEC, RI e RD con moltiplicatore k 0,05…1 e tre IEEE con moltiplicatore n 1…15; al tempo calcolato sono sommati 30 ms, come indica il manuale. Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la corrente misurata arriva a 50 × In (fase) e a 20 × In (terra). Non ha soglie direzionali, blocco di seconda armonica né tempo minimo regolabile. Precisione dal manuale: soglie ±3 % (±5 % sotto 0,5 × In), tempi ±2 % o ±25 ms a tempo indipendente, classe 5 o ±25 ms sulle curve IEC, ±7 % o ±25 ms sulle altre. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>.
+[relè] REF615: I> (PHLPTOC) e I>> (PHHPTOC) a tempo indipendente o dipendente, I>>> (PHIPTOC) a tempo indipendente; soglie 0,05…5 · 0,10…40 · 1…40 × In, moltiplicatore k 0,05…15, ritardo minimo 40 ms (20 ms per I>>>). Curve dipendenti dal manuale tecnico serie 615 (tabella 399): partono dalla soglia, tempo minimo 20 ms, costanti oltre 50 × In. Terra: EFLPTOC/EFHPTOC e direzionale DEFLPDEF/DEFHPDEF da 0,010 × In. Precisione dal manuale: soglie ±1,5 % (±5 % per I>>> oltre 10 × In), tempi ±1 % o ±20 ms a tempo indipendente e ±5 % o ±20 ms a tempo dipendente. Fase direzionale (67): DPHLPDOC e DPHHPDOC, con angolo caratteristico e settore. Le tarature si possono importare da un progetto PCM600 esportato (.apcmp).
+[relè] NA016: I> a tempo dipendente IEC A, B o C (0,1…2,5 In, t>inv 0,02…60 s, asintoto a 1,1 volte la soglia, tempo minimo fisso 0,1 s: il relè non ha la regolazione del tempo minimo); I>> e I>>> a tempo indipendente (0,1…20 In, 0,03…10 s); IE> e IE>> a tempo indipendente (0,005…5 IEn; IE> fino a 180 s). Le curve restano costanti oltre 20 volte la soglia; con i TA tradizionali la misura arriva a 40 In, quindi con I> oltre 2 In la curva si ferma prima (a 16 volte la soglia con 2,5 In). Non è considerata la versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari. Non ha soglie direzionali né blocco di seconda armonica. Precisione dal manuale: soglie ±4 % della soglia più ±1 % di In, tempi 5 % o ±10 ms.
+[i] Modello del relè. Scelto il relè, la scheda mostra solo quello che ha: le sue soglie, le curve di ogni soglia, le soglie direzionali, il blocco di seconda armonica e il tempo minimo delle curve. I campi prendono i limiti di regolazione del relè e un valore fuori campo viene segnalato sotto le soglie. Per NA016 e REF615 anche frecce e maniglie dei grafici seguono il passo del relè (NA016: 0,001 × In sotto 1 × In, 0,01 fino a 10, 0,1 oltre; REF615: 0,01 × In in fase, 0,005 a terra); per gli altri restano i passi del programma. Cambiando relè, le soglie che il nuovo non ha vengono spente e le curve non previste passano a tempo indipendente: la scheda dice che cosa è cambiato. «Generico» non ha limiti.
+[i] Tempo minimo di intervento delle soglie a tempo dipendente: la curva non scende sotto questo valore. Nel REF615 è la regolazione «Minimum operate time» (20 ms…60 s, predefinito 20 ms). L'NA016 e il REF610 non hanno questa regolazione e il campo non compare: per l'NA016 il tempo minimo è fisso a 0,1 s. Non riguarda le soglie a tempo indipendente.
+[nuvoletta] Toglie questa protezione
+[i] Errori usati per la fascia di tolleranza. Soglie: errore del relè più errore del TA (fase) o del TO (terra), sommati. Tempi: percentuale del tempo più una quota fissa. Valori proposti. Relè generico: limiti della CEI 0-16 per la protezione generale (5 %, 3 % ± 20 ms). REF615: 1,5 % e 1 % ± 20 ms (5 % sulle curve a tempo dipendente). REF610: 3 % e 2 % ± 25 ms. NA016: 4 % più 1 % di In, e 5 % ± 10 ms. Cambiando relè vengono riproposti i suoi valori.
+[i] Parte dell'errore del relè sulle soglie che non dipende dalla taratura: una percentuale della corrente nominale (primario del TA per la fase, del TO per la terra), che si somma all'errore in percentuale della soglia. Pesa sulle soglie basse: con 1 % di In, una soglia a 0,5 In ha 2 % in più, una soglia di terra a 0,02 In ha 50 % in più. NA016: 1 %, dal manuale. Gli altri relè: 0.
+[i] TA di protezione classe 5P: errore di rapporto ±1 % alla corrente nominale, errore composto 5 % alla corrente limite di precisione (CEI EN 61869-2). La CEI 0-16 considera idonei senza verifica i TA 300/5 da 10 VA, 5P30.
+[i] Toroide omopolare 100/1 A secondo la CEI 0-16 (tabella degli errori del TO): errore di rapporto ±5 % all'1 % della corrente nominale, ±1 % dal 5 % alla corrente nominale, ±5 % a 20 volte la corrente nominale. Con soglie di pochi ampere vale il valore più alto.
+[i] Soglia di massima corrente direzionale (67): interviene solo per i guasti visti nel verso scelto. Avanti = verso la linea protetta (il verso «Forward» del relè). Angolo caratteristico e semiampiezza del settore come nel relè; nel REF615 i valori di fabbrica sono 60° e ±80°. Nel grafico la soglia porta la sigla 67 e la freccia del verso.
+[nuvoletta] angolo caratteristico (°)
+[nuvoletta] settore di intervento attorno all'angolo caratteristico (°)
+[nuvoletta] ${escH((r.taF?[
+[verifica] La CEI 0-16 (C.2.4.1 per la fase, C.2.4.2 per la terra) fissa per la protezione generale un errore limite di 5 % sulle correnti e di 3 % ± 20 ms sui tempi; se il relè ha anche una quota fissa in percentuale della corrente nominale, il controllo sulle correnti è fatto per ogni soglia attiva, sommando le due parti; il controllo sui tempi è fatto per ogni soglia a tempo indipendente al ritardo impostato, sommando la parte percentuale e la quota fissa. I TA di fase devono essere di classe 5P e lineari fino ad almeno 9 kA primari nelle condizioni reali di installazione (C.2.1.1): l'errore del TA entra nella fascia di tolleranza ma la sua idoneità si verifica a parte.
+[verifica] Una soglia direzionale non interviene per i guasti nel verso opposto: come protezione generale lascerebbe senza protezione una parte dei guasti. Se il relè è davvero la protezione generale, impostare le soglie di fase non direzionali.
+[verifica] Le regolazioni comunicate dal distributore sono il limite superiore per la protezione generale: l'utente può impostare soglie più basse e tempi più brevi (CEI 0-16, 8.5.12.3). Per le soglie a tempo indipendente il confronto è sul tempo di estinzione: intervento del relè più apertura dell'interruttore. La I> a tempo dipendente è un tempo del relè: le si somma il tempo di apertura dell'interruttore di questa protezione.
+[verifica] Le regolazioni comunicate dal distributore sono il limite superiore per la protezione generale: l'utente può impostare soglie più basse e tempi più brevi (CEI 0-16, 8.5.12.3). Il confronto è sul tempo di estinzione: intervento del relè più apertura dell'interruttore.
+[verifica] Confronto, istante per istante, tra la corrente che fa intervenire il relè entro quel tempo e l'inviluppo efficace della corrente di inserzione totale. La CEI 0-16 (8.5.14) limita la potenza dei trasformatori inseriti contemporaneamente e ammette il blocco delle soglie basato sulla seconda armonica.
+[verifica] Per ogni corrente fino alla massima considerata: tempo di intervento del relè a monte meno tempo di estinzione della protezione a valle (intervento più apertura dell'interruttore). Con le fasce di tolleranza attive si usano l'intervento più rapido a monte e l'estinzione più lenta a valle. Con i tempi ridotti imposti alla protezione generale la selettività cronometrica spesso non è possibile sulla soglia più alta: la CEI 0-16 (8.5.12.7) prevede in quel caso il coordinamento con scambio di informazioni.
+[verifica] La CEI EN 60076-5 richiede che il trasformatore sopporti per 2 s la propria corrente di cortocircuito, I = In·100/uk. Qui si controlla che la protezione MT più rapida estingua il guasto ai morsetti BT entro quel tempo
+[verifica] Tra i morsetti del secondario e le sbarre di norma non c'è un dispositivo: il cavo è protetto dal cortocircuito dal dispositivo a monte del trasformatore, qui la protezione MT. Il guasto considerato è quello sulle sbarre, alla fine del cavo: trifase massimo e minimo e, se calcolato, monofase minimo, il più basso tra fase-neutro e fase-PE (con Yyn e Dzn anche bifase minimo). La corrente è riportata al primario con il rapporto di targa e con il fattore del gruppo del trasformatore (monofase: 1/√3 con Dyn, 2/3 con Yyn e Dzn) per leggere il tempo sulla curva del dispositivo, e l'energia lasciata passare è riportata al secondario (× rapporto al quadrato) per il confronto con K²S² (CEI 64-8, 434.3.2). Il sovraccarico resta affidato all'interruttore generale a valle. L'energia è I²·t con il tempo di estinzione della protezione più rapida
+[verifica] Con la corrente di cortocircuito minima tra le fasi sul lato MT (di solito il guasto bifase minimo) almeno una soglia di fase deve intervenire, altrimenti il guasto non viene eliminato.
+[verifica] CEI 0-16: la protezione direzionale di terra è richiesta quando il contributo dell'impianto dell'utente alla corrente capacitiva di guasto monofase a terra supera l'80 % della regolazione stabilita dal distributore per la 51N. Si considera solo la rete MT alla tensione di consegna.
+[verifica] Le regolazioni della direzionale di terra comunicate dal distributore valgono per la protezione generale: soglie di corrente e di tensione uguali o minori, tempo di estinzione uguale o minore, settore di intervento uguale (CEI 0-16, 8.5.12.3). La soglia U0 del relè, in volt al secondario con 100 V per guasto franco a terra, è riportata al primario: U0 × tensione di fase / 100.
+[nota] Nessuna protezione: aggiungine una.
+[nota] Nessuna soglia di fase attiva.
+[nota] Nessuna soglia di terra attiva.
+[tabella] PG — protezione generale
+[tabella] Protezione di linea
+[i] ${esc(t)}
+[descrizione] La protezione è necessaria quando in una zona il rischio supera il valore tollerabile (art. 7.3) o la frequenza di danno supera FT (art. 9.3). Le soglie sono fissate dal progettista o dalle autorità competenti.
+[verifica] Valore rappresentativo 10⁻⁵ all’anno (7.3 Nota 1).
+[descrizione] Dimensioni in metri. Con NG il programma ricava NSG = k·NG (All. A.1); il coefficiente k è quello del fornitore dei dati di fulminazione, 2 se non disponibile.
+[verifica] Rapporto N_SG/N_G. Serve anche con N_SG noto: i fulmini vicino alla struttura e alle linee (N_M, N_I) usano N_SG/k.
+[verifica] Tabella A.1. Considera gli oggetti entro una distanza 3·H dalla struttura.
+[verifica] Tabella B.4: probabilità di scariche pericolose. Con un LPS conforme il programma usa P_S = 1 e l’effetto è in P_LPS (Nota 1).
+[verifica] Tabella B.3. Riduce R_AT, R_AD, R_B. I valori valgono solo se l’LPS è conforme alla IEC 62305-3.
+[verifica] Per forme complesse l’area va determinata graficamente (A.2.1.3) e inserita a mano.
+[verifica] Se indicata, A_D è il massimo fra l’area della struttura e π·(3·H_P)² (A.2.1.3). Inserire in H l’altezza minima.
+[verifica] Probabilità che un TWS conforme IEC 62793 non rilevi l’evento. 1 se assente o se le misure attivate non sono garantite (B.1).
+[verifica] Art. B.6: riduce P_M (fulmini vicino alla struttura).
+[verifica] Con rete di collegamento equipotenziale magliata conforme IEC 62305-4, K_S1 si dimezza (B.6 Nota 5).
+[descrizione] Una voce per ogni linea metallica entrante con l'impianto interno che alimenta. Elencare le sezioni dalla struttura verso il nodo (cabina, centrale); se la lunghezza non è nota usare 1000 m (All. A.4).
+[nuvoletta] Toglie questa linea
+[verifica] Tensione nominale di tenuta all’impulso dell’apparecchio più debole collegato. Tipici: 2,5 kV energia BT, 1,5 kV segnale. Determina r_M, r_I e P_LD.
+[verifica] Tabella B.9: fissa C_LD e C_LI.
+[verifica] Tabelle B.11 e B.12: con U_w fissa P_LD.
+[verifica] Tabella B.13: SPD di collegamento equipotenziale all’ingresso della linea, secondo IEC 62305-3. Riduce R_U e R_V.
+[verifica] Facoltativo, solo per sezioni interrate: se ρ > 400 Ω·m l’area di raccolta diventa 0,6·√ρ·L_L (A.4 Nota 3). Lasciare 0 altrimenti.
+[nuvoletta] Toglie questa sezione
+[verifica] A.2.5: fulmini sulla struttura collegata all’estremità lontana della linea. Usa il C_T dell’ultima sezione elencata.
+[nota] Nessuna linea: restano le sole componenti dovute ai fulmini sulla struttura.
+[descrizione] Per un edificio semplice basta una zona interna. Aggiungere zone quando cambiano pavimento, compartimento antincendio, presenza di persone o perdite (art. 8.3): il rischio si confronta con la soglia zona per zona.
+[nuvoletta] Toglie questa zona
+[verifica] Interna: R_AT, R_B, R_U, R_V e, se pertinenti, R_C, R_M, R_W, R_Z. Esterna: R_AT. Tetto: R_AT e R_AD (persone esposte al fulmine diretto).
+[verifica] P_P = t_z/8760 (B.11). Se non noto usare 8760.
+[verifica] Tabella B.2: riduce le tensioni di contatto e di passo.
+[verifica] Tabella B.6.
+[verifica] Tabella B.5. Valide solo se operative al momento del fulmine; in caso di dubbio 1. In zone con rischio di esplosione o batterie al litio usare 1.
+[verifica] Tabella C.2: da 10⁻² a 10⁻¹.
+[verifica] Tabella C.2: imposta L_F1 e L_F2 al valore più alto della fascia, come raccomandato. Modificabili nei parametri avanzati.
+[verifica] Tabella B.10, riferita a circuiti di 100 m.
+[verifica] Tabelle B.7 e B.8: sistema coordinato di SPD conforme IEC 62305-4. Riduce C, M, W, Z e la frequenza di danno.
+[verifica] Valori tipici (9.3 Nota 1). La scelta spetta al proprietario o gestore.
+[verifica] 1 se la persona è esposta, 0 se non c’è nessuno (B.3).
+[verifica] B.6: 0,12 × lato maglia dello schermo interno; 10⁻⁴ per schermo continuo; 1 senza schermo.
+[verifica] P_e = t_e/8760 (B.12).
+[verifica] Perdite aggiuntive L_E all’esterno della struttura: L_BT = L_B + L_E. Valori dalle Tabelle E.2, E.3, E.4.
+[nota] Aggiungere almeno una zona.
+[nota] Soglie: ${r.split?`RT1 = ${sig(r.RT1,2)}, RT2 = ${sig(r.RT2,2)}`:`RT = ${sig(r.RT,2)}`} all’anno; FT per zona.
+[nota] AD = ${fmt(r.AD,0)} m²${r.hasLPS?' · con LPS: PS = 1':''} · KS1 = ${sig(r.KS1,2)}. Un fulmine sulla struttura ogni ${r.ND>0?fmt(1/r.ND,0):'—'} anni circa.
+[nuvoletta] ${CN[x[0]][1]}
+[nota] FT = ${sig(z.FT,2)} /anno: ${z.okF?'entro la soglia':'oltre la soglia'}${z.F.tot>0?` (un guasto ogni ${sig(1/z.F.tot,2)} anni circa)`:''}.
+[nota] Componente dominante ${CN[z.dom][0]}. Misure che la riducono: ${HINT[z.dom]}.
+[nota] Frequenza dominata da F${d}. Misure: ${HINT[d]}.
+[relè] Impedenze al punto di guasto
+[relè] Corrente di picco condizionata Ipk — dispositivi che la limitano
+[relè] Punti dei rami in parallelo
+[relè] Inserzione dei trasformatori e spunto dei motori
+[tabella] Motore 1
+
+=== Gestione_curve.html · 52 descrizioni ===
+
+[nota] Nessun file aperto
+[nuvoletta] Annulla l'ultima modifica
+[nota] L'editor legge i database interni del programma (fusibili, interruttori) e le sue tabelle, permette di modificarli e riscrive il file con i dati aggiornati. Il resto del programma non viene toccato. Tieni una copia del file prima di sovrascriverlo.
+[segnaposto] Cerca per tipo o famiglia…
+[nuvoletta] Copia il fusibile scelto con curve proprie
+[nuvoletta] Nuovo fusibile con una curva di due punti da completare
+[nuvoletta] Ordina i fusibili della famiglia per corrente nominale
+[segnaposto] Cerca per nome (almeno 2 caratteri)…
+[nuvoletta] Copia l'interruttore con specifica e curve proprie
+[nuvoletta] Nuovo nome che usa la stessa specifica (es. altra polarità)
+[piede] Gestione curve · versione … · strumento di servizio per «Calcoli elettrici» · Federico Magnani · GitHub · 2026 · cerca aggiornamenti
+[nuvoletta] Repository del programma: github.com/magnuspub/Calcoli-elettrici
+[nuvoletta] Aggiunge un punto dopo quello scelto
+[nuvoletta] Toglie il punto scelto
+[nuvoletta] Incolla due colonne da Excel o da un file di testo
+[nuvoletta] Moltiplica correnti e valori per un fattore
+[nuvoletta] Toglie i punti superflui entro uno scarto dato
+[nuvoletta] Ordina i punti per corrente crescente
+[nota] Clic su un punto per sceglierlo, trascinalo per spostarlo; doppio clic sul grafico per aggiungerne uno. Nella tabella si può scrivere con la virgola o con il punto.
+[nota] Una riga per punto, due colonne: ${o.xh||"corrente (A)"} e ${o.vh.toLowerCase()}. Vanno bene le celle copiate da Excel, il punto e virgola o gli spazi; le righe di intestazione sono ignorate.
+[segnaposto] 100\t1000 150\t120 300\t4,5
+[nota] Nessun fusibile in questa famiglia: usa «Nuovo» per crearne uno${u.q?" oppure cambia la ricerca":""}.
+[nota] Il fusibile «${esc(p[0])}» userà la stessa curva di quello scelto: da quel momento le modifiche alla curva varranno per entrambi.
+[nota] Nessun interruttore in questa esecuzione: duplica un interruttore esistente e spostalo qui con il campo «Esecuzione»${u.q?", oppure cambia la ricerca":""}.
+[nota] ${el?"Sganciatore elettronico a curva calcolata":"Curva di catalogo per punti"} · specifica ${us.length>1?`condivisa da ${us.length} interruttori (${esc(us.slice(0,4).map(r=>r[0]).join(", "))}${us.length>4?", …":""}): le modifiche qui sotto valgono per tutti`:"usata solo da questo interruttore"} ${us.length>1?`Rendi indipendente`:""}
+[nota] Questo interruttore non ha curve di catalogo: la banda di intervento è calcolata dalle regolazioni. Si possono aggiungere le curve di picco e di I²t.
+[nota] Curva n. ${ci+1}${cu.length>1?` · condivisa da ${cu.length} specifiche (${nT} interruttori): le modifiche valgono per tutti`:` · usata da ${nT} interruttor${nT===1?"e":"i"}`}${cu.length>1?`Rendi indipendente`:""}
+[nota] La curva è riferita alle regolazioni più alte (Ir e Ii di riferimento). Parte termica fino al salto magnetico, poi coda istantanea in ampere; il programma le unisce alle regolazioni scelte. Nel grafico: in blu la parte in modifica, in verde la banda massima, in viola la minima; tratteggiate le code istantanee.
+[nota] Curva n. ${idx+1}${shared>1?` · condivisa da ${shared} specifiche: le modifiche valgono per tutte`:" · usata solo da questa specifica"} ${shared>1?`Rendi indipendente`:""}Togli questa curva
+[tabella] Valori proposti nella scheda Trasformatori del modulo Impianto: scelta la potenza, il programma usa la riga con la potenza più vicina per uk e perdite a carico.
+[tabella] Valori di inserzione proposti nella scheda Trasformatori del modulo Impianto: rapporto k tra la cresta e la corrente nominale primaria e costante di tempo τ. Scelti potenza e tipo, il programma propone la riga con la potenza più vicina.
+[tabella] Come la precedente, per i trasformatori a secco (in resina).
+[tabella] Voci del menu «Connessione» della scheda Sorgente (modulo Impianto): scegliendone una il programma imposta tensione, corrente di cortocircuito e cos φ della sorgente e spegne trasformatori e linee a valle; nelle forniture trifase imposta anche la corrente fase-neutro convenzionale.
+[tabella] Voci dei menu «Materiale» dei cavi: resistività a 20 °C e coefficiente di temperatura. La chiave «Cu» deve restare: è il materiale usato quando un dato manca.
+[tabella] Voci dei menu «Tipo» dei cavi: scegliendone una il programma propone la reattanza X. Il tipo decide anche le pose proposte per la portata e, per i multipolari di bassa tensione, le sezioni di neutro e PE a campo vuoto: per una voce aggiunta il programma lo riconosce dal nome, che deve contenere «unipolare» o «multipolare» (con «MT» o «media tensione» per i cavi oltre 1 kV), oppure «aerea». La voce «Personalizzato» è aggiunta dal programma.
+[tabella] Coefficienti K della verifica K²S² ≥ I²t dei cavi protetti da fusibili e interruttori. Il programma sceglie la riga dal materiale e dall'isolante del cavo e la riconosce dalla descrizione, che deve contenere «rame» o «alluminio» e «PVC» oppure «EPR» o «XLPE». I valori di partenza (115, 143, 74 e 92) sono quelli della CEI 64-8, 434.3.2; la IEC 60364-4-43 indica 76 e 94 per l'alluminio. Se una riga manca valgono i valori di partenza. Il conduttore di protezione non usa questa tabella: vale la Tabella 54C della CEI 64-8.
+[tabella] Tabella Italweber: corrente nominale del fusibile FMT consigliata per potenza del trasformatore e tensione di esercizio. Le cinque tensioni sono fisse; le potenze si possono aggiungere.
+[tabella] Curva UTp(tF) del modulo «Guasto a terra MT»: tra un punto e l'altro il programma interpola linearmente; sotto il primo punto usa il primo valore, oltre 10 s usa 80 V.
+[tabella] Voci del menu «Esempi e modelli» del modulo Rischio da fulmine. Ogni voce è una valutazione completa: per aggiungerne una, preparala nel modulo, salvala con il suo «Salva» e importala qui.
+[nota] Questo file non contiene le tabelle in formato gestibile: serve una versione di «Calcoli elettrici» che le scrive su una riga (0.1.7 con le tabelle, o successive). Fusibili e interruttori si possono modificare comunque.
+[nota] ${d.desc}
+[nuvoletta] Aggiunge una riga dopo quella scelta, copiandone i valori
+[nuvoletta] Sposta in su la riga scelta
+[nuvoletta] Sposta in giù la riga scelta
+[nuvoletta] Ordina per la prima colonna
+[nuvoletta] Sostituisce la tabella con le righe incollate da Excel
+[nota] Una riga per voce, colonne separate da tabulazione (celle copiate da Excel o da «Copia tabella») oppure da punto e virgola, nello stesso ordine: ${d.cols.map(c=>esc(c.l)).join(" · ")}. La riga di intestazione è ignorata. La tabella attuale viene sostituita.
+[nota] Nel grafico, la linea tratteggiata arancione unisce gli otto valori della tabella B.3 della EN 50522:2010 (0,05 s → 716 V · 0,1 → 654 · 0,2 → 537 · 0,5 → 220 · 1 → 117 · 2 → 96 · 5 → 86 · 10 → 85), come riferimento per il confronto: verificare sull'edizione della norma in uso.
+[nota] ${keys.length} voci
+[nota] Il nome compare nel menu senza la parola iniziale «Esempio». Il file da importare è quello salvato dal «Salva» del modulo Rischio da fulmine, oppure un file salvato con «Salva» dalla barra degli strumenti (se ne prende la parte dei fulmini).
+[nota] Elenco limitato alle prime 200 voci per tipo.
+[nota] ${S.handle?"«Salva nel file» sovrascrive il file aperto: conviene averne una copia. ":""}«Scarica una copia» salva nella cartella dei download un file con lo stesso nome, da mettere al posto dell'originale.
+
+=== Manutenzione.html · 42 descrizioni ===
+
+[nuvoletta] Sceglie la cartella del progetto: l'ambiente legge e riscrive i file al suo interno (Chrome o Edge)
+[nuvoletta] File della cartella da modificare
+[nuvoletta] Scrive il file su disco (Ctrl+S)
+[nuvoletta] Rilegge le intestazioni del codice e ricostruisce l'indice delle sezioni
+[nuvoletta] Istruzioni e tasti
+[segnaposto] vai a funzione o sezione… (Ctrl+P)
+[segnaposto] cerca in tutto il file… (Ctrl+Maiusc+F)
+[nuvoletta] Distingue maiuscole e minuscole
+[nuvoletta] Parola intera
+[nuvoletta] Espressione regolare
+[nuvoletta] Torna alla posizione precedente (Alt+←)
+[nuvoletta] Manda a capo le righe lunghe
+[nota] Senza Chrome o Edge si può aprire la cartella in sola lettura: apri in sola lettura oppure apri un solo file. In questi casi «Salva» scarica il file modificato.
+[nuvoletta] Ricarica il programma con il codice attuale
+[nuvoletta] Ricarica da solo dopo una pausa nella scrittura, se la sintassi è a posto
+[nuvoletta] Dopo ogni ricarica rimette i dati che erano inseriti nel programma
+[nuvoletta] Apre nell'anteprima un caso della cartella prove
+[nuvoletta] Larghezza della pagina nell'anteprima
+[nuvoletta] Anteprima del programma
+[nota] Apri un file per preparare la pubblicazione.
+[nota] Si lavora su una copia in memoria: nulla cambia su disco finché non si preme «Salva». Al primo salvataggio la versione precedente resta in …bak.html nella stessa cartella.
+[nota] Dati di catalogo (curve dei fusibili e degli interruttori): stanno su righe molto lunghe e non si aprono nell'editor; si modificano con «Gestione curve». Prove: sono le stesse di prove/prova.py, senza il ricalcolo dei fogli Excel con LibreOffice. Le differenze di «aspetto» dipendono anche dai caratteri installati sul computer. Pubblicazione: l'ambiente prepara i file; il caricamento su GitHub si fa a parte.
+[nota] Componenti incorporati: CodeMirror 5 e Acorn, licenza MIT.
+[nota] Nessun nome contiene «'+esc(q)+'».
+[nuvoletta] ${esc(s.title)}
+[nuvoletta] modificata
+[nota] Blocco di dati su una sola riga di ${kB(s.text.length)}: non si apre nell'editor.
+[nota] Le curve e le tabelle di catalogo si modificano con «Gestione curve».
+[nota] ${esc(s.text.slice(0,600))}…
+[nota] Questo blocco da solo non è un\'istruzione completa: il controllo della sintassi lo legge per intero.
+[nuvoletta] Solo i casi che iniziano per «${p}»
+[nota] programma ${esc(ver||"?")}, riferimento ${esc(rif.programma||"?")} del ${esc(rif.riferimento_scritto_il||"?")} · ${Math.round((Date.now()-t0)/1000)} s${tutti?"":" · solo "+[...TEST.solo].join(", ")}`+ (dB.length?` · banca dati: ${dB.length} differenze (${esc(dB.slice(0,3).map(x=>x[0]).join(", "))})
+[nuvoletta] Riscrive prove/riferimento.json con i risultati di adesso: da fare solo se le differenze sono volute
+[nuvoletta] Mostra il confronto riga per riga
+[nota] ${c.st==="a"?"nuova":c.st==="d"?"tolta":"modificata"} rispetto ${baseScelta()===S.pub?"alla versione pubblicata":"all'apertura"}
+[nota] Per questo file non so dove sia scritto il numero di versione.
+[nota] ${S.msg.ver||""}
+[nota] Nella cartella non c\'è versione.json (oppure è aperto un solo file).
+[segnaposto] Una o due frasi: è il testo che vede chi cerca gli aggiornamenti
+[nota] ${S.msg.json||""}
+[nota] ${S.pubVer?"pubblicata: "+esc(S.pubVer)+""+(v0?(cmpVer(v0,S.pubVer)>0?' — la tua è più recente
+[nota] L'elenco delle voci cambiate segue la scheda «Modifiche» (${chg}).
