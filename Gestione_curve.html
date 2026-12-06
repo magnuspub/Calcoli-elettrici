@@ -222,7 +222,7 @@ dialog textarea{width:100%;height:210px;font-family:ui-monospace,Consolas,monosp
       <div id="kLog" class="mini"></div>
     </section>
   </div>
-  <p class="foot"><b>Gestione curve</b> · versione 0.2.10 · strumento di servizio per «Calcoli elettrici» · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026
+  <p class="foot"><b>Gestione curve</b> · versione 0.2.11 · strumento di servizio per «Calcoli elettrici» · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026
     &nbsp;·&nbsp; <button class="btn sm" id="updNow">cerca aggiornamenti</button> <span id="updMsg"></span></p>
   <div class="card" id="updBar" hidden style="border-color:var(--accent);border-left:4px solid var(--accent)">
     <div class="acts" style="justify-content:space-between"><span><b>È disponibile la versione <span id="updVer"></span> di «Gestione curve»</b> <span class="mini" id="updDate"></span><br><span class="mini" id="updNews"></span></span>
@@ -234,7 +234,7 @@ dialog textarea{width:100%;height:210px;font-family:ui-monospace,Consolas,monosp
 
 <script>
 "use strict";
-const ED_VER="0.2.9";
+const ED_VER="0.2.11";
 /* =========================================================================================
    Formato dei database (definito in Calcoli_elettrici.html)
    FUS_DB: g = famiglie [gruppo, descrizione] · p = [tipo, famiglia, Un (V), In (A), Icn (kA), caratteristica, curva t-I, curva limitazione, curva I²t, I min di interruzione (A)]
@@ -767,23 +767,23 @@ const KEYNOTE="Le chiavi sono scritte nei file salvati con «Salva»: cambiando 
 const zipI=o=>o.S.map((v,i)=>[v,o.k[i],o.tau[i]]), unzipI=r=>({S:r.map(x=>x[0]),k:r.map(x=>x[1]),tau:r.map(x=>x[2])});
 const FMT_KV=["6","10","15","20","30"];
 const TDEF=[
-  {id:"TR_TYP",src:"TR_TYP",name:"Trasformatori tipici",desc:"Valori proposti nelle righe dei trasformatori del modulo Cortocircuito: scelta la potenza, il programma usa la riga con la potenza più vicina per u<sub>k</sub> e perdite a carico.",
+  {id:"TR_TYP",src:"TR_TYP",name:"Trasformatori tipici",desc:"Valori proposti nella scheda Trasformatori del modulo Impianto: scelta la potenza, il programma usa la riga con la potenza più vicina per u<sub>k</sub> e perdite a carico.",
     cols:[colN("Potenza S (kVA)",{uniq:1}),colN("Perdite a carico Pk (W)"),colN("uk (%)")], sort:1, get:T=>T.TR_TYP.map(r=>[r.S,r.Pk,r.uk]), set:(T,r)=>{ T.TR_TYP=r.map(x=>({S:x[0],Pk:x[1],uk:x[2]})); }},
-  {id:"INRUSH.olio",src:"INRUSH",name:"Inserzione · trasformatori in olio",desc:"Valori di inserzione proposti nelle righe dei trasformatori del modulo Cortocircuito: rapporto k tra la cresta e la corrente nominale primaria e costante di tempo τ. Scelti potenza e tipo, il programma propone la riga con la potenza più vicina.",
+  {id:"INRUSH.olio",src:"INRUSH",name:"Inserzione · trasformatori in olio",desc:"Valori di inserzione proposti nella scheda Trasformatori del modulo Impianto: rapporto k tra la cresta e la corrente nominale primaria e costante di tempo τ. Scelti potenza e tipo, il programma propone la riga con la potenza più vicina.",
     cols:[colN("Potenza S (kVA)",{uniq:1}),colN("k = cresta / In"),colN("τ (s)")], sort:1, get:T=>zipI(T.INRUSH.olio), set:(T,r)=>{ T.INRUSH.olio=unzipI(r); }},
   {id:"INRUSH.secco",src:"INRUSH",name:"Inserzione · trasformatori a secco",desc:"Come la precedente, per i trasformatori a secco (in resina).",
     cols:[colN("Potenza S (kVA)",{uniq:1}),colN("k = cresta / In"),colN("τ (s)")], sort:1, get:T=>zipI(T.INRUSH.secco), set:(T,r)=>{ T.INRUSH.secco=unzipI(r); }},
-  {id:"GRID_PRESETS",src:"GRID_PRESETS",name:"Forniture predefinite",desc:"Voci del menu «Tipo di connessione» del modulo Cortocircuito: scegliendone una il programma imposta tensione, corrente di cortocircuito e cos φ della sorgente. "+KEYNOTE,
+  {id:"GRID_PRESETS",src:"GRID_PRESETS",name:"Forniture predefinite",desc:"Voci del menu «Connessione» della scheda Sorgente (modulo Impianto): scegliendone una il programma imposta tensione, corrente di cortocircuito e cos φ della sorgente e spegne trasformatori e linee a valle; nelle forniture trifase imposta anche la corrente fase-neutro convenzionale. "+KEYNOTE,
     cols:[colS("Chiave",{key:1}),colS("Descrizione nel menu"),colN("Un (V)"),colN("Ik (kA)"),colN("cos φ di cortocircuito",{max:1}),colN("Monofase (1 = sì, 0 = no)",{bool:1})],
     get:T=>T.GRID_PRESETS.map(r=>[r.id,r.nome,r.Un,r.Ik,r.cos,r.mono?1:0]), set:(T,r)=>{ T.GRID_PRESETS=r.map(x=>({id:x[0],nome:x[1],Un:x[2],Ik:x[3],cos:x[4],mono:x[5]?1:0})); }},
   {id:"MAT",src:"MAT",name:"Materiali dei conduttori",desc:"Voci dei menu «Materiale» dei cavi: resistività a 20 °C e coefficiente di temperatura. La chiave «Cu» deve restare: è il materiale usato quando un dato manca. "+KEYNOTE,
     cols:[colS("Chiave",{key:1}),colS("Nome nel menu"),colN("ρ a 20 °C (Ω·mm²/m)"),colN("Coefficiente di temperatura (1/K)")], need:["Cu"],
     get:T=>Object.keys(T.MAT).map(k=>[k,T.MAT[k].nome,T.MAT[k].rho,T.MAT[k].a]), set:(T,r)=>{ const o={}; r.forEach(x=>{ o[x[0]]={nome:x[1],rho:x[2],a:x[3]}; }); T.MAT=o; }},
-  {id:"CABLE_X",src:"CABLE_X",name:"Reattanze tipiche delle linee",desc:"Voci dei menu «Tipo» dei cavi: scegliendone una il programma propone la reattanza X. La voce «Personalizzato» è aggiunta dal programma. "+KEYNOTE,
+  {id:"CABLE_X",src:"CABLE_X",name:"Reattanze tipiche delle linee",desc:"Voci dei menu «Tipo» dei cavi: scegliendone una il programma propone la reattanza X. Il tipo decide anche le pose proposte per la portata e, per i multipolari di bassa tensione, le sezioni di neutro e PE a campo vuoto: per una voce aggiunta il programma lo riconosce dal nome, che deve contenere «unipolare» o «multipolare» (con «MT» o «media tensione» per i cavi oltre 1 kV), oppure «aerea». La voce «Personalizzato» è aggiunta dal programma. "+KEYNOTE,
     cols:[colS("Chiave",{key:1}),colS("Nome nel menu"),colN("X (mΩ/m)")], reserved:["pers"],
     get:T=>Object.keys(T.CABLE_X).map(k=>[k,T.CABLE_X[k].nome,T.CABLE_X[k].x]), set:(T,r)=>{ const o={}; r.forEach(x=>{ o[x[0]]={nome:x[1],x:x[2]}; }); T.CABLE_X=o; }},
-  {id:"CABLE_K",src:"CABLE_K",name:"Coefficienti K dei cavi",desc:"Voci del menu «Conduttore e isolante» nella verifica K²S² ≥ I²t dei moduli fusibili e interruttori. La prima riga è quella proposta all'apertura.",
-    cols:[colN("K",{uniq:1}),colS("Descrizione nel menu")], get:T=>T.CABLE_K.map(r=>[r[0],r[1]]), set:(T,r)=>{ T.CABLE_K=r.map(x=>[x[0],x[1]]); }},
+  {id:"CABLE_K",src:"CABLE_K",name:"Coefficienti K dei cavi",desc:"Coefficienti K della verifica K²S² ≥ I²t dei cavi protetti da fusibili e interruttori. Il programma sceglie la riga dal materiale e dall'isolante del cavo e la riconosce dalla descrizione, che deve contenere «rame» o «alluminio» e «PVC» oppure «EPR» o «XLPE». I valori di partenza (115, 143, 74 e 92) sono quelli della CEI 64-8, 434.3.2; la IEC 60364-4-43 indica 76 e 94 per l'alluminio. Se una riga manca valgono i valori di partenza. Il conduttore di protezione non usa questa tabella: vale la Tabella 54C della CEI 64-8.",
+    cols:[colN("K",{uniq:1}),colS("Materiale e isolante")], get:T=>T.CABLE_K.map(r=>[r[0],r[1]]), set:(T,r)=>{ T.CABLE_K=r.map(x=>[x[0],x[1]]); }},
   {id:"FMT_TR",src:"FMT_TR",name:"Fusibili FMT per trasformatore",desc:"Tabella Italweber: corrente nominale del fusibile FMT consigliata per potenza del trasformatore e tensione di esercizio. Le cinque tensioni sono fisse; le potenze si possono aggiungere.",
     cols:[colN("Potenza (kVA)",{uniq:1})].concat(FMT_KV.map(k=>colN(k+" kV · fusibile (A)"))), sort:1,
     get:T=>T.FMT_TR.S.map((v,i)=>[v].concat(FMT_KV.map(k=>T.FMT_TR[k][i]))), set:(T,r)=>{ const o={S:r.map(x=>x[0])}; FMT_KV.forEach((k,j)=>{ o[k]=r.map(x=>x[j+1]); }); T.FMT_TR=o; }},

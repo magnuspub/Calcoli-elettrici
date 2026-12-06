@@ -88,6 +88,14 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   uguale alla fase fino a 25 mm², l'anima ridotta da 35 mm² (35+25, 50+25, 70+35, 95+50, 120+70, 150+95, 185+95, 240+150, 300+150). Per gli altri
   cavi resta il minimo della CEI 64-8. Il caso `nm01` ha tre linee multipolari (150, 35 e 25 mm²) e il cavo al secondario 2 × 240. Nei casi
   `ru01`, `ru02`, `ru03` e `pr01`, con il cavo al secondario multipolare e il PE vuoto, i guasti monofase sono un po' più alti.
+  Dalla 0.2.61 il guasto verso il conduttore di protezione si chiama «fase-PE» in tutti i risultati, nelle verifiche e nei fogli Excel (in alcuni
+  punti era rimasto «fase-terra»), la sezione minima protetta senza cavo riporta il K accanto al valore e la nota di apertura dei file con la
+  vecchia scheda «Guasto fase-terra» parla dei guasti fase-neutro e fase-PE: cambiano i nomi e i testi in 54 casi, nessun numero. Dalla stessa
+  versione i coefficienti K dei cavi sono letti dalla tabella `CABLE_K` (prima erano scritti nel codice) e per l'alluminio valgono i valori della
+  CEI 64-8, 434.3.2: 74 con PVC e 92 con EPR/XLPE, al posto di 76 e 94 della IEC 60364-4-43. Nei casi con cavi in alluminio (`co12`, `co14`, `co16`,
+  `np04`) K²S² scende del 5,2 % (PVC) o del 4,2 % (EPR/XLPE) e la sezione minima protetta sale del 2,7 % o del 2,2 %; nessun esito cambia. La
+  verifica del conduttore di protezione usa i K della Tabella 54C (76 e 94 con l'alluminio), come prima: in `co14` il PE da 50 mm² resta a 14,44 MA²s
+  mentre il neutro passa a 13,69. Cambia l'impronta della tabella `CABLE_K` nella banca dati.
   I casi più vecchi sono scritti sulla struttura di prima (componenti nel cortocircuito, coppia A/B, correnti e sezioni a
   mano): il programma li apre ancora e li converte, quindi continuano a valere. I casi `co…` usano la struttura nuova:
   elenchi liberi, posizione di ogni dispositivo, circuito preso dalla sequenza, collegamenti tra moduli.
@@ -101,6 +109,8 @@ Servono a capire se una versione nuova di `Calcoli_elettrici.html` dà gli stess
   solo i casi nuovi e lascia gli altri come sono.
 - `fumetti.py` — controllo a parte, non legato al riferimento: apre tutte le nuvolette delle descrizioni a varie
   larghezze di finestra e verifica che compaiano, con il testo giusto, dentro la finestra.
+- `descrizioni.py` e `descrizioni.txt` — tutti i testi descrittivi dei tre programmi raccolti in un solo file, da rileggere e da
+  cercare a ogni modifica (vedi «Le descrizioni» più sotto).
 
 ## Senza Python
 
@@ -135,6 +145,21 @@ risultati o valori.
 Con `--sporca` la pagina non è appena caricata: prima di ogni caso vengono aperti altri otto casi (`ut02`, `pb02`, `md01`, `ts03`, `co13`, `rp03`,
 `rf02`, `np05`). Il confronto è lo stesso, con lo stesso riferimento: una differenza vuol dire che qualcosa è rimasto dal file aperto prima
 (un campo, una levetta, un elenco). Va eseguito quando si aggiunge un campo o si tocca l'apertura dei file. Non si usa con `--aggiorna`.
+
+## Le descrizioni
+
+Quasi tutte le descrizioni di «Calcoli elettrici» sono nascoste finché non si preme «Descrizioni» o non si passa su una «i»: è facile
+cambiare un calcolo, un campo o un nome e lasciare vecchia la frase che lo spiega. `descrizioni.py` le raccoglie tutte dal sorgente dei tre
+programmi (paragrafi di descrizione, nuvolette delle «i», dei pulsanti e delle verifiche, descrizioni dei campi e dei moduli, note dei relè,
+pagina «Norme e formule», descrizioni delle tabelle di «Gestione curve») e le scrive in `descrizioni.txt`. Non serve il browser.
+
+    python3 prove/descrizioni.py                    riscrive prove/descrizioni.txt
+    python3 prove/descrizioni.py --verifica         termina con 1 se il file non è aggiornato ed elenca le frasi cambiate
+    python3 prove/descrizioni.py --cerca neutro PE  elenca le descrizioni che contengono tutte le parole
+
+Regola: a ogni modifica di un calcolo, di un campo o di un nome si cercano qui le parole di ciò che è cambiato, si correggono le frasi nel
+programma e si riscrive il file nella stessa modifica. Così le descrizioni cambiate si leggono nella differenza accanto al codice, e una
+modifica di calcolo che non tocca nessuna descrizione si nota.
 
 ## Le nuvolette delle descrizioni
 
