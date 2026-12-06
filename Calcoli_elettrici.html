@@ -356,6 +356,7 @@ table.pts tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:
 .badge.wa{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .check{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--grid);font-size:13px}
 .check:last-child{border-bottom:none}
+.check .badge{white-space:nowrap;flex:none}   /* esito sempre su una riga, anche con un testo lungo accanto */
 .check .lbl{color:var(--text-secondary)}
 .check .lbl b{color:var(--text-primary);font-weight:600}
 .note{font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.5}
@@ -675,7 +676,7 @@ body.norail #rail{display:none!important}
 </aside>
 <div id="ttBox" role="tooltip" hidden></div>
 <header class="top">
-  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.59</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
+  <div class="toprow"><h1>Calcoli elettrici</h1><span class="ver" title="Versione del programma">v 0.2.60</span><span class="tbar"><button type="button" id="allOpen" data-tt="Apre un file .json salvato con «Salva» e ripristina i parametri di tutti i moduli">Apri</button><button type="button" id="allSave" data-tt="Salva in un unico file .json i parametri di tutti i moduli">Salva</button><span class="sep" aria-hidden="true"></span><button type="button" id="tbPdf">PDF</button><button type="button" id="tbXls">Excel</button><span class="grow"></span><button type="button" id="tbDesc" aria-pressed="false" data-tt="Mostra o nasconde le spiegazioni dei moduli e delle schede. Le nuvolette al passaggio del mouse restano sempre.">Descrizioni</button><button type="button" id="tbUpd" data-tt="Cerca una versione più recente del programma: porta al riquadro degli aggiornamenti, in fondo alla pagina.">Aggiornamenti</button><button type="button" id="foldAll" hidden>Espandi tutti i moduli</button></span></div>
   <nav id="tabs" class="tabs" role="tablist" aria-label="Moduli"></nav>
   <input type="file" id="allFile" accept=".json,application/json" style="display:none">
   <p class="mini" id="allMsg" style="margin:2px 0 4px;text-align:right" hidden></p>
@@ -859,7 +860,7 @@ body.norail #rail{display:none!important}
       <label class="f">Frequenza <span class="u">(Hz)</span>
         <input type="number" id="freq" value="50" step="any">
       </label>
-      <label class="f">Picco in rete magliata<span class="tip" tabindex="0" data-tip="Metodo per il picco i_p quando più rami sono in parallelo (IEC 60909-0). B: i_p=1,15·κ·√2·I″k, conservativo (limitato a 1,8 BT/2,0 MT); il fattore 1,15 è applicato solo se almeno un ramo in parallelo ha R/X ≥ 0,3, come prevede la norma. C: frequenza equivalente (reattanze a 20 Hz), più accurato, di solito dà un picco più basso. In rete radiale i due metodi coincidono. Con rami in parallelo uguali il guasto è alimentato da una sola parte (IEC 60909-0:2026, 8.1): vale κ dalla formula, senza 1,15 e senza metodo.">i</span>
+      <label class="f">Picco in rete magliata<span class="tip" tabindex="0" data-tip="Metodo per il picco i_p quando più rami sono in parallelo (IEC 60909-0). B: i_p=1,15·κ·√2·I″k, conservativo (limitato a 1,8 BT/2,0 MT); il fattore 1,15 è applicato solo se almeno un ramo in parallelo ha R/X ≥ 0,3, come prevede la norma. C: frequenza equivalente (reattanze a 20 Hz), più accurato, di solito dà un picco più basso. In rete radiale i due metodi coincidono. Con rami in parallelo uguali il guasto è alimentato da una sola parte (IEC 60909-0:2026, 8.1): vale κ dalla formula, senza 1,15 e senza metodo. Nei punti dentro un ramo (fine del cavo del primario, morsetti secondari) i percorsi sono due e diversi: lì il metodo vale sempre, calcolato nel punto.">i</span>
         <select id="ipMethod">
           <option value="B" selected>Metodo B — κ da R/X (× 1,15)</option>
           <option value="C">Metodo C — frequenza equivalente</option>
@@ -959,6 +960,7 @@ body.norail #rail{display:none!important}
     <div class="warnrow" id="trUNote" style="display:none"></div>
     <p class="note dsc">κ = 1,02 + 0,98·e<sup>−3R/X</sup> · i<sub>p</sub> = κ·√2·I″<sub>k</sub> · I<sub>th</sub> = I″<sub>k</sub>·√(m+n). Con motori, i<sub>p</sub> e I<sub>b</sub> sommano i contributi con i rispettivi fattori.</p>
     <div id="magRes" class="magres"></div>
+    <p class="note dsc"><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   </div>
 
 </div><!-- /.results -->
@@ -1090,13 +1092,14 @@ body.norail #rail{display:none!important}
     </div>
     <div class="res-main" style="margin-top:12px">
       <div class="kpi"><div class="k">U<sub>E</sub> · tensione totale di terra</div><div class="v"><span id="mt_UE">—</span> <small>V</small></div></div>
-      <div class="kpi"><div class="k">U<sub>Tp</sub> · ammissibile (t<sub>F</sub>)</div><div class="v"><span id="mt_UTpShow">—</span> <small>V</small></div></div>
+      <div class="kpi"><div class="k">U<sub>Tp</sub> · ammissibile (t<sub>F</sub><span id="mt_UTpSrc"></span>)</div><div class="v"><span id="mt_UTpShow">—</span> <small>V</small></div></div>
       <div class="kpi accent"><div class="k">R<sub>E</sub> massima con U<sub>E</sub> ≤ U<sub>Tp</sub><span class="tip" tabindex="0" data-tip="Resistenza di terra massima per cui la tensione totale di terra non supera la tensione di contatto ammissibile: R_E = U_Tp/(r·I_g). Sotto questo valore la verifica è soddisfatta direttamente, senza ricorrere ai criteri C2 e C3.">i</span></div><div class="v"><span id="mt_REmax1">—</span> <small>Ω</small></div></div>
       <div class="kpi"><div class="k">R<sub>E</sub> massima ammessa (U<sub>E</sub> ≤ 2·U<sub>Tp</sub>)<span class="tip" tabindex="0" data-tip="Resistenza di terra che porterebbe UE al limite 2·UTp: RE,max = 2·UTp/(r·Ig) = 2·UTp/IE. (criterio C2, CEI EN 50522 §5.4.2)">i</span></div><div class="v"><span id="mt_REmax">—</span> <small>Ω</small></div></div>
     </div>
-    <div class="warnrow" id="mt_verdict" style="display:none;margin-top:10px"></div>
+    <div class="check" id="mt_verdict" style="display:none;margin-top:10px"></div>
     <div id="mt_chart" style="margin-top:14px"></div>
-    <p class="mini dsc" style="margin-top:8px">Criteri CEI EN 50522:2022 §5.4.2: <b>C1</b> impianto in sistema di terra globale → ok; <b>C2</b> U<sub>E</sub> ≤ 2·U<sub>Tp</sub> → ok senza misure dirette; <b>C3</b> U<sub>E</sub> ≤ 4·U<sub>Tp</sub> con le misure specifiche M (Tab. E.1) → ok; <b>C4</b> altrimenti provare U<sub>T</sub> per calcolo/misura. La curva U<sub>Tp</sub>(t<sub>F</sub>) usa i valori tabellari della CEI 99-3 (es. 0,1 s→654 V · 0,2 s→537 V · 0,5 s→220 V · 1 s→117 V); per t<sub>F</sub> &gt; 10 s si assume 80 V. I<sub>E</sub> = r·I<sub>g</sub> (Tab. 1); U<sub>E</sub> = R<sub>E</sub>·I<sub>E</sub>.</p>
+    <input type="checkbox" id="mt_fit" hidden>
+    <p class="mini dsc" style="margin-top:8px">Criteri CEI EN 50522:2022 §5.4.2: <b>C1</b> impianto in sistema di terra globale → ok; <b>C2</b> U<sub>E</sub> ≤ 2·U<sub>Tp</sub> → ok senza misure dirette; <b>C3</b> U<sub>E</sub> ≤ 4·U<sub>Tp</sub> con le misure specifiche M (Tab. E.1) → ok; <b>C4</b> altrimenti provare U<sub>T</sub> per calcolo/misura. La curva U<sub>Tp</sub>(t<sub>F</sub>) usa i valori tabellari della CEI 99-3 (es. 0,1 s→654 V · 0,2 s→537 V · 0,5 s→220 V · 1 s→117 V); per t<sub>F</sub> &gt; 10 s si assume 80 V. Con Ctrl+clic sul grafico si usa invece la curva analitica U<sub>Tp</sub> ≈ 80,9 + 298/(1 + (t<sub>F</sub>/0,376)<sup>4,26</sup>) + 407/(1 + (t<sub>F</sub>/0,163)<sup>1,39</sup>): rispetto alla tabella dà fino a 12 V in meno, ma tra 0,22 e 0,45 s dà di più (al massimo +22 V a 0,3 s: 419 V contro 397 V), quindi in quel tratto è meno severa. Il grafico mostra le due curve; la scelta si salva con il file. I<sub>E</sub> = r·I<sub>g</sub> (Tab. 1); U<sub>E</sub> = R<sub>E</sub>·I<sub>E</sub>.</p>
 </div>
 
 <!-- Coordinamento delle protezioni BT: fusibili e interruttori dell'impianto sugli stessi grafici -->
@@ -1184,7 +1187,7 @@ body.norail #rail{display:none!important}
 
   <p class="note dsc">Tempo di intervento per interpolazione lineare su assi log‑log tra i punti della curva; sotto il primo punto il fusibile non interviene in tempi utili, oltre l'ultimo il tempo è inferiore al minimo della curva (zona di limitazione). Per gli interruttori valgono le bande di catalogo, tempo massimo per l'interruzione e minimo per avviamenti e inserzioni. Fonte dei dati dei fusibili: curve di catalogo Eaton-Bussmann (BT) e catalogo Italweber «Fusibili e portafusibili media tensione» (serie FMT). Portate e cadute di tensione delle linee: CEI-UNEL 35024/1, 35026 e 35023.</p>
   <p class="note dsc"><b>Fusibili MT serie FMT</b> — fusibili limitatori di back‑up (IEC 60282‑1): interrompono le correnti comprese tra la corrente minima di interruzione e il potere di interruzione; il valore è riportato nei dati di targa e nel grafico. Il catalogo dà una sola curva tempo‑corrente e una sola retta di limitazione per taglia, valide per tutte le tensioni; potere di interruzione, corrente minima e I²t sono quelli della tabella di ogni tensione. L'I²t nella zona di limitazione è il valore totale di catalogo, assunto costante. I codici sono quelli con percussore 50N; le versioni 80N (suffisso S) hanno le stesse tabelle. La taglia 200&nbsp;A (12 e 24&nbsp;kV) non è inclusa: il catalogo non ne riporta la curva tempo‑corrente. Le verifiche del tempo massimo di interruzione automatica e dell'esenzione dei 17&nbsp;kA riguardano la bassa tensione e non sono mostrate per questi fusibili.</p>
-  <div class="cbnotes">
+  <div class="cbnotes dsc">
     <div class="fblk"><h4>Per tutti gli interruttori</h4>
       <ul>
         <li>All'apertura sono proposte le <b>regolazioni massime</b>.</li>
@@ -1423,7 +1426,7 @@ body.norail #rail{display:none!important}
       <p>κ = 1,02 + 0,98·e<sup>−3R/X</sup>; i<sub>p</sub> = κ·√2·I″<sub>k</sub>.</p>
       <p>I<sub>b</sub> = I<sub>k</sub> = I″<sub>k</sub> per la parte di rete (guasto lontano dal generatore); i motori aggiungono μ·q·I″<sub>kM</sub> a I<sub>b</sub> e nulla a I<sub>k</sub> a regime.</p>
       <p>I<sub>th</sub> = I″<sub>k</sub>·√(m+n), con m = [e<sup>4fT<sub>k</sub>ln(κ−1)</sup>−1]/[2fT<sub>k</sub>·ln(κ−1)], n = 1.</p>
-      <p>Picco rete magliata: B) i<sub>p</sub> = 1,15·κ·√2·I″<sub>k</sub> (limitato a 1,8 BT / 2,0 MT), con il fattore 1,15 solo se un ramo in parallelo ha R/X ≥ 0,3; C) frequenza equivalente f<sub>c</sub> = 20 Hz: reattanze ×0,4, R/X = (R<sub>c</sub>/X<sub>c</sub>)·(f<sub>c</sub>/f), poi κ<sub>c</sub> dalla formula di κ. Il metodo vale con rami in parallelo di impedenze diverse; con rami uguali il guasto è alimentato da una sola parte e vale κ dalla formula con R/X nel punto (IEC 60909-0:2026, 8.1 e 8.2). Dentro un ramo (morsetti secondari di un trasformatore in parallelo) i percorsi sono diversi e il metodo vale sempre. I<sub>th</sub>: fattore m dal κ della formula nel punto, senza 1,15 (art. 14).</p>
+      <p>Picco rete magliata: B) i<sub>p</sub> = 1,15·κ·√2·I″<sub>k</sub> (limitato a 1,8 BT / 2,0 MT), con il fattore 1,15 solo se un ramo in parallelo ha R/X ≥ 0,3; C) frequenza equivalente f<sub>c</sub> = 20 Hz: reattanze ×0,4, R/X = (R<sub>c</sub>/X<sub>c</sub>)·(f<sub>c</sub>/f), poi κ<sub>c</sub> dalla formula di κ. Il metodo vale con rami in parallelo di impedenze diverse; con rami uguali il guasto è alimentato da una sola parte e vale κ dalla formula con R/X nel punto (IEC 60909-0:2026, 8.1 e 8.2). Dentro un ramo (fine del cavo del primario e morsetti secondari di un trasformatore in parallelo) i percorsi sono due e diversi: il metodo vale sempre ed è applicato nel punto stesso. I<sub>th</sub>: fattore m dal κ della formula nel punto, senza 1,15 (art. 14).</p>
       <p>Fattore di tensione c (Tab. 1): BT c<sub>max</sub> 1,05 / c<sub>min</sub> 0,95; MT c<sub>max</sub> 1,10 / c<sub>min</sub> 1,00.</p>
     </div>
     <div class="fblk">
@@ -1431,7 +1434,7 @@ body.norail #rail{display:none!important}
       <p>Bifase (L-L): I″<sub>k2</sub> = (√3/2)·I″<sub>k3</sub> ≈ 0,866·I″<sub>k3</sub>; i<sub>p2</sub> = 0,866·i<sub>p3</sub>.</p>
       <p>Fase-terra BT: I″<sub>k1</sub> = √3·c·U<sub>n</sub>/|2·Z̄<sub>1</sub> + Z̄<sub>0</sub>|.</p>
       <p>Z̄<sub>0</sub> = Z̄<sub>0T</sub> + Σ<sub>tratti</sub> (Z̄<sub>1</sub> + 3·Z̄<sub>N</sub>), dove per ogni cavo R<sub>0</sub> = R + 3·R<sub>N</sub>, con R<sub>N</sub> dalla sezione del conduttore di ritorno (il neutro per il guasto fase-neutro, il PE per il guasto fase-PE), e X<sub>0</sub> = (X<sub>0</sub>/X)·X; con il ritorno a piena sezione e X<sub>0</sub>/X = 4 è Z̄<sub>0</sub> = 4·Z̄<sub>1</sub> (IEC TR 60909-2). Z̄<sub>0T</sub>: rami dei trasformatori in parallelo, ciascuno con il suo cavo di ramo; trasformatore Dyn R<sub>0</sub> = R<sub>T</sub> e X<sub>0</sub> ≈ 0,95·X<sub>T</sub>, Dzn Z̄<sub>0</sub> ≈ 0,10·Z̄<sub>T</sub>, Yyn ≈ 7·Z̄<sub>T</sub>.</p>
-      <p>I guasti fase-neutro e fase-PE sono calcolati, ognuno con il suo conduttore, nei punti in cui tutti i cavi fino al centro stella ne hanno la sezione (ritorno nel conduttore, sistema TN); un ramo con il cavo senza quel conduttore non entra nella sequenza zero. Campo vuoto: sezione della CEI 64-8 (neutro: 524.2 e 524.3; PE: Tabella 54F). Con la fornitura trifase in bassa tensione il fase-neutro parte dalla corrente fase-neutro della rete nel punto di consegna (CEI 0-21, 5.1.3) e il fase-PE non si calcola (sistema TT). Con i motori Z̄<sub>1</sub> = Z̄<sub>2</sub> = rete ∥ motori nella corrente massima. Picco: i<sub>p1</sub> = κ·√2·I″<sub>k1</sub>, con lo stesso κ del guasto trifase nel punto.</p>
+      <p>I guasti fase-neutro e fase-PE sono calcolati, ognuno con il suo conduttore, nei punti in cui tutti i cavi fino al centro stella ne hanno la sezione (ritorno nel conduttore, sistema TN); un ramo con il cavo senza quel conduttore non entra nella sequenza zero. Campo vuoto: per i cavi multipolari BT la sezione della formazione del cavo (uguale alla fase fino a 25 mm², anima ridotta da 35 mm²); per gli altri cavi la sezione minima della CEI 64-8 (neutro: 524.2 e 524.3; PE: Tabella 54F). Con la fornitura trifase in bassa tensione il fase-neutro parte dalla corrente fase-neutro della rete nel punto di consegna (CEI 0-21, 5.1.3) e il fase-PE non si calcola (sistema TT). Con i motori Z̄<sub>1</sub> = Z̄<sub>2</sub> = rete ∥ motori nella corrente massima. Picco: i<sub>p1</sub> = κ·√2·I″<sub>k1</sub>, con lo stesso κ del guasto trifase nel punto.</p>
       <p>Monofase (fase-neutro, fornitura BT monofase): I″<sub>k</sub> = c·U/Z̄<sub>anello</sub>, con Z̄<sub>anello</sub> = Z̄<sub>sorgente</sub> + 2·Z̄<sub>conduttore</sub> (fase + neutro di pari sezione); nessun √3; Z<sub>sorgente</sub> = c·U<sub>nQ</sub>/I″<sub>kQ</sub>; i<sub>p</sub> e I<sub>th</sub> dalle stesse formule del trifase. Attivo con la connessione CEI 0-21 monofase.</p>
     </div>
     <div class="fblk">
@@ -1512,10 +1515,9 @@ body.norail #rail{display:none!important}
 </main>
 
 <div class="foot">
-  <p><b>Metodo.</b> Tensione equivalente al punto di guasto (IEC&nbsp;60909-0): I″<sub>k</sub> = c·U<sub>n</sub>/(√3·Z<sub>k</sub>), con U<sub>n</sub> tensione nominale della rete (non la tensione di targa del secondario, che serve per le impedenze) e Z<sub>k</sub> somma vettoriale delle impedenze di rete, trasformatori e cavi riferite alla tensione di guasto. Impedenza di rete Z<sub>Q</sub> = c<sub>Q</sub>·U<sub>nQ</sub>²/S″<sub>kQ</sub> (c<sub>Q</sub>: il fattore del livello di tensione della rete, Tab.&nbsp;1) riportata al punto di guasto tramite il rapporto reale di targa t<sub>r</sub>=U<sub>prim</sub>/U<sub>second</sub> (Z<sub>Nt</sub>=Z<sub>N</sub>/t<sub>r</sub>², Formula 25 della 60909-0), come il cavo lato rete e il cavo a monte di ogni trasformatore; trasformatore con correzione K<sub>T</sub> = 0,95·c<sub>max</sub>/(1+0,6·x<sub>T</sub>). Con più trasformatori ogni ramo (cavo a monte + trasformatore + cavo a valle) è combinato in parallelo e il picco è calcolato col metodo B o C delle reti magliate. I motori asincroni, collegati ciascuno nel punto scelto (di solito la fine dell'ultima linea), aggiungono il proprio contributo, sommato su tutti i motori inseriti e, nei punti a monte, ridotto dalle impedenze interposte e riportato alla tensione del punto (I″<sub>kM</sub>, i<sub>pM</sub>, I<sub>bM</sub> con i fattori μ·q). Oltre al guasto trifase sono calcolati il bifase, il fase-terra in BT (dal gruppo vettoriale e dall'impedenza omopolare) e, con la connessione CEI&nbsp;0-21 monofase, il guasto fase-neutro sull'impedenza d'anello. Formule e coefficienti del calcolo (κ, i<sub>p</sub>, I<sub>th</sub>=I″<sub>k</sub>√(m+n), fattori μ·q dei motori) verificati sulla CEI&nbsp;IEC&nbsp;TR&nbsp;60909-1 e sugli esempi della CEI&nbsp;IEC&nbsp;TR&nbsp;60909-4; la verifica del quadro (I<sub>cw</sub>+I<sub>pk</sub> oppure I<sub>cc</sub>, relazione I²t, fattore n, esenzioni) segue IEC&nbsp;61439-1:2020 §5.3, §9.3, §10.11 e Tab.&nbsp;7.</p>
   <p><b>Grafici.</b> Occupano la larghezza della pagina. Un doppio clic su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica dei dati: si può tenere su un secondo schermo. La finestra si chiude con la pagina.</p>
   <p><b>Avvertenza.</b> Strumento di supporto al predimensionamento. Non sostituisce il calcolo di progetto né le verifiche di targa del costruttore del quadro. Verificare sempre i dati con le norme vigenti: IEC&nbsp;EN&nbsp;60909-0 (correnti di cc), IEC&nbsp;EN&nbsp;61439-1/-2 (quadri BT), IEC&nbsp;60947-1/-2 (dispositivi), CEI&nbsp;0-21 §5.1.3 (valori convenzionali di cc per le forniture BT).</p>
-  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.59 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
+  <p class="credit"><b>Calcoli elettrici</b> · versione 0.2.60 · Federico Magnani · <a id="repoLnk" href="https://github.com/magnuspub/Calcoli-elettrici" target="_blank" rel="noopener" title="Repository del programma: github.com/magnuspub/Calcoli-elettrici">GitHub</a> · 2026</p>
   <p class="credit updrow"><button type="button" id="updNow">cerca aggiornamenti</button><button type="button" id="edGet" title="Scarica dal repository «Gestione curve», il programma per modificare curve e tabelle di questo file">scarica Gestione curve</button> <span id="updMsg"></span></p>
 <div id="updBar" class="updbar" hidden>
   <div><b>È disponibile la versione <span id="updVer"></span></b> <span id="updDate" class="mini"></span><div id="updNews" class="mini"></div>
@@ -1556,7 +1558,7 @@ body.norail #rail{display:none!important}
 
 /* ======================== 1 · STRUMENTI COMUNI ========================
    Versione, scorciatoie e formattazione usate da tutti i moduli. */
-const APP_NAME="Calcoli elettrici", APP_VER="0.2.59";
+const APP_NAME="Calcoli elettrici", APP_VER="0.2.60";
 const $=id=>document.getElementById(id);
 const num=id=>{const e=$(id);const v=parseFloat((e.value+"").replace(",","."));return isFinite(v)?v:0;};
 const SQ3=Math.sqrt(3), SQ2=Math.sqrt(2);
@@ -2099,8 +2101,8 @@ function cabRowHTML(def,id){ const tp=def.tipo||"mult";
     <label class="f">Cavi in parallelo<input type="number" data-k="n" value="${def.n||1}" step="1"></label>
     <label class="f">X (mΩ/m)<input type="number" data-k="x" value="${def.x!=null?def.x:(cabX(tp)||0.08)}" step="0.01"></label>
     <label class="f">θ<sub>e</sub> (°C)<span class="tip r" tabindex="0" data-tip="Temperatura del conduttore a fine guasto, usata solo per le correnti minime: R = [1 + α·(θe − 20)]·R20 (IEC 60909-0, 7.1.3). Valori usuali: 250 °C per EPR e XLPE, 160 °C per il PVC. Le correnti massime sono calcolate a 20 °C, come prescrive la norma.">i</span><input type="number" data-k="te" value="${def.te!=null?def.te:250}" step="any"></label>
-    <label class="f cab-le">Neutro <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di neutro di questo tratto, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve al guasto fase-neutro: R0 = R + 3·R del neutro; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio, quella ammessa dalla CEI 64-8 (524.2 e 524.3): uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio; oltre, la metà, ma non meno di 16 o 25 mm². 0: neutro non distribuito, da questo tratto in giù il guasto fase-neutro non è calcolato.">i</span></span><input type="number" data-k="Sn" value="${def.Sn!=null?def.Sn:""}" step="any" min="0"></label>
-    <label class="f cab-le">PE <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di protezione di questo tratto, dello stesso materiale delle fasi. Serve al guasto fase-PE (a terra, sistemi TN): R0 = R + 3·R del PE; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio, la minima della Tabella 54F della CEI 64-8 (543.1.2): uguale alla fase fino a 16 mm², 16 mm² fino a 35, la metà oltre. 0: PE non noto, da questo tratto in giù il guasto fase-PE non è calcolato.">i</span></span><input type="number" data-k="Spe" value="${def.Spe!=null?def.Spe:""}" step="any" min="0"></label>
+    <label class="f cab-le">Neutro <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di neutro di questo tratto, con materiale, lunghezza, numero di conduttori e temperatura delle fasi. Serve al guasto fase-neutro: R0 = R + 3·R del neutro; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio. Cavo multipolare BT: quella della formazione del cavo, cioè uguale alla fase fino a 25 mm² e da 35 mm² l'anima ridotta (35+25, 50+25, 70+35, 95+50, 120+70, 150+95, 185+95, 240+150, 300+150). Altri cavi: quella ammessa dalla CEI 64-8 (524.2 e 524.3), uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio; oltre, la metà, ma non meno di 16 o 25 mm². Per un multipolare con le anime tutte uguali scrivere la sezione di fase. 0: neutro non distribuito, da questo tratto in giù il guasto fase-neutro non è calcolato.">i</span></span><input type="number" data-k="Sn" value="${def.Sn!=null?def.Sn:""}" step="any" min="0"></label>
+    <label class="f cab-le">PE <span style="white-space:nowrap">(mm²)<span class="tip r" tabindex="0" data-tip="Sezione del conduttore di protezione di questo tratto, dello stesso materiale delle fasi. Serve al guasto fase-PE (a terra, sistemi TN): R0 = R + 3·R del PE; la reattanza omopolare viene dal campo X0/X. Vuoto: vale la sezione scritta in grigio. Cavo multipolare BT: quella della formazione del cavo, cioè uguale alla fase fino a 25 mm² e da 35 mm² l'anima ridotta (35+25, 50+25, 70+35, 95+50, 120+70, 150+95, 185+95, 240+150, 300+150). Altri cavi: la minima della Tabella 54F della CEI 64-8 (543.1.2), uguale alla fase fino a 16 mm², 16 mm² fino a 35, la metà oltre. Per un PE diverso (anima uguale alla fase, conduttore a parte) scrivere la sua sezione. 0: PE non noto, da questo tratto in giù il guasto fase-PE non è calcolato.">i</span></span><input type="number" data-k="Spe" value="${def.Spe!=null?def.Spe:""}" step="any" min="0"></label>
     <label class="f cab-le">X<sub>0</sub>/X<span class="tip r" tabindex="0" data-tip="Rapporto tra la reattanza omopolare e la reattanza diretta del cavo, usato nei guasti fase-neutro e fase-PE: X0 = (X0/X)·X. Vale 4 per i cavi con il ritorno nel conduttore di neutro o di protezione (IEC TR 60909-2). Per le linee aeree e per i cavi di cui si conosce Z0 si indica il valore del costruttore: nell'esempio di IEC TR 60909-4 la linea aerea ha 3. Vuoto o 0: 4.">i</span><input type="number" data-k="kx0" value="${def.kx0!=null?def.kx0:4}" step="0.1"></label>
     <button type="button" class="del" title="Toglie questa linea dall'impianto">✕</button>${cabExtHTML(def)}`; }
 function cableRow(def={}){
@@ -2294,7 +2296,7 @@ function readCables(isMin,nMax,sel){   // nMax: solo i primi nMax tratti validi 
     const x=xpm*L/n/1000;          // ohm
     // sequenza zero del tratto, per il guasto fase-terra: R0 = R + 3·R del conduttore di ritorno (N/PE), X0 = (X0/X)·X
     // due ritorni: nel PE (guasto fase-PE: R0, X0, miss) e nel neutro (guasto fase-neutro: R0n, X0n, missN)
-    const sp=cabRet(g("Spe"),S,mat,true), rn=sp>0?rho*L/(n*sp):0, sn=cabRet(g("Sn"),S,mat,false), rnn=sn>0?rho*L/(n*sn):0, kx=cabKx0(g("kx0"));
+    const ty=g("tipo")?g("tipo").value:"", sp=cabRet(g("Spe"),S,mat,true,ty), rn=sp>0?rho*L/(n*sp):0, sn=cabRet(g("Sn"),S,mat,false,ty), rnn=sn>0?rho*L/(n*sn):0, kx=cabKx0(g("kx0"));
     if(sp>0){ R0+=r+3*rn; X0+=kx*x; } else if(miss==null) miss=g("desc").value;
     if(sn>0){ R0n+=r+3*rnn; X0n+=kx*x; } else if(missN==null) missN=g("desc").value;
     R+=r; X+=x; rows.push({desc:g("desc").value,mat,S,n,te:g("te").value,R:r,X:x,L:L,xpm,ri,R0:sp>0?r+3*rn:null,X0:sp>0?kx*x:null,R0n:sn>0?r+3*rnn:null,X0n:sn>0?kx*x:null,Sn:sn,Spe:sp});
@@ -2501,16 +2503,21 @@ function ccTe(v){ const t=parseFloat(v); return isFinite(t)?t:20; }
 /* Sezioni del neutro e del PE di un cavo. Campo vuoto: la sezione della CEI 64-8 secondo la sezione di fase S.
    Neutro (524.2 e 524.3): uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio; oltre, la metà, ma non meno di 16 o 25 mm².
    PE (543.1.2, Tabella 54F, stesso materiale delle fasi): S fino a 16 mm², 16 mm² fino a 35, la metà oltre.
-   La metà è portata alla sezione unificata più vicina (la maggiore, a pari distanza). 0: conduttore assente o non noto. */
+   La metà è portata alla sezione unificata più vicina (la maggiore, a pari distanza). 0: conduttore assente o non noto.
+   Cavo multipolare BT (tipo «mult» e i tipi multipolari aggiunti): la sezione non si sceglie, è quella della formazione del cavo. Fino a 25 mm² le anime sono tutte uguali;
+   da 35 mm² il neutro e il PE proposti sono l'anima ridotta delle formazioni 3×S+1×Sr dei costruttori (CEI 20-13, CEI-UNEL 35318), sempre non
+   inferiore ai minimi della CEI 64-8. Sezioni fuori tabella: vale la regola della norma. */
+const CAB_RID={35:25,50:25,70:35,95:50,120:70,150:95,185:95,240:150,300:150};
+const cabMult=(S,tipo)=>(tipo&&S>0&&cabKind(tipo)==="m")?(S<=25?S:(CAB_RID[S]||0)):0;   // anche i tipi multipolari BT aggiunti con Gestione curve
 const S_UNI=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400,500,630];
 const sUni=v=>S_UNI.reduce((b,x)=>{ const a=Math.abs(x-v), c=Math.abs(b-v); return (a<c-1e-9||(Math.abs(a-c)<=1e-9&&x>b))?x:b; },S_UNI[0]);
-function cabAutoN(S,mat){ const lim=/^al/i.test(mat||"")?25:16; return !(S>0)?0:(S<=lim?S:Math.max(lim,sUni(S/2))); }
-function cabAutoPE(S){ return !(S>0)?0:(S<=16?S:(S<=35?16:sUni(S/2))); }
-function cabRet(e,S,mat,pe){ const t=e?String(e.value).trim():""; if(t==="") return pe?cabAutoPE(S):cabAutoN(S,mat); const v=parseFloat(t.replace(",",".")); return v>0?v:0; }
-function trCabSn(d,pe){ const g=k=>d.querySelector('[data-k='+k+']'); return cabRet(g(pe?"cSpe":"cSn"),parseFloat(g("cS").value)||0,g("cmat").value,pe); }
+function cabAutoN(S,mat,tipo){ const m=cabMult(S,tipo); if(m) return m; const lim=/^al/i.test(mat||"")?25:16; return !(S>0)?0:(S<=lim?S:Math.max(lim,sUni(S/2))); }
+function cabAutoPE(S,tipo){ const m=cabMult(S,tipo); if(m) return m; return !(S>0)?0:(S<=16?S:(S<=35?16:sUni(S/2))); }
+function cabRet(e,S,mat,pe,tipo){ const t=e?String(e.value).trim():""; if(t==="") return pe?cabAutoPE(S,tipo):cabAutoN(S,mat,tipo); const v=parseFloat(t.replace(",",".")); return v>0?v:0; }
+function trCabSn(d,pe){ const g=k=>d.querySelector('[data-k='+k+']'), ty=g("ctype"); return cabRet(g(pe?"cSpe":"cSn"),parseFloat(g("cS").value)||0,g("cmat").value,pe,ty?ty.value:""); }
 // sezioni proposte, scritte in grigio nei campi vuoti di Neutro e PE (righe delle linee e righe collegate dei cavi fissi)
-function cabRetHints(){ document.querySelectorAll("#cableList .cable-row, #cabFixed .cable-row").forEach(d=>{ const g=k=>d.querySelector('[data-k='+k+']'), S=g("S")?parseFloat(g("S").value)||0:0, mat=g("mat")?g("mat").value:"";
-    [["Sn",cabAutoN(S,mat)],["Spe",cabAutoPE(S)]].forEach(([k,v])=>{ const e=g(k), w=v>0?fusNum(v):""; if(e&&e.placeholder!==w) e.placeholder=w; }); }); }
+function cabRetHints(){ document.querySelectorAll("#cableList .cable-row, #cabFixed .cable-row").forEach(d=>{ const g=k=>d.querySelector('[data-k='+k+']'), S=g("S")?parseFloat(g("S").value)||0:0, mat=g("mat")?g("mat").value:"", ty=g("tipo")?g("tipo").value:"";
+    [["Sn",cabAutoN(S,mat,ty)],["Spe",cabAutoPE(S,ty)]].forEach(([k,v])=>{ const e=g(k), w=v>0?fusNum(v):""; if(e&&e.placeholder!==w) e.placeholder=w; }); }); }
 // rapporto X0/X di un cavo: vuoto o 0 = 4, il cavo con il ritorno nel conduttore N/PE (IEC TR 60909-2)
 function cabKx0(e){ const v=e?parseFloat(e.value):0; return v>0?v:4; }
 function readTransformers(isMin,opt){ const noKT=isMin;   // opt.noHv / opt.noLv: senza il cavo a monte / senza il cavo di ramo (punti ai morsetti del trasformatore)
@@ -2798,6 +2805,9 @@ function ccCore(sy,c,withMot,pt){
   if(pt.hv){   // morsetti primari del trasformatore: anche il suo cavo a monte dedicato, alla tensione del primario
     const h=trHvCable(isMin,C.S[L]?C.S[L].st:null); if(h){ Rk+=h.R; Xk+=h.X; RcAcc+=h.R; XcAcc+=h.X*FC; rows.push({name:"Cavo a monte del trasformatore",R:h.R,X:h.X}); }
   }
+  // per i punti dei rami: tutto ciò che sta a monte dello stadio alla frequenza equivalente (metodo C) e il più alto R/X dei rami di un parallelo
+  // di rami diversi più a monte (metodo B)
+  const brUp={zc:{R:RcAcc,X:XcAcc},rx:upMesh?upRx:0};
   // --- trafo (uno o più in parallelo): lo stadio che alimenta il livello del punto ---
   let trN=0, trR0=0, trX0=0, trHasN=false, trCab=false, trRx=0, trZ0ok=false, trR0n=0, trX0n=0, trZ0okN=false, trSame=false;
   if(onTr){
@@ -2844,7 +2854,7 @@ function ccCore(sy,c,withMot,pt){
     else if(trRx>=0.3){ kappaIp=Math.min(1.15*kappa, sysLvl==="BT"?1.8:2.0); meshNote="B"; }
     else { kappaIp=kappa; meshNote="B0"; }
   }
-  // fattore di picco che varrebbe trattando i rami come diversi: serve ai punti dentro un ramo (morsetti secondari), dove i percorsi sono diversi anche con rami uguali
+  // fattore di picco che varrebbe trattando i rami come diversi (non più usato dai punti dei rami, che dalla 0.2.60 applicano il metodo nel punto; resta tra i valori)
   const kMesh = method==="C" ? kappaC : (rxAll>=0.3 ? Math.min(1.15*kappa, sysLvl==="BT"?1.8:2.0) : kappa);
   let ipNet = kappaIp*SQ2*IkNet;
   let IbNet = IkNet, IkStNet = IkNet;      // lontano dal generatore
@@ -2906,7 +2916,7 @@ function ccCore(sy,c,withMot,pt){
   // calcola: nel sistema TT si chiude attraverso il terreno.
   else if(sysLvl==="BT" && !monoFault && !onTr && onGrid && num("Ik1Q")>0){
     const ZQ=c*Un/(SQ3*num("Ik1Q")*1000), rq=num("rx1Q")>0?num("rx1Q"):num("rxGrid"), XQ=ZQ/Math.sqrt(1+rq*rq); let Rl=rq*XQ, Xl=XQ, ok=true, miss=null;
-    if(scCab){ const mat=$("sc_mat").value, S=num("sc_S"), L1=num("sc_L"), n=Math.max(1,num("sc_n")), m=MAT[mat], rho=m.rho*(1+m.a*((isMin?ccTe($("sc_te").value):20)-20)), sn=cabRet($("sc_Sn"),S,mat,false);
+    if(scCab){ const mat=$("sc_mat").value, S=num("sc_S"), L1=num("sc_L"), n=Math.max(1,num("sc_n")), m=MAT[mat], rho=m.rho*(1+m.a*((isMin?ccTe($("sc_te").value):20)-20)), sn=cabRet($("sc_Sn"),S,mat,false,$("sc_tipo")?$("sc_tipo").value:"");
       if(sn>0){ Rl+=rho*L1/(n*S)+rho*L1/(n*sn); Xl+=(2+cabKx0($("sc_kx0")))/3*num("sc_x")*L1/n/1000; } else { ok=false; miss=($("sc_desc")&&$("sc_desc").value)||"cavo dalla sorgente"; } }
     if(ok&&!cabOkNn){ ok=false; miss=cabMissN; }
     if(!ok) ln={ok:false,why:"tratto",desc:miss};
@@ -2914,8 +2924,10 @@ function ccCore(sy,c,withMot,pt){
       ln={ok:true,Ik1,ip1:k1*SQ2*Ik1,k1,R0:3*Rl-2*Rk,X0:3*Xl-2*Xk,mot:false,rete:true}; }
     le={ok:false,why:"tt"};
   }
-  return {c,monoFault,meshed,meshNote,eqPar,kMesh,trRx,kappaC,kappaIp,onGrid,onTr,onCab,onMot,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,le,ln,
+  const res={c,monoFault,meshed,meshNote,eqPar,kMesh,trRx,kappaC,kappaIp,onGrid,onTr,onCab,onMot,trN,trCab,scCab,IkMot,ipMot,IbMot,motN,Tk,le,ln,
     oRows,oRk,oXk,oZk,oRx,oKappa,oIk,oIp,oIb,oIkSt,oIth};
+  Object.defineProperty(res,"brUp",{value:brUp});   // dato di passaggio per i punti dei rami (ccBranches), fuori dall'elenco dei risultati
+  return res;
 }
 // dettaglio di un punto: riquadri, tabella delle impedenze e note (senza argomento: il punto scelto nella tabella)
 // Andamento della corrente nel punto scelto, come nella Figura 1 della IEC 60909-0, costruito con i risultati:
@@ -3104,7 +3116,7 @@ const CC_BR0=100;
 const zAdd=(a,b)=>({R:a.R+b.R,X:a.X+b.X}), zMul=(a,b)=>({R:a.R*b.R-a.X*b.X,X:a.R*b.X+a.X*b.R}), zAbs=a=>Math.hypot(a.R,a.X),
       zDiv=(a,b)=>{ const d=b.R*b.R+b.X*b.X; return d>0?{R:(a.R*b.R+a.X*b.X)/d,X:(a.X*b.R-a.R*b.X)/d}:{R:0,X:0}; };
 function ccBranches(sy,P){ const C=trChain(); if(!C.N||!$("onTr").checked||!P.some(p=>p.kind==="bus")) return [];
-  const s2=Math.SQRT2, out=[]; let nb=0;
+  const s2=Math.SQRT2, out=[], meth=$("ipMethod")?$("ipMethod").value:"B"; let nb=0;
   // tutto ciò che sta a monte dello stadio, già riportato al suo livello: le righe che precedono quella del trasformatore
   const zq=A=>{ const rs=A.oRows||[]; let e=-1; rs.forEach((r,i)=>{ if(/^(Trasformator|Rami trafo)/.test(r.name)) e=i; }); return rs.slice(0,Math.max(0,e)).reduce((a,r)=>zAdd(a,r),{R:0,X:0}); };
   C.S.forEach((o,si)=>{ const L=si+1, bus=P.find(p=>p.kind==="bus"&&(p.stg==null||p.stg===L)); if(!bus) return;
@@ -3113,14 +3125,22 @@ function ccBranches(sy,P){ const C=trChain(); if(!C.N||!$("onTr").checked||!P.so
     const solve=(T,A,c,j,sub)=>{ const cp=T.comp[j], full=T.comp.map(x=>zAdd(zAdd(x.hv,x.t),x.lv)), Zo=parallelZ(full.filter((_,i)=>i!==j));
       const Za=sub==="hv"?cp.hv:(sub==="sec"?zAdd(cp.hv,cp.t):full[j]), Zb=sub==="hv"?zAdd(cp.t,cp.lv):(sub==="sec"?cp.lv:{R:0,X:0}), den=zAdd(zAdd(Za,Zo),Zb), Zk=zAdd(zq(A),zDiv(zMul(Za,zAdd(Zo,Zb)),den));
       const It=c*bus.Un/Math.sqrt(3)/zAbs(Zk), rx=Zk.X>0?Zk.R/Zk.X:0;
-      return {It, Ia:It*zAbs(zDiv(zAdd(Zo,Zb),den)), Ib:It*zAbs(zDiv(Za,den)), kap:1.02+0.98*Math.exp(-3*rx)}; };
+      // metodo C nel punto: la stessa rete con le reattanze alla frequenza equivalente (×0,4), vista dal punto di guasto (IEC 60909-0:2026, 8.2 c)
+      const fc=z=>({R:z.R,X:z.X*0.4}), ZaC=fc(Za), ZbC=fc(Zb), ZoC=parallelZ(full.filter((_,i)=>i!==j).map(fc)), qC=(!A.monoFault&&A.brUp)?A.brUp.zc:fc(zq(A)),
+            Zc=zAdd(qC,zDiv(zMul(ZaC,zAdd(ZoC,ZbC)),zAdd(zAdd(ZaC,ZoC),ZbC))), rxC=Zc.X>0?Zc.R/Zc.X*0.4:rx;
+      // metodo B nel punto: 1,15 se un ramo percorso da una corrente parziale ha R/X ≥ 0,3. I rami visti dal punto: la parte dal proprio lato (Za);
+      // con due trasformatori l'altro ramo in serie con la parte verso il parallelo (un solo percorso); con tre o più, la parte verso il parallelo (Zb)
+      // e ognuno degli altri rami; in più i rami di un parallelo di rami diversi a monte.
+      const rq=z=>z.X>0?z.R/z.X:(z.R>0?Infinity:0), oth=full.filter((_,i)=>i!==j), rxBr=Math.max((A.brUp&&A.brUp.rx)||0,...(oth.length===1?[Za,zAdd(oth[0],Zb)]:[Za,Zb].concat(oth)).map(rq));
+      return {It, Ia:It*zAbs(zDiv(zAdd(Zo,Zb),den)), Ib:It*zAbs(zDiv(Za,den)), kap:1.02+0.98*Math.exp(-3*rx), kapC:1.02+0.98*Math.exp(-3*rxC), rxBr}; };
     const mk=(T,A,isMax,j,sub)=>{ const mo=isMax&&A.onMot&&!A.monoFault, IkM=mo?A.IkMot:0, ipM=mo?A.ipMot:0, q=T.br[j]; let up, back, tot, kth=null;
       if(sub==="end"){ const IkN=A.oIk-IkM, ipN=A.oIp-ipM;   // stesso nodo del parallelo: quota del ramo e rientro dagli altri
         const l1=ccL1(A); up={Ik:IkN*q.s,ip:ipN*q.s,Ik1:l1?l1.Ik1*q.s:0,Ik1nm:l1?l1.nm:""}; back={Ik:IkN*q.b+IkM,ip:ipN*q.b+ipM}; tot={Ik:A.oIk,ip:A.oIp}; }
       else { const c=isMax?bus.cmax:bus.cmin, r=solve(T,A,c,j,sub), m=sub==="sec", cp=T.comp[j]; kth=r.kap;   // kth: κ della Formula (60) nel punto, per il fattore m di Ith
-        // sul lato BT il fattore di picco segue il metodo scelto per la catena: si riporta quello del parallelo con il rapporto tra i κ dei due punti.
-        // Con rami uguali il parallelo non usa il metodo (guasto alimentato da una sola parte), ma dentro un ramo i due percorsi sono diversi: lì il metodo vale.
-        if(m){ const r0=solve(T,A,c,j,"end"), k0=A.eqPar?A.kMesh:((A.oIk-IkM)>0?(A.oIp-ipM)/(s2*(A.oIk-IkM)):r0.kap); r.kap=Math.min(2,r.kap*k0/r0.kap); }
+        // dentro un ramo il guasto è alimentato da due percorsi diversi (dal proprio lato e dal parallelo), anche con rami uguali: è «alimentato da più parti»
+        // (IEC 60909-0:2026, 8.1 e 8.2) e il metodo scelto si applica nel punto stesso, sul primario come ai morsetti secondari.
+        // B: 1,15·κ se un ramo ha R/X ≥ 0,3, limitato a 1,8 in BT e 2,0 oltre 1 kV; C: κ dalla frequenza equivalente nel punto.
+        { const lvP=sub==="hv"?(upP?upP.lvl:(UnQ>1000?"MT":"BT")):bus.lvl; r.kap=meth==="C"?r.kapC:(r.rxBr>=0.3?Math.min(1.15*r.kap,lvP==="BT"?1.8:2.0):r.kap); }
         // punto sul primario: corrente alla tensione del primario, con il fattore c del livello a monte
         const cM=upP?(isMax?upP.cmax:upP.cmin):(isMax?(UnQ>1000?1.10:1.05):(UnQ>1000?1.00:0.95)), f=sub==="hv"?(cM*UnQ)/(c*bus.Un*cp.tr*cp.tr):1, kp=r.kap*s2;
         up={Ik:r.Ia*f,ip:kp*r.Ia*f,Ik1:0}; back={Ik:r.Ib*f+(m?IkM:0),ip:kp*r.Ib*f+(m?ipM:0)}; tot={Ik:r.It*f+(m?IkM:0),ip:kp*r.It*f+(m?ipM:0)}; }
@@ -3271,7 +3291,7 @@ function cabFix(pos){ const P=CC_ST&&CC_ST.pts, on=cabuEl(pos,"on"), kd=cabuKind
   const cab={desc:named?nm:(kd==="rete"?"cavo dalla sorgente":(kd==="p"?"cavo a monte del trasformatore":"cavo al secondario del trasformatore"+(brs.length>1?" "+(bi+1):""))),named,
     S,n:Math.max(1,parseFloat(g("n"))||1),K:al?(hot?94:76):(hot?143:115),iso:hot?"EPR/XLPE":"PVC",mat,L,x:parseFloat(g("x"))||0,mt:U>1000,pos,
     el:document.querySelector(`#cabFixed .cable-row[data-pos="${pos}"]`),start,end,up:cabUps(start)};
-  cab.Sn=cabRet(cabuEl(pos,"Sn"),S,mat,false); cab.Spe=cabRet(cabuEl(pos,"Spe"),S,mat,true);
+  cab.Sn=cabRet(cabuEl(pos,"Sn"),S,mat,false,g("tipo")); cab.Spe=cabRet(cabuEl(pos,"Spe"),S,mat,true,g("tipo"));
   cabEnds(cab);
   return cab; }
 // correnti di guasto ai capi di un cavo protetto: la più bassa a fondo linea, e le monofase (fase-neutro e fase-PE) minime alla fine e massime all'inizio
@@ -3833,7 +3853,13 @@ function vkVal(id,k){ const m=num(id), a=vkSrc(), el=$(id), av=a&&a[k]>0?a[k]:0;
   return m>0?m:av; }
 /* ======================== 8 · MODULO GUASTO A TERRA MT ========================
    Tensione totale di terra e criteri della CEI EN 50522. */
+// curva UTp(tF) analitica dell'utente, in alternativa alla tabella (Ctrl+clic sul grafico):
+// UTp ≈ 80,9 + 298/(1+(tF/0,376)^4,26) + 407/(1+(tF/0,163)^1,39); vale anche oltre 10 s (tende a 80,9 V)
+const UTP_FIT=[80.9,298,0.376,4.26,407,0.163,1.39];
+const utpFitOn=()=>!!($("mt_fit")&&$("mt_fit").checked);
+function utpFit(tF){ const [a,b1,c1,n1,b2,c2,n2]=UTP_FIT, t=Math.max(tF>0?tF:0,0); return a+b1/(1+Math.pow(t/c1,n1))+b2/(1+Math.pow(t/c2,n2)); }
 function utpCurve(tF){
+  if(utpFitOn()) return utpFit(tF);
   const P=UTP_TABLE;
   if(!(tF>0)||tF<=P[0][0]) return P[0][1];
   if(tF>10) return 80; // tF > 10 s → 80 V
@@ -3848,25 +3874,26 @@ function mtVal(id,src,u){ const m=num(id), a=num(src), el=$(id); if(el) el.place
 function computeMT(){
   if(!$("mt_UE")) return;
   const IE=mtVal("mt_IE","pm_IF","A"), tF=mtVal("mt_tF","pm_tF","s"), RE=num("mt_RE"), r=num("mt_r")||1;
-  const UTp=utpCurve(tF);   // sempre dalla curva tabellare CEI 99-3 in base a tF
+  const UTp=utpCurve(tF);   // dalla curva tabellare CEI 99-3, oppure dalla curva analitica se attivata con Ctrl+clic sul grafico
   const UE=r*RE*IE;
   $("mt_UE").textContent    = UE>0?fmt(UE,0):"—";
   $("mt_UTpShow").textContent= fmt(UTp,0);
+  { const e=$("mt_UTpSrc"), t=utpFitOn()?", curva analitica":""; if(e&&e.textContent!==t) e.textContent=t; }
   const REmax=(r*IE>0)?2*UTp/(r*IE):0;
   $("mt_REmax").textContent = REmax>0?fmt(REmax,2):"—";
   $("mt_REmax1").textContent= REmax>0?fmt(REmax/2,2):"—";   // limite diretto: UE ≤ UTp
   const glob=$("mt_global")&&$("mt_global").checked;
-  const v=$("mt_verdict"), MT_OK='<span class="badge ok">✓ ok</span> ', MT_WA='<span class="badge wa">verifica</span> ', MT_NO='<span class="badge no">✗ no</span> ';
+  // esito come le verifiche degli altri moduli: testo a sinistra, etichetta a destra
+  const v=$("mt_verdict"), MT_OK='<span class="badge ok">✓ ok</span>', MT_WA='<span class="badge wa">verifica</span>', MT_NO='<span class="badge no">✗ no</span>', put=(b,t)=>{ v.style.display="flex"; v.innerHTML=`<div class="lbl">${t}</div>${b}`; };
   let ueColor="var(--good)";
   if(glob){
-    v.style.display="block"; ueColor="var(--good)";
-    v.innerHTML=MT_OK+"<b>C1</b> — l'impianto fa parte di un sistema di terra globale: le tensioni di contatto si ritengono rispettate (CEI EN 50522 §5.4.2).";
+    ueColor="var(--good)";
+    put(MT_OK,"<b>C1</b> — l'impianto fa parte di un sistema di terra globale: le tensioni di contatto si ritengono rispettate (CEI EN 50522 §5.4.2).");
   } else if(UE>0){
-    v.style.display="block";
-    if(UE<=UTp){ ueColor="var(--good)"; v.innerHTML=MT_OK+"U<sub>E</sub> ≤ U<sub>Tp</sub>: verifica soddisfatta direttamente."; }
-    else if(UE<=2*UTp){ ueColor="var(--good)"; v.innerHTML=MT_OK+"<b>C2</b> — U<sub>E</sub> ≤ 2·U<sub>Tp</sub>: tensioni di contatto ritenute rispettate senza misure dirette (CEI EN 50522 §5.4.2)."; }
-    else if(UE<=4*UTp){ ueColor="var(--warn)"; v.innerHTML=MT_WA+"<b>C3</b> — 2·U<sub>Tp</sub> &lt; U<sub>E</sub> ≤ 4·U<sub>Tp</sub>: ammesso solo adottando le misure specifiche <b>M</b> della Tab. E.1 (es. anelli/maglie equipotenziali, pavimentazioni ad alta resistività) adeguate a U<sub>E</sub> e t<sub>F</sub>."; }
-    else { ueColor="var(--crit)"; v.innerHTML=MT_NO+"<b>C4</b> — U<sub>E</sub> &gt; 4·U<sub>Tp</sub>: verificare per calcolo/misura la tensione di contatto reale U<sub>T</sub> (eventuali resistenze addizionali) o migliorare l'impianto (riduzione di R<sub>E</sub>)."; }
+    if(UE<=UTp){ ueColor="var(--good)"; put(MT_OK,"U<sub>E</sub> ≤ U<sub>Tp</sub>: verifica soddisfatta direttamente."); }
+    else if(UE<=2*UTp){ ueColor="var(--good)"; put(MT_OK,"<b>C2</b> — U<sub>E</sub> ≤ 2·U<sub>Tp</sub>: tensioni di contatto ritenute rispettate senza misure dirette (CEI EN 50522 §5.4.2)."); }
+    else if(UE<=4*UTp){ ueColor="var(--warn)"; put(MT_WA,"<b>C3</b> — 2·U<sub>Tp</sub> &lt; U<sub>E</sub> ≤ 4·U<sub>Tp</sub>: ammesso solo adottando le misure specifiche <b>M</b> della Tab. E.1 (es. anelli/maglie equipotenziali, pavimentazioni ad alta resistività) adeguate a U<sub>E</sub> e t<sub>F</sub>."); }
+    else { ueColor="var(--crit)"; put(MT_NO,"<b>C4</b> — U<sub>E</sub> &gt; 4·U<sub>Tp</sub>: verificare per calcolo/misura la tensione di contatto reale U<sub>T</sub> (eventuali resistenze addizionali) o migliorare l'impianto (riduzione di R<sub>E</sub>)."); }
   } else v.style.display="none";
   drawUtpChart(tF, UTp, UE, ueColor);
 }
@@ -3874,8 +3901,10 @@ function drawUtpChart(tF, UTp, UE, ueColor){
   const host=$("mt_chart"); if(!host) return;
   const W=chW("mt_chart",720),H=chH(W,720,300),L=46,R=16,T=14,B=34, pw=W-L-R, ph=H-T-B;
   const lx=t=>L+(Math.log10(Math.max(0.01,Math.min(10,t)))+2)/3*pw;
-  const yMax=Math.max(800, Math.ceil(Math.max(UE,UTp)/200)*200);
-  const ystep = yMax<=800?100:200;
+  // asse delle tensioni: 100 V per riga fino a 800 V, 200 V fino a 3000 V; oltre, un passo 1-2-5 che lascia una decina di righe (una UE enorme non deve disegnarne milioni)
+  if(!isFinite(UE)) UE=0;
+  const yTop=Math.max(UE,UTp), yNice=(()=>{ const q=Math.pow(10,Math.floor(Math.log10(yTop/8))), f=yTop/8/q; return (f<=1?1:f<=2?2:f<=5?5:10)*q; })();
+  const ystep = yTop<=800?100:(yTop<=3000?200:yNice), yMax=Math.max(800, Math.ceil(yTop/ystep)*ystep);
   const ly=v=>T+(1-Math.min(v,yMax)/yMax)*ph;
   let g="";
   // griglia verticale (decadi + minori)
@@ -3893,7 +3922,12 @@ function drawUtpChart(tF, UTp, UE, ueColor){
   // curva UTp
   let d="";
   UTP_TABLE.forEach((p,i)=>{ d+=(i?"L":"M")+lx(p[0]).toFixed(1)+" "+ly(p[1]).toFixed(1)+" "; });
-  g+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+  const fit=utpFitOn();
+  if(fit){   // curva analitica in evidenza, tabella CEI 99-3 sottile a confronto
+    let f=""; for(let i=0;i<=150;i++){ const t=Math.pow(10,-2+3*i/150); f+=(i?"L":"M")+lx(t).toFixed(1)+" "+ly(utpFit(t)).toFixed(1)+" "; }
+    g+=`<path d="${d}" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 3"/>`+`<path d="${f}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+    g+=`<text x="${(L+pw).toFixed(1)}" y="${(T+12).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--accent)">U<tspan font-size="8" dy="2">Tp</tspan><tspan dy="-2"> dalla curva analitica · a tratti la tabella CEI 99-3 · Ctrl+clic per la tabella</tspan></text>`;
+  } else g+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
   // linea verticale al tF corrente
   const xT=lx(tF);
   g+=`<line x1="${xT.toFixed(1)}" y1="${T}" x2="${xT.toFixed(1)}" y2="${(T+ph).toFixed(1)}" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 3"/>`;
@@ -4119,6 +4153,9 @@ document.addEventListener("wheel",e=>{ const svg=e.target&&e.target.closest?e.ta
   const [nx0,nx1]=ax(a.x0,a.x1,fx,F.x0,F.x1), [ny0,ny1]=ax(a.y0,a.y1,fy,F.y0,F.y1);
   if(nx0<=F.x0+1e-6&&nx1>=F.x1-1e-6&&ny0<=F.y0+1e-6&&ny1>=F.y1-1e-6) delete FUS_ZOOM[a.uid]; else FUS_ZOOM[a.uid]={x0:nx0,x1:nx1,y0:ny0,y1:ny1};
   if(!FUS_ZRAF) FUS_ZRAF=setTimeout(()=>{ FUS_ZRAF=0; recompute(); },16); },{passive:false});
+// Guasto a terra MT: Ctrl+clic sul grafico passa dalla tabella CEI 99-3 alla curva analitica di UTp(tF) e viceversa
+document.addEventListener("click",e=>{ if(!(e.ctrlKey||e.metaKey)||e.button>0) return; const h=e.target&&e.target.closest?e.target.closest("#mt_chart"):null; if(!h||!$("mt_fit")) return;
+  e.preventDefault(); e.stopPropagation(); $("mt_fit").checked=!$("mt_fit").checked; recompute(); },true);
 document.addEventListener("click",e=>{ const t=e.target&&e.target.closest?e.target.closest(".zrst"):null; if(!t) return; delete FUS_ZOOM[t.dataset.uid]; recompute(); });
 document.addEventListener("click",e=>{ if(!(e.ctrlKey||e.metaKey)||e.button>0) return; const svg=e.target&&e.target.closest?e.target.closest("svg[data-ax]"):null; if(!svg) return;   // Ctrl+clic: nasconde o mostra le maniglie del grafico
   let a; try{ a=JSON.parse(svg.dataset.ax); }catch(x){ return; } if(!a.uid) return; e.preventDefault(); if(HD_OFF[a.uid]) delete HD_OFF[a.uid]; else HD_OFF[a.uid]=1; recompute(); });
@@ -4213,6 +4250,11 @@ function motCurve(m){ const p=m.Ipk||m.Iavv, st=m.steps||[[m.Iavv,m.tavv]], c=p>
 function motSum(ms){ if(ms.length<2) return ms; const T=[...new Set(ms.map(m=>m.tavv))].sort((a,b)=>a-b);
   const steps=T.map(t=>[ms.reduce((a,m)=>a+(m.tavv>=t?m.Iavv:m.InM),0),t]), Iavv=steps[0][0], Ipk=ms.reduce((a,m)=>a+m.Iavv*m.kp,0);
   return [{desc:ms.map(m=>m.desc||"motore").join(", "),n:ms.length,InM:ms.reduce((a,m)=>a+m.InM,0),Iavv,kp:Ipk/Iavv,tavv:T[0],tEnd:T[T.length-1],steps}]; }
+/* quota di intervento accumulata nell'avviamento a gradini: somma, gradino per gradino, della durata divisa per il tempo di intervento a quella corrente.
+   È il modo in cui integra una protezione a tempo dipendente (interviene quando la somma arriva a 1) e vale anche per il riscaldamento di sganciatori
+   termici e fusibili: i gradini presi uno per uno possono stare tutti sotto la curva e il dispositivo intervenire lo stesso, perché parte già caldo. */
+const motAcc=(m,c)=>{ let t0=0, q=0; (m.steps||[]).forEach(([I,t])=>{ const r=fusTime(c,I); if(r.st!=='none') q+=(r.st==='ok'&&r.t>0)?(t-t0)/r.t:Infinity; t0=t; }); return q; };
+const motAccTxt=q=>isFinite(q)?fmt(q*100,0)+" %":"oltre il 100 %";
 // gradini dopo il primo dell'avviamento contemporaneo: corrente, fine e tempo di intervento sulla curva c; ok se non interviene prima della fine
 const motLater=(m,c)=>(m.steps||[]).slice(1).map(([I,t])=>{ const tr=fusTime(c,I); return {I,t,tr,ok:tr.st==='none'||(tr.st==='ok'&&tr.t>t)}; });
 const coInrLbl=o=>o&&o.n>1?`inserzione totale di ${o.n} trasformatori`:"inserzione trasformatore";
@@ -4313,10 +4355,10 @@ function computeFus(){
     if(ms.length){
       if(!st.mots){ st.mots=ms.map(m=>({Iavv:m.Iavv,Ipk:m.Iavv*m.kp,In:m.InM,tavv:m.tavv,...(m.n>1?{n:m.n,steps:m.steps}:{}),U:mg.kU!==1?mg.Upt:0})); st.mot=st.mots[0]; }
       ms.forEach(m=>{ const tavv=m.tavv, kp=m.kp, tr=fusTime(a.f.t,m.Iavv), tp=kp>1?fusTime(a.f.t,m.Iavv*kp):null, okP=!tp||tp.st==='none'||(tp.st==='ok'&&tp.t>MOT_TP), nm=m.n>1?` contemporaneo di ${m.n} motori`:" motore";
-      const ok1=tr.st==='none'||(tr.st==='ok'&&tr.t>tavv), L=motLater(m,a.f.t), bad=L.find(x=>!x.ok);
-      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento del fusibile in <b>${fusTimeTxt(tr)}</b>${L.map(x=>` · poi ${fmtA(x.I)} fino a ${fusFmtT(x.t)}: <b>${fusTimeTxt(x.tr)}</b>`).join("")}${kp>1?` · picco iniziale ${fmtA(m.Iavv*kp)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:ok1&&okP&&!bad,
-        extra:(m.n>1?`avviamento contemporaneo di ${escH(m.desc)} · `:"")+(ok1&&okP&&bad?`con ${fmtA(bad.I)} fino a ${fusFmtT(bad.t)} (motori ancora in avviamento) il fusibile interviene prima`:!okP&&ok1?`il fusibile interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`:tr.st==='none'?`lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento`:`il tempo di intervento alla corrente di spunto deve superare la durata dell'avviamento`),
-        tip:`Il fusibile non deve intervenire durante l'avviamento: alla corrente di spunto il tempo di intervento deve essere maggiore della durata dell'avviamento, con margine per la tolleranza della curva, e al picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve essere maggiore di ${fusFmtT(MOT_TP)}. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento.`});
+      const ok1=tr.st==='none'||(tr.st==='ok'&&tr.t>tavv), L=motLater(m,a.f.t), bad=L.find(x=>!x.ok), acc=L.length?motAcc(m,a.f.t):0, okA=acc<1;
+      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento del fusibile in <b>${fusTimeTxt(tr)}</b>${L.map(x=>` · poi ${fmtA(x.I)} fino a ${fusFmtT(x.t)}: <b>${fusTimeTxt(x.tr)}</b>`).join("")}${L.length?` · quota di intervento accumulata <b>${motAccTxt(acc)}</b>`:""}${kp>1?` · picco iniziale ${fmtA(m.Iavv*kp)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:ok1&&okP&&!bad&&okA,
+        extra:(m.n>1?`avviamento contemporaneo di ${escH(m.desc)} · `:"")+(ok1&&okP&&!bad&&!okA?`ogni gradino da solo non fa intervenire il fusibile, ma il riscaldamento si somma: la quota di intervento accumulata arriva al 100 % prima della fine dell'avviamento`:ok1&&okP&&bad?`con ${fmtA(bad.I)} fino a ${fusFmtT(bad.t)} (motori ancora in avviamento) il fusibile interviene prima`:!okP&&ok1?`il fusibile interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`:tr.st==='none'?`lo spunto è sotto l'inizio della curva: nessun intervento all'avviamento`:`il tempo di intervento alla corrente di spunto deve superare la durata dell'avviamento`),
+        tip:`Il fusibile non deve intervenire durante l'avviamento: alla corrente di spunto il tempo di intervento deve essere maggiore della durata dell'avviamento, con margine per la tolleranza della curva, e al picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve essere maggiore di ${fusFmtT(MOT_TP)}. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento. Con durate diverse l'avviamento è a gradini: oltre a ogni gradino si controlla la quota di intervento accumulata, cioè la somma delle durate dei gradini divise per i tempi di intervento alle loro correnti, che deve restare sotto il 100 % (il dispositivo arriva al secondo gradino già caldo).`});
       });
     }
   }
@@ -4788,10 +4830,10 @@ function computeCb(){
       ms.forEach(m=>{ const tavv=m.tavv, kp=m.kp, tr=fusTime(lo,m.Iavv), Ip=m.Iavv*kp, tp=kp>1?fusTime(lo,Ip):null, nm=m.n>1?` contemporaneo di ${m.n} motori`:" motore";
       const okP=kp<=1||(!(a.b.thMin>0&&Ip>=a.b.thMin)&&(!tp||tp.st==='none'||(tp.st==='ok'&&tp.t>MOT_TP)));
       const tT=x=>x.st==='none'?"nessun intervento":(x.t<=0.03?"istantaneo":fusFmtT(x.t));
-      const ok1=tr.st==='none'||(tr.st==='ok'&&tr.t>tavv), L=motLater(m,lo), bad=L.find(x=>!x.ok);
-      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento più rapido in <b>${tT(tr)}</b>${L.map(x=>` · poi ${fmtA(x.I)} fino a ${fusFmtT(x.t)}: <b>${tT(x.tr)}</b>`).join("")}${kp>1?` · picco iniziale ${fmtA(Ip)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:ok1&&okP&&!bad,
-        extra:(m.n>1?`avviamento contemporaneo di ${escH(m.desc)} · `:"")+(ok1&&okP&&bad?`con ${fmtA(bad.I)} fino a ${fusFmtT(bad.t)} (motori ancora in avviamento) l'interruttore interviene prima`:!okP&&!(a.b.thMin>0&&m.Iavv>=a.b.thMin)&&(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))?(a.b.thMin>0&&Ip>=a.b.thMin?`il picco iniziale (${fmtA(Ip)}) raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto nei primi istanti dell'avviamento`:`l'interruttore interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`):tr.st==='none'?`lo spunto è sotto l'inizio della banda: nessun intervento all'avviamento`:(a.b.thMin>0&&m.Iavv>=a.b.thMin?`lo spunto raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto all'avviamento`:a.b.lsi&&a.b.lsi.thS&&m.Iavv>=a.b.lsi.thS[0]?`lo spunto raggiunge la soglia di corto ritardo minima (${fmtA(a.b.lsi.thS[0])}): rischio di scatto all'avviamento`:`il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento`)),
-        tip:`L'interruttore non deve intervenire durante l'avviamento: alla corrente di spunto il tempo minimo della banda deve superare la durata dell'avviamento, e il picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve restare sotto la soglia magnetica o istantanea minima. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento.`});
+      const ok1=tr.st==='none'||(tr.st==='ok'&&tr.t>tavv), L=motLater(m,lo), bad=L.find(x=>!x.ok), acc=L.length?motAcc(m,lo):0, okA=acc<1;
+      checks.push({l:`Spunto${nm} ${fmtA(m.Iavv)}${mg.kU!==1?` riportato a ${fusNum(mg.Upt)} V`:""} per ${fusFmtT(tavv)}: intervento più rapido in <b>${tT(tr)}</b>${L.map(x=>` · poi ${fmtA(x.I)} fino a ${fusFmtT(x.t)}: <b>${tT(x.tr)}</b>`).join("")}${L.length?` · quota di intervento accumulata <b>${motAccTxt(acc)}</b>`:""}${kp>1?` · picco iniziale ${fmtA(Ip)} per ${fusFmtT(MOT_TP)}: <b>${okP?"nessun intervento":"intervento"}</b>`:""}`, ok:ok1&&okP&&!bad&&okA,
+        extra:(m.n>1?`avviamento contemporaneo di ${escH(m.desc)} · `:"")+(ok1&&okP&&!bad&&!okA?`ogni gradino da solo non fa intervenire l'interruttore, ma il riscaldamento si somma: la quota di intervento accumulata arriva al 100 % prima della fine dell'avviamento`:ok1&&okP&&bad?`con ${fmtA(bad.I)} fino a ${fusFmtT(bad.t)} (motori ancora in avviamento) l'interruttore interviene prima`:!okP&&!(a.b.thMin>0&&m.Iavv>=a.b.thMin)&&(tr.st==='none'||(tr.st==='ok'&&tr.t>tavv))?(a.b.thMin>0&&Ip>=a.b.thMin?`il picco iniziale (${fmtA(Ip)}) raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto nei primi istanti dell'avviamento`:`l'interruttore interviene entro ${fusFmtT(MOT_TP)} al picco iniziale dell'avviamento`):tr.st==='none'?`lo spunto è sotto l'inizio della banda: nessun intervento all'avviamento`:(a.b.thMin>0&&m.Iavv>=a.b.thMin?`lo spunto raggiunge la soglia ${a.b.lsi?"istantanea":"magnetica"} minima (${fmtA(a.b.thMin)}): rischio di scatto all'avviamento`:a.b.lsi&&a.b.lsi.thS&&m.Iavv>=a.b.lsi.thS[0]?`lo spunto raggiunge la soglia di corto ritardo minima (${fmtA(a.b.lsi.thS[0])}): rischio di scatto all'avviamento`:`il tempo minimo di intervento alla corrente di spunto deve superare la durata dell'avviamento`)),
+        tip:`L'interruttore non deve intervenire durante l'avviamento: alla corrente di spunto il tempo minimo della banda deve superare la durata dell'avviamento, e il picco iniziale (kp volte lo spunto, primi ${fusFmtT(MOT_TP)}) deve restare sotto la soglia magnetica o istantanea minima. Corrente nominale e di spunto dai dati dei motori dell'impianto. Con più motori accesi l'avviamento è contemporaneo: spunti e picchi si sommano, e quando un motore ha finito di avviarsi porta la sua corrente nominale mentre gli altri sono ancora in avviamento. Con durate diverse l'avviamento è a gradini: oltre a ogni gradino si controlla la quota di intervento accumulata, cioè la somma delle durate dei gradini divise per i tempi di intervento alle loro correnti, che deve restare sotto il 100 % (il dispositivo arriva al secondo gradino già caldo).`});
       });
     }
   }
@@ -4925,7 +4967,7 @@ function cbInit(){
   $("cb_count").textContent=CB_DB.p.length.toLocaleString("it-IT");
   if(CB_USER_MSG) $("cb_userMsg").textContent=CB_USER_MSG;
   ["co_onFus","co_onCb"].forEach(id=>$(id).addEventListener("change",computeCoo));
-  [["co_trChk",CO_TREXC],["co_moChk",CO_MOEXC]].forEach(([id,S])=>$(id).addEventListener("change",ev=>{ const k=ev.target.dataset.id; if(!k) return; if(ev.target.checked) S.delete(k); else S.add(k); $(id).dataset.h=""; recompute(); }));
+  [["co_trChk",CO_TREXC],["co_moChk",CO_MOEXC]].forEach(([id,S])=>$(id).addEventListener("change",ev=>{ const k=ev.target.dataset.id; if(!k) return; if(ev.target.checked) S.delete(k); else S.add(k); $(id).dataset.h="?"; recompute(); }));
   $("co_tmaxMs").addEventListener("input",ev=>{ const v=parseFloat(String(ev.target.value).replace(",",".")); $("co_tmax").value=v>0?String(+(v/1000).toFixed(6)):"0"; });   // il ricalcolo parte dall'ascolto generale
   document.querySelectorAll("#rail button[data-card]").forEach(b=>b.addEventListener("click",()=>drawerOpen(b.dataset.card)));
   $("drClose").addEventListener("click",()=>drawerClose());
@@ -6303,7 +6345,7 @@ function computePMT(){
       if(b>a) for(let j=0;j<=240;j++) pts.push(a*Math.pow(b/a,j/240));
       for(let j=0;j<q.max.length;j+=2) pts.push(q.max[j],q.max[j]*1.0001); su.concat(tolOn?pmtStartsB(u,"F",-1):[]).forEach(x=>pts.push(x,x*1.0001)); pts.push(b); pts.sort((x,y)=>x-y);   // in ordine crescente: a parità di margine si indica la corrente più bassa
       pts.forEach(I=>{ if(!(I>=a&&I<=b)) return; const tu=tUp(u,"F",I), r=fusTime(q.max,I); if(!isFinite(tu)||r.st==="none") return; const m=tu-r.t; if(m<worst){worst=m;at=I;} });
-      const campo=Ibt>0?"":" · campo esteso a tutta la curva dell'interruttore: indicare il guasto sulle sbarre BT riportato al primario per limitarlo";
+      const campo=Ibt>0?"":(q.Ik>0?` · campo esteso fino alla corrente di cortocircuito del punto dell'interruttore (${fmtA(q.Ik)} in BT): indicare il guasto sulle sbarre BT riportato al primario per limitarlo`:" · campo esteso a tutta la curva dell'interruttore: indicare il guasto sulle sbarre BT riportato al primario per limitarlo");
       if(!isFinite(worst)) checks.push({l:nm,ok:true,extra:"per i guasti in bassa tensione considerati la protezione MT non interviene"+campo,tip});
       else checks.push({l:`${nm}: margine minimo <b>${fmt(worst,2)} s</b> a ${fmtAs(at)} (${fmtA(at/q.k)} in BT)`,ok:worst>=dt,warn:worst<dt,
         extra:(worst>=dt?`il relè MT interviene almeno ${fmt(dt,2)} s dopo l'apertura dell'interruttore BT`:`margine inferiore a ${fmt(dt,2)} s: per quel guasto in bassa tensione può aprire anche la protezione MT`)+campo,tip}); }); }
@@ -6395,8 +6437,8 @@ function pmtInit(){
     rd.readAsText(f); });
   pmtImpList();
   $("addPmt").addEventListener("click",()=>{ pmtRow({desc:"Protezione di linea",th:{I2:{on:true,v:1.5,t:0.2},I3:{on:true,v:4,t:0.05}}}); recompute(); });
-  $("pm_devChk").addEventListener("change",ev=>{ const k=ev.target.dataset.dev; if(!k) return; if(ev.target.checked) PMT_DEV.add(k); else PMT_DEV.delete(k); $("pm_devChk").dataset.h=""; recompute(); });
-  $("pm_trChk").addEventListener("change",ev=>{ const id=ev.target.dataset.tr; if(!id) return; if(ev.target.checked) PMT_EXC.delete(id); else PMT_EXC.add(id); $("pm_trChk").dataset.h=""; recompute(); });
+  $("pm_devChk").addEventListener("change",ev=>{ const k=ev.target.dataset.dev; if(!k) return; if(ev.target.checked) PMT_DEV.add(k); else PMT_DEV.delete(k); $("pm_devChk").dataset.h="?"; recompute(); });
+  $("pm_trChk").addEventListener("change",ev=>{ const id=ev.target.dataset.tr; if(!id) return; if(ev.target.checked) PMT_EXC.delete(id); else PMT_EXC.add(id); $("pm_trChk").dataset.h="?"; recompute(); });
   // una sola importazione, da due pulsanti (scheda Sorgente e limiti del distributore): compila la sorgente e poi il modulo Protezioni MT
   ["pm_dsoImp","src_dsoImp"].forEach(id=>$(id).addEventListener("click",()=>$("pm_dsoFile").click()));
   $("pm_dsoFile").addEventListener("change",ev=>{ const fl=ev.target.files&&ev.target.files[0], say=(a,b)=>{ $("src_dsoMsg").textContent=a; $("pm_dsoMsg").textContent=b==null?a:b; }; ev.target.value=""; if(!fl) return;
@@ -6988,10 +7030,9 @@ function collectModule(id){ drawerClose(true);
   });
   if(resRows.length) sections.push({h:'Risultati', rows:resRows});
   const chk=[];
-  root.querySelectorAll('.check').forEach(c=>{ const l=c.querySelector('.lbl'), b=c.querySelector('.badge'); if(l) chk.push([_clean(l), b?_clean(b):'', '']); });
+  root.querySelectorAll('.check').forEach(c=>{ if(c.style.display==='none') return; const l=c.querySelector('.lbl'), b=c.querySelector('.badge'); if(l) chk.push([_clean(l), b?_clean(b):'', '']); });
   if(chk.length) sections.push({h:'Verifiche', rows:chk});
-  const vd=root.querySelector('#mt_verdict');
-  if(vd && vd.style.display!=='none' && _clean(vd)) sections.push({h:'Esito', rows:[[_clean(vd),'','']]});
+  // l'esito della verifica delle tensioni di contatto (#mt_verdict) è una riga .check: è già tra le verifiche, con la sua etichetta
   return {title, sections};
 }
 // modulo cortocircuito: tabella riassuntiva dei punti e, per ognuno, impedenze e risultati come a video
@@ -7337,7 +7378,7 @@ function _xCabV(S,th,mat,s,l,n,x,fac){
 /* ---- tabella cavi/linee: somma di R e X (moltiplicate per mult) ---- */
 function _xCabTable(S,th,mult,up){   // up: le linee a monte dei trasformatori, con mult = fattore che le riporta al punto di guasto
   const list=cabDomRows(!!up).map(d=>{const g=k=>d.querySelector(`[data-k=${k}]`);
-    return {desc:g('desc').value,mat:g('mat').value,S:_pf(g('S').value),L:_pf(g('L').value),n:Math.max(1,_pf(g('n').value)||1),x:_pf(g('x').value),Sn:cabRet(g('Spe'),_pf(g('S').value),g('mat').value,true),kx:cabKx0(g('kx0'))};}).filter(c=>c.S>0&&c.L>0);   // Sn: il ritorno del guasto fase-PE
+    return {desc:g('desc').value,mat:g('mat').value,S:_pf(g('S').value),L:_pf(g('L').value),n:Math.max(1,_pf(g('n').value)||1),x:_pf(g('x').value),Sn:cabRet(g('Spe'),_pf(g('S').value),g('mat').value,true,g('tipo')?g('tipo').value:""),kx:cabKx0(g('kx0'))};}).filter(c=>c.S>0&&c.L>0);   // Sn: il ritorno del guasto fase-PE
   if(!list.length) return null;
   const zero=mult==='1'&&!up, lab=up?'Linee a monte':'Cavi/linee';
   if(up) S.head('Linee a monte dei trasformatori (lato rete)');
@@ -7763,7 +7804,9 @@ function xlsMT(){
   const tabStart=posRow+12, T=`$A$${tabStart}:$A$${tabStart+nT-1}`, U=`$B$${tabStart}:$B$${tabStart+nT-1}`;
   const pos=S.calc('Posizione di tF nella tabella UTp',`MATCH(MAX(${tf},0.01),${T},1)`,'','riga della tabella in fondo al foglio',11);
   const t1=`INDEX(${T},${pos})`, u1=`INDEX(${U},${pos})`, t2=`INDEX(${T},MIN(${pos}+1,${nT}))`, u2=`INDEX(${U},MIN(${pos}+1,${nT}))`;
-  const utp=S.calc('UTp ammissibile per tF',`IF(${tf}>10,80,IF(${t2}=${t1},${u1},${u1}+(${u2}-${u1})*(MAX(${tf},0.01)-${t1})/(${t2}-${t1})))`,'V','interpolazione sulla tabella CEI 99-3; 80 V oltre 10 s',5);
+  const [fa,fb1,fc1,fn1,fb2,fc2,fn2]=UTP_FIT;
+  const utp=utpFitOn()?S.calc('UTp ammissibile per tF',`${fa}+${fb1}/(1+(MAX(${tf},0)/${fc1})^${fn1})+${fb2}/(1+(MAX(${tf},0)/${fc2})^${fn2})`,'V','curva analitica: 80,9 + 298/(1+(tF/0,376)^4,26) + 407/(1+(tF/0,163)^1,39)',5)
+    :S.calc('UTp ammissibile per tF',`IF(${tf}>10,80,IF(${t2}=${t1},${u1},${u1}+(${u2}-${u1})*(MAX(${tf},0.01)-${t1})/(${t2}-${t1})))`,'V','interpolazione sulla tabella CEI 99-3; 80 V oltre 10 s',5);
   const ue=S.res('Tensione totale di terra UE',`${r}*${re}*${ig}`,'V','UE = r·RE·Ig');
   S.res('RE massima con UE ≤ UTp',`IF(${r}*${ig}>0,${utp}/(${r}*${ig}),0)`,'Ω','RE,max = UTp/(r·Ig)');
   S.res('RE massima per il criterio C2',`IF(${r}*${ig}>0,2*${utp}/(${r}*${ig}),0)`,'Ω','RE,max = 2·UTp/(r·Ig)');
@@ -8002,6 +8045,19 @@ function allCollect(){ drawerClose(true);
   return {app:APP_NAME,versione:APP_VER,formato:ALL_FMT,salvato:new Date().toISOString(),moduli:M};
 }
 const ALL_OLD=["co_tavv","co_kpk","pm_onFus","pm_onCb","cb_onFus","pm_onFusA","pm_onFusB","pm_onCbA","pm_onCbB","fu_onB","cb_onB","fu_K","fu_S","cb_K","cb_S","fu_inrSide","cb_inrSide","fu_Ik","fu_ip","fu_Imin","fu_U","cb_Ik","cb_ip","cb_Imin","cb_U","fu_onMot","cb_onMot","fu_onInr","cb_onInr","fu_tavv","cb_tavv","fu_tmax","cb_tmax"];   // campi di versioni precedenti, convertiti a parte: non vanno segnalati come saltati
+/* Valori iniziali dei campi dei moduli, letti all'avvio. Aprendo un file che ha un modulo ma non un suo campo (file di una versione precedente, quando il
+   campo non c'era) il campo torna al valore iniziale: così un file si apre allo stesso modo su una pagina appena caricata e su una pagina già usata,
+   senza ereditare ciò che c'era prima (per esempio la curva analitica di UTp, i nomi dei dispositivi, le levette del Coordinamento).
+   L'Impianto ha raccolto campi che stavano in Cortocircuito, Fusibili e Interruttori, e il Coordinamento campi di Fusibili e Interruttori: valgono come quei moduli.
+   I moduli che il file non ha restano come sono. */
+let ALL_DEF=null;
+const ALL_PRE={modIMP:["modCC","modFUS","modCB"],modCOO:["modFUS","modCB"]};
+function allDefSnap(){ ALL_DEF={}; ALL_MODS.forEach(m=>Object.assign(ALL_DEF,allFields(m))); }
+function allDefApply(M){ if(!ALL_DEF) return; const has=id=>ALL_MODS.some(m=>M[m]&&M[m].campi&&M[m].campi[id]!=null);
+  ALL_MODS.forEach(m=>{ if(!(M[m]||(ALL_PRE[m]||[]).some(x=>M[x]))) return;
+    $(m).querySelectorAll("input,select,textarea").forEach(el=>{ if(allSkip(el)||has(el.id)) return;
+      let k=el.id; if(!(k in ALL_DEF)){ const q=k.match(/^((?:fu|cb)_\w+?)[B-H]$/); if(q&&(q[1]+"A") in ALL_DEF) k=q[1]+"A"; else return; }   // dispositivi oltre il primo: valore iniziale del primo
+      allSetVal(el,ALL_DEF[k]); }); }); }
 function allSetFields(o,rep){ Object.keys(o||{}).forEach(id=>{ if(ALL_OLD.indexOf(id)>=0) return; const el=$(id); if(el&&!allSkip(el)&&allSetVal(el,o[id])) rep.ok++; else rep.skip.push(id); }); }
 function allSetRows(list,box,make,rep){
   if(!Array.isArray(list)) return;
@@ -8043,6 +8099,7 @@ function allApply(d){ drawerClose(true);
   const oldV=k=>{ let v; ALL_MODS.forEach(m=>{ if(M[m]&&M[m].campi&&M[m].campi[k]!=null) v=M[m].campi[k]; }); return v; };
   if(M.modFUS) devSet("fu",M.modFUS.elenco||(oldV("fu_onB")===true?["A","B"]:["A"]));
   if(M.modCB) devSet("cb",M.modCB.elenco||(oldV("cb_onB")===true?["A","B"]:["A"]));
+  allDefApply(M);   // prima i valori iniziali dei campi che il file non ha, poi quelli del file
   ALL_MODS.forEach(m=>{ if(M[m]) allSetFields(M[m].campi,rep); });
   { const c=(M.modIMP&&M.modIMP.campi)||{}, d=Object.assign({},CAB_NEW,{desc:CABU.rete.nome}); CAB_ALLK.forEach(k=>{ if(CABU.rete.old.indexOf(k)>=0) return; const id=cabuId("rete",k), e=$(id); if(e&&c[id]==null) allSetVal(e,d[k]); }); }
   // file precedenti: «includi» di fusibili e interruttori non c'era, i dispositivi contavano sempre
@@ -8074,12 +8131,12 @@ function allApply(d){ drawerClose(true);
   if(M.modPMT){ allSetRows(M.modPMT.protezioni,"pmtList",()=>pmtRow(),rep); pmtImpList();
     if(Array.isArray(M.modPMT.protezioni)) [...$("pmtList").children].forEach((d,i)=>{ const r=M.modPMT.protezioni[i], m=r&&PMT_MOD[r.mod]; if(m&&m.ein&&r.ein==null) d.querySelector("[data-k=ein]").value=m.ein; });   // file scritti prima della quota fissa: vale quella del relè
     if(Array.isArray(M.modPMT.protezioni)) document.querySelectorAll("#pmtList .pmt-prot").forEach((d,i)=>{ const r=M.modPMT.protezioni[i]; if(r&&r.ei==null) pmtTolDef(d); });   /* file senza tolleranze: valori del relè */
-    PMT_EXC.clear(); const rows=document.querySelectorAll("#trList .tr-branch"); (M.modPMT.trasformatoriEsclusi||[]).forEach(i=>{ if(rows[i]) PMT_EXC.add(rows[i].dataset.id); }); $("pm_trChk").dataset.h=""; }
+    PMT_EXC.clear(); const rows=document.querySelectorAll("#trList .tr-branch"); (M.modPMT.trasformatoriEsclusi||[]).forEach(i=>{ if(rows[i]) PMT_EXC.add(rows[i].dataset.id); }); $("pm_trChk").dataset.h="?"; }
   magFillSel();
   { const o=k=>{ let v=null; ["modFUS","modCB","modCOO"].forEach(m=>{ if(M[m]&&M[m][k]!=null) v=M[m][k]; }); return v; };   // file precedenti: la scelta era doppia, nei fusibili e negli interruttori
     // levette dei trasformatori e dei motori del Coordinamento; nei file di prima se ne sceglieva uno solo da un menu: resta acceso quello
     const co=M.modCOO||{}; [[CO_TREXC,"#trList .tr-branch",co.trasformatoriEsclusi,o("trasformatore"),"co_trChk"],[CO_MOEXC,"#motList .mot-row",co.motoriEsclusi,o("motore"),"co_moChk"]].forEach(([S,sel,ex,one,box])=>{
-      const rows=[...document.querySelectorAll(sel)]; S.clear(); $(box).dataset.h="";
+      const rows=[...document.querySelectorAll(sel)]; S.clear(); $(box).dataset.h="?";
       if(Array.isArray(ex)) ex.forEach(i=>{ if(rows[i]) S.add(rows[i].dataset.id); });
       else { const i=(one!=null&&rows[one])?one:0; rows.forEach((d,j)=>{ if(j!==i) S.add(d.dataset.id); }); } }); }
   // file salvati prima delle levette: «fusibile A» e «interruttori BT» valevano per A (e per entrambi gli interruttori); la tenuta usava un solo trasformatore di riferimento
@@ -8088,9 +8145,9 @@ function allApply(d){ drawerClose(true);
     if(!M.modPMT.dispositivi){ ["A","B"].forEach(n=>{ if(c["pm_onFus"+n]) PMT_DEV.add("fu"+n); if(c["pm_onCb"+n]) PMT_DEV.add("cb"+n); });
       if(c.pm_onFusA==null&&c.pm_onFus) PMT_DEV.add("fuA");
       if(c.pm_onCbA==null&&c.pm_onCb){ PMT_DEV.add("cbA"); if(DEV.cb.indexOf("B")>=0) PMT_DEV.add("cbB"); } }
-    $("pm_devChk").dataset.h="";
+    $("pm_devChk").dataset.h="?";
     if(!M.modPMT.dispositivi&&c.pm_onFusA==null&&M.modPMT.trasformatore!=null&&c.pm_onWth&&!c.pm_onInr){ const rows=[...document.querySelectorAll("#trList .tr-branch")];
-      if(rows[M.modPMT.trasformatore]){ PMT_EXC.clear(); rows.forEach((d,i)=>{ if(i!==M.modPMT.trasformatore) PMT_EXC.add(d.dataset.id); }); $("pm_trChk").dataset.h=""; } } }
+      if(rows[M.modPMT.trasformatore]){ PMT_EXC.clear(); rows.forEach((d,i)=>{ if(i!==M.modPMT.trasformatore) PMT_EXC.add(d.dataset.id); }); $("pm_trChk").dataset.h="?"; } } }
   if(M.modREL&&typeof M.modREL.datoDiPartenza==="string") lkDrv=M.modREL.datoDiPartenza;
   if(M.modLP&&M.modLP.site&&M.modLP.st){ LPUI.load(M.modLP); rep.ok++; }
   // riallinea ciò che dipende dai valori senza far scattare preset e compilazioni automatiche
@@ -8427,6 +8484,7 @@ $("allFile").addEventListener("change",function(){ const f=this.files[0]; if(!f)
   foldAfter();
 })();
 schInit(); tabsInit();
+allDefSnap();   // valori iniziali dei campi, per l'apertura dei file che non li hanno
 
 
 /* ---------- maiuscolo dei titoli che non tocca simboli e unità ----------
@@ -8439,7 +8497,9 @@ const UC_UNIT=/^(m?Ω|kΩ|MΩ|m?A|kA|MA|[mk]?V|M?VA|kVA|k?var|k?W|MW|k?Wh|m?s|µ
 const UC_KEEP=/[α-ωΑ-Ω″′²³=·\/√≤≥<>±×÷\d_]|^(cos|sin|tan|ln|log|max|min|eq)$/;
 function ucToken(t,last,nextSub){ if(!/\p{Ll}/u.test(t)) return true;   // senza minuscole il maiuscolo non cambia nulla: resta nella stessa riga di parole
   if(last&&nextSub) return false;
-  const core=t.replace(/^[(\[«"']+|[)\],;:.»"']+$/g,""); if(!core||UC_KEEP.test(core)||UC_UNIT.test(core)) return false; return true; }
+  const core=t.replace(/^[(\[«"']+|[)\],;:.»"']+$/g,""); if(!core||UC_KEEP.test(core)||UC_UNIT.test(core)) return false;
+  if(/^\p{Ll}$/u.test(core)&&!/^[aeèio]$/.test(core)) return false;   // una lettera sola è un simbolo (n, k, c…), non una parola: resta com'è
+  return true; }
 function ucNode(tn){ const tx=tn.nodeValue; if(!tx||!/\p{Ll}/u.test(tx)) return;
   const nx=tn.nextSibling, nextSub=!!(nx&&nx.nodeType===1&&/^(SUB|SUP)$/.test(nx.tagName)&&!/\s$/.test(tx));
   const parts=tx.split(/(\s+)/), frag=document.createDocumentFragment(); let run="", any=false, lastIdx=parts.length-1; while(lastIdx>0&&!parts[lastIdx]) lastIdx--;
